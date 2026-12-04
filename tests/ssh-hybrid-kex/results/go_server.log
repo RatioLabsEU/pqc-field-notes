@@ -1,0 +1,359 @@
+# 29-11-2026 17:47:06 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# golang.org/x/crypto v0.59.0 (6c966a7517bf); go version go1.27.3 linux/amd64 
+# test peer: python 3.14.2; asyncssh==2.24.1 cryptography==50.0.2 paramiko==5.1.0 ; liboqs 0.16.0 5a1a854b0dc9f2141bdc771c555ee60c37950183 2026-07-09 10:28:37 -0400
+# implementation: go · side under test: server · repetitions: 2
+----- [go, server under test] mlkem768x25519-sha256, test client defect: normal (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect normal · 53 92 97 59 79 e9 7d 14 66 35 83 a5 94 78 5c 7f 53 1b dd 3e 56 8f 62 0a e1 8a 29 40 4c b7 b7 2d 83 fa 28 62 fd 54 47 43
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.023 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 fc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 07 a3 c2 ff 0d 2b 5a 0b ca 66 09 a4 8a 6f 9d 92 c4 7e e2 1e 30 a2 f4 26 28 de 06 b9 b0 cc e2 97 00 00 04 60 e2 3d a5 0b 87 73 cc 0f 59 24 ba 83 fb da 3f 42 b2 cf 85 c9 e1 da 0d 71 40 56 d7 32 2e 4f f2 a1 c1 5e 40 a2 e1 0c 0e f8 9b 4a a1 0e bd d1 03 b0 af de 55 25 52 37 31 64 ea ff 63 f6 72 67 0d 9b b0 ed be 4a 66 6a 83 66 72 a5 d4 aa f3 ab e1 91 d0 b0 b0 5b 01 e6 5c 98 e6 b6 26 e2 df 2e 2f ... (1280 B)
+  peer| [   0.023 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1120 B (expected 1120), signature 83 B, 0 B left over
+  peer| [   0.023 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.023 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 73 60 6d f6 c7 d4 4b 94 04 b5
+  peer| [   0.023 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.024 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| RESULT_GO server: connection 1: error: EOF
+----- [go, server under test] mlkem768x25519-sha256, test client defect: pq_short (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1215 B (correct: 1216) · defect pq_short · 3f cc 33 4a 45 82 fe 55 0b 5c b7 26 aa e7 71 15 e8 05 63 8d 40 83 77 c3 d4 dc 8d 0b 8e 85 70 ab fe 8c a3 65 e8 9f 08 01
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1220 B payload)
+  peer| [   0.022 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768/curve25519 public value has wrong length
+----- [go, server under test] mlkem768x25519-sha256, test client defect: pq_long (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (578 B payload)
+  peer| [   0.017 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect pq_long · 39 b3 d6 53 ed 1d 74 00 12 09 7c 62 0c 8b db 6b 81 fb ff df 79 27 d5 b6 f8 71 4f 1b b5 e7 72 b2 87 09 93 d6 06 fa 45 1a
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.058 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768/curve25519 public value has wrong length
+----- [go, server under test] mlkem768x25519-sha256, test client defect: trailing (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect trailing · 44 17 66 a6 53 ee 43 ec da ce a2 ab 2f 61 b9 0e ab 7d f8 f3 ed 66 12 0a cc ce 49 7c 34 82 d0 de a1 d6 69 e5 a6 e3 70 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.022 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768/curve25519 public value has wrong length
+----- [go, server under test] mlkem768x25519-sha256, test client defect: coef3329 (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef3329
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   coefficient 0 of the ML-KEM key: 1950 -> 3329 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef3329 · 74 9f 15 5a b9 c3 9b a8 0a 8b 51 ce f0 9d d6 76 cf 58 f2 6a bb d4 78 e7 82 6d bb f0 53 9c 1c c0 3e 80 4c 6f 82 9b 3d 50
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.058 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.036 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768 encapsulation key is not valid: mlkem: invalid polynomial encoding
+----- [go, server under test] mlkem768x25519-sha256, test client defect: coef4095 (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef4095
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   coefficient 0 of the ML-KEM key: 2673 -> 4095 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef4095 · b2 4c 5d 62 a6 cb 11 5b a4 c2 c8 b5 6a 22 27 d0 c0 52 02 de db 99 6e 74 fb 0d ef bf 66 5a 7b 66 ef fa 55 ea a8 48 eb 3d
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.023 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768 encapsulation key is not valid: mlkem: invalid polynomial encoding
+----- [go, server under test] mlkem768x25519-sha256, test client defect: cl_zero (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect cl_zero · c7 5b 58 17 99 95 3b 31 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.023 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768/curve25519 public value is not valid: crypto/ecdh: bad X25519 remote ECDH input: low order point
+----- [go, server under test] curve25519-sha256, test client defect: normal (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect normal
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,curve25519-sha256@libssh.org,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.021 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect normal · d6 19 2f 6b 9a ff a4 62 01 59 06 63 c1 4c ba d0 55 5d fb be d8 ae 1b 55 62 15 68 9d 33 e0 d1 18
+  peer| [   0.021 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.059 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 bc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 42 d3 4f 4c 20 04 ec 24 b1 39 9e 0d 6b 2a 4f f7 93 9e 9e 66 cd 21 f0 95 1f 0b f8 51 2d 7c 22 4b 00 00 00 20 d6 83 35 4f 6e 45 d8 d4 e2 dc 2b 65 52 7b 0a bf 97 f1 fe 82 32 e4 5f 96 6b f1 d0 89 a8 78 28 40 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 bc 9b 95 ab e4 73 04 05 18 1d 49 ac 60 e1 08 20 27 3a b3 25 4e f0 12 cb fb 55 41 e5 70 b1 d8 8c d9 a0 e9 1b b2 1f 51 e4 ... (192 B)
+  peer| [   0.059 s]   REPLY: K_S 51 B, S_REPLY/Q_S 32 B (expected 32), signature 83 B, 0 B left over
+  peer| [   0.059 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.059 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 60 28 8c 18 96 81 c7 45 44 40
+  peer| [   0.060 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.060 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| RESULT_GO server: connection 1: error: EOF
+----- [go, server under test] curve25519-sha256, test client defect: cl_short (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,curve25519-sha256@libssh.org,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 31 B (correct: 32) · defect cl_short · b2 2d 94 dd 97 8a d4 6f 1c 39 d5 bc 9f 17 93 37 b9 15 b3 a1 6f 01 76 a2 48 cc f7 50 30 74 58
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (36 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's curve25519 public value has wrong length
+----- [go, server under test] curve25519-sha256, test client defect: cl_long (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_long
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,curve25519-sha256@libssh.org,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 33 B (correct: 32) · defect cl_long · 58 b7 2f 5f c4 e4 8e 9a c7 a2 c2 a2 e7 d5 d4 1a eb 02 bc 23 a7 18 4b 21 9e 2a 3c 6a 7d e8 f0 12 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.058 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's curve25519 public value has wrong length
+----- [go, server under test] curve25519-sha256, test client defect: cl_zero (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_zero
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,curve25519-sha256@libssh.org,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.022 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's curve25519 public value is not valid: crypto/ecdh: bad X25519 remote ECDH input: low order point
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: normal (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect normal · 6e 43 ba 27 28 60 50 71 d0 a0 72 cb af a8 11 6a 06 ee 68 81 69 6d 4f ce ca 47 7c b6 97 12 23 93 98 7f 03 8c 56 63 c7 3d
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.019 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 dc 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c9 20 b7 db de 1c 7e 2f 46 50 81 dd 12 f9 e3 2a 24 be 98 30 3a 89 9b 6c 8b 6d 12 0e 9c 70 09 8a 00 00 00 41 04 9b ac b9 c8 67 cd e9 8a c5 44 aa e3 0b 91 5a 36 c8 9a c4 7f 54 6e 9b 00 d5 78 c6 9f 69 5a cc 6a b8 31 e6 b3 b8 57 6e cc 8f eb 36 25 4e 13 da fa 5f 16 44 13 7f 64 04 d0 c0 a8 79 06 64 d6 71 3e 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 28 d2 ca b4 ba 59 de ... (224 B)
+  peer| [   0.019 s]   REPLY: K_S 51 B, S_REPLY/Q_S 65 B (expected 65), signature 83 B, 0 B left over
+  peer| [   0.020 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.020 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 58 a5 40 ef 04 97 fe d3 1b 8b
+  peer| [   0.021 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.021 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| RESULT_GO server: connection 1: error: EOF
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: cl_short (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 64 B (correct: 65) · defect cl_short · 69 e2 5e 79 40 99 0d c3 ec a5 ba b9 e1 d3 f2 06 fd ef 5e d2 26 ac fe 14 11 88 e2 6d 2d 9a 13 e9 c3 c0 0e 6a 1f 59 da d7
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (69 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.040 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: elliptic.Unmarshal failure
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: cl_long (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 66 B (correct: 65) · defect cl_long · 90 6f a0 08 f9 2f cc 77 d1 2a 3d 2b d9 42 83 7f 80 60 a9 62 73 23 c3 b6 e9 b7 c0 b2 07 c3 54 a0 65 f1 ca f3 fa 44 3e 00
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (71 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.039 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: elliptic.Unmarshal failure
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: cl_offcurve (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect cl_offcurve · fe 62 cf 95 36 93 0d 76 82 0a e1 26 9f 49 28 60 d1 2e a9 07 27 90 82 60 24 31 62 77 a0 b7 58 15 48 76 ce d2 04 72 69 7b
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.058 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.039 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: elliptic.Unmarshal failure
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: cl_compressed (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 33 B (correct: 65) · defect cl_compressed · 02 c4 1d 51 a0 33 e6 81 9c 32 3b 70 a4 ae ef df c6 27 81 f8 1b d9 33 31 63 94 20 6f a7 7a 52 55 a2
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.039 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: elliptic.Unmarshal failure
+----- [go, server under test] mlkem768x25519-sha256, test client defect: normal (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect normal · c2 14 53 b2 4a 64 f0 19 57 1f f0 4e 8c bc d7 d3 df 69 a3 68 30 b6 2e 67 54 83 5c d8 35 28 3f e0 17 94 cc 4d d0 ff d5 03
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.059 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 fc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 79 51 35 3f ac 91 48 3d a3 44 0a 8b dd 01 78 3a f5 8e 58 fa 6d c7 9f 34 20 99 4a 8a 33 8c 89 d0 00 00 04 60 67 d9 3d 20 12 6b 4b f2 d3 92 d7 0d 8f ce fc 9f f3 54 61 5e ca f9 9c 42 fe d4 15 58 96 90 61 d2 67 4f 2a 4a 3d 31 02 81 ba ac 68 07 87 20 bb 3b 8f c4 3e 32 b9 60 cb 17 7e 35 14 75 3b 5e 39 3c 70 b9 c0 be 2f e5 f2 32 bc f3 4a 28 8a 67 c5 e8 68 f3 d8 dd 76 4d cc 6b 4f a6 3f 41 01 b3 35 ... (1280 B)
+  peer| [   0.059 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1120 B (expected 1120), signature 83 B, 0 B left over
+  peer| [   0.060 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.060 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 ea 49 ff e9 cd 0f d2 1e 83 67
+  peer| [   0.060 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.060 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| RESULT_GO server: connection 1: error: EOF
+----- [go, server under test] mlkem768x25519-sha256, test client defect: pq_short (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1215 B (correct: 1216) · defect pq_short · 7c a2 32 87 31 d2 4c a9 ca e1 61 36 96 ca b1 83 a0 6a 56 32 5c 3c 92 1a 21 44 61 21 e4 93 93 4f 68 89 91 4f 7d 53 ea 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1220 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.036 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768/curve25519 public value has wrong length
+----- [go, server under test] mlkem768x25519-sha256, test client defect: pq_long (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (578 B payload)
+  peer| [   0.017 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.021 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect pq_long · 7f aa c1 36 8a b2 4d 00 19 d2 fc 1d 83 c2 67 c6 2d dc 80 e3 dc 4a 25 d5 10 2d 60 52 63 95 06 22 d6 4e 1e 35 a6 dc 3c 22
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.022 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768/curve25519 public value has wrong length
+----- [go, server under test] mlkem768x25519-sha256, test client defect: trailing (repetition 2)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.019 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.019 s]   -> KEXINIT (578 B payload)
+  peer| [   0.019 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.026 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect trailing · c7 9a a1 6f c5 10 df fc cd b6 86 f0 1e 0a 86 c5 30 09 d4 cd 35 b5 f4 ae 90 ce ff 54 18 b5 62 cb f5 74 36 cc dc 09 55 00
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.034 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768/curve25519 public value has wrong length
+----- [go, server under test] mlkem768x25519-sha256, test client defect: coef3329 (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef3329
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   coefficient 0 of the ML-KEM key: 2727 -> 3329 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef3329 · 1f 77 9c ce f3 cb 14 02 c1 34 0f a8 70 e3 0e 7b 43 c8 60 36 a7 e1 03 70 f6 c5 05 6a ea 4d c0 e5 1d a3 49 d4 27 27 d7 25
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.036 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768 encapsulation key is not valid: mlkem: invalid polynomial encoding
+----- [go, server under test] mlkem768x25519-sha256, test client defect: coef4095 (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef4095
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   coefficient 0 of the ML-KEM key: 3212 -> 4095 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef4095 · ef 7b a5 ec 35 8e ca bd 0b ba a2 2e 38 57 9a dc f7 c0 90 41 31 9a 08 b9 9e e9 24 24 5e 6e da 6c 88 44 7a 3d f0 2f 01 77
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.058 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.036 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768 encapsulation key is not valid: mlkem: invalid polynomial encoding
+----- [go, server under test] mlkem768x25519-sha256, test client defect: cl_zero (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect cl_zero · 4f f7 69 14 be 9e df 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.058 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's ML-KEM768/curve25519 public value is not valid: crypto/ecdh: bad X25519 remote ECDH input: low order point
+----- [go, server under test] curve25519-sha256, test client defect: normal (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect normal
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,curve25519-sha256@libssh.org,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.021 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect normal · a6 5d a1 da 6c 79 67 83 aa 87 4c be e5 b2 46 d2 2f cd f2 e5 57 3f 50 38 2e b5 3a 13 97 33 0a 71
+  peer| [   0.021 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.059 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 bc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 65 54 88 70 9a c3 19 b7 1d bb 1a 1e c8 b2 bf 36 32 e4 a9 f5 ee 75 b0 ef 82 be 04 1a 0f 22 82 6f 00 00 00 20 02 7c 12 49 b8 63 25 31 e0 dd 1c cc 6a 8b 88 69 60 bb 05 73 60 ff 27 60 6f 03 a3 b4 ef a2 96 35 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 56 82 c7 a2 87 ed 63 69 f0 2e 8c f6 90 7b 50 0d 85 64 4d 92 b5 c0 b7 13 05 1c c1 82 83 4f 81 9a 91 14 14 93 6b 29 f3 77 ... (192 B)
+  peer| [   0.059 s]   REPLY: K_S 51 B, S_REPLY/Q_S 32 B (expected 32), signature 83 B, 0 B left over
+  peer| [   0.059 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.059 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 88 ea 8d 22 85 ea b6 9f 31 32
+  peer| [   0.059 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.059 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| RESULT_GO server: connection 1: error: EOF
+----- [go, server under test] curve25519-sha256, test client defect: cl_short (repetition 2)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.019 s]   -> KEXINIT (574 B payload)
+  peer| [   0.019 s]   server KEXINIT: kex=curve25519-sha256,curve25519-sha256@libssh.org,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 31 B (correct: 32) · defect cl_short · 54 71 eb 7d d7 ac db b3 ba 4f 56 6c 25 4c f8 bf 39 3a f4 1f a9 47 1a 7d cf b7 4d d4 d7 15 77
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (36 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's curve25519 public value has wrong length
+----- [go, server under test] curve25519-sha256, test client defect: cl_long (repetition 2)
+  peer| [   0.020 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_long
+  peer| [   0.020 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.020 s]   -> KEXINIT (574 B payload)
+  peer| [   0.020 s]   server KEXINIT: kex=curve25519-sha256,curve25519-sha256@libssh.org,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.024 s]   C_INIT/Q_C sent: 33 B (correct: 32) · defect cl_long · a6 68 84 7c db 17 9d 5f 41 77 a7 40 9c 12 04 b0 e3 83 6d 36 3a b0 3d a4 61 86 80 4e 84 c1 a1 5f 00
+  peer| [   0.024 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.061 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.036 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's curve25519 public value has wrong length
+----- [go, server under test] curve25519-sha256, test client defect: cl_zero (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_zero
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,curve25519-sha256@libssh.org,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.021 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.021 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.022 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: peer's curve25519 public value is not valid: crypto/ecdh: bad X25519 remote ECDH input: low order point
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: normal (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect normal · 06 16 9e f1 8e 45 a4 b6 00 91 f6 38 21 ef 1b 03 73 14 e6 c1 1b d9 de e0 10 1d de 64 0f ec 47 00 36 2a 3f 31 9d a5 e8 06
+  peer| [   0.020 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.020 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 dc 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 af dc 45 f9 da a7 31 ce 0b e0 d8 0c 1b fd f5 d3 46 3d e7 fc c6 15 4a 16 46 1e a3 d0 79 aa 35 bc 00 00 00 41 04 91 4c cf f1 47 4d a5 4b 9a 38 4c 90 2a ee fe de 1f fc fc 6b 06 0c a0 f1 ef ff 77 6f 61 0b a6 84 00 0b 81 75 14 56 fb 95 04 b0 6a 8a a4 32 9b df 19 aa ed ae 76 0d 13 76 ee 5f f0 6b 58 d4 71 eb 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 53 60 e1 72 67 01 23 ... (224 B)
+  peer| [   0.020 s]   REPLY: K_S 51 B, S_REPLY/Q_S 65 B (expected 65), signature 83 B, 0 B left over
+  peer| [   0.021 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.021 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 f4 38 3a a8 d8 50 b7 40 e9 26
+  peer| [   0.021 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.021 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| RESULT_GO server: connection 1: error: EOF
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: cl_short (repetition 2)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.020 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.020 s]   -> KEXINIT (575 B payload)
+  peer| [   0.020 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.021 s]   C_INIT/Q_C sent: 64 B (correct: 65) · defect cl_short · ca e3 5a 68 1d 36 02 27 77 3d eb 1f 6f af c7 50 ad 2c 24 8c d0 58 46 93 3d 29 62 e6 73 a9 f3 23 77 07 02 64 a8 1d 32 71
+  peer| [   0.021 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (69 B payload)
+  peer| [   0.061 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.040 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: elliptic.Unmarshal failure
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: cl_long (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 66 B (correct: 65) · defect cl_long · f1 ca 6f 53 78 98 17 fa a4 92 7d 88 09 a0 de 35 3b 0f b5 5e 21 c8 3d 64 01 a7 64 a5 34 87 ec 19 e1 57 dd fc e8 57 0f 00
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (71 B payload)
+  peer| [   0.020 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: elliptic.Unmarshal failure
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: cl_offcurve (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.017 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.017 s]   -> KEXINIT (575 B payload)
+  peer| [   0.017 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect cl_offcurve · 20 04 d5 87 7a 99 48 03 40 0d a9 b9 e8 84 db ad 28 7a 67 af d6 0d 02 c3 8d c0 31 f8 78 d3 9e 4d 06 c6 fd ad 32 7f 85 be
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.019 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: elliptic.Unmarshal failure
+----- [go, server under test] ecdh-sha2-nistp256, test client defect: cl_compressed (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.018 s]   <- line: b'SSH-2.0-Go\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.020 s]   C_INIT/Q_C sent: 33 B (correct: 65) · defect cl_compressed · 02 1b 12 2a 1e d1 95 18 96 6c 85 57 fa 0b 49 a2 fb 3d 85 44 bc 22 39 c4 53 f6 a3 e7 f5 21 e7 db 9d
+  peer| [   0.020 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.020 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| RESULT_GO server: connection 1: error: ssh: elliptic.Unmarshal failure
+# end 29-11-2026 17:47:15

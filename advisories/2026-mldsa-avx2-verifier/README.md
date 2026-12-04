@@ -65,7 +65,7 @@ Twenty signatures per parameter set, produced by a signer patched to emit only s
 
 ### pqcrypto-dilithium 0.5.0
 
-[`pqcrypto-dilithium`](https://crates.io/crates/pqcrypto-dilithium) is the archived predecessor of `pqcrypto-mldsa`. Its C code comes from pq-crystals at `918af1a`, a version of Dilithium from before the standard, and its AVX2 verifier has the same two defects. With the default features on x86_64 with AVX2, the crate's Rust interface selects that verifier at run time.
+[`pqcrypto-dilithium`](https://crates.io/crates/pqcrypto-dilithium) is the archived predecessor of `pqcrypto-mldsa`. Its C code comes from pq-crystals at `918af1a`, a version of Dilithium from before the standard, and its AVX2 verifier has the same two defects. With the default features on x86_64 with AVX2, the crate's Rust interface selects that verifier at run time. The crate is archived but still in use: crates.io showed about 163,000 downloads in the previous 90 days when we read it on 21 November 2026.
 
 Linux x86_64, Intel Xeon Platinum 8573C, gcc 13.3, Rust 1.100. Per parameter set:
 
@@ -85,7 +85,7 @@ Caveats:
 - The `use_hint` signatures are our own construction, not public test vectors: an all-zero public key, `z = 0` and hints on coefficients where `w = 0`, so that the verifier has to compute `UseHint(1, 0)`. The crate's portable verifier accepts them.
 - As above, creating such signatures for a real public key needs its private key. This is not a way to forge someone else's signature.
 
-Mitigation: build the crate without the `avx2` feature, or move to a maintained implementation. The crate is archived and is marked unmaintained in [RUSTSEC-2024-0380](https://rustsec.org/advisories/RUSTSEC-2024-0380.html); RUSTSEC-2026-0586 covers only `pqcrypto-mldsa`.
+Mitigation: build the crate without the `avx2` feature, or move to a maintained implementation. The crate is archived and is marked unmaintained in [RUSTSEC-2024-0380](https://rustsec.org/advisories/RUSTSEC-2024-0380.html); RUSTSEC-2026-0586 covers `pqcrypto-mldsa`, and [RUSTSEC-2026-0593](https://rustsec.org/advisories/RUSTSEC-2026-0593.html) covers this crate.
 
 To reproduce: `./run_pqcrypto_dilithium.sh` in `tests/mldsa-avx2-verifier` (needs gcc, perl and cargo). Log: [`results/pqcrypto-dilithium.log`](results/pqcrypto-dilithium.log), from our run of this script on 21 November 2026.
 

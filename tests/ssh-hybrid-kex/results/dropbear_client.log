@@ -1,0 +1,689 @@
+# 29-11-2026 17:44:40 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# Dropbear DROPBEAR_2026.94 28216cd9af822732a1549b78621c2ea9a76a0fe5 2026-07-23 21:32:58 +0800 
+# test peer: python 3.14.2; asyncssh==2.24.1 cryptography==50.0.2 paramiko==5.1.0 ; liboqs 0.16.0 5a1a854b0dc9f2141bdc771c555ee60c37950183 2026-07-09 10:28:37 -0400
+# implementation: dropbear · side under test: client · repetitions: 2
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Remote closed the connection
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.065 s] connection 1 from ('127.0.0.1', 35924)
+  peer| [   0.065 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.065 s]   -> KEXINIT (532 B payload)
+  peer| [   0.065 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.065 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.065 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.066 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.069 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · 41 1c 24 ce 8e 00 38 5f ff 57 1a b3 b9 62 86 e7 f3 5d a9 fb a7 83 21 e6 16 44 e8 ad 2f 7f af a3 33 6e 4e 6f 0a f7 63 33
+  peer| [   0.071 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.071 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.075 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 a7 ce a4 ba 94 50 a0 e9 24 51
+  peer| [   0.075 s] RESULT: ACCEPTS_NEWKEYS (after 0.004 s)
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad buf_getptr
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.052 s] connection 1 from ('127.0.0.1', 35940)
+  peer| [   0.052 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.052 s]   -> KEXINIT (532 B payload)
+  peer| [   0.052 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.052 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.052 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.054 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.057 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · e0 28 2f 7f 2f 0d 73 31 58 79 45 c5 0f 8f d3 72 59 fa fc 02 c1 0b 0c 21 6e 9f 45 ee c0 00 f0 0a 3e 06 2f 14 02 3e 19 76
+  peer| [   0.057 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1266 B payload)
+  peer| [   0.057 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.057 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad sntrup
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.060 s] connection 1 from ('127.0.0.1', 35946)
+  peer| [   0.060 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.062 s]   -> KEXINIT (532 B payload)
+  peer| [   0.062 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.062 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.062 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.062 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.065 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · 21 a9 ff 90 a1 2a c3 00 b9 61 0c 79 a3 b6 7a e6 d6 41 6c 47 22 e1 87 a2 fb 46 07 aa b4 3b 76 47 a3 5a 06 33 55 e8 e1 53
+  peer| [   0.065 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.065 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad sntrup
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 35954)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.061 s]   -> KEXINIT (532 B payload)
+  peer| [   0.062 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.062 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.062 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · ca 2b d4 cc d2 78 1f f7 fb 1b 7e 60 75 64 52 9b d2 21 c6 17 a1 e8 c8 32 6a 8f 78 c7 8e 96 d0 2b 9b 13 ed 1f df 78 70 00
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.056 s] connection 1 from ('127.0.0.1', 35968)
+  peer| [   0.056 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.058 s]   -> KEXINIT (532 B payload)
+  peer| [   0.058 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.058 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.058 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.058 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.061 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · cc 06 3f e2 7a 74 e1 fc 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.061 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.061 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.063 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: normal (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Remote closed the connection
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect normal
+  peer| [   0.072 s] connection 1 from ('127.0.0.1', 35980)
+  peer| [   0.072 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.072 s]   -> KEXINIT (533 B payload)
+  peer| [   0.072 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.072 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.072 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 1071 B (correct: 1071) · defect normal · 04 51 b1 e2 7b 2b 90 f8 5f 01 2e ab cd d9 e8 57 1e 9e 51 64 00 41 6f 34 e2 eb d1 f0 9d 1f 65 a8 5f bb 67 d7 f6 1f 32 72
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1218 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.091 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 a3 3b 56 11 01 16 c3 e5 11 65
+  peer| [   0.091 s] RESULT: ACCEPTS_NEWKEYS (after 0.012 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: pq_short (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad buf_getptr
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect pq_short
+  peer| [   0.076 s] connection 1 from ('127.0.0.1', 35982)
+  peer| [   0.076 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.076 s]   -> KEXINIT (533 B payload)
+  peer| [   0.076 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.076 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1070 B (correct: 1071) · defect pq_short · 90 c3 02 54 60 15 e8 c1 4e 7d 42 d2 b0 50 54 7e e5 65 12 59 a2 a2 d7 a9 7a a4 b9 33 39 4c 8b c5 e1 ce 61 be 54 fc 50 23
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1217 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.117 s] RESULT: CLOSES_WITHOUT_MESSAGE (RST, after 0.038 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: pq_long (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad sntrup
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect pq_long
+  peer| [   0.052 s] connection 1 from ('127.0.0.1', 35986)
+  peer| [   0.053 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.053 s]   -> KEXINIT (533 B payload)
+  peer| [   0.053 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.053 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.053 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.056 s]   S_REPLY/Q_S sent: 1072 B (correct: 1071) · defect pq_long · 58 a0 57 f6 df cc 33 00 58 a8 06 7e b2 01 2d b1 16 bb 48 d6 09 0d f3 8e 61 3c 18 4c 76 d8 58 86 7a 5e 3f bc 85 6d 9a 4b
+  peer| [   0.056 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1219 B payload)
+  peer| [   0.056 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.094 s] RESULT: CLOSES_WITHOUT_MESSAGE (RST, after 0.038 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: trailing (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad sntrup
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect trailing
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 35998)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.061 s]   -> KEXINIT (533 B payload)
+  peer| [   0.061 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.061 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.061 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.064 s]   S_REPLY/Q_S sent: 1072 B (correct: 1071) · defect trailing · b5 f5 93 c6 b9 8d 02 1f 0d f4 c5 04 a1 53 3f f7 ae fe 51 94 a5 ae 94 0f fb 27 6c 51 18 35 0d 70 19 02 e1 65 d7 5d 48 00
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1219 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: cl_zero (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect cl_zero
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 36008)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.061 s]   -> KEXINIT (533 B payload)
+  peer| [   0.061 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.061 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.061 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.064 s]   S_REPLY/Q_S sent: 1071 B (correct: 1071) · defect cl_zero · 61 14 32 ea 67 1d 58 e8 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.064 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1218 B payload)
+  peer| [   0.064 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.105 s] RESULT: CLOSES_WITHOUT_MESSAGE (RST, after 0.041 s)
+----- [dropbear, client under test] curve25519-sha256, test server defect: normal (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Remote closed the connection
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect normal
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 36010)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.061 s]   -> KEXINIT (528 B payload)
+  peer| [   0.061 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.061 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.061 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.062 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.065 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · dd ae ef 60 ee ca f3 d7 5d f2 67 ab dd 46 51 11 ad 48 fb ae 03 b7 b3 59 d5 73 94 8b f5 4d 13 24
+  peer| [   0.067 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.067 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.071 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 d3 71 c8 4f 6c e9 e4 62 c3 e6
+  peer| [   0.071 s] RESULT: ACCEPTS_NEWKEYS (after 0.004 s)
+----- [dropbear, client under test] curve25519-sha256, test server defect: cl_short (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_short
+  peer| [   0.062 s] connection 1 from ('127.0.0.1', 36018)
+  peer| [   0.062 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.063 s]   -> KEXINIT (528 B payload)
+  peer| [   0.063 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.063 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.063 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · c8 69 e1 6b 75 5c 27 2c 1c 38 cb ff af 6b de c0 d5 f7 47 f4 0b 5a d8 5d a4 80 dc 82 96 08 5c
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (178 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] curve25519-sha256, test server defect: cl_long (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_long
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 36028)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.062 s]   -> KEXINIT (528 B payload)
+  peer| [   0.062 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.062 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.062 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.062 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.065 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · 82 39 c7 26 2b 8c 13 75 2f b7 dd 4e 46 43 1a 8d a0 84 c3 14 49 6e 38 b7 1e 6a 75 1d fc 51 4a 12 00
+  peer| [   0.065 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.065 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] curve25519-sha256, test server defect: cl_zero (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_zero
+  peer| [   0.066 s] connection 1 from ('127.0.0.1', 36030)
+  peer| [   0.066 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.067 s]   -> KEXINIT (528 B payload)
+  peer| [   0.067 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.067 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.067 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.068 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.070 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.071 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.071 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.072 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Remote closed the connection
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.064 s] connection 1 from ('127.0.0.1', 38250)
+  peer| [   0.065 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.065 s]   -> KEXINIT (529 B payload)
+  peer| [   0.065 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.065 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.065 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.068 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.068 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · 8f 11 7b a0 68 57 b1 a6 a9 46 2f 39 eb 92 fb 3c 00 a2 73 1f 8e a2 a4 9a 87 9d 9a b1 ac fc 66 76 73 89 2a 6d 7c 50 ad 73
+  peer| [   0.070 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.070 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.075 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 34 a7 f9 5e 8e a6 72 bc 42 9e
+  peer| [   0.075 s] RESULT: ACCEPTS_NEWKEYS (after 0.005 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: ECC error
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 38256)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.061 s]   -> KEXINIT (529 B payload)
+  peer| [   0.061 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.061 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.061 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.064 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.064 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · 88 7a 27 ca 99 05 b4 ad c6 2d 8e 1c 78 e4 0c 49 61 6c f7 5e ff 58 bf 17 c4 2f a7 45 e2 b6 5d 96 df 6d cb 30 ad 19 07 13
+  peer| [   0.064 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (211 B payload)
+  peer| [   0.064 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: ECC error
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.062 s] connection 1 from ('127.0.0.1', 38258)
+  peer| [   0.062 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.062 s]   -> KEXINIT (529 B payload)
+  peer| [   0.062 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.062 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.062 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.065 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · e8 4a 46 13 03 f9 57 2a 7d 01 21 e0 14 61 c3 04 1b 75 e7 5e 69 62 4d a1 cf 3b c3 5c 75 10 06 9f 04 23 08 45 ab 3f a8 00
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (213 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: ECC error
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 38266)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.063 s]   -> KEXINIT (529 B payload)
+  peer| [   0.063 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.063 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.063 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.064 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.064 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · a2 f7 d3 dc d0 79 15 68 a1 71 d8 da 67 c3 e3 cf 98 72 62 2d 2c df b8 5d f9 ba 69 a6 21 0e d9 6a c7 08 3e 9c 3b 5d 86 5c
+  peer| [   0.065 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.065 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 1)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Dropbear doesn't support ECC point compression
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: ECC error
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.059 s] connection 1 from ('127.0.0.1', 38282)
+  peer| [   0.059 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.059 s]   -> KEXINIT (529 B payload)
+  peer| [   0.059 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.059 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.059 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.063 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 02 2b e6 b7 40 df 69 7b a0 5d 8f 49 05 fc c7 95 e6 df a5 99 59 be 36 db 6e 27 16 5f 76 53 3a 3c 6b
+  peer| [   0.064 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.064 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Remote closed the connection
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.060 s] connection 1 from ('127.0.0.1', 38292)
+  peer| [   0.060 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.060 s]   -> KEXINIT (532 B payload)
+  peer| [   0.060 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.060 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.060 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.062 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.064 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · f8 d1 1b c8 2f 4b 79 2d 86 aa 7e e3 e5 6a fe a7 d1 66 a3 f4 c5 77 36 c2 ec 17 c3 17 b9 54 37 cc f6 3c 2a 24 36 1e 66 59
+  peer| [   0.067 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.067 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.071 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 80 40 e0 b1 94 c1 7d 39 ab e8
+  peer| [   0.071 s] RESULT: ACCEPTS_NEWKEYS (after 0.004 s)
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad buf_getptr
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 38294)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.061 s]   -> KEXINIT (532 B payload)
+  peer| [   0.061 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.061 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.061 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.065 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · aa fc be de a1 54 9a 7a 9a 72 9d 48 d0 5f 68 00 37 3b 5e bf 46 9e 84 94 bc 7e 2f ae 29 e9 2c 57 6a 99 2c f7 41 aa 48 7b
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1266 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad sntrup
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 38298)
+  peer| [   0.062 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.062 s]   -> KEXINIT (532 B payload)
+  peer| [   0.062 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.062 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.062 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · 44 96 96 99 ae d7 b1 00 7d 77 dd d4 64 6f cb 8a 4c 42 b8 7b 23 05 46 8a 73 f7 2f 46 cb de 2d 15 35 00 56 4f 6b 78 7b 67
+  peer| [   0.067 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.067 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.067 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad sntrup
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.063 s] connection 1 from ('127.0.0.1', 38302)
+  peer| [   0.063 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.063 s]   -> KEXINIT (532 B payload)
+  peer| [   0.063 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.063 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.063 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.065 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.068 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · 1b 74 40 4b ea 56 f4 dc a6 0d ac 46 30 45 1f 00 10 a2 32 36 9d a0 f5 d0 bd 50 d8 14 c8 c6 a3 e6 f3 ab d5 9b 13 5f 4e 00
+  peer| [   0.068 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.068 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.068 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 38318)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.061 s]   -> KEXINIT (532 B payload)
+  peer| [   0.061 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.061 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.061 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.065 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · 17 cd fe d8 d2 42 0b 3b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.067 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: normal (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Remote closed the connection
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect normal
+  peer| [   0.060 s] connection 1 from ('127.0.0.1', 38320)
+  peer| [   0.060 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.060 s]   -> KEXINIT (533 B payload)
+  peer| [   0.060 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.060 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.060 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.063 s]   S_REPLY/Q_S sent: 1071 B (correct: 1071) · defect normal · d0 ce 62 2d 70 8e 71 77 97 ca 30 db 50 7a 12 62 fb 45 4c 19 08 ab 97 b6 b0 63 75 a4 f3 6f c4 85 93 29 94 2b 84 65 0e 5f
+  peer| [   0.063 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1218 B payload)
+  peer| [   0.063 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.108 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 2e d3 32 af 4c 5d 55 fb eb 05
+  peer| [   0.108 s] RESULT: ACCEPTS_NEWKEYS (after 0.045 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: pq_short (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad buf_getptr
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect pq_short
+  peer| [   0.060 s] connection 1 from ('127.0.0.1', 38334)
+  peer| [   0.060 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.060 s]   -> KEXINIT (533 B payload)
+  peer| [   0.060 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.060 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.060 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.063 s]   S_REPLY/Q_S sent: 1070 B (correct: 1071) · defect pq_short · 00 5c 3e f8 c2 ae 19 df aa 8c c4 1b b3 1b 51 9e a7 7e 17 47 fc be 92 f2 44 09 4c c4 4c e4 bd ea f7 eb 14 26 f5 4e 14 3c
+  peer| [   0.064 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1217 B payload)
+  peer| [   0.064 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: pq_long (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad sntrup
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect pq_long
+  peer| [   0.062 s] connection 1 from ('127.0.0.1', 38338)
+  peer| [   0.062 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.062 s]   -> KEXINIT (533 B payload)
+  peer| [   0.063 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.063 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.065 s]   S_REPLY/Q_S sent: 1072 B (correct: 1071) · defect pq_long · a0 77 d8 95 b8 93 16 00 79 30 3b 66 9f 2e f8 a8 e1 e4 09 df 69 a6 fd ce cf a4 6f a5 2d 07 66 c5 e9 5c fc 90 40 34 16 5a
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1219 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.104 s] RESULT: CLOSES_WITHOUT_MESSAGE (RST, after 0.038 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: trailing (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad sntrup
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect trailing
+  peer| [   0.060 s] connection 1 from ('127.0.0.1', 38354)
+  peer| [   0.060 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.061 s]   -> KEXINIT (533 B payload)
+  peer| [   0.061 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.061 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.061 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.064 s]   S_REPLY/Q_S sent: 1072 B (correct: 1071) · defect trailing · 0f 4a ad 3b 83 b6 08 e9 6f af b8 bd ea e6 32 b7 f1 92 e2 86 f5 02 60 f7 e2 35 57 fa 77 16 d1 0d d7 4c 95 da 65 ca 3e 00
+  peer| [   0.064 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1219 B payload)
+  peer| [   0.064 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (RST, after 0.001 s)
+----- [dropbear, client under test] sntrup761x25519-sha512, test server defect: cl_zero (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect cl_zero
+  peer| [   0.062 s] connection 1 from ('127.0.0.1', 38364)
+  peer| [   0.062 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.062 s]   -> KEXINIT (533 B payload)
+  peer| [   0.062 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.062 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: True
+  peer| [   0.062 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.065 s]   S_REPLY/Q_S sent: 1071 B (correct: 1071) · defect cl_zero · 39 c8 1e ae 21 17 d8 83 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.065 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1218 B payload)
+  peer| [   0.065 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.068 s] RESULT: CLOSES_WITHOUT_MESSAGE (RST, after 0.003 s)
+----- [dropbear, client under test] curve25519-sha256, test server defect: normal (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Remote closed the connection
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect normal
+  peer| [   0.060 s] connection 1 from ('127.0.0.1', 38376)
+  peer| [   0.060 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.060 s]   -> KEXINIT (528 B payload)
+  peer| [   0.060 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.060 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.060 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.061 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.064 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · 43 20 1a db c8 ad ca dc a6 f5 06 a4 aa f1 fa dd 92 2a 93 8e 4e 79 a9 d3 f9 ed a1 6f 7c 77 bf 38
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.070 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 09 01 5b db e8 c4 b1 fd f7 cd
+  peer| [   0.070 s] RESULT: ACCEPTS_NEWKEYS (after 0.003 s)
+----- [dropbear, client under test] curve25519-sha256, test server defect: cl_short (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_short
+  peer| [   0.062 s] connection 1 from ('127.0.0.1', 38392)
+  peer| [   0.062 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.063 s]   -> KEXINIT (528 B payload)
+  peer| [   0.063 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.063 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.063 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · 58 63 b0 61 97 91 6d 88 1e 58 38 77 3d 2d 28 af 4f d9 9f 14 e5 d7 c4 4d 8b 75 ed c9 04 e4 1d
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (178 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] curve25519-sha256, test server defect: cl_long (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_long
+  peer| [   0.062 s] connection 1 from ('127.0.0.1', 38398)
+  peer| [   0.062 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.063 s]   -> KEXINIT (528 B payload)
+  peer| [   0.063 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.063 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.063 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.064 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · 3c 5a 72 12 e4 b6 38 7c 57 32 b9 2f b9 f9 74 ea dd 2e 28 ca a9 b4 ad 28 46 d9 dc b5 4f 6c 0c 58 00
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] curve25519-sha256, test server defect: cl_zero (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Bad curve25519
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_zero
+  peer| [   0.061 s] connection 1 from ('127.0.0.1', 38404)
+  peer| [   0.061 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.061 s]   -> KEXINIT (528 B payload)
+  peer| [   0.061 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.061 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.061 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.065 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.067 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.067 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.067 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: Remote closed the connection
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.062 s] connection 1 from ('127.0.0.1', 38416)
+  peer| [   0.063 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.065 s]   -> KEXINIT (529 B payload)
+  peer| [   0.065 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.065 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.065 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.065 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · aa 4d 45 ef 3a aa c5 a2 1b ad 0d c1 a0 73 3e be fc de de aa 5d a7 b6 fc c7 12 2e f1 b4 f8 5d b0 32 01 8b 2b 74 7b 59 55
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.073 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 03 59 42 d7 e9 ff 17 ec 46 ff
+  peer| [   0.073 s] RESULT: ACCEPTS_NEWKEYS (after 0.007 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: ECC error
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.063 s] connection 1 from ('127.0.0.1', 38426)
+  peer| [   0.063 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.063 s]   -> KEXINIT (529 B payload)
+  peer| [   0.063 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.063 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.063 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.066 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · f3 4f 13 bd 2d 2e ad ca 61 5f a1 c8 49 72 48 e4 a7 27 31 76 1b d7 0a a3 ed ef 90 c7 23 15 ba 56 97 00 c8 e5 9b ba 2f ef
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (211 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: ECC error
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.060 s] connection 1 from ('127.0.0.1', 38434)
+  peer| [   0.060 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.060 s]   -> KEXINIT (529 B payload)
+  peer| [   0.060 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.060 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.060 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.063 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · f8 05 8e 38 1f 4d 84 51 68 94 68 51 c8 de c6 39 46 da 85 81 fa 96 79 66 7e 51 41 0e 3a b2 4e 0d 97 02 5a 76 45 1d 31 00
+  peer| [   0.064 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (213 B payload)
+  peer| [   0.064 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: ECC error
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.064 s] connection 1 from ('127.0.0.1', 38436)
+  peer| [   0.064 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.066 s]   -> KEXINIT (529 B payload)
+  peer| [   0.066 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.066 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.066 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.067 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.068 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · 01 f9 43 ac c7 26 63 05 db 5b fe bc be cd be da 51 c1 d6 88 67 fd 24 2c 1a 32 eb e9 77 13 4f 56 bc 5a ff 99 79 08 12 04
+  peer| [   0.068 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.068 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.068 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [dropbear, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 2)
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Caution, skipping hostkey check for 127.0.0.1
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Dropbear doesn't support ECC point compression
+  client| 
+  client| /tmp/d_ssh/inst/dropbear/bin/dbclient: Connection to nobody@127.0.0.1:6501 exited: ECC error
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.063 s] connection 1 from ('127.0.0.1', 38448)
+  peer| [   0.063 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.063 s]   -> KEXINIT (529 B payload)
+  peer| [   0.063 s]   client KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,sk-ssh-ed25519@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-256
+  peer| [   0.063 s]   the client sends a guessed packet ahead (first_kex_packet_follows); guessed right: False
+  peer| [   0.063 s]   <- guessed packet discarded: type 30, 1195 B
+  peer| [   0.066 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 02 96 ea 43 87 eb ba 20 8c 1b c5 ea 97 0e 45 bf 0d ea ed 70 3e 43 c4 af fb 0e 90 07 da b2 0b 61 c7
+  peer| [   0.066 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.066 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.067 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+# end 29-11-2026 17:44:47

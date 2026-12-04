@@ -1,0 +1,357 @@
+# 29-11-2026 18:35:39 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# Botan master 3ee5a99b7be8650c8d6fcb265ca83454edefa2a6 2026-11-29 10:28:37 -0500 (Botan 3.15.0 (unreleased, revision git:3ee5a99b7be8650c8d6fcb265ca83454edefa2a6)); configure.py --without-documentation --build-targets=static,cli --disable-shared-library
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# server side: requires illegal_parameter (02 2f) for an ek of the wrong length or with a coefficient >= 3329
+----- [server botan] tls13_peer client: MLKEM512, client share: normal (repetition 1)
+  client| [   0.026 s]    client share MLKEM512: 800 B (correct 800), defect normal
+  client| [   0.030 s]    recv 863 B: 16 03 03 03 5a 02 00 03 56 03 03 6b 0c 62 6c 40 42 d9 2f a0 38 33 ac 29 18 34 9c b4 bd 48 bb 7f b6 a5 b6 21 a4 68 62 58 ... (863 B)
+  client| [   0.037 s]    recv 1176 B: 14 03 03 00 01 01 17 03 03 04 8d 35 09 7e fd f1 7f 80 72 7d 09 c6 90 64 ed 48 33 61 9e 9e 88 d0 6b ec 37 1b 6f b6 0d e8 ... (1176 B)
+  client| [   0.037 s]    server Finished VERIFIED
+  client| [   0.079 s]    recv 38 B: 17 03 03 00 21 87 6b 0f c8 85 60 5a 90 38 71 f0 ae c5 db b9 d1 ce a1 9a bb 59 be 92 93 79 d0 5b b1 8b e5 06 bf 96
+  client| [   0.119 s]    recv 24 B: 17 03 03 00 13 40 1c 67 bc 1b b6 fb 2e 56 ea 65 00 9a a3 59 39 fa 4d 7b
+  client| RESULT MLKEM512 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: MLKEM512, client share: normal (repetition 2)
+  client| [   0.027 s]    client share MLKEM512: 800 B (correct 800), defect normal
+  client| [   0.031 s]    recv 863 B: 16 03 03 03 5a 02 00 03 56 03 03 6b 0c 62 71 d6 4c 41 44 9f f3 22 52 c7 21 7d 31 c5 aa d2 6b 17 e8 6a be 43 58 5a f8 9d ... (863 B)
+  client| [   0.038 s]    recv 1176 B: 14 03 03 00 01 01 17 03 03 04 8d e9 2d 91 4b 7d 2d ae a2 9f 80 0d 29 b7 c5 bf 0f 8a 59 e7 6c 1c b5 96 8f 2e 8e 2a 39 37 ... (1176 B)
+  client| [   0.039 s]    server Finished VERIFIED
+  client| [   0.079 s]    recv 38 B: 17 03 03 00 21 c5 ef 11 71 26 a4 4d 00 a7 e4 a9 15 99 3c d1 51 3e 57 5a b1 60 35 e7 f7 21 56 a4 af 76 3e 7e 2e 7c
+  client| [   0.120 s]    recv 24 B: 17 03 03 00 13 39 42 09 15 dc 02 24 7c 20 f4 9b f4 75 54 5e b4 69 6e 23
+  client| RESULT MLKEM512 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: MLKEM512, client share: short (repetition 1)
+  client| [   0.027 s]    client share MLKEM512: 799 B (correct 800), defect short
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208510 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM512, client share: short (repetition 2)
+  client| [   0.026 s]    client share MLKEM512: 799 B (correct 800), defect short
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208536 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM512, client share: extra_end (repetition 1)
+  client| [   0.027 s]    client share MLKEM512: 801 B (correct 800), defect extra_end
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208562 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM512, client share: extra_end (repetition 2)
+  client| [   0.033 s]    client share MLKEM512: 801 B (correct 800), defect extra_end
+  client| [   0.034 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.034 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208586 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM512, client share: coef (repetition 1)
+  client| [   0.028 s]    client share MLKEM512: 800 B (correct 800), defect coef
+  client| [   0.029 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.029 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208612 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM512, client share: coef (repetition 2)
+  client| [   0.032 s]    client share MLKEM512: 800 B (correct 800), defect coef
+  client| [   0.033 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.033 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208639 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM512, client share: coef4095 (repetition 1)
+  client| [   0.026 s]    client share MLKEM512: 800 B (correct 800), defect coef4095
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208685 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM512, client share: coef4095 (repetition 2)
+  client| [   0.029 s]    client share MLKEM512: 800 B (correct 800), defect coef4095
+  client| [   0.031 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.031 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208709 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM512, client share: coef_last (repetition 1)
+  client| [   0.027 s]    client share MLKEM512: 800 B (correct 800), defect coef_last
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208735 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM512, client share: coef_last (repetition 2)
+  client| [   0.027 s]    client share MLKEM512: 800 B (correct 800), defect coef_last
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM512 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208761 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: normal (repetition 1)
+  client| [   0.025 s]    client share MLKEM768: 1184 B (correct 1184), defect normal
+  client| [   0.029 s]    recv 1183 B: 16 03 03 04 9a 02 00 04 96 03 03 6b 0c 62 7d d9 0b 75 73 ec 40 9d a3 5b 79 b0 c8 d4 a8 1b f4 ff 1c e2 6a 8e 55 c2 bf ae ... (1183 B)
+  client| [   0.029 s]    recv 1176 B: 14 03 03 00 01 01 17 03 03 04 8d 5b 22 ab ba a2 bf d2 7a 61 a1 fc f2 80 86 b9 3d 5d 2f 8c c2 8e ca 3c 4f 66 9d 87 bb db ... (1176 B)
+  client| [   0.030 s]    server Finished VERIFIED
+  client| [   0.070 s]    recv 38 B: 17 03 03 00 21 02 0e c6 19 7a fa 80 8e cf 24 94 8c 95 dc 6f d5 ac 09 ed d5 30 0e 7e c7 1c ec ab 64 65 79 fd 21 2e
+  client| [   0.111 s]    recv 24 B: 17 03 03 00 13 49 dd bb de 30 6b 32 ad 2e 30 65 e4 6a e2 56 7d 0e 3a 84
+  client| RESULT MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: MLKEM768, client share: normal (repetition 2)
+  client| [   0.028 s]    client share MLKEM768: 1184 B (correct 1184), defect normal
+  client| [   0.031 s]    recv 1183 B: 16 03 03 04 9a 02 00 04 96 03 03 6b 0c 62 82 8b 40 be 05 97 d4 f7 4f e5 6c 04 83 23 c0 7a 3c 1f 32 fc e3 7c 0c 2b 84 a1 ... (1183 B)
+  client| [   0.032 s]    recv 1176 B: 14 03 03 00 01 01 17 03 03 04 8d be e7 d9 c5 86 be 57 89 fa aa 1e d5 5c 6a 63 94 d6 d2 e7 44 6e 4f fc 47 21 7a 18 16 df ... (1176 B)
+  client| [   0.032 s]    server Finished VERIFIED
+  client| [   0.073 s]    recv 38 B: 17 03 03 00 21 4a a3 b2 d8 0b 97 09 6f c5 54 25 85 9b 67 bc 54 50 5b 1a d8 53 0a d4 9a 3b c5 60 af 1f a4 5f ed e3
+  client| [   0.113 s]    recv 24 B: 17 03 03 00 13 8e 69 eb 43 cc fb bd db 54 fb 91 b9 ba d9 bb 4d 31 14 04
+  client| RESULT MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: MLKEM768, client share: short (repetition 1)
+  client| [   0.027 s]    client share MLKEM768: 1183 B (correct 1184), defect short
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208871 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: short (repetition 2)
+  client| [   0.025 s]    client share MLKEM768: 1183 B (correct 1184), defect short
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208897 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.026 s]    client share MLKEM768: 1185 B (correct 1184), defect extra_end
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208922 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.025 s]    client share MLKEM768: 1185 B (correct 1184), defect extra_end
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208949 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: coef (repetition 1)
+  client| [   0.029 s]    client share MLKEM768: 1184 B (correct 1184), defect coef
+  client| [   0.030 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.030 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 208976 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: coef (repetition 2)
+  client| [   0.026 s]    client share MLKEM768: 1184 B (correct 1184), defect coef
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209006 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: coef4095 (repetition 1)
+  client| [   0.025 s]    client share MLKEM768: 1184 B (correct 1184), defect coef4095
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209036 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: coef4095 (repetition 2)
+  client| [   0.026 s]    client share MLKEM768: 1184 B (correct 1184), defect coef4095
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209059 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: coef_last (repetition 1)
+  client| [   0.026 s]    client share MLKEM768: 1184 B (correct 1184), defect coef_last
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209086 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM768, client share: coef_last (repetition 2)
+  client| [   0.026 s]    client share MLKEM768: 1184 B (correct 1184), defect coef_last
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209111 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: normal (repetition 1)
+  client| [   0.028 s]    client share MLKEM1024: 1568 B (correct 1568), defect normal
+  client| [   0.032 s]    recv 1663 B: 16 03 03 06 7a 02 00 06 76 03 03 6b 0c 62 8e 26 1e 9b 27 c6 c5 a8 53 f0 6d 55 04 62 bd b5 0b 27 e8 53 d8 35 11 3b 0f 08 ... (1663 B)
+  client| [   0.033 s]    recv 6 B: 14 03 03 00 01 01
+  client| [   0.033 s]    recv 1170 B: 17 03 03 04 8d 76 35 72 66 95 f9 37 6a ee ef cf 59 15 23 8d fc a2 e9 a1 01 99 b3 85 aa b4 a0 3f 7d bb 3c 6f fa be 92 3d ... (1170 B)
+  client| [   0.033 s]    server Finished VERIFIED
+  client| [   0.075 s]    recv 38 B: 17 03 03 00 21 3e 63 53 db 9b 54 9e ae 86 47 d6 65 29 7b 92 e8 17 74 a2 6f dc 36 57 fb 22 c6 2a 89 b5 6d f7 65 16
+  client| [   0.115 s]    recv 24 B: 17 03 03 00 13 99 40 08 ed 69 45 0a 7c 13 38 3a bd d0 fb 20 3e 35 a8 0f
+  client| RESULT MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: MLKEM1024, client share: normal (repetition 2)
+  client| [   0.025 s]    client share MLKEM1024: 1568 B (correct 1568), defect normal
+  client| [   0.031 s]    recv 1663 B: 16 03 03 06 7a 02 00 06 76 03 03 6b 0c 62 94 72 71 93 9c 0c c1 68 3c 30 0e 34 5f 3b 42 58 45 2a 50 7d d6 63 13 8b 87 3a ... (1663 B)
+  client| [   0.032 s]    recv 6 B: 14 03 03 00 01 01
+  client| [   0.032 s]    recv 1170 B: 17 03 03 04 8d 30 ba 29 e0 c7 7a 39 c0 71 8d fd e0 25 a8 bd 02 10 c5 c6 ea c3 f5 08 57 5f 7b e2 d0 2d cd c1 5c 87 85 06 ... (1170 B)
+  client| [   0.032 s]    server Finished VERIFIED
+  client| [   0.073 s]    recv 38 B: 17 03 03 00 21 d7 54 c5 ff 28 2b a0 e3 e2 dc 5b 95 be 66 34 f6 9a 5d 53 57 4f 84 dc ef 7f 33 d5 44 1d 3e 87 33 30
+  client| [   0.113 s]    recv 24 B: 17 03 03 00 13 72 b7 e1 86 1f 8a 33 ff f8 47 aa 52 5d 83 52 25 79 ab 4e
+  client| RESULT MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: MLKEM1024, client share: short (repetition 1)
+  client| [   0.026 s]    client share MLKEM1024: 1567 B (correct 1568), defect short
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209239 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: short (repetition 2)
+  client| [   0.028 s]    client share MLKEM1024: 1567 B (correct 1568), defect short
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209262 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: extra_end (repetition 1)
+  client| [   0.025 s]    client share MLKEM1024: 1569 B (correct 1568), defect extra_end
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209290 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: extra_end (repetition 2)
+  client| [   0.027 s]    client share MLKEM1024: 1569 B (correct 1568), defect extra_end
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209317 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: coef (repetition 1)
+  client| [   0.028 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef
+  client| [   0.029 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.029 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209343 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: coef (repetition 2)
+  client| [   0.026 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209367 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: coef4095 (repetition 1)
+  client| [   0.025 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef4095
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209394 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: coef4095 (repetition 2)
+  client| [   0.026 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef4095
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209420 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: coef_last (repetition 1)
+  client| [   0.027 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef_last
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209447 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: MLKEM1024, client share: coef_last (repetition 2)
+  client| [   0.026 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef_last
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209473 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: x25519, client share: normal (repetition 1)
+  client| [   0.025 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.029 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 6b 0c 62 9f 65 5b 16 79 1d 0f 0a 78 c6 21 76 ae fe 5e 01 97 fc 10 dd 9f 97 85 6f e4 e8 ... (127 B)
+  client| [   0.030 s]    recv 1176 B: 14 03 03 00 01 01 17 03 03 04 8d fd 98 8e ff 44 b7 c6 5f fa b4 c7 71 30 fa a4 d7 e7 b5 62 7f 0d b8 ad 9b 3d 27 fb 48 43 ... (1176 B)
+  client| [   0.030 s]    server Finished VERIFIED
+  client| [   0.070 s]    recv 38 B: 17 03 03 00 21 12 25 f2 24 2f 2d b9 8e bb b0 84 be 6e 3d 50 81 b4 b3 28 93 57 98 68 d1 68 cb 58 b2 05 0e 77 b5 d6
+  client| [   0.111 s]    recv 24 B: 17 03 03 00 13 f3 7a 60 4d f2 76 4d 7d 8a 23 5f 42 c3 87 62 92 85 46 6a
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: x25519, client share: normal (repetition 2)
+  client| [   0.025 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.031 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 6b 0c 62 a5 29 bc af 52 c3 51 3f e5 4d a3 c1 89 c7 6c d5 9d 28 26 7d 78 f0 d0 c3 3d 60 ... (127 B)
+  client| [   0.031 s]    recv 1176 B: 14 03 03 00 01 01 17 03 03 04 8d 85 7c c5 a9 cc 12 57 32 16 fa 22 d2 32 ce 78 fa ed e7 86 58 61 b8 a2 63 81 e8 50 91 0c ... (1176 B)
+  client| [   0.031 s]    server Finished VERIFIED
+  client| [   0.072 s]    recv 38 B: 17 03 03 00 21 3d 34 08 21 cd 9e 4b a2 bb ed e1 6e 42 cc 13 c1 58 29 03 85 36 89 5f cc ea 95 8d 47 91 99 89 45 d9
+  client| [   0.112 s]    recv 24 B: 17 03 03 00 13 38 0f 7c 5d a0 7f b7 2f 8e 39 c8 8d 04 b2 15 ee e8 4e 8d
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: x25519, client share: short (repetition 1)
+  client| [   0.026 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209583 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid size 31 for X25519 public key
+----- [server botan] tls13_peer client: x25519, client share: short (repetition 2)
+  client| [   0.025 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209609 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid size 31 for X25519 public key
+----- [server botan] tls13_peer client: x25519, client share: extra_end (repetition 1)
+  client| [   0.025 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209635 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid size 33 for X25519 public key
+----- [server botan] tls13_peer client: x25519, client share: extra_end (repetition 2)
+  client| [   0.027 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209662 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid size 33 for X25519 public key
+----- [server botan] tls13_peer client: x25519, client share: ecdhe_zero (repetition 1)
+  client| [   0.024 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209688 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: x25519, client share: ecdhe_zero (repetition 2)
+  client| [   0.025 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209732 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+----- [server botan] tls13_peer client: secp256r1, client share: normal (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.025 s]    recv 160 B: 16 03 03 00 9b 02 00 00 97 03 03 6b 0c 62 ae 69 4f 05 38 be b2 8f 66 2e e5 12 22 a8 d2 fa 55 77 8f 8e 3a ed 08 fd 7c af ... (160 B)
+  client| [   0.026 s]    recv 1176 B: 14 03 03 00 01 01 17 03 03 04 8d 2e 5c 06 3d 78 05 7c 67 f2 61 93 a8 28 db 1d 1b f8 e1 0a 84 7c 14 f8 aa 82 88 43 fb b6 ... (1176 B)
+  client| [   0.026 s]    server Finished VERIFIED
+  client| [   0.067 s]    recv 38 B: 17 03 03 00 21 30 41 de 51 b7 ee 75 79 a2 f4 74 49 48 1c 85 c2 13 b3 33 b7 ba 2a cd 19 db 94 6a 20 81 13 f0 fc 56
+  client| [   0.107 s]    recv 24 B: 17 03 03 00 13 fe 81 14 fc fc b9 78 26 62 1a ad 81 42 50 c0 76 58 f3 8b
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: secp256r1, client share: normal (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.025 s]    recv 1336 B: 16 03 03 00 9b 02 00 00 97 03 03 6b 0c 62 b3 0d 45 d7 c5 f2 ba cf 45 60 8d f9 57 aa bc 7b 85 70 e2 7a 81 cc aa 26 01 8b ... (1336 B)
+  client| [   0.026 s]    server Finished VERIFIED
+  client| [   0.069 s]    recv 38 B: 17 03 03 00 21 d4 98 c4 98 86 62 e0 52 69 01 85 bd e1 e1 4f 0d ee ca 5a 8a 01 40 a9 dd d8 62 bc ac 17 0e 84 c8 b9
+  client| [   0.110 s]    recv 24 B: 17 03 03 00 13 ae 80 45 f0 1c ca e1 72 b8 89 c4 42 42 23 2b e8 1b 4e 34
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'GET / HTTP/1.0\r\n\r\n'
+  server| Handshake complete, TLS v1.3 using AES_128_GCM_SHA256
+----- [server botan] tls13_peer client: secp256r1, client share: short (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 64 B (correct 65), defect short
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209842 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid ECDH public key encoding
+----- [server botan] tls13_peer client: secp256r1, client share: short (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 64 B (correct 65), defect short
+  client| [   0.023 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.023 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209869 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid ECDH public key encoding
+----- [server botan] tls13_peer client: secp256r1, client share: extra_end (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 66 B (correct 65), defect extra_end
+  client| [   0.024 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.024 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209894 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid ECDH public key encoding
+----- [server botan] tls13_peer client: secp256r1, client share: extra_end (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 66 B (correct 65), defect extra_end
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209921 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid ECDH public key encoding
+----- [server botan] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209945 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid ECDH public key encoding
+----- [server botan] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 209972 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  server| Connection problem: Invalid ECDH public key encoding

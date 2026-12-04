@@ -1,0 +1,187 @@
+# Date: 29-11-2026 18:28 UTC
+# Machine: Linux x86_64, INTEL(R) XEON(R) PLATINUM 8573C, 2 cores
+# Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Library: Botan (randombit/botan) commit 3a5a820fa54e259bb5f7656cbe9604fad8fa4bbd, 2026-11-19 07:45:00 -0500
+#   portable build: /home/codespace/pqc-build/botan-master, commit 3a5a820fa54e259bb5f7656cbe9604fad8fa4bbd; "--minimized-build --enable-modules=ml_kem,kyber,system_rng --disable-shared-library --without-documentation --build-targets=static"
+#   avx2 build: /tmp/code-reading/botan; "--disable-shared-library --without-documentation --build-targets=static"
+#   Configuring to build Botan 3.14.1 (revision git:3a5a820fa54e259bb5f7656cbe9604fad8fa4bbd)
+# Wycheproof: C2SP/wycheproof commit 65ca494727a52944c204441c860b039e6786b99b
+# Vectors: ML-KEM-512: mlkem_512_keygen_seed_test.json 100, mlkem_512_test.json 200, mlkem_512_encaps_test.json 261, mlkem_512_semi_expanded_decaps_test.json 9 ML-KEM-768: mlkem_768_keygen_seed_test.json 100, mlkem_768_test.json 201, mlkem_768_encaps_test.json 265, mlkem_768_semi_expanded_decaps_test.json 9 ML-KEM-1024: mlkem_1024_keygen_seed_test.json 100, mlkem_1024_test.json 202, mlkem_1024_encaps_test.json 269, mlkem_1024_semi_expanded_decaps_test.json 9 
+# Interface: ML_KEM_PublicKey/ML_KEM_PrivateKey (ml_kem.h) + PK_KEM_Encryptor/PK_KEM_Decryptor (pubkey.h), KDF Raw
+
+== portable variant (build without kyber_avx2)
+   Kyber AVX2 objects in the library: 0
+-- Botan 3.14.1 3a5a820fa54e  ML-KEM-512
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40           40            0         0            0
+  encaps               261      133      133        0      128          128            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 133
+  Botan exceptions (counted as rejections by the library), by vector type K/D/E/X and message:
+       20  D | Invalid ML-KEM private key encoding
+       20  D | Kyber: unexpected ciphertext length
+      108  E | Decoded polynomial coefficients out of range
+       20  E | Public key does not have the correct byte count
+        2  X | Invalid ML-KEM private key encoding
+        2  X | Kyber: unexpected ciphertext length
+        2  X | Public key hash does not match the hash stored in the private key
+  encapsulations in which Botan did not consume exactly the 32 bytes of m: 0
+SUMMARY Botan 3.14.1 3a5a820fa54e ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=0
+-- Botan 3.14.1 3a5a820fa54e  ML-KEM-768
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40           40            0         0            0
+  encaps               265      133      133        0      132          132            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 133
+  Botan exceptions (counted as rejections by the library), by vector type K/D/E/X and message:
+        1  D | BER: Length field is too large
+       19  D | Invalid ML-KEM private key encoding
+       20  D | Kyber: unexpected ciphertext length
+      112  E | Decoded polynomial coefficients out of range
+       20  E | Public key does not have the correct byte count
+        2  X | Invalid ML-KEM private key encoding
+        2  X | Kyber: unexpected ciphertext length
+        2  X | Public key hash does not match the hash stored in the private key
+  encapsulations in which Botan did not consume exactly the 32 bytes of m: 0
+SUMMARY Botan 3.14.1 3a5a820fa54e ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=0
+-- Botan 3.14.1 3a5a820fa54e  ML-KEM-1024
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40           40            0         0            0
+  encaps               269      133      133        0      136          136            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 133
+  Botan exceptions (counted as rejections by the library), by vector type K/D/E/X and message:
+       20  D | Invalid ML-KEM private key encoding
+       20  D | Kyber: unexpected ciphertext length
+      116  E | Decoded polynomial coefficients out of range
+       20  E | Public key does not have the correct byte count
+        2  X | Invalid ML-KEM private key encoding
+        2  X | Kyber: unexpected ciphertext length
+        2  X | Public key hash does not match the hash stored in the private key
+  encapsulations in which Botan did not consume exactly the 32 bytes of m: 0
+SUMMARY Botan 3.14.1 3a5a820fa54e ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-KEM-512 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-768 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-1024 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+
+== avx2 variant (build with kyber_avx2; CPU cores with AVX2: 2)
+   Kyber AVX2 objects in the library: 1
+-- Botan 3.14.1 3a5a820fa54e  ML-KEM-512
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40           40            0         0            0
+  encaps               261      133      133        0      128          128            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 133
+  Botan exceptions (counted as rejections by the library), by vector type K/D/E/X and message:
+       20  D | Invalid ML-KEM private key encoding
+       20  D | Kyber: unexpected ciphertext length
+      108  E | Decoded polynomial coefficients out of range
+       20  E | Public key does not have the correct byte count
+        2  X | Invalid ML-KEM private key encoding
+        2  X | Kyber: unexpected ciphertext length
+        2  X | Public key hash does not match the hash stored in the private key
+  encapsulations in which Botan did not consume exactly the 32 bytes of m: 0
+SUMMARY Botan 3.14.1 3a5a820fa54e ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=0
+-- Botan 3.14.1 3a5a820fa54e  ML-KEM-768
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40           40            0         0            0
+  encaps               265      133      133        0      132          132            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 133
+  Botan exceptions (counted as rejections by the library), by vector type K/D/E/X and message:
+        1  D | BER: Length field is too large
+       19  D | Invalid ML-KEM private key encoding
+       20  D | Kyber: unexpected ciphertext length
+      112  E | Decoded polynomial coefficients out of range
+       20  E | Public key does not have the correct byte count
+        2  X | Invalid ML-KEM private key encoding
+        2  X | Kyber: unexpected ciphertext length
+        2  X | Public key hash does not match the hash stored in the private key
+  encapsulations in which Botan did not consume exactly the 32 bytes of m: 0
+SUMMARY Botan 3.14.1 3a5a820fa54e ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=0
+-- Botan 3.14.1 3a5a820fa54e  ML-KEM-1024
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40           40            0         0            0
+  encaps               269      133      133        0      136          136            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 133
+  Botan exceptions (counted as rejections by the library), by vector type K/D/E/X and message:
+       20  D | Invalid ML-KEM private key encoding
+       20  D | Kyber: unexpected ciphertext length
+      116  E | Decoded polynomial coefficients out of range
+       20  E | Public key does not have the correct byte count
+        2  X | Invalid ML-KEM private key encoding
+        2  X | Kyber: unexpected ciphertext length
+        2  X | Public key hash does not match the hash stored in the private key
+  encapsulations in which Botan did not consume exactly the 32 bytes of m: 0
+SUMMARY Botan 3.14.1 3a5a820fa54e ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-KEM-512 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-768 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-1024 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+
+== avx2 variant with BOTAN_CLEAR_CPUID=avx2 (same build, portable path forced)
+-- Botan 3.14.1 3a5a820fa54e  ML-KEM-512
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40           40            0         0            0
+  encaps               261      133      133        0      128          128            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 133
+  Botan exceptions (counted as rejections by the library), by vector type K/D/E/X and message:
+       20  D | Invalid ML-KEM private key encoding
+       20  D | Kyber: unexpected ciphertext length
+      108  E | Decoded polynomial coefficients out of range
+       20  E | Public key does not have the correct byte count
+        2  X | Invalid ML-KEM private key encoding
+        2  X | Kyber: unexpected ciphertext length
+        2  X | Public key hash does not match the hash stored in the private key
+  encapsulations in which Botan did not consume exactly the 32 bytes of m: 0
+SUMMARY Botan 3.14.1 3a5a820fa54e ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=0
+-- Botan 3.14.1 3a5a820fa54e  ML-KEM-768
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40           40            0         0            0
+  encaps               265      133      133        0      132          132            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 133
+  Botan exceptions (counted as rejections by the library), by vector type K/D/E/X and message:
+        1  D | BER: Length field is too large
+       19  D | Invalid ML-KEM private key encoding
+       20  D | Kyber: unexpected ciphertext length
+      112  E | Decoded polynomial coefficients out of range
+       20  E | Public key does not have the correct byte count
+        2  X | Invalid ML-KEM private key encoding
+        2  X | Kyber: unexpected ciphertext length
+        2  X | Public key hash does not match the hash stored in the private key
+  encapsulations in which Botan did not consume exactly the 32 bytes of m: 0
+SUMMARY Botan 3.14.1 3a5a820fa54e ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=0
+-- Botan 3.14.1 3a5a820fa54e  ML-KEM-1024
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40           40            0         0            0
+  encaps               269      133      133        0      136          136            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 133
+  Botan exceptions (counted as rejections by the library), by vector type K/D/E/X and message:
+       20  D | Invalid ML-KEM private key encoding
+       20  D | Kyber: unexpected ciphertext length
+      116  E | Decoded polynomial coefficients out of range
+       20  E | Public key does not have the correct byte count
+        2  X | Invalid ML-KEM private key encoding
+        2  X | Kyber: unexpected ciphertext length
+        2  X | Public key hash does not match the hash stored in the private key
+  encapsulations in which Botan did not consume exactly the 32 bytes of m: 0
+SUMMARY Botan 3.14.1 3a5a820fa54e ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-KEM-512 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-768 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-1024 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+
+== gdb check: breakpoint at Botan::Kyber_AVX2::ntt, 3 vectors of 768
+   BOTAN_CLEAR_CPUID='': 1 breakpoint hit(s)
+   BOTAN_CLEAR_CPUID='avx2': 0 breakpoint hit(s)

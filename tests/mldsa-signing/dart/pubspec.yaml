@@ -1,0 +1,10 @@
+# Wycheproof ML-DSA signing vectors against pqcrypto (pure Dart, pub.dev).
+# Version pinned (the same as in ../../small-packages) so that the log says exactly what was tested.
+#
+# Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0.
+name: mldsa_signing_dart
+publish_to: none
+environment:
+  sdk: ^3.5.0
+dependencies:
+  pqcrypto: 0.4.4

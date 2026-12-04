@@ -1,0 +1,231 @@
+# 29-11-2026 20:49:04 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# Go go1.24.4 linux/amd64 (official binary go1.24.4.linux-amd64.tar.gz, sha256 77e5da33bb72aeaef1ba4418b6fe511bc4d041873cbf82e5aa6318740df98717); go.mod: go 1.24.4
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# client side: illegal_parameter (02 2f) required for a malformed server share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.128 s]    server share: 1120 B (correct: 1120 B), defect normal; start 68706e11dbefd38a ; end 0e9ab3e1568c186ddaae476dc637f662c62761936436873935353f2c20011f855483e77bce464027
+  tls13_peer server| [   0.629 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.630 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.630 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.630 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.630 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: handshake complete, go1.24.4
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.053 s]    server share: 1120 B (correct: 1120 B), defect normal; start 4bf396b807ea223a ; end ce196b8e1f87c1034ed1478a3c3b07cec95b876e5b0c0135f46d5e335aef408f61b586201098e436
+  tls13_peer server| [   0.554 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.555 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.555 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.555 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.555 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: handshake complete, go1.24.4
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 34b5b414af6f0fa8 ; end 27ddd8708067e2e12c97ee695eff960bbca17e99a8b5ba62a2e7d7240e79fce93aaf44091c79d962
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788247 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: error: tls: invalid server X25519MLKEM768 key share
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.049 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 597a5c19ef6c51ad ; end fbb52d5b3eaa029873463a1157e505c03a9c8bd6d1ee38eb666db2bad35e025e2cbd0765cffd3372
+  tls13_peer server| [   0.050 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788281 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: error: tls: invalid server X25519MLKEM768 key share
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.051 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start f9bc479d06d7650a ; end c5a5b800fd1c0900a267a38808f6e7f7d6da7b3b4d777c605d07ffa13f500185c22b5d3877940c50
+  tls13_peer server| [   0.051 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788316 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: error: tls: invalid server X25519MLKEM768 key share
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start 91b793dca209193e ; end 735cd51fc59ef900c295dcba6fc9b02e65ee2f9530152b23dbc1f18ca62eaf586ca09dad215b975c
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788350 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: error: tls: invalid server X25519MLKEM768 key share
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.055 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 2515f31d4f3a675a ; end bd867dff0363f352eddfc5efc64cb63247ffd20997a466e55c4d5893533324171177f372e53f5300
+  tls13_peer server| [   0.055 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788385 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: error: tls: invalid server X25519MLKEM768 key share
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.050 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 591f8de0a860f2d5 ; end 19c3cd5046b575a5e60c6b75070f1392e48910ebd6bb41764c6e77624c595aead95cc681e5255100
+  tls13_peer server| [   0.050 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788418 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: error: tls: invalid server X25519MLKEM768 key share
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.048 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start aa54808cbe02f37c ; end 24dc26d9eb835a750000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.049 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788452 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.053 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 09b6d4e6141a904c ; end 5b9638328164205e0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.053 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788486 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519MLKEM768]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: x25519, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.044 s]    server share: 32 B (correct: 32 B), defect normal; start 9b79ffa11eb197ad ; end 9b79ffa11eb197ad32ce7150ac2ada6ee4238ea40d008f71370dc033f0ff0c23
+  tls13_peer server| [   0.546 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.547 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.547 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.547 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.547 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+  client| go_tls go1.24.4, groups [X25519]
+  client| CLIENT: handshake complete, go1.24.4
+----- [client go-1.24.4] tls13_peer server: x25519, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.045 s]    server share: 32 B (correct: 32 B), defect normal; start ebd61836ee238972 ; end ebd61836ee2389726da3b47e8a6bb000ab0cf02cb7ca975b90d106a7b50bfc2c
+  tls13_peer server| [   0.547 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.547 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.547 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.547 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.547 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+  client| go_tls go1.24.4, groups [X25519]
+  client| CLIENT: handshake complete, go1.24.4
+----- [client go-1.24.4] tls13_peer server: x25519, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.055 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start a6e58717991500f3 ; end a6e58717991500f340690f3d2321b74f3522f72ad541490265073390483225
+  tls13_peer server| [   0.056 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788590 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: x25519, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.053 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 6ad5e6aef6469e15 ; end 6ad5e6aef6469e15755fa9cf8ee1e3862e47bfa0f9354809834b8138aec2d4
+  tls13_peer server| [   0.054 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788620 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: x25519, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.056 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 0c2f62969fbdc861 ; end 0c2f62969fbdc861bd99646a3f0289302dba694adf0c27fc1dac4e6d7ba7655900
+  tls13_peer server| [   0.056 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788659 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: x25519, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.050 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start d3660fd1ec77b1b9 ; end d3660fd1ec77b1b989930e56846b18b84b1b91126670a2cdcddcfdd0faa9ec2100
+  tls13_peer server| [   0.051 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788694 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: x25519, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.053 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.054 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788729 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: x25519, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.055 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.055 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788763 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [X25519]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: secp256r1, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.052 s]    server share: 65 B (correct: 65 B), defect normal; start 04b5d080c53177eb ; end 833b9b9991dbdaf3faacb009a7667aa77d5c2b6fe4e6735b83ab80771a39d2674a5a9d547026b6bd
+  tls13_peer server| [   0.559 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.560 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.560 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.560 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.560 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+  client| go_tls go1.24.4, groups [CurveP256]
+  client| CLIENT: handshake complete, go1.24.4
+----- [client go-1.24.4] tls13_peer server: secp256r1, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.041 s]    server share: 65 B (correct: 65 B), defect normal; start 046e764e2d535c6c ; end 1331b0f50a31edf240b92fb8ca77c4f44775455228596eaee03e25161814667bee0ae1b3127d743b
+  tls13_peer server| [   0.551 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.552 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.552 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+  client| go_tls go1.24.4, groups [CurveP256]
+  client| CLIENT: handshake complete, go1.24.4
+----- [client go-1.24.4] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 0425be23d6059155 ; end 822c2548b9f1ce4fb130173c9562c0da70bbb83b98cbdc4383743efada3f7cca4254acb666249373
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788867 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [CurveP256]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 04917d9f007cecbe ; end 98f9c32a3247434382c29d6097958ee461446c2834cbb66c7c30352119dff0dfd2e7a2572f42a8bc
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788901 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [CurveP256]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 048ca539e7973b77 ; end ccbcf349d8ae27b364f5ae6dd879fcdebd63f3a5258087600a3d504fa42c4cd06421cc598abbdee8
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788936 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [CurveP256]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.050 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 0495bb650b6032a6 ; end dc7be42621344ddb5810f9147bcad647ae88b3ead121c0eac5eb0eb8a887568da95a089d0737f51d
+  tls13_peer server| [   0.050 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 788970 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [CurveP256]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 0448d4970d571a51 ; end 912c3ad33f05cab3e9d9607662adb9f9e2cee79b4e6ea41ae0dbcef08cae0c6b636a4fa8121ae200
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 789005 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [CurveP256]
+  client| CLIENT: error: tls: invalid server key share
+----- [client go-1.24.4] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 04060976095f3fe1 ; end 16931fd659ce0dcea3596738d8e23a7446187fb37f74ff87d944cd345f1ec315581393ac3fef1300
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 789039 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x2f", 13) = 13
+  client| go_tls go1.24.4, groups [CurveP256]
+  client| CLIENT: error: tls: invalid server key share

@@ -1,0 +1,20 @@
+# Wycheproof ML-DSA signing vectors against RustCrypto ml-dsa and libcrux-ml-dsa, at the same commits as
+# ../../major-libraries/rust-mldsa/Cargo.toml.
+#
+# Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0.
+[package]
+name = "sign-rust"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ml-dsa = { git = "https://github.com/RustCrypto/signatures", rev = "8d3230a534530dea0d7657cfc591418490a141ff" }
+# only to build the Array<u8, U64> of mu (the B64 alias of ml-dsa is not public); the same version ml-dsa uses
+hybrid-array = "0.4"
+
+[target.'cfg(target_arch = "x86_64")'.dependencies]
+libcrux-ml-dsa = { git = "https://github.com/cryspen/libcrux", rev = "24330863b3d1d4179e4bcea8cef6bf6fa313057e", features = ["simd256"] }
+
+[profile.release]
+debug = false

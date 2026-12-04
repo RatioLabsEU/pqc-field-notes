@@ -42,6 +42,17 @@ Linux x86_64 with git, cmake (with ctest), make, gcc, perl and python3, and netw
 ./run.sh bitcoinpqc pqmagic    # some of them; the fetch and build steps always run, and reuse what is built
 ```
 
+### Re-test of the fixed code (3 December 2026)
+
+Both libraries changed after the run above: libbitcoinpqc moved to FIPS 205 on 27 November 2026 and PQMagic added the prefix and a context to its public functions on 30 November 2026. `BITCOINPQC_COMMIT` and `PQMAGIC_COMMIT` choose another commit, and the steps `bitcoinpqc-interop` and `pqmagic-interop` run only the interoperability program. Use a new working directory:
+
+```sh
+WORK=~/pqc-field-notes-retest BITCOINPQC_COMMIT=3edeca1ec87678ad3a34ac34906017c3e6d096dd \
+    PQMAGIC_COMMIT=48e86077c72d0e36a57f9578064f7471b64622ad ./run.sh bitcoinpqc-interop pqmagic-interop
+```
+
+Expected: controls `3/3`, `K1 3/3`, `I1` and `I3` `3/3`, and the diagnostics `I2`, `I4` and `I5` `0/3`, since the public functions now add the prefix. Our run is in `results/retest_2026-12-03.log`. The ACVP steps (`bitcoinpqc`, `pqmagic`) are written for the interface of the commits in the table above; with the newer code their `direct` and `emulated` modes no longer describe what the library does. The CONTROL build is only meaningful for the original commit.
+
 ## Expected output
 
 - `openssl`: in each of the 12 parameter sets, `keyGen NIST vectors=10 correct=10`, and `sigVer external/pure NIST` and `sigVer internal/none NIST` with `vectors=14 correct=14`. The pre-hash group shows `no interface=14`.

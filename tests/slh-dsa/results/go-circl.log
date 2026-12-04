@@ -1,0 +1,93 @@
+#### 21-11-2026 12:10 UTC, x86_64, 2 cores, load: 7.05 4.93 2.98
+   SLH-DSA-keyGen-FIPS205/internalProjection.json: git blob bd99c97086a6f4fc4f5dfb88df70de62befb7dae
+   SLH-DSA-sigGen-FIPS205/internalProjection.json: git blob 5ff182bc29ae00b02a219cf68fff370d9963a12c
+   SLH-DSA-sigVer-FIPS205/internalProjection.json: git blob 0805107118f6d2c171f15b005e0b2bb0ec1ddcc1
+keygen    SLH-DSA-SHA2-128f    10	own       SLH-DSA-SHA2-128f    11	sign      SLH-DSA-SHA2-128f    52	verify    SLH-DSA-SHA2-128f    42
+keygen    SLH-DSA-SHA2-128s    10	own       SLH-DSA-SHA2-128s    11	sign      SLH-DSA-SHA2-128s    52	verify    SLH-DSA-SHA2-128s    42
+keygen    SLH-DSA-SHA2-192f    10	own       SLH-DSA-SHA2-192f    11	sign      SLH-DSA-SHA2-192f    52	verify    SLH-DSA-SHA2-192f    42
+keygen    SLH-DSA-SHA2-192s    10	own       SLH-DSA-SHA2-192s    11	sign      SLH-DSA-SHA2-192s    52	verify    SLH-DSA-SHA2-192s    42
+keygen    SLH-DSA-SHA2-256f    10	own       SLH-DSA-SHA2-256f    11	sign      SLH-DSA-SHA2-256f    52	verify    SLH-DSA-SHA2-256f    42
+keygen    SLH-DSA-SHA2-256s    10	own       SLH-DSA-SHA2-256s    11	sign      SLH-DSA-SHA2-256s    52	verify    SLH-DSA-SHA2-256s    42
+keygen    SLH-DSA-SHAKE-128f   10	own       SLH-DSA-SHAKE-128f   11	sign      SLH-DSA-SHAKE-128f   52	verify    SLH-DSA-SHAKE-128f   42
+keygen    SLH-DSA-SHAKE-128s   10	own       SLH-DSA-SHAKE-128s   11	sign      SLH-DSA-SHAKE-128s   52	verify    SLH-DSA-SHAKE-128s   42
+keygen    SLH-DSA-SHAKE-192f   10	own       SLH-DSA-SHAKE-192f   11	sign      SLH-DSA-SHAKE-192f   52	verify    SLH-DSA-SHAKE-192f   42
+keygen    SLH-DSA-SHAKE-192s   10	own       SLH-DSA-SHAKE-192s   11	sign      SLH-DSA-SHAKE-192s   52	verify    SLH-DSA-SHAKE-192s   42
+keygen    SLH-DSA-SHAKE-256f   10	own       SLH-DSA-SHAKE-256f   11	sign      SLH-DSA-SHAKE-256f   52	verify    SLH-DSA-SHAKE-256f   42
+keygen    SLH-DSA-SHAKE-256s   10	own       SLH-DSA-SHAKE-256s   11	sign      SLH-DSA-SHAKE-256s   52	verify    SLH-DSA-SHAKE-256s   42
+#### go version go1.27.3 linux/amd64
+   go.sum: github.com/cloudflare/circl v1.6.5 h1:O64F26HEqNhznd/hrC5KZXVKYuKM2rx4deZDTc4ihQA=
+   go.sum: github.com/emmansun/gmsm v0.45.4 h1:8JGSr/aos2cnU75keyXgKV9Vri633y0522jlvR4Qa78=
+   go.sum: github.com/trailofbits/go-slh-dsa v0.1.0 h1:2JVntrSjm8lYfwICtyC/eDZjmGUsZvx47qMvzDmVZH4=
+## go-circl · verify  (21-11-2026 12:10 UTC)
+   (exit code 0, 2 s)
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHA2-128f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHA2-128s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.0 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHA2-192f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHA2-192s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.0 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHA2-256f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHA2-256s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHAKE-128f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.3 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHAKE-128s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHAKE-192f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.4 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHAKE-192s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHAKE-256f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.4 s
+CIRCL v1.6.5 · sigVer · SLH-DSA-SHAKE-256s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.2 s
+    168   no interface [CIRCL v1.6.5 · sigVer] internal
+## go-circl · keygen  (21-11-2026 12:10 UTC)
+   (exit code 0, 23 s)
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHA2-128f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHA2-128s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.1 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHA2-192f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHA2-192s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.8 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHA2-256f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHA2-256s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.3 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHAKE-128f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHAKE-128s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 5.3 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHAKE-192f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.2 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHAKE-192s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 7.7 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHAKE-256f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.3 s
+CIRCL v1.6.5 · keyGen · SLH-DSA-SHAKE-256s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 4.7 s
+## go-circl · own  (21-11-2026 12:11 UTC)
+   (exit code 0, 100 s)
+CIRCL v1.6.5 · own · SLH-DSA-SHA2-128f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+CIRCL v1.6.5 · own · SLH-DSA-SHA2-128s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 3.0 s
+CIRCL v1.6.5 · own · SLH-DSA-SHA2-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.4 s
+CIRCL v1.6.5 · own · SLH-DSA-SHA2-192s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 7.8 s
+CIRCL v1.6.5 · own · SLH-DSA-SHA2-256f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.6 s
+CIRCL v1.6.5 · own · SLH-DSA-SHA2-256s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 9.5 s
+CIRCL v1.6.5 · own · SLH-DSA-SHAKE-128f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.3 s
+CIRCL v1.6.5 · own · SLH-DSA-SHAKE-128s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 23.0 s
+CIRCL v1.6.5 · own · SLH-DSA-SHAKE-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.0 s
+CIRCL v1.6.5 · own · SLH-DSA-SHAKE-192s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 28.6 s
+CIRCL v1.6.5 · own · SLH-DSA-SHAKE-256f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.7 s
+CIRCL v1.6.5 · own · SLH-DSA-SHAKE-256s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 21.0 s
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHA2-128f: P1=11818b41d463421d P4=8044ebc320b6aedd P5=343b8737c26c8979 P6=5e99b5e70462b82e
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHA2-128s: P1=47b9b8ce755a65b1 P4=de0bceedf0940191 P5=140d5c171ce98cb6 P6=d0f0c814deed01e3
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHA2-192f: P1=02915e92cf7d2cd2 P4=d68565291643a99c P5=3d84569e7a751694 P6=4a3836c152840ddc
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHA2-192s: P1=b218c7c244157613 P4=b4234ab4b94c879c P5=be3b9d94ad7f3d27 P6=24f8ab1b47d4a2fd
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHA2-256f: P1=c9f90e226cc34692 P4=b89a22544d5c6e20 P5=49d6d0e4110d9da3 P6=fefd1152cd5c0814
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHA2-256s: P1=e1b094ac0bc13577 P4=ad64ee91601f97ff P5=f6324e39f60da382 P6=8c1a9716064c15f5
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHAKE-128f: P1=47ce361ba9ce233f P4=27aabe3c8acbabd9 P5=564e3d43736a05f4 P6=4824306d2e285ab7
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHAKE-128s: P1=9d94876b63eec846 P4=93eb2708d5e854bc P5=0e574c136560ca82 P6=299c0bb74243beca
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHAKE-192f: P1=ba63b4b09d856e9a P4=a92fd0a10700b82c P5=23c06090c367e7f0 P6=28bd8a998e126b94
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHAKE-192s: P1=3c55da32a7e76619 P4=9355e5ef0792d1be P5=a8953df0611004dc P6=3c037d8db85cab67
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHAKE-256f: P1=5d2a8e34db5d6c67 P4=8c7fa5a289ddbd54 P5=bf81135e161fcc98 P6=75b15f2ebe33e8a3
+# fingerprints CIRCL v1.6.5 SLH-DSA-SHAKE-256s: P1=f9ea8fff21b69f85 P4=81bfe892da3e618b P5=dbfdbc725da1c4a1 P6=3798142e7e6bf74f
+## go-circl · sign-f  (21-11-2026 12:13 UTC)
+   (exit code 0, 53 s)
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHA2-128f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.1 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHA2-192f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 2.6 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHA2-256f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 4.6 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHAKE-128f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 5.0 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHAKE-192f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 14.8 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHAKE-256f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 25.0 s
+     84   no interface [CIRCL v1.6.5 · sigGen] internal
+## go-circl · sign-s  (21-11-2026 12:13 UTC)
+   (exit code 0, 743 s)
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHA2-128s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 21.9 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHA2-192s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 57.5 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHA2-256s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 62.5 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHAKE-128s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 142.2 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHAKE-192s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 248.9 s
+CIRCL v1.6.5 · sigGen · SLH-DSA-SHAKE-256s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 209.8 s
+     84   no interface [CIRCL v1.6.5 · sigGen] internal

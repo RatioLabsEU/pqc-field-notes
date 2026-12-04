@@ -1,0 +1,76 @@
+warning: refs/tags/v5.8.0-stable 9e7c262bcf377492266d2bf82996e28ce49b2e74 is not a commit!
+== wolfSSL v5.8.0-stable (b077c81eb635), --enable-intelasm --enable-mlkem
+ML-KEM-512 : SHAKE256(c[0:32] || c[104:]) -- z is not used  | depends on z: NO
+ML-KEM-768 : SHAKE256(c[0:32] || c[104:]) -- z is not used  | depends on z: NO
+ML-KEM-1024: SHAKE256(c[0:32] || c[104:]) -- z is not used  | depends on z: NO
+warning: refs/tags/v5.8.2-stable 6af0738b289dfd6973376428a843559a6a2917f9 is not a commit!
+== wolfSSL v5.8.2-stable (decea12e2238), --enable-intelasm --enable-mlkem
+ML-KEM-512 : SHAKE256(c[0:32] || c[104:]) -- z is not used  | depends on z: NO
+ML-KEM-768 : SHAKE256(c[0:32] || c[104:]) -- z is not used  | depends on z: NO
+ML-KEM-1024: SHAKE256(c[0:32] || c[104:]) -- z is not used  | depends on z: NO
+warning: refs/tags/v5.8.4-stable b6fbfad945d4b98fce619b6e5b6561b3eca1205b is not a commit!
+== wolfSSL v5.8.4-stable (59f4fa568615), --enable-intelasm --enable-mlkem
+ML-KEM-512 : J(z||c) as in FIPS 203                         | depends on z: yes
+ML-KEM-768 : J(z||c) as in FIPS 203                         | depends on z: yes
+ML-KEM-1024: J(z||c) as in FIPS 203                         | depends on z: yes
+-- v5.8.0-stable
+/home/codespace/wolfssl-poc-work/v5.8.0-stable/wolfcrypt/src/wc_mlkem_poly.c:3101:int mlkem_derive_secret(wc_Shake* shake256, const byte* z, const byte* ct,
+/home/codespace/wolfssl-poc-work/v5.8.0-stable/wolfcrypt/src/wc_mlkem.c:1427:            ret = mlkem_derive_secret(&key->prf, key->z, ct, ctSz, msg);
+        1	int mlkem_derive_secret(wc_Shake* shake256, const byte* z, const byte* ct,
+        2	    word32 ctSz, byte* ss)
+        3	{
+        4	    int ret;
+        5	
+        6	#ifdef USE_INTEL_SPEEDUP
+        7	    XMEMCPY(shake256->t, z, WC_ML_KEM_SYM_SZ);
+        8	    XMEMCPY(shake256->t, ct, WC_SHA3_256_COUNT * 8 - WC_ML_KEM_SYM_SZ);
+        9	    shake256->i = WC_ML_KEM_SYM_SZ;
+       10	    ct += WC_SHA3_256_COUNT * 8 - WC_ML_KEM_SYM_SZ;
+       11	    ctSz -= WC_SHA3_256_COUNT * 8 - WC_ML_KEM_SYM_SZ;
+       12	    ret = wc_Shake256_Update(shake256, ct, ctSz);
+       13	    if (ret == 0) {
+       14	        ret = wc_Shake256_Final(shake256, ss, WC_ML_KEM_SS_SZ);
+       15	    }
+       16	#else
+       17	    ret = wc_Shake256_Update(shake256, z, WC_ML_KEM_SYM_SZ);
+       18	    if (ret == 0) {
+       19	        ret = wc_Shake256_Update(shake256, ct, ctSz);
+       20	    }
+       21	    if (ret == 0) {
+       22	        ret = wc_Shake256_Final(shake256, ss, WC_ML_KEM_SS_SZ);
+       23	    }
+base line 3101
+-- v5.8.2-stable
+/home/codespace/wolfssl-poc-work/v5.8.2-stable/wolfcrypt/src/wc_mlkem_poly.c:3185:int mlkem_derive_secret(wc_Shake* shake256, const byte* z, const byte* ct,
+/home/codespace/wolfssl-poc-work/v5.8.2-stable/wolfcrypt/src/wc_mlkem.c:1436:            ret = mlkem_derive_secret(&key->prf, key->z, ct, ctSz, msg);
+        1	int mlkem_derive_secret(wc_Shake* shake256, const byte* z, const byte* ct,
+        2	    word32 ctSz, byte* ss)
+        3	{
+        4	    int ret;
+        5	
+        6	#ifdef USE_INTEL_SPEEDUP
+        7	    XMEMCPY(shake256->t, z, WC_ML_KEM_SYM_SZ);
+        8	    XMEMCPY(shake256->t, ct, WC_SHA3_256_COUNT * 8 - WC_ML_KEM_SYM_SZ);
+        9	    shake256->i = WC_ML_KEM_SYM_SZ;
+       10	    ct += WC_SHA3_256_COUNT * 8 - WC_ML_KEM_SYM_SZ;
+       11	    ctSz -= WC_SHA3_256_COUNT * 8 - WC_ML_KEM_SYM_SZ;
+       12	    ret = wc_Shake256_Update(shake256, ct, ctSz);
+       13	    if (ret == 0) {
+       14	        ret = wc_Shake256_Final(shake256, ss, WC_ML_KEM_SS_SZ);
+       15	    }
+       16	#else
+       17	    ret = wc_Shake256_Update(shake256, z, WC_ML_KEM_SYM_SZ);
+       18	    if (ret == 0) {
+       19	        ret = wc_Shake256_Update(shake256, ct, ctSz);
+       20	    }
+       21	    if (ret == 0) {
+       22	        ret = wc_Shake256_Final(shake256, ss, WC_ML_KEM_SS_SZ);
+       23	    }
+base line 3185
+1166:   test "$enable_intelasm" != "no" &&
+1203:    if test "$enable_intelasm" = "no"
+1205:        AC_MSG_ERROR([--enable-all-asm is incompatible with --disable-intelasm])
+1220:            if test "$enable_intelasm" = ""
+1222:                enable_intelasm=yes
+3698:AC_ARG_ENABLE([intelasm],
+1222:                enable_intelasm=yes

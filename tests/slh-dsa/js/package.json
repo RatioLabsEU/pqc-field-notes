@@ -1,0 +1,11 @@
+{
+  "name": "slhdsa-tests-npm",
+  "private": true,
+  "description": "NIST ACVP SLH-DSA (FIPS 205) vectors and our own edge cases against npm packages with their own implementation (pinned versions). Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@noble/post-quantum": "0.7.1",
+    "@noble/hashes": "2.4.0"
+  }
+}

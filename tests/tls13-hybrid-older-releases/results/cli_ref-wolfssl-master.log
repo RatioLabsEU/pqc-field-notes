@@ -1,0 +1,523 @@
+# 29-11-2026 21:18:14 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# wolfSSL master 8d2d1d57fa46a50209dd014ff9cc310ff91a2437 2026-11-28 23:52:27 +0100 (5.9.4); configure --enable-tls13 --enable-mlkem --enable-tls-mlkem-standalone --enable-curve25519 --enable-ecc --disable-shared --enable-static
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# client side: illegal_parameter (02 2f) required for a malformed server share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.043 s]    server share: 1120 B (correct: 1120 B), defect normal; start 66107cd9b9b10c2b ; end 07fc885a3374e28c478c5dab65eea2100866a4fb15c16bc26439fefa762c6a85328f3c8da8a68524
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.546 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.546 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.546 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.546 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is X25519MLKEM768
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.043 s]    server share: 1120 B (correct: 1120 B), defect normal; start 8333ed4a4bfb59db ; end 93f251c9fdc3df29ebf41594a64a82eb3e97d20ebb8dc233f5912be0dfe83eb45914bcc17289cf2a
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.545 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.545 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is X25519MLKEM768
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start df00cb945ffe3622 ; end a3464aeace38a738d34ccce0358a6940b1cda9716d8f9a935ce3bb14478fc203a6c9f9fdba0c5b51
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 848902 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start ba08df7bbf49d542 ; end 230f98a98b5cfd4ced2514d8ad59b910cc4d2f219d37c89ea4fbd61db9c15838ccecb8e3fb106826
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 848931 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start d742ed8e9ae98388 ; end 8d499db3fe31ed00d3d18a124eee7e419cc0f436850a7a4bdf9a0e15fab4fe4f427bf43662a65d76
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 848962 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start e9bd4d849f9f963b ; end 8509d39c36061800b79ba4f251a8c1d1b7ae8c44500601492f306ee7a0c6baf81d6d188410a4250d
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 848991 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.046 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 9deae14edd88c4ad ; end de4472012ec83396047d60e4f6cef4deef85331633b60d16e77275477430829c28bba63e07b06700
+  tls13_peer server| [   0.047 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849021 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start d73917c8e94e6089 ; end 088e8a37d29f5bfcc56bbe65c30a2a98ca64d497e032a38716632c5d1c1aab7b1490e780152d4000
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849050 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.049 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 7af82f887d3e9bc0 ; end 4eba8934ad18cb390000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.049 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849080 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 54b76c09ee4f9c8a ; end fd645e5ee954b0ff0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849109 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.041 s]    server share: 1153 B (correct: 1153 B), defect normal; start 0489d311b6675468 ; end d930d1d96a58b386eb331dad7c393214fccfcebe2978114bfea41c0668f68a0a3fa6140cf8c4e577
+  tls13_peer server| [   0.542 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.544 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.544 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is SecP256r1MLKEM768
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.042 s]    server share: 1153 B (correct: 1153 B), defect normal; start 045e89a60c96dd04 ; end caf604ac1e91e0fa9c835fd091e19ee5aef257269a075ebe8f73a8b3aea8567df3353c7c298422d0
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.545 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.545 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is SecP256r1MLKEM768
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.128 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 04fe8342a87f28d9 ; end 71fb3c3631062f3a0742930075472c046173ab2029d761f0c43a98d85818e46081e0dae228ed2a34
+  tls13_peer server| [   0.129 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849208 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.037 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 041797d30654c1ac ; end 34d248b1fd5366dfc1e5407146e1ab0422a1839d9fd61f01f9b6a35ecd6354d09212102eaddee0c0
+  tls13_peer server| [   0.038 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849237 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.143 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04e5897d4cf20dff ; end d3c58614ca688d4ea7bc1f6197f3013ed00fd3a0b7b42fc31eef02a88d37ec625e76abfef17df100
+  tls13_peer server| [   0.143 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849269 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 041cd83431d55290 ; end c9cc0ac68df1074a49471078ea9282eb5957dd1651323a63ac0b348d7a4aad0a125f73c28d732900
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849299 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 044b671827113648 ; end b52956978fddeafec3a87a54b35151adc8b5ddc0b0ecd470a06c65065211cf079e49043d9e2a3f00
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849329 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 04f835b506010508 ; end 8bf0385aadde5e95a3fcc011079879475e6318931833dccf1d3a7bb0c3dd8596c2c09d63cfec1a00
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849358 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 044c9ad848dc65df ; end df29abcb3e4aa01ff498d71e7791b675120af9f442c39ac72ebb0fe57d8b509160ad58b791c4b4be
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849388 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 046effe2eb10b30d ; end 75bb4be666761ea260bd25b33c2350df1be64cea651451f199a84fd37af5bcba7352e4fd241f9380
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849417 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 0745b37f045566fb ; end 8786b2421bc89c1e6bf6968ed4c4afbda8951982f21461ac38913226d4480d957f32487229c0136a
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849447 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.039 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 06ec0ea441355ff1 ; end c44773bd2cf1b4fda51800aa1f385cbce26112f031a63cd799df7bc81e30fdff05001509d6e5484e
+  tls13_peer server| [   0.039 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849476 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP256r1MLKEM768
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.050 s]    server share: 1665 B (correct: 1665 B), defect normal; start 04b70e9d9df7b0a0 ; end 60ea2f2f738d74f7d4a0901a4f4fa892609c5641fa328cd76ca7fdba3011dfffc2f69af38764f1d9
+  tls13_peer server| [   0.551 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.552 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.553 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.553 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is SecP384r1MLKEM1024
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.033 s]    server share: 1665 B (correct: 1665 B), defect normal; start 04f9750496b52cc0 ; end 7811820052b124307198b647bd9d694515350dfd0a1af266a5bca4c4342fee2042aac0d7f966c523
+  tls13_peer server| [   0.534 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.536 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.536 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.536 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.536 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is SecP384r1MLKEM1024
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 047a0abcfc3d98e7 ; end 81734db7534ec89b1a8a7bd6fd69827cb711516abde899769e6c625189cd9b8832d40e14fbaa6db8
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849567 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 049cf09fddf30e83 ; end 2281c5164408f092e280abad2186c214be795b6107d10119a69951bd75603983277689e9fa3ff764
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849596 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 04a4b628a2af52e7 ; end 4cc5a4cdc0aac0ef9749a0acbcb410361172d5f010f1ee000c90db24f5b866521c2422a7c90c9100
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849626 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 04459223c7c8c048 ; end 1d32cfdd832df564dbaa356439a4ee1c6c11b1964f34417fc5bde7a7ed0e4cf8bab3d459e9a0a500
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849655 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 042d873de2f1d6a4 ; end 0064fa095f4064c326f2e8e0ee439d3415cc38901c823f5c9874ce71703b74878b3177f9df259000
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849686 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.046 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 048a6a8feacfacea ; end a25b1df4689cbde9b7623fd87df5fc1b51fd414b9ce16459951ceebe78c776b0a5f5f722a2fc8a00
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849715 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 0402954cb1618670 ; end 8aad15cde09fd9f1097caa3aa8f0b55c2f919cd8db29e1e4fb50672e20fdf89f5694773a9578de63
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849745 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.049 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 049ac1287a382055 ; end 931ad419c55c9542760c9399e71f4149ae4282c1791fdfd98ed90cf1b29f716099188682c2400392
+  tls13_peer server| [   0.049 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849774 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 079952a23f216311 ; end d8f426b1a22d5898ea9981e1fca8d00e69a588e3736db4864830e0a5436f18c0ecebb01a042ad8a8
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849804 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 0707c6f4b5d0d79a ; end 934b0792e10eba85bc1355c677f2256d6de8ab76074d03426cabe22453a738531249b8e53238bffc
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849833 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: SecP384r1MLKEM1024
+----- [client ref-wolfssl-master] tls13_peer server: x25519, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.038 s]    server share: 32 B (correct: 32 B), defect normal; start a6e61c8e251e3210 ; end a6e61c8e251e32108fafb964a810816851483741cfd85196e1aee8734b35f554
+  tls13_peer server| [   0.540 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.542 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.542 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.542 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.542 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is X25519
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: x25519, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.038 s]    server share: 32 B (correct: 32 B), defect normal; start 29dbb252ad93d890 ; end 29dbb252ad93d890978fae1a157cdb6f187441d06cc0cd6c5b2acf41c1911e76
+  tls13_peer server| [   0.539 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.541 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.542 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.542 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.542 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is X25519
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: x25519, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.118 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 28d3ab99470918ab ; end 28d3ab99470918ab80315f818be23c0bf8e662a4e6d3cd8fd9f23db2df1b27
+  tls13_peer server| [   0.118 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849945 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: x25519, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 22ccaa74afa50e43 ; end 22ccaa74afa50e43022e8104ea7ee6cd23576bcb42b933a12faf57351d9257
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 849974 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: x25519, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.039 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start a24d3900f17df3cd ; end a24d3900f17df3cd0cc367e51cd54c5fcfe319c8d0dc3c0b06854f483eb0136300
+  tls13_peer server| [   0.039 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850004 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: x25519, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start b10ff056dc6fed45 ; end b10ff056dc6fed4528b84f17ffd6c050354780dba6a10b070543c76ded6ec74a00
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850033 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: x25519, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.039 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.039 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850064 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: x25519, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.129 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.129 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850095 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: secp256r1, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.033 s]    server share: 65 B (correct: 65 B), defect normal; start 043316eb5919814b ; end 583bc530d10f34492aefcf999a9d4ae9ca9a3757f43dc04eed984f4eb504750a4541b2482896a8b0
+  tls13_peer server| [   0.540 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.541 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.541 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.542 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.542 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is SECP256R1
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: secp256r1, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.043 s]    server share: 65 B (correct: 65 B), defect normal; start 0498b8a5f7368ac4 ; end 15ee445ad8850564898de56474a0c7875dfc434542348bd2b299aff99caaa5f20a919fe004af5804
+  tls13_peer server| [   0.550 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.551 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.551 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.551 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is SECP256R1
+  client| hello from tls13_peer (test server)
+----- [client ref-wolfssl-master] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.034 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 043f4dd855ad0464 ; end dbf2d82ee7d752236d2a58110feb9de130b289bd3dc8db62c900fc861d1e4eaf46bd0808faf6f984
+  tls13_peer server| [   0.035 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850185 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 04f393d8b3724c1e ; end 04e5f37ba149d621ff45d7e986444f17f8494e6e6ec6c7c2ecd06be53c44f2a7a7983965afb9daf9
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850214 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.036 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04c310adff375e0c ; end 99670e149ef38722cbfa319fedda9b242db98fa19d6bf6bdc37686048bd69cf0b374651c15d41f2f
+  tls13_peer server| [   0.036 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850245 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.037 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04bc0e58a9e3f774 ; end 73d518730d038786394a953922d93911d593594bf8faa8ea6004b054739baef31ed74c3e65c1bf66
+  tls13_peer server| [   0.037 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850274 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.036 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 042a3503a1f0131b ; end fba8984e911f618de6ade59dffad588dacc6fc50e02860437eb987b635aca368b49c346ed891c900
+  tls13_peer server| [   0.037 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850304 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed
+----- [client ref-wolfssl-master] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 0484f6b44947f897 ; end c2ed49d86030b44c68ed385d7c5af7127b7f0271a43fa6b0e0761c1cd35dbd7bc1eabc6626e9d700
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 850333 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| connecting to 127.0.0.1:7101
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error, examples/client/client.c L 4298: wolfSSL_connect failed

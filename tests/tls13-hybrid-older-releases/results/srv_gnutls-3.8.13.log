@@ -1,0 +1,357 @@
+# 29-11-2026 20:51:50 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# GnuTLS 3.8.13 (tarball, sha256 ffed8ec1bf09c242...); leancrypto v1.6.0; nettle 3.10.1; configure --with-leancrypto --without-p11-kit --with-included-libtasn1 --with-included-unistring --disable-doc --disable-tests --disable-cxx --disable-guile --without-tpm --without-tpm2 --without-zstd --without-brotli --disable-nls
+gnutls-cli 3.8.13
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# server side: illegal_parameter (02 2f) required for a malformed client share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: normal (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.082 s]    recv 1221 B: 16 03 03 04 ba 02 00 04 b6 03 03 dd a1 f1 1c 20 60 00 42 03 f8 79 44 38 ac 6c 11 44 43 60 12 91 69 30 ca a3 53 59 82 2f ... (1221 B)
+  client| [   0.084 s]    recv 1216 B: 17 03 03 00 17 a2 1f e2 41 9a 17 7a f1 6c 8b 6c 8b 85 07 56 2c 6d 1a da a0 d7 41 ec 17 03 03 03 47 b8 d9 10 2c 29 19 23 ... (1216 B)
+  client| [   0.085 s]    server Finished VERIFIED
+  client| [   0.085 s]    recv 514 B: 17 03 03 00 fc c7 17 95 6e 4a ea 19 87 87 af 71 60 fa fb fb 6d ec 9f 86 f0 3d 28 f8 f5 45 4b c1 d3 0b 3b 66 fd cd c0 ec ... (514 B)
+  client| [   0.086 s]    recv 770 B: 17 03 03 02 fd 78 13 f8 e0 3a 9b 91 25 e2 d4 52 7b a0 4f 0e aa 0a 0d a2 ab 54 55 52 87 f4 7d cd 6b 17 ac 83 5d 28 08 2e ... (770 B)
+  client| [   0.086 s]    recv 24 B: 17 03 03 00 13 9c d6 08 2c 21 8f 78 01 ff 74 03 f7 8c df bc 6a 7f 04 24
+  client| [   0.086 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: normal (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.021 s]    recv 1221 B: 16 03 03 04 ba 02 00 04 b6 03 03 7d 7c 65 3a 36 85 5e 5d 70 74 15 d0 0a 52 b3 65 22 c7 5e d6 41 d2 16 a8 dd 2b 53 3b 8b ... (1221 B)
+  client| [   0.025 s]    recv 1730 B: 17 03 03 00 17 dd f6 43 44 71 d7 dc 16 86 7c bb 34 40 d9 e9 49 6f db 31 9c 62 7c e9 17 03 03 03 47 ca 41 e7 91 ee 32 72 ... (1730 B)
+  client| [   0.025 s]    server Finished VERIFIED
+  client| [   0.066 s]    recv 770 B: 17 03 03 02 fd 06 89 8d 10 50 6e de 53 87 9e 23 74 e6 06 2d d6 e8 d2 14 9d e9 33 70 36 13 0a ad 09 c0 ca 78 f8 e0 a9 71 ... (770 B)
+  client| [   0.067 s]    recv 24 B: 17 03 03 00 13 c6 cb 5a 53 87 29 c3 b5 3f 36 5e f9 2e cd ac 27 bd ff 83
+  client| [   0.067 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: short (repetition 1)
+  client| [   0.019 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803342 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: short (repetition 2)
+  client| [   0.021 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803376 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803412 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803447 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: coef (repetition 1)
+  client| [   0.021 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803483 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter was found.
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: coef (repetition 2)
+  client| [   0.019 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803518 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter was found.
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 1)
+  client| [   0.024 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803552 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803587 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: normal (repetition 1)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect normal
+  client| [   0.022 s]    recv 1254 B: 16 03 03 04 db 02 00 04 d7 03 03 17 a2 fd c7 6b 48 94 17 05 a6 d6 02 50 62 56 2b 39 be 2f 34 95 0e 36 34 b5 f2 c7 3c 90 ... (1254 B)
+  client| [   0.024 s]    recv 1216 B: 17 03 03 00 17 4a 66 b0 f4 96 c6 30 5b 5f ce d5 4e 67 82 17 63 f5 d7 50 97 7c 93 3d 17 03 03 03 47 36 dd 42 0e 48 db d1 ... (1216 B)
+  client| [   0.024 s]    server Finished VERIFIED
+  client| [   0.024 s]    recv 514 B: 17 03 03 00 fc 2c 24 76 12 a7 d6 c9 8e cf 36 0c 3e 4d 5d b5 a4 52 78 06 fd 66 9a 25 6a 76 96 b5 e1 2e 53 f8 e0 91 16 1a ... (514 B)
+  client| [   0.065 s]    recv 773 B: 17 03 03 03 00 81 3b 89 6a 75 2a d5 20 14 73 1c 19 36 f1 15 38 a9 4f 95 8b bb 47 b2 6a 10 3b 72 6f 43 0a e0 08 a8 60 75 ... (773 B)
+  client| [   0.066 s]    recv 24 B: 17 03 03 00 13 44 21 d0 69 22 7d fe 31 ad 0b ab 33 43 13 f4 0a 60 6b 3a
+  client| [   0.066 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: normal (repetition 2)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect normal
+  client| [   0.022 s]    recv 1254 B: 16 03 03 04 db 02 00 04 d7 03 03 a6 a7 61 f7 88 01 0c d0 dc 2b 78 fa 12 05 aa 11 55 29 94 ed 2d 62 82 68 2a a1 6a 56 6d ... (1254 B)
+  client| [   0.024 s]    recv 1216 B: 17 03 03 00 17 7f c3 21 98 e1 6f 5b 73 55 44 a2 b1 ce 43 9e 06 31 79 d8 b6 6a 19 70 17 03 03 03 47 31 31 91 bc 9b e6 a3 ... (1216 B)
+  client| [   0.024 s]    server Finished VERIFIED
+  client| [   0.024 s]    recv 514 B: 17 03 03 00 fc d8 04 18 1e 6d 4a e7 d6 02 88 e5 ea 58 64 a4 db 34 71 af cd aa 2e 43 55 c2 b0 17 f9 a6 c7 e2 5d c4 0a 04 ... (514 B)
+  client| [   0.026 s]    recv 773 B: 17 03 03 03 00 84 30 fa 68 c6 82 40 9f d7 7f 9d 58 31 22 81 e8 8d 4d fe 5f ec e1 20 2e 06 f6 41 3a 9c 2b 63 6f 64 79 db ... (773 B)
+  client| [   0.026 s]    recv 24 B: 17 03 03 00 13 90 aa 92 29 56 48 ec 2d af c8 6b 68 91 3c 47 c4 df c2 94
+  client| [   0.026 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: short (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1248 B (correct 1249), defect short
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803693 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: short (repetition 2)
+  client| [   0.019 s]    client share SecP256r1MLKEM768: 1248 B (correct 1249), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803727 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.025 s]    client share SecP256r1MLKEM768: 1250 B (correct 1249), defect extra_end
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803781 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1250 B (correct 1249), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803816 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: coef (repetition 1)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect coef
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803850 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter was found.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: coef (repetition 2)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect coef
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803886 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter was found.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_off_curve
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803921 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: The public key is invalid.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_off_curve
+  client| [   0.023 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.023 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803956 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: The public key is invalid.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_06 (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_06
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 803991 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_06 (repetition 2)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_06
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804026 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: normal (repetition 1)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect normal
+  client| [   0.021 s]    recv 1766 B: 16 03 03 06 db 02 00 06 d7 03 03 ff c6 4a 8b 5f 21 ac e8 af 93 3f 0b 9e 97 8e 54 bf 06 ad 52 c9 7b 8d 54 24 d6 a6 0f 04 ... (1766 B)
+  client| [   0.023 s]    recv 1216 B: 17 03 03 00 17 67 1b 87 16 84 6d 99 9c 89 8e 1d 8a 4c 1d be 54 c4 6d 1c a2 77 47 04 17 03 03 03 47 2f 62 65 3c 6f 3d 5f ... (1216 B)
+  client| [   0.024 s]    server Finished VERIFIED
+  client| [   0.024 s]    recv 514 B: 17 03 03 00 fc ea f7 4e 84 26 c5 50 3d c1 cc 42 e5 51 20 ed c4 8c ce 94 1f f2 6d 0e 3c ae 38 9f 9e d3 5b e0 da 74 9d b8 ... (514 B)
+  client| [   0.025 s]    recv 774 B: 17 03 03 03 01 e5 8b c2 fd 75 73 78 f8 bc 87 a8 4d 09 6d 58 3e da e3 ab 19 83 cd 79 aa 4d 15 f2 3f 8f 44 c8 d8 cd ae 4b ... (774 B)
+  client| [   0.025 s]    recv 24 B: 17 03 03 00 13 4a 39 da e3 0d 95 1b 1d 49 ad 7d 01 f1 9a 7f 0e 5f 86 dd
+  client| [   0.025 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: normal (repetition 2)
+  client| [   0.026 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect normal
+  client| [   0.027 s]    recv 1766 B: 16 03 03 06 db 02 00 06 d7 03 03 fe 92 48 7d 50 a9 8f ec cb 8f d9 47 b3 7e 60 0f e5 12 0a 35 65 2a 88 ce 94 38 21 d1 23 ... (1766 B)
+  client| [   0.030 s]    recv 1216 B: 17 03 03 00 17 3b 89 8c 2f 44 7c b1 9c 7a a6 12 94 7f 58 7e 53 31 a5 e9 63 bb 2d 03 17 03 03 03 47 95 4e 8a f8 ab d9 bd ... (1216 B)
+  client| [   0.030 s]    server Finished VERIFIED
+  client| [   0.030 s]    recv 514 B: 17 03 03 00 fc 70 ff 5c 1b 68 fe 68 0b e5 d8 8a 89 72 b1 7d fe c3 a5 8b 9e ab 4a 3b 11 ff 67 76 5a 17 6c 29 c7 40 11 c8 ... (514 B)
+  client| [   0.072 s]    recv 774 B: 17 03 03 03 01 fc be 74 e0 55 2f 21 7b 14 57 41 30 9e d4 72 31 51 95 a1 84 12 97 5c 62 c0 2e a2 25 47 4d fa 1e 69 73 57 ... (774 B)
+  client| [   0.072 s]    recv 24 B: 17 03 03 00 13 51 c1 1e 85 e4 75 76 e9 80 08 99 72 3d c7 de 73 56 f1 0d
+  client| [   0.072 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: short (repetition 1)
+  client| [   0.026 s]    client share SecP384r1MLKEM1024: 1664 B (correct 1665), defect short
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804132 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: short (repetition 2)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1664 B (correct 1665), defect short
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804166 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: extra_end (repetition 1)
+  client| [   0.026 s]    client share SecP384r1MLKEM1024: 1666 B (correct 1665), defect extra_end
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804202 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: extra_end (repetition 2)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1666 B (correct 1665), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804236 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: coef (repetition 1)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect coef
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804271 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter was found.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: coef (repetition 2)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect coef
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804306 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter was found.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_off_curve
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804347 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: The public key is invalid.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.034 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_off_curve
+  client| [   0.036 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.036 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804382 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: The public key is invalid.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_06 (repetition 1)
+  client| [   0.026 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_06
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804436 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_06 (repetition 2)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_06
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804471 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: x25519, client share: normal (repetition 1)
+  client| [   0.025 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.025 s]    recv 133 B: 16 03 03 00 7a 02 00 00 76 03 03 7f e5 da bd 76 33 c0 7f 48 20 d2 d8 6c 97 ae 1c 12 2a e3 97 5a 04 f4 91 1e fc 33 c0 36 ... (133 B)
+  client| [   0.028 s]    recv 1216 B: 17 03 03 00 17 83 98 cf cd a4 82 e0 50 f3 29 80 01 81 c5 e3 51 3b ad 41 38 34 a1 9a 17 03 03 03 47 8c 98 13 16 2b 25 f4 ... (1216 B)
+  client| [   0.028 s]    server Finished VERIFIED
+  client| [   0.028 s]    recv 514 B: 17 03 03 00 fc 6d 71 56 a7 9f b5 3e e7 4c 6a ab ef f0 59 37 20 ed c7 e5 b8 97 89 43 6a 4f 07 1b b8 b8 8a 16 d9 a4 cf 57 ... (514 B)
+  client| [   0.029 s]    recv 760 B: 17 03 03 02 f3 dc 8f f1 f5 39 2b 45 34 ea 48 a1 5e 65 20 f7 a2 d9 99 62 71 70 7b 06 ca fc f1 dd 35 fe 24 47 18 3d f1 88 ... (760 B)
+  client| [   0.030 s]    recv 24 B: 17 03 03 00 13 51 56 92 d2 ba cf 62 87 68 a0 df 85 3f 97 76 dc 1c d7 43
+  client| [   0.030 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: x25519, client share: normal (repetition 2)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.020 s]    recv 133 B: 16 03 03 00 7a 02 00 00 76 03 03 d7 83 6d 74 a2 4d ca 87 5b 5e fd 94 ae 92 3e 75 ed db 07 c2 fe ee 73 4f 1f 05 aa 13 a2 ... (133 B)
+  client| [   0.022 s]    recv 1216 B: 17 03 03 00 17 b3 d5 0d 1a 86 59 82 e0 5b 28 a3 f9 7c 0e e4 b5 03 45 9c cc 25 01 82 17 03 03 03 47 de 89 9b 5c 15 06 f1 ... (1216 B)
+  client| [   0.022 s]    server Finished VERIFIED
+  client| [   0.022 s]    recv 514 B: 17 03 03 00 fc f1 5f 50 bb 67 2b c3 ed a3 cb f8 51 f5 c6 bc 73 64 fd 0d db 73 61 48 ba 68 ef fa be 15 aa fa 1f 68 cd cc ... (514 B)
+  client| [   0.063 s]    recv 760 B: 17 03 03 02 f3 37 f5 ef c8 b9 ad 23 8c 7f 03 7e c9 03 4d c9 1a f9 0e 34 9a fa 9e 68 c6 d7 18 98 aa ac 7f ee 9c 5b ac 60 ... (760 B)
+  client| [   0.063 s]    recv 24 B: 17 03 03 00 13 d4 51 3e 63 a6 af d6 81 78 7c ec 54 ad 9c 62 83 4a e9 88
+  client| [   0.063 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: x25519, client share: short (repetition 1)
+  client| [   0.019 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.019 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804577 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: x25519, client share: short (repetition 2)
+  client| [   0.025 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804612 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: x25519, client share: extra_end (repetition 1)
+  client| [   0.019 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804648 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: x25519, client share: extra_end (repetition 2)
+  client| [   0.023 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.024 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.024 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804682 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: x25519, client share: ecdhe_zero (repetition 1)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804718 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: x25519, client share: ecdhe_zero (repetition 2)
+  client| [   0.020 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804752 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: An illegal parameter has been received.
+----- [server gnutls-3.8.13] tls13_peer client: secp256r1, client share: normal (repetition 1)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.015 s]    recv 166 B: 16 03 03 00 9b 02 00 00 97 03 03 61 16 9b 58 83 a0 af 83 24 1c 39 6e 9a d3 0c 5f f5 8f e0 f5 7e d7 fd 09 51 0d bb 46 f5 ... (166 B)
+  client| [   0.017 s]    recv 1216 B: 17 03 03 00 17 4a 00 c2 6e ba f0 77 b9 94 ca 13 e7 cb e7 8f f0 35 e8 0a cd 93 52 96 17 03 03 03 47 5a 41 bd 14 b7 52 1c ... (1216 B)
+  client| [   0.018 s]    server Finished VERIFIED
+  client| [   0.018 s]    recv 514 B: 17 03 03 00 fc cc a7 72 b6 47 b2 53 73 b7 0a b8 01 bb 15 e5 20 e6 db ac 0a ad d9 cf d5 d8 35 e7 c1 b2 a2 0a 38 46 04 06 ... (514 B)
+  client| [   0.059 s]    recv 763 B: 17 03 03 02 f6 7a d2 c5 77 e4 c9 72 f7 f2 d0 52 02 fd 98 45 9d 92 c0 b5 13 63 ba 0f 65 21 a7 20 09 09 d8 9d 9d 1c 35 4f ... (763 B)
+  client| [   0.059 s]    recv 24 B: 17 03 03 00 13 c1 b3 03 87 6d cc 18 1c 1b b5 97 9a e0 04 8f c5 2c 64 8a
+  client| [   0.059 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: secp256r1, client share: normal (repetition 2)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.016 s]    recv 166 B: 16 03 03 00 9b 02 00 00 97 03 03 a7 15 7e 1f 9a 3f 71 af 00 4b da 54 70 ec 71 0f 54 9f 38 d6 77 d1 79 7c c1 f5 cd 0a 37 ... (166 B)
+  client| [   0.018 s]    recv 1216 B: 17 03 03 00 17 f8 3a 92 ce 5c 88 00 4b 05 57 54 a7 a7 b0 e2 17 87 5a 25 8d 37 8e f5 17 03 03 03 47 6a f2 d3 28 88 ab 94 ... (1216 B)
+  client| [   0.018 s]    server Finished VERIFIED
+  client| [   0.018 s]    recv 514 B: 17 03 03 00 fc a9 6d 92 23 e7 fa 7f 4f 9a 3a f9 14 4d de a1 4b f2 b4 bb b6 66 b7 7f 56 f4 85 da ae 8f 61 3a 33 45 03 e3 ... (514 B)
+  client| [   0.060 s]    recv 763 B: 17 03 03 02 f6 b6 10 f6 a9 97 ae 4d af 0e a3 4e 97 be 55 fc 6e c4 51 ea 1f 60 82 c3 38 13 c1 ec 92 47 6b e9 2a fa ac 07 ... (763 B)
+  client| [   0.060 s]    recv 24 B: 17 03 03 00 13 08 c2 99 49 79 25 9a e3 ca 07 18 46 e9 90 50 e5 f3 1a e7
+  client| [   0.060 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-type: text/html\r\n\r\n\n<HTML><BODY>\n<CENTER><H1>This is <a'
+----- [server gnutls-3.8.13] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.016 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.016 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804858 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: The public key is invalid.
+----- [server gnutls-3.8.13] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.015 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.015 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 804892 sendmsg(5, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  server| Error in handshake: The public key is invalid.

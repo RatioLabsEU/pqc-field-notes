@@ -1,0 +1,1247 @@
+# Date: 29-11-2026 17:51 UTC
+# Machine: Linux x86_64, INTEL(R) XEON(R) PLATINUM 8573C, 2 cores
+# Emulator: qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18), user mode (package qemu-user 1:8.2.2+ds-0ubuntu1.18)
+# Cross compiler: arm-linux-gnueabihf-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 (package gcc-arm-linux-gnueabihf 4:13.2.0-7ubuntu1, libc6-dev-armhf-cross 2.39-0ubuntu8cross1)
+# Native compiler (x86_64 reference run): gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Library: pq-crystals/kyber commit 3edd5af5991927164edd4aacebfcbee00b8064e7 (2026-08-02 10:40:20 +0200) and pq-crystals/dilithium commit d35ba3fe5449bee3e6d43e1f296c3ca818bd36be (2026-06-03 22:03:07 +0200), ref/ directories
+# Wycheproof: C2SP/wycheproof commit 65ca494727a52944c204441c860b039e6786b99b
+# Vectors: ML-KEM-512: mlkem_512_keygen_seed_test.json 100, mlkem_512_test.json 200, mlkem_512_encaps_test.json 261, mlkem_512_semi_expanded_decaps_test.json 9;ML-KEM-768: mlkem_768_keygen_seed_test.json 100, mlkem_768_test.json 201, mlkem_768_encaps_test.json 265, mlkem_768_semi_expanded_decaps_test.json 9;ML-KEM-1024: mlkem_1024_keygen_seed_test.json 100, mlkem_1024_test.json 202, mlkem_1024_encaps_test.json 269, mlkem_1024_semi_expanded_decaps_test.json 9;ML-DSA-44: mldsa_44_verify_test.json 180;ML-DSA-44: mldsa_44_sign_seed_test.json 86;ML-DSA-44: mldsa_44_sign_noseed_test.json 73;ML-DSA-65: mldsa_65_verify_test.json 210;ML-DSA-65: mldsa_65_sign_seed_test.json 105;ML-DSA-65: mldsa_65_sign_noseed_test.json 78;ML-DSA-87: mldsa_87_verify_test.json 241;ML-DSA-87: mldsa_87_sign_seed_test.json 96;ML-DSA-87: mldsa_87_sign_noseed_test.json 69;
+# Code: tests/arm32 (adapters; mlkem_full_harness.h for ML-KEM, mldsa_verify_harness.h for verification, sign_harness.h for signing)
+# Binaries linked with -static and run with qemu-arm -cpu <CPU>; the CPU of each variant is in its header.
+# Interface: ref/api.h; kyber: keypair_derand, enc_derand, dec (KYBER_K = 2, 3, 4); dilithium: verify (DILITHIUM_MODE = 2, 3, 5)
+
+== variant neon: arm-linux-gnueabihf-gcc -O2 -march=armv7-a -mfpu=neon -mfloat-abi=hard; run with qemu-arm -cpu cortex-a15
+   kyber: binary ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux); instructions with q registers (NEON) in the objects: 81
+   run of ML-KEM-768 (1 vector of each file) under qemu -d in_asm:
+      pqcrystals_kyber768_ref_keypair_derand            4 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_enc_derand                5 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_dec                       8 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_poly_ntt                  4 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_poly_invntt_tomont        1 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_montgomery_reduce         1 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber_fips202_ref_shake128_squeezeblocks      9 blocks executed (qemu -d in_asm)
+-- pq-crystals kyber/ref 3edd5af59919 (neon)  ML-KEM-512
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=2  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=3  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=4  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=5  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=6  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=7  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=8  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=9  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=110  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=111  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=112  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=113  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=114  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=115  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=116  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=117  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=118  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=119  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=120  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=121  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=122  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=123  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=124  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=125  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=126  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=127  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=128  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=129  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=130  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=131  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=132  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=133  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=134  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=135  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=136  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=137  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=138  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=139  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=140  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=141  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=142  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=143  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=144  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=145  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=146  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=147  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=148  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=149  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=150  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=151  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=152  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=153  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=154  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=155  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=156  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=157  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=158  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=159  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=160  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=161  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=162  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=163  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=164  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=165  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=166  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=167  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=168  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=169  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=170  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=171  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=172  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=173  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=174  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=175  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=176  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=177  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=178  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=179  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=180  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=181  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=182  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=183  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=184  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=185  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=186  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=187  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=188  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=189  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=190  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=191  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=192  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=193  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=194  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=195  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=196  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=197  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=198  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=199  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=200  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=201  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=202  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=203  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=204  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=205  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=206  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=207  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=208  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=209  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=6  Decapsulation key with corrupted hash InvalidDecapsulationKey
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=7  Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40            0           40         0            0
+  encaps               261      133      133        0      128            0           20       108            0
+  expanded dk            9        3        3        0        6            0            4         2            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 241
+SUMMARY pq-crystals kyber/ref 3edd5af59919 (neon) ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=110
+-- pq-crystals kyber/ref 3edd5af59919 (neon)  ML-KEM-768
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=2  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=3  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=4  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=5  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=6  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=7  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=8  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=9  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=10  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=11  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=12  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=13  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=114  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=115  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=116  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=117  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=118  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=119  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=120  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=121  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=122  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=123  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=124  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=125  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=126  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=127  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=128  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=129  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=130  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=131  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=132  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=133  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=134  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=135  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=136  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=137  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=138  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=139  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=140  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=141  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=142  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=143  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=144  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=145  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=146  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=147  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=148  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=149  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=150  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=151  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=152  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=153  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=154  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=155  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=156  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=157  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=158  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=159  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=160  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=161  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=162  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=163  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=164  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=165  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=166  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=167  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=168  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=169  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=170  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=171  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=172  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=173  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=174  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=175  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=176  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=177  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=178  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=179  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=180  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=181  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=182  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=183  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=184  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=185  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=186  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=187  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=188  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=189  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=190  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=191  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=192  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=193  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=194  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=195  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=196  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=197  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=198  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=199  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=200  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=201  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=202  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=203  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=204  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=205  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=206  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=207  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=208  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=209  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=210  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=211  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=212  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=213  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=6  Decapsulation key with corrupted hash InvalidDecapsulationKey
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=7  Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40            0           40         0            0
+  encaps               265      133      133        0      132            0           20       112            0
+  expanded dk            9        3        3        0        6            0            4         2            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 245
+SUMMARY pq-crystals kyber/ref 3edd5af59919 (neon) ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=114
+-- pq-crystals kyber/ref 3edd5af59919 (neon)  ML-KEM-1024
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=2  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=3  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=4  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=5  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=6  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=7  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=8  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=9  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=10  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=11  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=12  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=13  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=14  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=15  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=16  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=17  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=118  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=119  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=120  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=121  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=122  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=123  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=124  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=125  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=126  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=127  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=128  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=129  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=130  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=131  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=132  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=133  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=134  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=135  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=136  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=137  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=138  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=139  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=140  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=141  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=142  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=143  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=144  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=145  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=146  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=147  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=148  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=149  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=150  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=151  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=152  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=153  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=154  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=155  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=156  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=157  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=158  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=159  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=160  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=161  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=162  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=163  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=164  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=165  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=166  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=167  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=168  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=169  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=170  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=171  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=172  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=173  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=174  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=175  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=176  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=177  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=178  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=179  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=180  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=181  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=182  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=183  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=184  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=185  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=186  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=187  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=188  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=189  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=190  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=191  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=192  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=193  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=194  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=195  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=196  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=197  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=198  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=199  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=200  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=201  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=202  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=203  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=204  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=205  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=206  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=207  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=208  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=209  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=210  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=211  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=212  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=213  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=214  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=215  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=216  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=217  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=6  Decapsulation key with corrupted hash InvalidDecapsulationKey
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=7  Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40            0           40         0            0
+  encaps               269      133      133        0      136            0           20       116            0
+  expanded dk            9        3        3        0        6            0            4         2            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 249
+SUMMARY pq-crystals kyber/ref 3edd5af59919 (neon) ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=118
+   negative control ML-KEM-512 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 109 in the rest
+   negative control ML-KEM-768 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 113 in the rest
+   negative control ML-KEM-1024 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 117 in the rest
+   dilithium: binary ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux); instructions with q registers (NEON) in the objects: 16
+   run of ML-DSA-65 (2 valid signatures) under qemu -d in_asm:
+      pqcrystals_dilithium3_ref_verify                  5 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium3_ref_ntt                    10 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium3_ref_invntt_tomont          12 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium3_ref_montgomery_reduce       1 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium3_ref_use_hint                5 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium_fips202_ref_shake256_squeezeblocks      8 blocks executed (qemu -d in_asm)
+-- pq-crystals dilithium/ref d35ba3fe5449 (neon)  ML-DSA-44 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       180       77       77        0      103         99           4         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 64,65,145,146
+SUMMARY pq-crystals dilithium/ref d35ba3fe5449 (neon) ML-DSA-44 verification: 180 vectors run, 0 without interface, DISCREPANCIES=0
+-- pq-crystals dilithium/ref d35ba3fe5449 (neon)  ML-DSA-65 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       210       79       79        0      131        127           4         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 69,70,158,159
+SUMMARY pq-crystals dilithium/ref d35ba3fe5449 (neon) ML-DSA-65 verification: 210 vectors run, 0 without interface, DISCREPANCIES=0
+-- pq-crystals dilithium/ref d35ba3fe5449 (neon)  ML-DSA-87 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       241       71       71        0      170        166           4         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 62,63,171,172
+SUMMARY pq-crystals dilithium/ref d35ba3fe5449 (neon) ML-DSA-87 verification: 241 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-DSA-44 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-65 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-87 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+
+== variant no-neon: arm-linux-gnueabihf-gcc -O2 -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard; run with qemu-arm -cpu cortex-a15
+   kyber: binary ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux); instructions with q registers (NEON) in the objects: 0
+   run of ML-KEM-768 (1 vector of each file) under qemu -d in_asm:
+      pqcrystals_kyber768_ref_keypair_derand            4 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_enc_derand                5 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_dec                       8 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_poly_ntt                  4 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_poly_invntt_tomont        1 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber768_ref_montgomery_reduce         1 blocks executed (qemu -d in_asm)
+      pqcrystals_kyber_fips202_ref_shake128_squeezeblocks      9 blocks executed (qemu -d in_asm)
+-- pq-crystals kyber/ref 3edd5af59919 (no-neon)  ML-KEM-512
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=2  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=3  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=4  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=5  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=6  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=7  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=8  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=9  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=110  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=111  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=112  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=113  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=114  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=115  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=116  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=117  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=118  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=119  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=120  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=121  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=122  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=123  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=124  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=125  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=126  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=127  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=128  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=129  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=130  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=131  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=132  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=133  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=134  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=135  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=136  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=137  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=138  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=139  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=140  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=141  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=142  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=143  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=144  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=145  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=146  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=147  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=148  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=149  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=150  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=151  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=152  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=153  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=154  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=155  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=156  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=157  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=158  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=159  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=160  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=161  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=162  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=163  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=164  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=165  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=166  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=167  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=168  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=169  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=170  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=171  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=172  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=173  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=174  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=175  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=176  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=177  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=178  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=179  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=180  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=181  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=182  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=183  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=184  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=185  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=186  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=187  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=188  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=189  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=190  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=191  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=192  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=193  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=194  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=195  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=196  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=197  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=198  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=199  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=200  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=201  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=202  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=203  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=204  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=205  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=206  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=207  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=208  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=209  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=6  Decapsulation key with corrupted hash InvalidDecapsulationKey
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=7  Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40            0           40         0            0
+  encaps               261      133      133        0      128            0           20       108            0
+  expanded dk            9        3        3        0        6            0            4         2            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 241
+SUMMARY pq-crystals kyber/ref 3edd5af59919 (no-neon) ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=110
+-- pq-crystals kyber/ref 3edd5af59919 (no-neon)  ML-KEM-768
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=2  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=3  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=4  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=5  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=6  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=7  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=8  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=9  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=10  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=11  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=12  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=13  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=114  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=115  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=116  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=117  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=118  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=119  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=120  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=121  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=122  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=123  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=124  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=125  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=126  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=127  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=128  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=129  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=130  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=131  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=132  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=133  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=134  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=135  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=136  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=137  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=138  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=139  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=140  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=141  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=142  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=143  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=144  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=145  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=146  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=147  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=148  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=149  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=150  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=151  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=152  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=153  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=154  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=155  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=156  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=157  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=158  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=159  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=160  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=161  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=162  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=163  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=164  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=165  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=166  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=167  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=168  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=169  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=170  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=171  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=172  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=173  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=174  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=175  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=176  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=177  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=178  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=179  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=180  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=181  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=182  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=183  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=184  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=185  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=186  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=187  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=188  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=189  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=190  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=191  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=192  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=193  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=194  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=195  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=196  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=197  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=198  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=199  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=200  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=201  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=202  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=203  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=204  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=205  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=206  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=207  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=208  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=209  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=210  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=211  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=212  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=213  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=6  Decapsulation key with corrupted hash InvalidDecapsulationKey
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=7  Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40            0           40         0            0
+  encaps               265      133      133        0      132            0           20       112            0
+  expanded dk            9        3        3        0        6            0            4         2            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 245
+SUMMARY pq-crystals kyber/ref 3edd5af59919 (no-neon) ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=114
+-- pq-crystals kyber/ref 3edd5af59919 (no-neon)  ML-KEM-1024
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=2  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=3  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=4  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=5  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=6  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=7  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=8  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=9  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=10  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=11  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=12  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=13  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=14  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=15  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=16  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=17  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=118  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=119  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=120  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=121  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=122  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=123  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=124  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=125  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=126  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=127  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=128  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=129  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=130  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=131  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=132  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=133  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=134  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=135  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=136  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=137  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=138  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=139  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=140  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=141  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=142  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=143  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=144  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=145  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=146  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=147  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=148  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=149  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=150  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=151  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=152  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=153  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=154  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=155  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=156  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=157  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=158  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=159  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=160  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=161  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=162  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=163  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=164  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=165  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=166  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=167  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=168  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=169  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=170  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=171  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=172  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=173  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=174  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=175  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=176  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=177  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=178  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=179  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=180  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=181  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=182  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=183  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=184  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=185  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=186  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=187  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=188  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=189  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=190  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=191  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=192  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=193  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=194  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=195  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=196  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=197  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=198  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=199  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=200  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=201  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=202  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=203  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=204  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=205  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=206  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=207  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=208  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=209  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=210  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=211  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=212  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=213  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=214  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=215  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=216  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=217  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=6  Decapsulation key with corrupted hash InvalidDecapsulationKey
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=7  Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40            0           40         0            0
+  encaps               269      133      133        0      136            0           20       116            0
+  expanded dk            9        3        3        0        6            0            4         2            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 249
+SUMMARY pq-crystals kyber/ref 3edd5af59919 (no-neon) ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=118
+   negative control ML-KEM-512 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 109 in the rest
+   negative control ML-KEM-768 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 113 in the rest
+   negative control ML-KEM-1024 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 117 in the rest
+   dilithium: binary ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux); instructions with q registers (NEON) in the objects: 0
+   run of ML-DSA-65 (2 valid signatures) under qemu -d in_asm:
+      pqcrystals_dilithium3_ref_verify                  5 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium3_ref_ntt                    10 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium3_ref_invntt_tomont          12 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium3_ref_montgomery_reduce       1 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium3_ref_use_hint                5 blocks executed (qemu -d in_asm)
+      pqcrystals_dilithium_fips202_ref_shake256_squeezeblocks      8 blocks executed (qemu -d in_asm)
+-- pq-crystals dilithium/ref d35ba3fe5449 (no-neon)  ML-DSA-44 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       180       77       77        0      103         99           4         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 64,65,145,146
+SUMMARY pq-crystals dilithium/ref d35ba3fe5449 (no-neon) ML-DSA-44 verification: 180 vectors run, 0 without interface, DISCREPANCIES=0
+-- pq-crystals dilithium/ref d35ba3fe5449 (no-neon)  ML-DSA-65 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       210       79       79        0      131        127           4         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 69,70,158,159
+SUMMARY pq-crystals dilithium/ref d35ba3fe5449 (no-neon) ML-DSA-65 verification: 210 vectors run, 0 without interface, DISCREPANCIES=0
+-- pq-crystals dilithium/ref d35ba3fe5449 (no-neon)  ML-DSA-87 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       241       71       71        0      170        166           4         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 62,63,171,172
+SUMMARY pq-crystals dilithium/ref d35ba3fe5449 (no-neon) ML-DSA-87 verification: 241 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-DSA-44 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-65 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-87 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+
+== variant x86_64: gcc -O2; run on x86_64 without emulation (reference run)
+   kyber: binary ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV); instructions with q registers (NEON) in the objects: 0
+-- pq-crystals kyber/ref 3edd5af59919 (x86_64)  ML-KEM-512
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=2  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=3  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=4  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=5  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=6  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=7  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=8  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=9  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=110  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=111  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=112  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=113  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=114  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=115  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=116  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=117  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=118  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=119  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=120  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=121  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=122  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=123  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=124  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=125  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=126  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=127  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=128  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=129  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=130  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=131  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=132  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=133  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=134  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=135  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=136  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=137  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=138  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=139  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=140  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=141  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=142  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=143  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=144  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=145  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=146  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=147  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=148  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=149  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=150  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=151  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=152  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=153  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=154  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=155  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=156  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=157  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=158  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=159  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=160  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=161  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=162  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=163  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=164  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=165  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=166  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=167  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=168  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=169  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=170  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=171  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=172  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=173  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=174  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=175  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=176  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=177  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=178  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=179  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=180  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=181  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=182  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=183  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=184  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=185  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=186  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=187  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=188  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=189  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=190  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=191  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=192  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=193  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=194  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=195  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=196  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=197  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=198  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=199  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=200  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=201  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=202  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=203  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=204  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=205  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=206  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=207  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=208  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=209  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=6  Decapsulation key with corrupted hash InvalidDecapsulationKey
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=7  Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40            0           40         0            0
+  encaps               261      133      133        0      128            0           20       108            0
+  expanded dk            9        3        3        0        6            0            4         2            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 241
+SUMMARY pq-crystals kyber/ref 3edd5af59919 (x86_64) ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=110
+-- pq-crystals kyber/ref 3edd5af59919 (x86_64)  ML-KEM-768
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=2  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=3  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=4  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=5  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=6  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=7  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=8  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=9  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=10  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=11  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=12  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=13  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=114  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=115  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=116  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=117  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=118  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=119  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=120  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=121  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=122  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=123  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=124  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=125  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=126  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=127  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=128  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=129  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=130  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=131  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=132  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=133  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=134  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=135  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=136  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=137  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=138  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=139  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=140  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=141  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=142  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=143  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=144  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=145  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=146  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=147  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=148  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=149  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=150  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=151  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=152  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=153  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=154  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=155  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=156  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=157  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=158  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=159  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=160  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=161  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=162  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=163  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=164  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=165  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=166  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=167  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=168  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=169  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=170  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=171  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=172  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=173  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=174  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=175  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=176  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=177  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=178  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=179  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=180  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=181  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=182  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=183  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=184  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=185  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=186  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=187  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=188  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=189  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=190  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=191  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=192  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=193  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=194  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=195  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=196  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=197  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=198  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=199  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=200  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=201  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=202  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=203  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=204  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=205  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=206  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=207  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=208  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=209  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=210  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=211  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=212  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=213  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=6  Decapsulation key with corrupted hash InvalidDecapsulationKey
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=7  Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40            0           40         0            0
+  encaps               265      133      133        0      132            0           20       112            0
+  expanded dk            9        3        3        0        6            0            4         2            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 245
+SUMMARY pq-crystals kyber/ref 3edd5af59919 (x86_64) ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=114
+-- pq-crystals kyber/ref 3edd5af59919 (x86_64)  ML-KEM-1024
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=2  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=3  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=4  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=5  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=6  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=7  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=8  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=9  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=10  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=11  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=12  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=13  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=14  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=15  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=16  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=17  ModulusOverflow
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=118  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=119  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=120  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=121  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=122  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=123  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=124  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=125  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=126  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=127  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=128  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=129  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=130  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=131  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=132  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=133  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=134  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=135  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=136  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=137  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=138  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=139  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=140  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=141  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=142  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=143  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=144  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=145  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=146  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=147  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=148  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=149  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=150  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=151  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=152  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=153  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=154  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=155  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=156  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=157  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=158  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=159  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=160  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=161  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=162  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=163  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=164  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=165  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=166  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=167  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=168  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=169  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=170  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=171  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=172  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=173  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=174  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=175  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=176  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=177  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=178  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=179  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=180  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=181  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=182  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=183  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=184  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=185  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=186  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=187  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=188  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=189  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=190  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=191  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=192  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=193  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=194  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=195  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=196  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=197  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=198  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=199  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=200  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=201  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=202  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=203  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=204  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=205  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=206  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=207  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=208  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=209  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=210  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=211  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=212  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=213  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=214  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=215  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=216  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [encaps] tcId=217  Public key not reduced
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=6  Decapsulation key with corrupted hash InvalidDecapsulationKey
+  DISCREPANCY INVALID ACCEPTED  [expanded dk] tcId=7  Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40            0           40         0            0
+  encaps               269      133      133        0      136            0           20       116            0
+  expanded dk            9        3        3        0        6            0            4         2            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 249
+SUMMARY pq-crystals kyber/ref 3edd5af59919 (x86_64) ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=118
+   negative control ML-KEM-512 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 109 in the rest
+   negative control ML-KEM-768 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 113 in the rest
+   negative control ML-KEM-1024 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 117 in the rest
+   dilithium: binary ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV); instructions with q registers (NEON) in the objects: 0
+-- pq-crystals dilithium/ref d35ba3fe5449 (x86_64)  ML-DSA-44 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       180       77       77        0      103         99           4         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 64,65,145,146
+SUMMARY pq-crystals dilithium/ref d35ba3fe5449 (x86_64) ML-DSA-44 verification: 180 vectors run, 0 without interface, DISCREPANCIES=0
+-- pq-crystals dilithium/ref d35ba3fe5449 (x86_64)  ML-DSA-65 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       210       79       79        0      131        127           4         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 69,70,158,159
+SUMMARY pq-crystals dilithium/ref d35ba3fe5449 (x86_64) ML-DSA-65 verification: 210 vectors run, 0 without interface, DISCREPANCIES=0
+-- pq-crystals dilithium/ref d35ba3fe5449 (x86_64)  ML-DSA-87 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       241       71       71        0      170        166           4         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 62,63,171,172
+SUMMARY pq-crystals dilithium/ref d35ba3fe5449 (x86_64) ML-DSA-87 verification: 241 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-DSA-44 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-65 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-87 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+
+== discrepancies, 32-bit ARM against the x86_64 reference run (same DISCREPANCY lines)
+   kyber neon: 342 discrepancies on ARM, 342 on x86_64; different between them: 0
+   kyber no-neon: 342 discrepancies on ARM, 342 on x86_64; different between them: 0
+   dilithium neon: 0 discrepancies on ARM, 0 on x86_64; different between them: 0
+   dilithium no-neon: 0 discrepancies on ARM, 0 on x86_64; different between them: 0

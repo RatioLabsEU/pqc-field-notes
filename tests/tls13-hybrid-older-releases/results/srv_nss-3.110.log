@@ -1,0 +1,174 @@
+# 29-11-2026 20:55:16 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# NSS NSS_3_110_RTM e0109c37c9ce6c9c38eacaa188d5358ce1a55780 2025-03-28 16:19:16 +0200 (3.110); NSPR 4.36
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# server side: illegal_parameter (02 2f) required for a malformed client share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768
+pk12util: PKCS12 IMPORT SUCCESSFUL
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: normal (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.025 s]    recv 2379 B: 16 03 03 04 ba 02 00 04 b6 03 03 1f 99 22 96 e0 35 41 a8 51 4d 6b 86 13 d7 6d e7 fa 79 16 ed 4e 35 49 1d c7 a5 a9 06 48 ... (2379 B)
+  client| [   0.025 s]    server Finished VERIFIED
+  client| [   0.066 s]    recv 159 B: 17 03 03 00 9a a4 9f df 29 03 1e d9 83 4e 86 3b c0 7b ed b7 97 31 67 fc bd dd 0d 26 bf 8d da 26 a7 cd 20 49 b1 27 e8 42 ... (159 B)
+  client| [   0.066 s]    recv 24 B: 17 03 03 00 13 ac 21 dd 67 e8 29 28 b5 6c 89 5d de 3a 89 c0 63 fb 3c 64
+  client| [   0.066 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nServer: Generic Web Server\r\nDate: Tue, 26 Aug 1997 22:10:05 GMT'
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: normal (repetition 2)
+  client| [   0.019 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.024 s]    recv 2379 B: 16 03 03 04 ba 02 00 04 b6 03 03 84 00 35 77 73 6a 51 45 f5 21 89 c8 f2 51 ea b3 60 63 52 65 1c 79 89 17 78 f1 2e 07 b7 ... (2379 B)
+  client| [   0.024 s]    server Finished VERIFIED
+  client| [   0.065 s]    recv 159 B: 17 03 03 00 9a 6f d2 6a 48 01 a6 8a 24 e9 f4 39 fc bc af c8 b1 4a f7 67 43 d8 37 11 0b 2d 8f cb ac 61 bb d7 e5 a0 54 b7 ... (159 B)
+  client| [   0.065 s]    recv 24 B: 17 03 03 00 13 5e 2b 22 6f d8 c3 b0 ba df 0d 0f 7d f9 29 61 28 13 6f 8c
+  client| [   0.065 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nServer: Generic Web Server\r\nDate: Tue, 26 Aug 1997 22:10:05 GMT'
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: short (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 808955 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -12096:
+  server| SSL received a malformed hybrid key share handshake extension.
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: short (repetition 2)
+  client| [   0.019 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809000 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -12096:
+  server| SSL received a malformed hybrid key share handshake extension.
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809048 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -12096:
+  server| SSL received a malformed hybrid key share handshake extension.
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.022 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809093 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -12096:
+  server| SSL received a malformed hybrid key share handshake extension.
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: coef (repetition 1)
+  client| [   0.019 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809133 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8187:
+  server| security library: invalid arguments.
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: coef (repetition 2)
+  client| [   0.025 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809179 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8187:
+  server| security library: invalid arguments.
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809242 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8152:
+----- [server nss-3.110] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 2)
+  client| [   0.023 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.024 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.024 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809295 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8152:
+----- [server nss-3.110] tls13_peer client: x25519, client share: normal (repetition 1)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.024 s]    recv 1291 B: 16 03 03 00 7a 02 00 00 76 03 03 8a a7 a0 de 9a 2b ba 75 87 cf 37 66 73 58 88 a3 0f 7a d5 c4 41 4f b3 ba b3 fb c4 5e 60 ... (1291 B)
+  client| [   0.024 s]    server Finished VERIFIED
+  client| [   0.066 s]    recv 159 B: 17 03 03 00 9a 1b 21 ac 29 ff 56 86 67 8f 02 f8 4c d7 5b de c5 db d7 28 88 ed 95 fd da 51 ba eb 63 4d f0 ba 44 ab 87 34 ... (159 B)
+  client| [   0.066 s]    recv 24 B: 17 03 03 00 13 8a c4 18 40 7e 42 53 24 16 36 b2 71 83 bd 76 98 2e 81 10
+  client| [   0.066 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nServer: Generic Web Server\r\nDate: Tue, 26 Aug 1997 22:10:05 GMT'
+----- [server nss-3.110] tls13_peer client: x25519, client share: normal (repetition 2)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.024 s]    recv 1291 B: 16 03 03 00 7a 02 00 00 76 03 03 32 ce 7c d2 79 2a 4e 4e 14 87 65 79 05 25 5a 1d 5a b9 8d ab 61 dc d7 82 bf 94 9a cf a4 ... (1291 B)
+  client| [   0.024 s]    server Finished VERIFIED
+  client| [   0.066 s]    recv 159 B: 17 03 03 00 9a d4 88 3e e4 71 99 50 f3 67 ed 37 54 f4 e8 b0 3c 74 12 9c 4a 0e eb 04 73 81 b4 04 54 44 c0 c9 ff c7 2a 60 ... (159 B)
+  client| [   0.066 s]    recv 24 B: 17 03 03 00 13 f3 d6 9c 47 09 38 87 77 a0 6a 52 b0 a8 34 26 a2 cd 6c 8f
+  client| [   0.066 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nServer: Generic Web Server\r\nDate: Tue, 26 Aug 1997 22:10:05 GMT'
+----- [server nss-3.110] tls13_peer client: x25519, client share: short (repetition 1)
+  client| [   0.019 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809432 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8152:
+----- [server nss-3.110] tls13_peer client: x25519, client share: short (repetition 2)
+  client| [   0.019 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809475 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8152:
+----- [server nss-3.110] tls13_peer client: x25519, client share: extra_end (repetition 1)
+  client| [   0.019 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809524 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8187:
+  server| security library: invalid arguments.
+----- [server nss-3.110] tls13_peer client: x25519, client share: extra_end (repetition 2)
+  client| [   0.019 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809571 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8187:
+  server| security library: invalid arguments.
+----- [server nss-3.110] tls13_peer client: x25519, client share: ecdhe_zero (repetition 1)
+  client| [   0.031 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.033 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.033 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809654 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8152:
+----- [server nss-3.110] tls13_peer client: x25519, client share: ecdhe_zero (repetition 2)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809736 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8152:
+----- [server nss-3.110] tls13_peer client: secp256r1, client share: normal (repetition 1)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.022 s]    recv 1324 B: 16 03 03 00 9b 02 00 00 97 03 03 98 5b 85 66 eb 2d 17 8b ec 4d a9 71 65 61 76 8a 6d 25 b6 45 2a 3d e5 e3 a8 e0 66 21 ce ... (1324 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.063 s]    recv 159 B: 17 03 03 00 9a 6d 40 12 63 ab b7 ab da 85 9e f6 c6 90 a6 1d 69 ad dd 5c e0 c1 c1 67 9f 83 0b 57 3d 16 e9 2e aa 53 99 b0 ... (159 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 a6 55 e3 ad 32 fc 3e 17 d2 b6 69 c1 30 b1 5d 23 41 17 2c
+  client| [   0.064 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nServer: Generic Web Server\r\nDate: Tue, 26 Aug 1997 22:10:05 GMT'
+----- [server nss-3.110] tls13_peer client: secp256r1, client share: normal (repetition 2)
+  client| [   0.015 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.022 s]    recv 1324 B: 16 03 03 00 9b 02 00 00 97 03 03 a4 2c 74 fd d5 7b 12 53 80 a8 e1 d3 55 5c 66 1b 26 8f 01 9b 3b b1 97 58 8d dc 07 17 09 ... (1324 B)
+  client| [   0.022 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 159 B: 17 03 03 00 9a 7e da b0 f7 31 00 3f 38 bd 9e bf f4 70 21 6e 3e 00 5e 5a 63 3b 30 d5 49 35 d6 a1 21 c3 68 14 5e 31 45 1f ... (159 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 22 01 e1 f8 80 13 f4 f7 ac 75 68 9d 01 f6 c5 bb ec 5a 4b
+  client| [   0.064 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nServer: Generic Web Server\r\nDate: Tue, 26 Aug 1997 22:10:05 GMT'
+----- [server nss-3.110] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.015 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.015 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809874 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8152:
+----- [server nss-3.110] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.015 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.015 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 809935 sendto(6, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| selfserv: HDX PR_Read returned error -8152:

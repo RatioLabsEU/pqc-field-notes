@@ -1,0 +1,72 @@
+#### 21-11-2026 13:42 UTC, x86_64, 2 cores, load: 5.81 5.95 6.00
+#### Dart SDK version: 3.14.1 (stable) (Tue Nov 17 00:01:24 2026 -0800) on "linux_x64"
+   pub.dev pqcrypto sha256 "1efc05e3a2c61d0f061e2b512207d1447b22bdad91f517ca91e6fac0df0f5136"
+       version: "0.4.4"
+## dart-pqcrypto · verify  (21-11-2026 13:42 UTC)
+   (exit code 0, 21 s)
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHA2-128f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.7 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHA2-128s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.2 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHA2-192f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.8 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHA2-192s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.3 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHA2-256f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.9 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHA2-256s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.5 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHAKE-128f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 3.1 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHAKE-128s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.1 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHAKE-192f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 4.4 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHAKE-192s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.5 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHAKE-256f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 4.7 s
+pqcrypto (Dart) 0.4.4 · sigVer · SLH-DSA-SHAKE-256s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 2.4 s
+    168   no interface [pqcrypto (Dart) 0.4.4 · sigVer] internal (_verifyInternal is private)
+## dart-pqcrypto · keygen  (21-11-2026 13:43 UTC)
+   (exit code 0, 283 s)
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHA2-128f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHA2-128s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 9.9 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHA2-192f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.2 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHA2-192s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 14.6 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHA2-256f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.6 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHA2-256s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 9.4 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHAKE-128f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.1 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHAKE-128s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 69.8 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHAKE-192f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.6 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHAKE-192s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 103.2 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHAKE-256f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 4.1 s
+pqcrypto (Dart) 0.4.4 · keyGen · SLH-DSA-SHAKE-256s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 68.3 s
+## dart-pqcrypto · sign-f  (21-11-2026 13:48 UTC)
+   (exit code 0, 807 s)
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHA2-128f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 14.0 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHA2-192f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 26.2 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHA2-256f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 53.2 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHAKE-128f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 96.1 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHAKE-192f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 155.1 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHAKE-256f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 463.0 s
+     84   no interface [pqcrypto (Dart) 0.4.4 · sigGen] internal (_signInternal is private)
+## dart-pqcrypto · own-f  (21-11-2026 14:01 UTC)
+   (exit code 0, 112 s)
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHA2-128f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.3 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHA2-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 4.2 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHA2-256f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 8.4 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHAKE-128f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 15.5 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHAKE-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 26.3 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHAKE-256f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 55.4 s
+# fingerprints pqcrypto (Dart) 0.4.4 SLH-DSA-SHA2-128f: P1=11818b41d463421d P4=8044ebc320b6aedd P5=343b8737c26c8979 P6=5e99b5e70462b82e
+# fingerprints pqcrypto (Dart) 0.4.4 SLH-DSA-SHA2-192f: P1=02915e92cf7d2cd2 P4=d68565291643a99c P5=3d84569e7a751694 P6=4a3836c152840ddc
+# fingerprints pqcrypto (Dart) 0.4.4 SLH-DSA-SHA2-256f: P1=c9f90e226cc34692 P4=b89a22544d5c6e20 P5=49d6d0e4110d9da3 P6=fefd1152cd5c0814
+# fingerprints pqcrypto (Dart) 0.4.4 SLH-DSA-SHAKE-128f: P1=47ce361ba9ce233f P4=27aabe3c8acbabd9 P5=564e3d43736a05f4 P6=4824306d2e285ab7
+# fingerprints pqcrypto (Dart) 0.4.4 SLH-DSA-SHAKE-192f: P1=ba63b4b09d856e9a P4=a92fd0a10700b82c P5=23c06090c367e7f0 P6=28bd8a998e126b94
+# fingerprints pqcrypto (Dart) 0.4.4 SLH-DSA-SHAKE-256f: P1=5d2a8e34db5d6c67 P4=8c7fa5a289ddbd54 P5=bf81135e161fcc98 P6=75b15f2ebe33e8a3
+## dart-pqcrypto · own-s-verify  (21-11-2026 14:03 UTC)
+   (exit code 0, 1 s)
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHA2-128s: 7 vectors | pass 7 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHA2-192s: 7 vectors | pass 7 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHA2-256s: 7 vectors | pass 7 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHAKE-128s: 7 vectors | pass 7 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHAKE-192s: 7 vectors | pass 7 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.2 s
+pqcrypto (Dart) 0.4.4 · own · SLH-DSA-SHAKE-256s: 7 vectors | pass 7 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.3 s
+## dart-pqcrypto · sign-s-mini  (21-11-2026 14:03 UTC)
+   (exit code 0, 392 s)
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHA2-128s: 1 vectors | pass 1 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 10.9 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHA2-192s: 1 vectors | pass 1 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 24.8 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHA2-256s: 1 vectors | pass 1 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 24.5 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHAKE-128s: 1 vectors | pass 1 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 78.4 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHAKE-192s: 1 vectors | pass 1 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 134.5 s
+pqcrypto (Dart) 0.4.4 · sigGen · SLH-DSA-SHAKE-256s: 1 vectors | pass 1 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 118.7 s

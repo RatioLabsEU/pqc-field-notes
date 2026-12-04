@@ -1,0 +1,51 @@
+# Date: 29-11-2026 22:24 CET
+# Machine: Linux x86_64, INTEL(R) XEON(R) PLATINUM 8573C, 2 cores
+# Everything in /tmp/tls13-hybrid. Nothing was installed with apt or sudo; ~ was not touched.
+# System tools used as they are: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; cmake version 3.28.3; go version go1.27.3 linux/amd64; Python 3.14.2; rustc 1.100.0 (0ef1bc386 2026-11-09); OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024) (only to generate the certificates)
+
+== Clones (git clone --depth 1) in /tmp/tls13-hybrid/src
+  boringssl: https://boringssl.googlesource.com/boringssl a003590712db258f80de823b660ee788589c98cf 2026-11-26 06:24:08 -0800
+  botan: https://github.com/randombit/botan.git 3ee5a99b7be8650c8d6fcb265ca83454edefa2a6 2026-11-29 10:28:37 -0500
+  nss: https://github.com/nss-dev/nss.git 5eae8b16c663441a8a5f1d6a9aa103e931b1ec58 2026-11-25 18:35:48 +0000
+  openssl-3.5: https://github.com/openssl/openssl.git 45e844fa2a14ec92d146bd8f5778ac130b6625fb 2026-09-29 14:05:00 +0000
+  openssl-master: https://github.com/openssl/openssl.git 2c112b259312115ff6a880cf6a3cf47acc7f8b8d 2026-11-26 15:30:03 +0100
+  tlsfuzzer: https://github.com/tlsfuzzer/tlsfuzzer.git 51aad6e9ae42f5b045fa9b76129fe0746631784d 2026-11-18 16:24:32 +0100
+  tlslite-ng: https://github.com/tlsfuzzer/tlslite-ng.git 7e95ea1a86c0d42d8d931ff14134d31f01ce1d76 2026-08-03 12:53:11 +0200
+  wolfssl: https://github.com/wolfSSL/wolfssl.git 8d2d1d57fa46a50209dd014ff9cc310ff91a2437 2026-11-28 23:52:27 +0100
+
+== Downloads (tarballs) in /tmp/tls13-hybrid/downloads
+  7e2d258071f5db9620aa7ff34259331d004f7beafa3eb18560cfaf60acfbf02a  gnutls-3.8.14.tar.xz
+  c3fe73e0e164d69e8c88c64b1649513f8e4f41c2f541614a9c4298f6368aa194  leancrypto-1.9.1.tar.gz
+  fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5  nettle-3.10.2.tar.gz
+  c562b8ddfe93704b7dc077be013f01448fdc6c124b1821c0f10471a71cb2e9e6  nspr-4.41.tar.gz
+
+== Python virtual environment /tmp/tls13-hybrid/venv (pip install --no-cache-dir)
+  ecdsa==0.19.2
+  gyp-next==0.22.4
+  kyber-py==1.2.0
+  meson==1.12.1
+  ninja==1.13.2
+  packaging==26.4
+  setuptools==84.2.1
+  six==1.17.0
+  tlslite-ng @ file:///tmp/tls13-hybrid/src/tlslite-ng
+
+== Crates of rustls_tls (Cargo, CARGO_HOME=/tmp/tls13-hybrid/cargo)
+  aws-lc-rs v1.19.0
+  aws-lc-rs v1.19.0 (*)
+  aws-lc-sys v0.47.0
+  log v0.4.35
+  once_cell v1.21.4
+  rustls v0.23.46
+  rustls-pki-types v1.16.0
+  rustls-pki-types v1.16.0 (*)
+  rustls-webpki v0.103.17
+  rustls_tls v0.1.0 (/tmp/tls13-hybrid/rustls_tls)
+  subtle v2.6.1
+  untrusted v0.9.0
+  zeroize v1.9.2
+
+== Go program (go_tls): no external dependencies
+
+== Disk usage of /tmp/tls13-hybrid
+  3.0G	/tmp/tls13-hybrid

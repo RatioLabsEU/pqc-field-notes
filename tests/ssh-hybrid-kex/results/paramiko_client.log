@@ -1,0 +1,1161 @@
+# 29-11-2026 17:48:47 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# test peer: python 3.14.2; asyncssh==2.24.1 cryptography==50.0.2 paramiko==5.1.0 ; liboqs 0.16.0 5a1a854b0dc9f2141bdc771c555ee60c37950183 2026-07-09 10:28:37 -0400
+# implementation: paramiko · side under test: client · repetitions: 2
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x534c0ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport DEBUG kex engine KexMLKEM768X25519 specified hash_algo <built-in function openssl_sha256>
+  client| paramiko.transport DEBUG Switch to new keys ...
+  client| paramiko.transport DEBUG EOF in transport thread
+  client| (exit code 0)
+  client| RESULT_PARAMIKO client: error: EOFError: 
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.444 s] connection 1 from ('127.0.0.1', 45762)
+  peer| [   0.445 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.445 s]   -> KEXINIT (532 B payload)
+  peer| [   0.447 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.486 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.489 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · 15 72 b1 69 4c ae ce 7b f2 1f ca 43 3e d9 23 3d e7 56 5a 70 b6 96 8f 60 b5 33 fc c4 29 c2 b4 e5 86 8e 26 c7 d1 f5 04 4e
+  peer| [   0.490 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.490 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.491 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.491 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x190a4ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Exception (client): Invalid S_REPLY length for mlkem768x25519-sha256: got 1119, expected 1120
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_mlkem.py", line 103, in parse_next
+  client| paramiko.transport ERROR     return self._parse_hybrid_reply(m)
+  client| RESULT_PARAMIKO client: error: SSHException: Invalid S_REPLY length for mlkem768x25519-sha256: got 1119, expected 1120
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.221 s] connection 1 from ('127.0.0.1', 45776)
+  peer| [   0.221 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.222 s]   -> KEXINIT (532 B payload)
+  peer| [   0.222 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.223 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.226 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · 3b ab b8 cc 4d d9 d7 15 fb f0 95 54 4f 98 bc 82 4f 97 bc 73 a4 d4 b9 c7 02 8c 53 e6 27 c4 1d 61 30 88 80 72 d2 f4 5a 63
+  peer| [   0.227 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1266 B payload)
+  peer| [   0.227 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.229 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x66548ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Exception (client): Invalid S_REPLY length for mlkem768x25519-sha256: got 1121, expected 1120
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_mlkem.py", line 103, in parse_next
+  client| paramiko.transport ERROR     return self._parse_hybrid_reply(m)
+  client| RESULT_PARAMIKO client: error: SSHException: Invalid S_REPLY length for mlkem768x25519-sha256: got 1121, expected 1120
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.225 s] connection 1 from ('127.0.0.1', 45782)
+  peer| [   0.225 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.225 s]   -> KEXINIT (532 B payload)
+  peer| [   0.226 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.266 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.269 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · 6b b1 2c 98 8d 7c 60 00 58 89 66 89 38 52 c6 6e f5 3c 09 47 dd ba d3 c6 4c fb 0a e8 b9 f9 e7 37 77 b9 df 80 5e 93 49 4b
+  peer| [   0.271 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.271 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.271 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x7a0b8ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Exception (client): Invalid S_REPLY length for mlkem768x25519-sha256: got 1121, expected 1120
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_mlkem.py", line 103, in parse_next
+  client| paramiko.transport ERROR     return self._parse_hybrid_reply(m)
+  client| RESULT_PARAMIKO client: error: SSHException: Invalid S_REPLY length for mlkem768x25519-sha256: got 1121, expected 1120
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.221 s] connection 1 from ('127.0.0.1', 45796)
+  peer| [   0.222 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.222 s]   -> KEXINIT (532 B payload)
+  peer| [   0.224 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.263 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.266 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · 6f 5a 35 d7 98 a7 20 10 7c 88 4b cf bb 16 f3 d6 52 a0 da 47 96 69 0c de dd 1c 48 94 32 42 5a 70 56 48 ed 41 c8 5a 40 00
+  peer| [   0.266 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.267 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.269 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x35cc0ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Error computing shared key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_mlkem.py", line 103, in parse_next
+  client| paramiko.transport ERROR     return self._parse_hybrid_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Error computing shared key.
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.224 s] connection 1 from ('127.0.0.1', 45812)
+  peer| [   0.224 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.224 s]   -> KEXINIT (532 B payload)
+  peer| [   0.224 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.226 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.228 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · 0b 50 0d 4b ae 6b 26 a4 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.229 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.229 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.231 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] curve25519-sha256@libssh.org, test server defect: normal (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xdedbcad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport DEBUG kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+  client| paramiko.transport DEBUG Switch to new keys ...
+  client| (exit code 0)
+  client| RESULT_PARAMIKO client: connected
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · curve25519-sha256@libssh.org · defect normal
+  peer| [   0.223 s] connection 1 from ('127.0.0.1', 45820)
+  peer| [   0.224 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.224 s]   -> KEXINIT (539 B payload)
+  peer| [   0.224 s]   client KEXINIT: kex=curve25519-sha256@libssh.org,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.264 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.267 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · 29 be 88 a8 72 b0 b7 18 6a 6f 87 3d ac c3 95 77 1e 9f 57 f0 28 67 09 96 3c 6e 28 22 00 7d f7 00
+  peer| [   0.267 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.267 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.268 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.268 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [paramiko, client under test] curve25519-sha256@libssh.org, test server defect: cl_short (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xefac0ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: An X25519 public key is 32 bytes long
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_curve25519.py", line 64, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: An X25519 public key is 32 bytes long
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256@libssh.org · defect cl_short
+  peer| [   0.221 s] connection 1 from ('127.0.0.1', 45832)
+  peer| [   0.222 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.222 s]   -> KEXINIT (539 B payload)
+  peer| [   0.223 s]   client KEXINIT: kex=curve25519-sha256@libssh.org,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.263 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.265 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · 88 f9 bc 6f 23 69 b4 e0 5e ed 35 8f c7 67 f4 f5 2a 80 40 58 c1 ab 46 e0 5d 4d 8f 15 d5 70 08
+  peer| [   0.266 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (178 B payload)
+  peer| [   0.266 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.269 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.003 s)
+----- [paramiko, client under test] curve25519-sha256@libssh.org, test server defect: cl_long (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x57380ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: An X25519 public key is 32 bytes long
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_curve25519.py", line 64, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: An X25519 public key is 32 bytes long
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · curve25519-sha256@libssh.org · defect cl_long
+  peer| [   0.227 s] connection 1 from ('127.0.0.1', 45838)
+  peer| [   0.228 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.228 s]   -> KEXINIT (539 B payload)
+  peer| [   0.228 s]   client KEXINIT: kex=curve25519-sha256@libssh.org,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.269 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.272 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · 00 cd 4c e1 c9 36 46 0b ac 70 ca 5d fb 7c 84 9e 46 ef 51 66 78 eb 2e 5c 3c 27 e5 70 12 04 08 31 00
+  peer| [   0.272 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.272 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.275 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] curve25519-sha256@libssh.org, test server defect: cl_zero (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xaff48ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Error computing shared key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_curve25519.py", line 64, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Error computing shared key.
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256@libssh.org · defect cl_zero
+  peer| [   0.224 s] connection 1 from ('127.0.0.1', 45850)
+  peer| [   0.224 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.224 s]   -> KEXINIT (539 B payload)
+  peer| [   0.224 s]   client KEXINIT: kex=curve25519-sha256@libssh.org,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.265 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.267 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.268 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.268 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.271 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.003 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x50f80ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport DEBUG kex engine KexNistp256 specified hash_algo <built-in function openssl_sha256>
+  client| paramiko.transport DEBUG Switch to new keys ...
+  client| paramiko.transport DEBUG EOF in transport thread
+  client| (exit code 0)
+  client| RESULT_PARAMIKO client: error: EOFError: 
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.221 s] connection 1 from ('127.0.0.1', 45854)
+  peer| [   0.222 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.222 s]   -> KEXINIT (529 B payload)
+  peer| [   0.224 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.264 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.264 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · 21 30 59 78 5a 8b 71 5d 41 19 2a d5 b1 f3 10 09 20 96 63 f1 a0 64 72 9f 65 ba 63 8c 03 03 df bb d8 a9 cd 53 1e 08 6e 55
+  peer| [   0.265 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.265 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.265 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.265 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xe8ac0ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Invalid EC key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_ecdh_nist.py", line 53, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Invalid EC key.
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.244 s] connection 1 from ('127.0.0.1', 45870)
+  peer| [   0.245 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.245 s]   -> KEXINIT (529 B payload)
+  peer| [   0.247 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.287 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.287 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · 67 1d 26 cf 5f fe 0b 42 20 05 41 a9 3c 12 fd be 55 6d d6 25 ad 95 e6 44 cb 65 f5 c5 71 ae 67 b4 37 ca d8 c5 66 4c 1a 16
+  peer| [   0.288 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (211 B payload)
+  peer| [   0.288 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.291 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.003 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x396cad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Invalid EC key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_ecdh_nist.py", line 53, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Invalid EC key.
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.221 s] connection 1 from ('127.0.0.1', 59852)
+  peer| [   0.222 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.222 s]   -> KEXINIT (529 B payload)
+  peer| [   0.223 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.263 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.263 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · 8e 5b a5 c3 f4 79 e7 0d 5a 2b bf fb b2 5a 89 8b 9d 72 cf c8 e4 d7 1f bb 17 17 09 a1 2d cc b7 ef e0 40 c0 7b 9d f9 86 00
+  peer| [   0.264 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (213 B payload)
+  peer| [   0.264 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.266 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xa23cad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Invalid EC key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_ecdh_nist.py", line 53, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Invalid EC key.
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.221 s] connection 1 from ('127.0.0.1', 59854)
+  peer| [   0.221 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.221 s]   -> KEXINIT (529 B payload)
+  peer| [   0.222 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.262 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.263 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · d4 70 3e 4d 93 0f 33 de b2 01 50 30 be b8 38 bd 0c 09 c2 6c e6 bf 0a 42 30 ff bb af a0 c1 9b 39 42 bf 7d b8 90 9d e3 75
+  peer| [   0.263 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.263 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.266 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 1)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x9054cad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport DEBUG kex engine KexNistp256 specified hash_algo <built-in function openssl_sha256>
+  client| paramiko.transport DEBUG Switch to new keys ...
+  client| (exit code 0)
+  client| RESULT_PARAMIKO client: connected
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.221 s] connection 1 from ('127.0.0.1', 59858)
+  peer| [   0.222 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.222 s]   -> KEXINIT (529 B payload)
+  peer| [   0.222 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.262 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.263 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 02 16 6b 7c b0 b6 4c e4 10 57 1e 95 5b a2 68 c1 f3 04 28 1b 24 56 93 d7 db 3d e9 f9 33 47 e0 c6 a0
+  peer| [   0.263 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.263 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.264 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.264 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xf48a4ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport DEBUG kex engine KexMLKEM768X25519 specified hash_algo <built-in function openssl_sha256>
+  client| paramiko.transport DEBUG Switch to new keys ...
+  client| (exit code 0)
+  client| RESULT_PARAMIKO client: connected
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.226 s] connection 1 from ('127.0.0.1', 59872)
+  peer| [   0.227 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.227 s]   -> KEXINIT (532 B payload)
+  peer| [   0.227 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.267 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.270 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · 8e 0f 10 e6 8d b9 41 f9 d3 e8 f9 31 4f eb b9 ee 38 63 09 27 5e 3a 25 f9 3c 5d 70 eb 3f 94 15 48 b7 0d 07 39 21 b8 05 36
+  peer| [   0.271 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.271 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.272 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.272 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x9657cad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Exception (client): Invalid S_REPLY length for mlkem768x25519-sha256: got 1119, expected 1120
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_mlkem.py", line 103, in parse_next
+  client| paramiko.transport ERROR     return self._parse_hybrid_reply(m)
+  client| RESULT_PARAMIKO client: error: SSHException: Invalid S_REPLY length for mlkem768x25519-sha256: got 1119, expected 1120
+  peer| [   0.028 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.227 s] connection 1 from ('127.0.0.1', 59884)
+  peer| [   0.228 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.228 s]   -> KEXINIT (532 B payload)
+  peer| [   0.228 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.269 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.272 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · 71 e1 59 9c cc ef c5 ed 0e 1e 0f a8 6b b6 0d 59 8c 4c 01 7b 09 6f cd ae ae 62 3a 20 c4 d2 c6 17 00 5b 2a f9 54 5f 2f 36
+  peer| [   0.274 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1266 B payload)
+  peer| [   0.274 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.275 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xd674cad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Exception (client): Invalid S_REPLY length for mlkem768x25519-sha256: got 1121, expected 1120
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_mlkem.py", line 103, in parse_next
+  client| paramiko.transport ERROR     return self._parse_hybrid_reply(m)
+  client| RESULT_PARAMIKO client: error: SSHException: Invalid S_REPLY length for mlkem768x25519-sha256: got 1121, expected 1120
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.223 s] connection 1 from ('127.0.0.1', 59894)
+  peer| [   0.223 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.223 s]   -> KEXINIT (532 B payload)
+  peer| [   0.227 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.267 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.269 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · ef fc 13 2f 88 56 26 00 c6 4d fe 64 34 0d ca 34 2d 39 72 4c e2 34 3e 66 41 b9 3b 30 09 a6 a8 63 18 c2 b1 28 ab 45 a7 3a
+  peer| [   0.270 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.270 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.272 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x153bcad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Exception (client): Invalid S_REPLY length for mlkem768x25519-sha256: got 1121, expected 1120
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_mlkem.py", line 103, in parse_next
+  client| paramiko.transport ERROR     return self._parse_hybrid_reply(m)
+  client| RESULT_PARAMIKO client: error: SSHException: Invalid S_REPLY length for mlkem768x25519-sha256: got 1121, expected 1120
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.220 s] connection 1 from ('127.0.0.1', 59902)
+  peer| [   0.220 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.220 s]   -> KEXINIT (532 B payload)
+  peer| [   0.221 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.222 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.224 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · cb 01 98 eb a2 c8 2b 7d b2 9b 7d ae a3 78 eb a8 8d a8 fe 09 fe ac f2 51 c3 72 c9 e9 fa 34 f3 d6 df 98 d9 6c d5 de 41 00
+  peer| [   0.226 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.226 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.227 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [paramiko, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x74980ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: mlkem768x25519-sha256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Error computing shared key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_mlkem.py", line 103, in parse_next
+  client| paramiko.transport ERROR     return self._parse_hybrid_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Error computing shared key.
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.221 s] connection 1 from ('127.0.0.1', 59912)
+  peer| [   0.221 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.221 s]   -> KEXINIT (532 B payload)
+  peer| [   0.222 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.262 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.265 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · 2e 46 26 ef 3d 38 15 d7 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.265 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.265 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.267 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] curve25519-sha256@libssh.org, test server defect: normal (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xd5ac0ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport DEBUG kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+  client| paramiko.transport DEBUG Switch to new keys ...
+  client| paramiko.transport DEBUG EOF in transport thread
+  client| (exit code 0)
+  client| RESULT_PARAMIKO client: error: EOFError: 
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · curve25519-sha256@libssh.org · defect normal
+  peer| [   0.253 s] connection 1 from ('127.0.0.1', 59924)
+  peer| [   0.253 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.253 s]   -> KEXINIT (539 B payload)
+  peer| [   0.254 s]   client KEXINIT: kex=curve25519-sha256@libssh.org,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.295 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.297 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · a8 2d 9c 2b 05 cb f8 f4 93 49 28 a1 1d 4f 95 14 64 2e 18 07 b8 6c 2b bb 08 bd 69 9e 48 27 64 50
+  peer| [   0.298 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.298 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.298 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.298 s] RESULT: ACCEPTS_NEWKEYS (after 0.000 s)
+----- [paramiko, client under test] curve25519-sha256@libssh.org, test server defect: cl_short (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xd7a3cad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: An X25519 public key is 32 bytes long
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_curve25519.py", line 64, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: An X25519 public key is 32 bytes long
+  peer| [   0.019 s] READY test server on 127.0.0.1:6501 · curve25519-sha256@libssh.org · defect cl_short
+  peer| [   0.370 s] connection 1 from ('127.0.0.1', 59932)
+  peer| [   0.371 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.371 s]   -> KEXINIT (539 B payload)
+  peer| [   0.373 s]   client KEXINIT: kex=curve25519-sha256@libssh.org,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.413 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.415 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · 7c f8 cb 4e ef a4 a4 b8 d8 32 be 91 c9 77 c8 60 b0 a5 b2 2d 47 40 98 6f ea a1 31 02 33 e9 3d
+  peer| [   0.416 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (178 B payload)
+  peer| [   0.416 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.419 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.003 s)
+----- [paramiko, client under test] curve25519-sha256@libssh.org, test server defect: cl_long (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x259bcad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: An X25519 public key is 32 bytes long
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_curve25519.py", line 64, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: An X25519 public key is 32 bytes long
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256@libssh.org · defect cl_long
+  peer| [   0.223 s] connection 1 from ('127.0.0.1', 59934)
+  peer| [   0.224 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.224 s]   -> KEXINIT (539 B payload)
+  peer| [   0.224 s]   client KEXINIT: kex=curve25519-sha256@libssh.org,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.265 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.267 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · ff 94 69 82 d4 3d f3 66 b6 11 46 c9 f3 95 a4 d2 5b 87 83 3e 33 55 a2 6d 60 94 36 35 3d fa 73 23 00
+  peer| [   0.268 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.268 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.270 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] curve25519-sha256@libssh.org, test server defect: cl_zero (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x4174cad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: curve25519-sha256@libssh.org
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Error computing shared key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_curve25519.py", line 64, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Error computing shared key.
+  peer| [   0.019 s] READY test server on 127.0.0.1:6501 · curve25519-sha256@libssh.org · defect cl_zero
+  peer| [   0.340 s] connection 1 from ('127.0.0.1', 59936)
+  peer| [   0.341 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.341 s]   -> KEXINIT (539 B payload)
+  peer| [   0.342 s]   client KEXINIT: kex=curve25519-sha256@libssh.org,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.382 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.385 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.385 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.385 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.388 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.003 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x488c0ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport DEBUG kex engine KexNistp256 specified hash_algo <built-in function openssl_sha256>
+  client| paramiko.transport DEBUG Switch to new keys ...
+  client| paramiko.transport DEBUG EOF in transport thread
+  client| (exit code 0)
+  client| RESULT_PARAMIKO client: error: EOFError: 
+  peer| [   0.028 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.379 s] connection 1 from ('127.0.0.1', 59940)
+  peer| [   0.379 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.379 s]   -> KEXINIT (529 B payload)
+  peer| [   0.380 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.420 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.421 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · d5 a8 d7 4d 62 61 b2 cd c7 c6 17 c0 26 c8 dc b9 a2 55 5d 8e e4 bc a0 66 92 2a 82 39 6f 3f c5 a9 0f 7f 7b 2e e3 0b 6a 20
+  peer| [   0.422 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.422 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.424 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.424 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xa703cad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Invalid EC key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_ecdh_nist.py", line 53, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Invalid EC key.
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.333 s] connection 1 from ('127.0.0.1', 59954)
+  peer| [   0.334 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.334 s]   -> KEXINIT (529 B payload)
+  peer| [   0.336 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.375 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.376 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · 27 b9 15 5e 08 90 63 65 80 a1 8b 6a fc dc ec f7 48 28 91 86 af 63 74 73 a0 13 3e fa 0b d6 81 c0 98 f2 0d d9 63 ea d1 99
+  peer| [   0.376 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (211 B payload)
+  peer| [   0.376 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.382 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.006 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x13b80ad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Invalid EC key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_ecdh_nist.py", line 53, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Invalid EC key.
+  peer| [   0.022 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.293 s] connection 1 from ('127.0.0.1', 59970)
+  peer| [   0.293 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.293 s]   -> KEXINIT (529 B payload)
+  peer| [   0.293 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.334 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.334 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · 4e c9 85 d8 c7 e3 8c d9 fe 09 00 e5 9c 99 37 f5 b2 d8 aa 36 d9 1d f4 c7 ca 17 6f de 8c c5 58 35 8b 82 68 5b ab c6 09 00
+  peer| [   0.334 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (213 B payload)
+  peer| [   0.334 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.337 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0x3b4bcad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport ERROR Unknown exception: Invalid EC key.
+  client| paramiko.transport ERROR Traceback (most recent call last):
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/transport.py", line 2086, in run
+  client| paramiko.transport ERROR     self.kex_engine.parse_next(ptype, m)
+  client| paramiko.transport ERROR     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  client| paramiko.transport ERROR   File "/tmp/d_ssh/venv/lib/python3.14/site-packages/paramiko/kex_ecdh_nist.py", line 53, in parse_next
+  client| paramiko.transport ERROR     return self._parse_kexecdh_reply(m)
+  client| RESULT_PARAMIKO client: error: ValueError: Invalid EC key.
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.223 s] connection 1 from ('127.0.0.1', 59982)
+  peer| [   0.223 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.223 s]   -> KEXINIT (529 B payload)
+  peer| [   0.225 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.265 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.266 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · 5c 45 29 e3 31 bb b3 a9 b6 85 d5 55 81 c5 69 90 be a0 44 2d 69 f1 4e 05 5c 0e 47 19 ae 8a ce fd 01 d0 06 9a c9 02 9b ee
+  peer| [   0.266 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.266 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.268 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.002 s)
+----- [paramiko, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 2)
+  client| paramiko.transport DEBUG starting thread (client mode): 0xe8dbcad0
+  client| paramiko.transport DEBUG Local version/idstring: SSH-2.0-paramiko_5.1.0
+  client| paramiko.transport DEBUG Remote version/idstring: SSH-2.0-HybridKexPeer_1.0
+  client| paramiko.transport INFO Connected (version 2.0, client HybridKexPeer_1.0)
+  client| paramiko.transport DEBUG === Key exchange possibilities ===
+  client| paramiko.transport DEBUG kex algos: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG server key: ssh-ed25519, ecdsa-sha2-nistp256
+  client| paramiko.transport DEBUG client encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG server encrypt: aes128-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com, chacha20-poly1305@openssh.com, aes192-ctr
+  client| paramiko.transport DEBUG client mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG server mac: hmac-sha2-256, hmac-sha2-512, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1
+  client| paramiko.transport DEBUG client compress: none
+  client| paramiko.transport DEBUG server compress: none
+  client| paramiko.transport DEBUG client lang: <none>
+  client| paramiko.transport DEBUG server lang: <none>
+  client| paramiko.transport DEBUG kex follows: False
+  client| paramiko.transport DEBUG === Key exchange agreements ===
+  client| paramiko.transport DEBUG Kex: ecdh-sha2-nistp256
+  client| paramiko.transport DEBUG HostKey: ssh-ed25519
+  client| paramiko.transport DEBUG Cipher: aes128-ctr
+  client| paramiko.transport DEBUG MAC: hmac-sha2-256
+  client| paramiko.transport DEBUG Compression: none
+  client| paramiko.transport DEBUG === End of kex handshake ===
+  client| paramiko.transport DEBUG kex engine KexNistp256 specified hash_algo <built-in function openssl_sha256>
+  client| paramiko.transport DEBUG Switch to new keys ...
+  client| paramiko.transport DEBUG EOF in transport thread
+  client| (exit code 0)
+  client| RESULT_PARAMIKO client: error: EOFError: 
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.224 s] connection 1 from ('127.0.0.1', 59994)
+  peer| [   0.225 s]   <- line: b'SSH-2.0-paramiko_5.1.0\r\n'
+  peer| [   0.225 s]   -> KEXINIT (529 B payload)
+  peer| [   0.225 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-ed25519-cert-v01@openssh.com,ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com
+  peer| [   0.226 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.227 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 03 fc c8 09 20 54 29 02 48 c7 32 07 6f 7b 36 f4 60 26 3d 92 d4 56 96 e4 49 23 53 f6 1c 86 a7 33 c4
+  peer| [   0.227 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.227 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.228 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.228 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+# end 29-11-2026 17:49:00

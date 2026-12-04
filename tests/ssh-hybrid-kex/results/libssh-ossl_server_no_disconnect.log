@@ -1,0 +1,1233 @@
+# 29-11-2026 17:50:41 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# libssh 0.12.2 07430deb9b97b751ec5ea5a7fc307f40bf042e0a 2026-07-28 13:43:10 +0200; OpenSSL 3.5.8 (/opt/conda) 
+# test peer: python 3.14.2; asyncssh==2.24.1 cryptography==50.0.2 paramiko==5.1.0 ; liboqs 0.16.0 5a1a854b0dc9f2141bdc771c555ee60c37950183 2026-07-09 10:28:37 -0400
+# implementation: libssh-ossl · side under test: server · repetitions: 1
+----- [libssh-ossl, server under test] mlkem768x25519-sha256, test client defect: normal (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect normal · 89 f8 80 83 dc fa 33 04 cf ea 38 75 9b 2f ff 0c 23 c4 b0 3b 9b 3c f7 29 21 88 d4 e1 20 bf 46 48 cb e3 2a 68 78 b3 e2 39
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.060 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 fc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 04 60 55 7a 1f 6a b8 cf 24 55 93 49 39 52 8b 0c 80 f2 ff fd bf f7 f5 5d 53 ba 8c 95 fa 75 c2 9a 1f 49 8c 66 45 4f 8b 30 af 0f 44 d6 14 8e 02 fe 50 eb 9f 7c 03 f0 44 fc 74 92 eb 8d b2 5e 77 57 36 3b 6e 67 1f a4 3f e6 21 8e c5 f9 68 5c dd bf 58 ae 7a 69 5e e7 d3 b1 57 b3 88 01 ce 56 e2 cb 21 ... (1280 B)
+  peer| [   0.060 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1120 B (expected 1120), signature 83 B, 0 B left over
+  peer| [   0.061 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.100 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.100 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.100 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:42.102165, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.102229, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.102232, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.102244, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=10, comp=521, payload=521]
+  server| [2026/11/29 16:50:42.102248, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:42.104262, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:42.104282, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:42.104285, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:42.104289, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:42.104291, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:42.104294, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:42.143278, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:42.143281, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:42.143284, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:42.143947, 3] packet_send2:  packet: wrote [type=31, len=1276, padding_size=8, comp=1267, payload=1267]
+  server| [2026/11/29 16:50:42.143951, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:42.144022, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:42.144024, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:42.144037, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:42.187983, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:42.187986, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:42.187999, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] mlkem768x25519-sha256, test client defect: pq_short (repetition 1)
+  peer| [   0.021 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.021 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.021 s]   -> KEXINIT (578 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.025 s]   C_INIT/Q_C sent: 1215 B (correct: 1216) · defect pq_short · c6 b0 85 4c 5e 50 71 54 20 b5 bf 9b c6 5c 8e 69 24 d1 1e 4b 8e 2d d7 4c 33 26 3d 28 96 84 cd 4e de 40 4f 4b ef 90 51 38
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1220 B payload)
+  peer| [   0.026 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| [2026/11/29 16:50:42.350304, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.350312, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.350317, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.350343, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=10, comp=521, payload=521]
+  server| [2026/11/29 16:50:42.350348, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:42.350359, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:42.350379, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:42.350383, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:42.350388, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:42.350392, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:42.350397, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:42.354824, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:42.354829, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:42.354834, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:42.354959, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Could not read Curve25519 pubkey from the client init buffer, buffer too short»
+----- [libssh-ossl, server under test] mlkem768x25519-sha256, test client defect: pq_long (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect pq_long · 27 a0 19 63 13 79 d3 00 4e 0e 71 74 4f d1 10 04 a7 0c b8 49 11 82 fb da 21 2a 10 94 05 fd 7c 82 4e d6 75 a6 d6 3a 31 10
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.023 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| [2026/11/29 16:50:42.587289, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.587297, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.587300, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.587378, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=10, comp=521, payload=521]
+  server| [2026/11/29 16:50:42.587382, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:42.587390, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:42.587407, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:42.587410, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:42.587413, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:42.587415, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:42.587418, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:42.591486, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:42.591489, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:42.591492, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:42.591604, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Unrecognized data in the client init buffer»
+----- [libssh-ossl, server under test] mlkem768x25519-sha256, test client defect: trailing (repetition 1)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.019 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.019 s]   -> KEXINIT (578 B payload)
+  peer| [   0.019 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect trailing · 70 a9 3c 64 3f d8 03 c7 e2 69 e0 a1 1d 7a 19 a8 ec 91 38 e3 b0 3c 2d 9d ed 31 d5 68 35 b9 54 ce 70 c8 91 17 8c fd 7e 00
+  peer| [   0.024 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.024 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| [2026/11/29 16:50:42.827065, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.827069, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.827072, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:42.828260, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=10, comp=521, payload=521]
+  server| [2026/11/29 16:50:42.828264, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:42.828273, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:42.828291, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:42.828294, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:42.828297, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:42.828299, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:42.828302, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:42.831308, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:42.831311, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:42.831314, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:42.831428, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Unrecognized data in the client init buffer»
+----- [libssh-ossl, server under test] mlkem768x25519-sha256, test client defect: coef3329 (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef3329
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   coefficient 0 of the ML-KEM key: 796 -> 3329 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef3329 · fb 22 bd 15 69 3e d9 e0 2f 74 6d 8e 11 28 a4 10 0e 59 4c df 9a 9d cd 5e 84 27 c9 69 05 51 02 19 72 13 37 a3 6b ca 8f 51
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| READY
+  server| [2026/11/29 16:50:43.064359, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.064408, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.064411, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.064423, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=10, comp=521, payload=521]
+  server| [2026/11/29 16:50:43.064426, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:43.065281, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:43.065302, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:43.065305, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:43.065308, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:43.065310, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:43.065313, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:43.106276, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:43.106279, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:43.106282, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:43.106430, 1] ssh_mlkem_encapsulate:  Failed to create ML-KEM public key from raw data: error:1C80009E:Provider routines::invalid key
+  server| [2026/11/29 16:50:43.106439, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ML-KEM encapsulation failed»
+----- [libssh-ossl, server under test] mlkem768x25519-sha256, test client defect: coef4095 (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef4095
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   coefficient 0 of the ML-KEM key: 425 -> 4095 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef4095 · 09 b7 09 72 3c 49 1d bb ad 32 2a da 01 ff 87 80 21 9b bc 1b c7 86 15 3c cc d6 8e 2b 83 17 34 ba 6f 35 b4 6f c5 c4 22 64
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:43.340242, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.340294, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.340297, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.340310, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=10, comp=521, payload=521]
+  server| [2026/11/29 16:50:43.340314, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:43.341274, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:43.341295, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:43.341298, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:43.341301, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:43.341304, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:43.341306, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:43.381283, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:43.381286, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:43.381289, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:43.381434, 1] ssh_mlkem_encapsulate:  Failed to create ML-KEM public key from raw data: error:1C80009E:Provider routines::invalid key
+  server| [2026/11/29 16:50:43.381442, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ML-KEM encapsulation failed»
+----- [libssh-ossl, server under test] mlkem768x25519-sha256, test client defect: cl_zero (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (578 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768x25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect cl_zero · 63 fa 1f b4 91 82 b1 1b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:43.616558, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.616613, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.616616, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.616628, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=10, comp=521, payload=521]
+  server| [2026/11/29 16:50:43.616631, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:43.617926, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:43.617946, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:43.617950, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:43.617953, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:43.617956, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:43.617958, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:43.657399, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:43.657403, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:43.657406, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:43.657906, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Curve25519 secret derivation failed»
+----- [libssh-ossl, server under test] mlkem768nistp256-sha256, test client defect: normal (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768nistp256-sha256 · defect normal
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (580 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768nistp256-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1249 B (correct: 1249) · defect normal · 46 5c fe 5b 5b 9c 8b 78 91 77 21 65 ea 67 c0 a8 e5 15 25 9c e0 37 5b fb 7e 6c 09 76 c9 bf 8f 90 9c f1 b8 ee 9b 72 2a 6f
+  peer| [   0.024 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1254 B payload)
+  peer| [   0.024 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 05 1c 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 04 81 f9 89 bc 53 ea 32 df 65 6d 89 aa e9 4a 64 30 a5 76 b4 fd 5a 6f 34 82 4f 98 a8 31 14 00 e4 33 4b e7 21 31 c5 e0 d8 24 d6 49 36 ad c8 1b 8f 1c 3e b6 9e 23 3a 0e 0d 11 fb 96 bf fd cd 2d d7 f6 d8 e1 e2 4f b5 5f 95 e9 b9 96 9f b8 6a 75 42 71 11 ec 48 4a 7c 3c 9c f6 06 e2 9c 92 37 b1 ef 61 ... (1312 B)
+  peer| [   0.024 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1153 B (expected 1153), signature 83 B, 0 B left over
+  peer| [   0.024 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.064 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.064 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.064 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:43.895114, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.895119, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.895122, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:43.896253, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=8, comp=523, payload=523]
+  server| [2026/11/29 16:50:43.896257, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:43.896265, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:43.896284, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:43.896292, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:43.896295, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:43.896298, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:43.896301, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:43.899676, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:43.899679, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:43.899682, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:43.900496, 3] packet_send2:  packet: wrote [type=31, len=1308, padding_size=7, comp=1300, payload=1300]
+  server| [2026/11/29 16:50:43.900499, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:43.900564, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:43.900567, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:43.900581, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:43.942269, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:43.942272, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:43.942287, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] mlkem768nistp256-sha256, test client defect: pq_short (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768nistp256-sha256 · defect pq_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (580 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768nistp256-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1248 B (correct: 1249) · defect pq_short · ee fd fe 77 b9 a7 60 78 11 99 e3 ab e8 78 fa fd 4d 5c 32 6a 35 4d d3 26 48 c8 9d 35 91 e2 94 14 26 2e d0 2b 48 05 a8 18
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1253 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:44.178573, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.178624, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.178627, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.178639, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=8, comp=523, payload=523]
+  server| [2026/11/29 16:50:44.178642, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:44.179238, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:44.179259, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:44.179262, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:44.179265, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:44.179268, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:44.179271, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:44.219279, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:44.219282, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:44.219284, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:44.219665, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:44.219677, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ECDH secret derivation failed»
+----- [libssh-ossl, server under test] mlkem768nistp256-sha256, test client defect: pq_long (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768nistp256-sha256 · defect pq_long
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (580 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768nistp256-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1250 B (correct: 1249) · defect pq_long · 97 6e 13 83 76 cb 52 a6 3a 79 8d eb 7a 78 18 5c 37 76 6e 9d c5 9a b3 d6 8f 1b 1b 10 5e 8a 29 c6 85 54 5b 03 4f 6e 90 4d
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1255 B payload)
+  peer| [   0.061 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| READY
+  server| [2026/11/29 16:50:44.456045, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.456102, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.456105, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.456118, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=8, comp=523, payload=523]
+  server| [2026/11/29 16:50:44.456121, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:44.457261, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:44.457282, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:44.457285, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:44.457288, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:44.457291, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:44.457294, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:44.497286, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:44.497289, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:44.497292, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:44.497684, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:44.497697, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ECDH secret derivation failed»
+----- [libssh-ossl, server under test] mlkem768nistp256-sha256, test client defect: trailing (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768nistp256-sha256 · defect trailing
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (580 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768nistp256-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1250 B (correct: 1249) · defect trailing · a1 0c 0f 1f 20 90 d6 6d 34 55 38 27 e2 a8 73 57 1a ea da c8 77 71 dc 2c 8b cf f5 0e f8 4a 98 b7 00 8f 44 66 fb d5 2d 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1255 B payload)
+  peer| [   0.061 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| READY
+  server| [2026/11/29 16:50:44.628773, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.628827, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.628832, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.628845, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=8, comp=523, payload=523]
+  server| [2026/11/29 16:50:44.628850, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:44.631262, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:44.631285, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:44.631290, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:44.631295, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:44.631299, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:44.631303, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:44.670279, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:44.670284, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:44.670288, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:44.670659, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:44.670675, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ECDH secret derivation failed»
+----- [libssh-ossl, server under test] mlkem768nistp256-sha256, test client defect: coef3329 (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768nistp256-sha256 · defect coef3329
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (580 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768nistp256-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   coefficient 0 of the ML-KEM key: 1263 -> 3329 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1249 B (correct: 1249) · defect coef3329 · dc 55 a9 88 e2 df bc 6d 81 d1 b3 b7 a3 2f 13 1d 7c 83 01 b0 47 78 7b 66 4b b4 3e 0f e0 99 1a 80 29 fe 66 0b c0 c8 4d 0a
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1254 B payload)
+  peer| [   0.061 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| READY
+  server| [2026/11/29 16:50:44.906697, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.906752, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.906755, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:44.906768, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=8, comp=523, payload=523]
+  server| [2026/11/29 16:50:44.906771, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:44.908255, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:44.908276, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:44.908279, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:44.908282, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:44.908285, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:44.908288, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:44.947272, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:44.947275, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:44.947278, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:44.947482, 1] ssh_mlkem_encapsulate:  Failed to create ML-KEM public key from raw data: error:1C80009E:Provider routines::invalid key
+  server| [2026/11/29 16:50:44.947493, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ML-KEM encapsulation failed»
+----- [libssh-ossl, server under test] mlkem768nistp256-sha256, test client defect: coef4095 (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768nistp256-sha256 · defect coef4095
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (580 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768nistp256-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   coefficient 0 of the ML-KEM key: 1016 -> 4095 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1249 B (correct: 1249) · defect coef4095 · 71 69 a2 80 7d da 5d f7 ca c8 5f 92 f0 e5 a0 80 f6 9e 27 d3 03 7a e9 7f 3a 93 a6 a8 14 e6 4b ff 43 97 0a 68 c0 48 65 d7
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1254 B payload)
+  peer| [   0.061 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:45.184759, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.184810, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.184813, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.184827, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=8, comp=523, payload=523]
+  server| [2026/11/29 16:50:45.184830, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:45.187269, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:45.187290, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:45.187293, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:45.187296, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:45.187299, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:45.187302, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:45.226278, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:45.226282, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:45.226284, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:45.226496, 1] ssh_mlkem_encapsulate:  Failed to create ML-KEM public key from raw data: error:1C80009E:Provider routines::invalid key
+  server| [2026/11/29 16:50:45.226505, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ML-KEM encapsulation failed»
+----- [libssh-ossl, server under test] mlkem768nistp256-sha256, test client defect: cl_offcurve (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768nistp256-sha256 · defect cl_offcurve
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (580 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768nistp256-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1249 B (correct: 1249) · defect cl_offcurve · 89 2b 7a 38 fb 15 57 3f 3d a4 ff 0a e9 78 d6 9d f1 64 37 62 45 b3 cd 2a d4 49 ee 16 f1 76 80 15 75 ef 1c 4d 64 69 d3 47
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1254 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:45.462738, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.462799, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.462802, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.462815, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=8, comp=523, payload=523]
+  server| [2026/11/29 16:50:45.462818, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:45.465271, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:45.465292, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:45.465296, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:45.465299, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:45.465302, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:45.465305, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:45.503288, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:45.503291, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:45.503294, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:45.503678, 1] evp_build_pkey:  Failed to import private key: error:0800006B:elliptic curve routines::point is not on curve
+  server| 
+  server| [2026/11/29 16:50:45.503691, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ECDH secret derivation failed»
+----- [libssh-ossl, server under test] mlkem768nistp256-sha256, test client defect: cl_compressed (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768nistp256-sha256 · defect cl_compressed
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (580 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem768nistp256-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1217 B (correct: 1249) · defect cl_compressed · 0b e7 96 5b f6 13 ff 02 bd 23 fc 50 24 88 34 a7 76 3c 42 14 e3 a7 55 8f 17 bf 03 15 ea d3 dc 62 ca 19 48 e1 94 70 c2 14
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.060 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 05 1c 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 04 81 43 49 39 dd c7 55 0c f3 25 8e 60 bf 18 b7 bb db 5c f9 fa be 30 d1 9d 57 94 d1 3a 5d 60 50 f5 ae 00 91 99 15 e2 66 97 23 c9 8f a0 aa e9 5f 1e e9 03 50 49 25 7e f5 a9 ff ce 55 fb 4c 54 52 39 24 36 2a 3c 6a 99 f6 48 1d 04 0b 64 14 20 79 76 db a9 53 4a a3 78 98 14 e3 4e 7d 15 9e a4 41 b5 ... (1312 B)
+  peer| [   0.060 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1153 B (expected 1153), signature 83 B, 0 B left over
+  peer| [   0.060 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.099 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.100 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.100 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:45.739870, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.739923, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.739927, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.739940, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=8, comp=523, payload=523]
+  server| [2026/11/29 16:50:45.739944, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:45.741250, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:45.741271, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:45.741274, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:45.741277, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:45.741280, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:45.741282, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:45.780290, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:45.780294, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:45.780297, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:45.781160, 3] packet_send2:  packet: wrote [type=31, len=1308, padding_size=7, comp=1300, payload=1300]
+  server| [2026/11/29 16:50:45.781164, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:45.781241, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:45.781246, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:45.781262, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:45.823260, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:45.823263, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:45.823276, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] mlkem1024nistp384-sha384, test client defect: normal (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem1024nistp384-sha384 · defect normal
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (581 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem1024nistp384-sha384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1665 B (correct: 1665) · defect normal · 44 80 66 b1 c4 1d eb 6f 32 f6 33 54 57 d7 d3 ee 72 9b 02 65 fa 6b f7 40 a5 3a 6b 1a 80 1c ba ba 69 5c e6 8d 8b 24 41 ca
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1670 B payload)
+  peer| [   0.063 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 07 1c 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 06 81 8b d2 92 7f 89 b0 ea 25 2e 9e 16 29 b4 d8 bd 87 f0 8d 45 08 e7 dd 9f 48 9e 15 12 3f 72 39 64 53 6f 96 6d ff e0 71 f9 0d 3f b2 2a d5 c1 3e 9a 78 0c 48 40 de c6 a0 43 36 ac cf 90 0d 5b 5c 89 9d b1 a9 3c 5e b8 52 2d b9 7c 1b df ba 58 d0 a6 47 24 f9 74 61 60 de e5 be 99 67 00 06 0d 7e f5 ... (1824 B)
+  peer| [   0.063 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1665 B (expected 1665), signature 83 B, 0 B left over
+  peer| [   0.065 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.104 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.104 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.104 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:45.965459, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.965514, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.965519, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:45.965533, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=7, comp=524, payload=524]
+  server| [2026/11/29 16:50:45.965538, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:45.966286, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:45.966306, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:45.966311, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:45.966315, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:45.966320, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:45.966324, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:46.007277, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:46.007281, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:46.007286, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:46.010563, 3] packet_send2:  packet: wrote [type=31, len=1820, padding_size=7, comp=1812, payload=1812]
+  server| [2026/11/29 16:50:46.010568, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:46.010640, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:46.010644, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:46.010660, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:46.053266, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:46.053271, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:46.053285, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] mlkem1024nistp384-sha384, test client defect: pq_short (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem1024nistp384-sha384 · defect pq_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (581 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem1024nistp384-sha384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1664 B (correct: 1665) · defect pq_short · 91 48 69 32 34 36 9e 79 b7 8d 64 99 9d 6c 9e 05 c1 73 da dd 7b a2 73 88 43 fc 4b aa 45 aa 53 93 55 0f 98 05 10 1e 92 8f
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1669 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:46.286789, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.286847, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.286850, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.286862, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=7, comp=524, payload=524]
+  server| [2026/11/29 16:50:46.286865, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:46.289260, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:46.289281, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:46.289284, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:46.289287, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:46.289290, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:46.289293, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:46.327286, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:46.327289, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:46.327292, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:46.329001, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:46.329016, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ECDH secret derivation failed»
+----- [libssh-ossl, server under test] mlkem1024nistp384-sha384, test client defect: pq_long (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem1024nistp384-sha384 · defect pq_long
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (581 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem1024nistp384-sha384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1666 B (correct: 1665) · defect pq_long · 1d 87 d7 02 1f 0b b4 da db 51 e7 4c a7 ad f3 f1 ad 9c 56 e8 4a 4e b1 a4 86 ce 8e eb df 7c 1e 4b bd 92 23 6e 61 54 b6 0e
+  peer| [   0.024 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1671 B payload)
+  peer| [   0.024 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| [2026/11/29 16:50:46.563868, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.563878, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.563881, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.565254, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=7, comp=524, payload=524]
+  server| [2026/11/29 16:50:46.565258, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:46.565266, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:46.565284, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:46.565287, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:46.565290, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:46.565293, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:46.565295, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:46.568515, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:46.568519, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:46.568521, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:46.570180, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:46.570195, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ECDH secret derivation failed»
+----- [libssh-ossl, server under test] mlkem1024nistp384-sha384, test client defect: trailing (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem1024nistp384-sha384 · defect trailing
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (581 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem1024nistp384-sha384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1666 B (correct: 1665) · defect trailing · db e9 1f bf ea b4 13 b3 c4 2f e0 d6 bc a9 35 7a 7a 93 bd e8 60 78 8a fe d4 b2 c3 2d d1 23 de 81 55 de 9a 2c 04 4e 5b 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1671 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:46.803840, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.803890, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.803893, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.803906, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=7, comp=524, payload=524]
+  server| [2026/11/29 16:50:46.803909, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:46.806257, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:46.806277, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:46.806280, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:46.806284, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:46.806286, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:46.806289, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:46.844287, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:46.844291, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:46.844294, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:46.846046, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:46.846062, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ECDH secret derivation failed»
+----- [libssh-ossl, server under test] mlkem1024nistp384-sha384, test client defect: coef3329 (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem1024nistp384-sha384 · defect coef3329
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (581 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem1024nistp384-sha384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   coefficient 0 of the ML-KEM key: 1336 -> 3329 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1665 B (correct: 1665) · defect coef3329 · 72 f5 97 6b c3 ae 79 f2 e2 66 b8 43 cf d1 20 9f 19 a3 53 85 b6 a4 ef 64 e4 ad a7 78 03 94 b6 03 a5 58 96 b7 94 12 a2 b0
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1670 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:46.981387, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.981442, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.981447, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:46.981461, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=7, comp=524, payload=524]
+  server| [2026/11/29 16:50:46.981466, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:46.981670, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:46.981688, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:46.981693, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:46.981698, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:46.981702, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:46.981706, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:47.022286, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:47.022291, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:47.022295, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:47.023744, 1] ssh_mlkem_encapsulate:  Failed to create ML-KEM public key from raw data: error:1C80009E:Provider routines::invalid key
+  server| [2026/11/29 16:50:47.023759, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ML-KEM encapsulation failed»
+----- [libssh-ossl, server under test] mlkem1024nistp384-sha384, test client defect: coef4095 (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem1024nistp384-sha384 · defect coef4095
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (581 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem1024nistp384-sha384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   coefficient 0 of the ML-KEM key: 1737 -> 4095 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.023 s]   C_INIT/Q_C sent: 1665 B (correct: 1665) · defect coef4095 · 30 6f 2a 51 95 9b c9 f0 4b 83 62 30 a6 40 e8 cb 1b f2 82 da 4b 81 a7 04 32 e6 e6 58 94 da 11 72 76 06 26 6f 9a 52 db 90
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1670 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:47.153850, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.153906, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.153911, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.153925, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=7, comp=524, payload=524]
+  server| [2026/11/29 16:50:47.153930, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:47.155260, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:47.155281, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:47.155286, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:47.155290, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:47.155294, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:47.155299, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:47.194279, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:47.194284, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:47.194288, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:47.195728, 1] ssh_mlkem_encapsulate:  Failed to create ML-KEM public key from raw data: error:1C80009E:Provider routines::invalid key
+  server| [2026/11/29 16:50:47.195742, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ML-KEM encapsulation failed»
+----- [libssh-ossl, server under test] mlkem1024nistp384-sha384, test client defect: cl_offcurve (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem1024nistp384-sha384 · defect cl_offcurve
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (581 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem1024nistp384-sha384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1665 B (correct: 1665) · defect cl_offcurve · 74 c4 fe 8c 5d cd 49 f5 30 cc 01 e5 fd 3f 33 14 1c d4 fb 2d 9d f2 d8 c7 5a 48 e3 51 a3 16 15 31 cb 1b e5 ec 2d 05 b1 43
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1670 B payload)
+  peer| [   0.061 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.039 s)
+  server| READY
+  server| [2026/11/29 16:50:47.323654, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.323705, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.323710, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.323723, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=7, comp=524, payload=524]
+  server| [2026/11/29 16:50:47.323728, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:47.325253, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:47.325274, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:47.325279, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:47.325284, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:47.325288, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:47.325293, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:47.365278, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:47.365283, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:47.365288, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:47.367026, 1] evp_build_pkey:  Failed to import private key: error:0800006B:elliptic curve routines::point is not on curve
+  server| 
+  server| [2026/11/29 16:50:47.367044, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«ECDH secret derivation failed»
+----- [libssh-ossl, server under test] mlkem1024nistp384-sha384, test client defect: cl_compressed (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem1024nistp384-sha384 · defect cl_compressed
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (581 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=mlkem1024nistp384-sha384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 1617 B (correct: 1665) · defect cl_compressed · 31 39 3a af 05 aa a4 93 1a f0 eb 39 96 25 df e0 53 b0 02 6b fd 6f 91 51 d6 d7 d0 85 8f f5 99 cf 0f d9 c7 64 31 2a 8b f0
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1622 B payload)
+  peer| [   0.026 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 07 1c 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 06 81 b8 30 03 df 50 bd b8 0e f1 a1 d2 b7 91 02 2c 0c cc dc d6 b2 34 58 c0 c2 13 a9 d7 04 24 34 60 6e 29 03 c5 c9 45 07 2d 24 7f 6b e7 be a0 b8 fa ab 68 eb e6 09 72 44 98 26 4c 06 c4 29 56 59 34 71 69 e2 b2 c9 e4 b6 0b d9 4c 7c aa 51 f3 38 b4 86 83 4b 87 c5 6c 98 b1 ae 23 7f 0b 83 d1 a5 5d ... (1824 B)
+  peer| [   0.026 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1665 B (expected 1665), signature 83 B, 0 B left over
+  peer| [   0.027 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.067 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.067 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.067 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:47.496542, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.496549, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.496553, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.496574, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=7, comp=524, payload=524]
+  server| [2026/11/29 16:50:47.496579, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:47.496589, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:47.496607, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:47.496611, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:47.496616, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:47.496620, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:47.496624, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:47.501109, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:47.501114, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:47.501118, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:47.504575, 3] packet_send2:  packet: wrote [type=31, len=1820, padding_size=7, comp=1812, payload=1812]
+  server| [2026/11/29 16:50:47.504580, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:47.504652, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:47.504656, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:47.504670, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:47.546269, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:47.546273, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:47.546289, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] sntrup761x25519-sha512, test client defect: normal (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect normal
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (579 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=sntrup761x25519-sha512,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.029 s]   C_INIT/Q_C sent: 1190 B (correct: 1190) · defect normal · e7 dd 2f 54 57 1d 76 03 04 b9 c3 60 71 ff a5 03 b8 78 ee b1 8f df 05 5b 6b 9c dd d4 90 dc 50 46 b3 35 59 60 49 85 8c 1d
+  peer| [   0.029 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1195 B payload)
+  peer| [   0.064 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 cc 09 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 04 2f 85 93 e2 a2 eb 0a 63 fc 96 74 d2 69 19 0a a0 c7 ac 92 6c fd 01 30 be 9b a7 60 91 3d 43 09 70 c6 cd c2 ed d0 c0 3d 3d 74 22 d0 ff bf cb 74 8e b5 74 95 9d ad 52 0a 56 8b 4c 6b ce 59 45 84 89 f0 00 d0 49 a8 ae e1 07 03 53 46 25 f2 ed 47 74 9d 5a 19 97 35 79 0d 43 fd 86 3d 67 73 c1 55 8e ... (1232 B)
+  peer| [   0.064 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1071 B (expected 1071), signature 83 B, 0 B left over
+  peer| [   0.065 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.105 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.105 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.105 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:47.779788, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.779841, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.779844, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:47.779855, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=9, comp=522, payload=522]
+  server| [2026/11/29 16:50:47.779858, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:47.780257, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:47.780275, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:47.780278, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:47.780281, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:47.780283, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:47.780286, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:47.820277, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:47.820280, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:47.820283, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:47.826263, 3] ssh_packet_server_sntrup761x25519_init:  SSH_MSG_KEX_ECDH_REPLY sent
+  server| [2026/11/29 16:50:47.826290, 3] packet_send2:  packet: wrote [type=31, len=1228, padding_size=9, comp=1218, payload=1218]
+  server| [2026/11/29 16:50:47.826294, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:47.826370, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:47.826372, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:47.826385, 3] ssh_packet_server_sntrup761x25519_init:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:47.867659, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:47.867663, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:47.867674, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] sntrup761x25519-sha512, test client defect: pq_short (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect pq_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (579 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=sntrup761x25519-sha512,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.029 s]   C_INIT/Q_C sent: 1189 B (correct: 1190) · defect pq_short · ed 62 2d a5 18 72 9d e0 89 bd 32 d6 2a 97 34 a4 8a c9 2e 8a 4b 6d 65 4c c5 ee bb 0c e7 0c 04 a7 b5 a1 d4 4f 4a 67 0c 78
+  peer| [   0.029 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1194 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.030 s)
+  server| READY
+  server| [2026/11/29 16:50:48.110171, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.110251, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.110255, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.110266, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=9, comp=522, payload=522]
+  server| [2026/11/29 16:50:48.110270, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:48.112265, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:48.112285, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:48.112288, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.112291, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.112294, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.112305, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.151272, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:48.151275, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:48.151279, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:48.151286, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Incorrect size for server sntrup761x25519 public key: 1189»
+----- [libssh-ossl, server under test] sntrup761x25519-sha512, test client defect: pq_long (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect pq_long
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (579 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=sntrup761x25519-sha512,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.029 s]   C_INIT/Q_C sent: 1191 B (correct: 1190) · defect pq_long · 9d 0b f1 1b 1b 0c 03 00 ff 7f 3b fb b3 ff 96 ac 36 a8 7d ad c6 55 73 ac f1 41 10 78 63 37 d6 28 8e 6c 9c e0 30 d4 7c 5a
+  peer| [   0.029 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1196 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.030 s)
+  server| READY
+  server| [2026/11/29 16:50:48.280342, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.280393, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.280397, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.280410, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=9, comp=522, payload=522]
+  server| [2026/11/29 16:50:48.280415, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:48.282262, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:48.282283, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:48.282287, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.282292, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.282296, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.282300, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.321287, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:48.321292, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:48.321297, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:48.321308, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Incorrect size for server sntrup761x25519 public key: 1191»
+----- [libssh-ossl, server under test] sntrup761x25519-sha512, test client defect: trailing (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect trailing
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (579 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=sntrup761x25519-sha512,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.029 s]   C_INIT/Q_C sent: 1191 B (correct: 1190) · defect trailing · 04 8d c6 e8 de 49 02 6e c9 82 d8 ef 50 cb 4f b4 e4 4f fd 2f 4e 92 12 ea 9e a2 40 c8 f4 6f 20 0e 61 d2 58 33 8a b4 7c 00
+  peer| [   0.030 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1196 B payload)
+  peer| [   0.030 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| [2026/11/29 16:50:48.555113, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.555117, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.555120, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.556260, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=9, comp=522, payload=522]
+  server| [2026/11/29 16:50:48.556264, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:48.556272, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:48.556291, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:48.556294, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.556297, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.556299, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.556302, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.566261, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:48.566264, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:48.566267, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:48.566275, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Incorrect size for server sntrup761x25519 public key: 1191»
+----- [libssh-ossl, server under test] sntrup761x25519-sha512, test client defect: cl_zero (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect cl_zero
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (579 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=sntrup761x25519-sha512,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.029 s]   C_INIT/Q_C sent: 1190 B (correct: 1190) · defect cl_zero · 65 dd 6f c6 57 b0 37 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.030 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1195 B payload)
+  peer| [   0.030 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+  server| READY
+  server| [2026/11/29 16:50:48.798532, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.798536, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.798539, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.800172, 3] packet_send2:  packet: wrote [type=20, len=532, padding_size=9, comp=522, payload=522]
+  server| [2026/11/29 16:50:48.800177, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:48.800185, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:48.800203, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:48.800206, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.800209, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.800227, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.800230, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.809657, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:48.809660, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:48.809663, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:48.809872, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Cannot build k number»
+----- [libssh-ossl, server under test] curve25519-sha256, test client defect: normal (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect normal
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect normal · ce 9c 63 53 43 b2 0e b2 56 67 c6 58 87 de 5b 2c a9 72 71 5a 9b 80 50 0c a9 6f bb 0f 75 50 af 41
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.059 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 bc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 00 20 d9 4e 15 57 f6 eb 43 ac 3b 2a 38 b2 53 31 d0 b5 62 75 aa 4e 97 7b d3 d4 62 91 31 a6 69 89 d6 4e 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 97 9e a2 5d 99 e4 6b 57 05 08 9f 04 40 87 72 d7 19 5d 2c d0 d4 5c 27 3f e1 a1 ec 8b 7a 78 4d ac 71 ac 30 89 46 21 37 27 ... (192 B)
+  peer| [   0.059 s]   REPLY: K_S 51 B, S_REPLY/Q_S 32 B (expected 32), signature 83 B, 0 B left over
+  peer| [   0.059 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.099 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.099 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.099 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:48.940032, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.940083, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.940088, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:48.940101, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=6, comp=517, payload=517]
+  server| [2026/11/29 16:50:48.940106, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:48.941107, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:48.941126, 3] ssh_kex_select_methods:  Negotiated curve25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:48.941130, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.941135, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.941138, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:48.941142, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:48.980276, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:48.980280, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:48.980285, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:48.980784, 3] ssh_packet_server_curve25519_init:  SSH_MSG_KEX_ECDH_REPLY sent
+  server| [2026/11/29 16:50:48.980809, 3] packet_send2:  packet: wrote [type=31, len=188, padding_size=8, comp=179, payload=179]
+  server| [2026/11/29 16:50:48.980814, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:48.980888, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:48.980892, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:48.980906, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:49.023399, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:49.023404, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:49.023417, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] curve25519-sha256, test client defect: cl_short (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 31 B (correct: 32) · defect cl_short · f1 cc 6d b1 ad 57 53 49 2f cc 27 fb dd a6 b9 b2 18 a2 44 23 bc 22 32 93 c4 de 0e 02 8c f0 6e
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (36 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:49.160704, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.160758, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.160763, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.160775, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=6, comp=517, payload=517]
+  server| [2026/11/29 16:50:49.160781, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:49.164260, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:49.164283, 3] ssh_kex_select_methods:  Negotiated curve25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:49.164288, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:49.164293, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:49.164297, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:49.164302, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:49.201275, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:49.201280, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:49.201284, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:49.201295, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Incorrect size for server Curve25519 public key: 31»
+----- [libssh-ossl, server under test] curve25519-sha256, test client defect: cl_long (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_long
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 33 B (correct: 32) · defect cl_long · 63 2c ec f4 93 72 52 42 77 40 02 3a 44 30 b3 d4 22 3d 6b 6a d6 36 f5 a4 0e 62 57 9d 9f 4e 3c 70 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:49.437961, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.438014, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.438017, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.438030, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=6, comp=517, payload=517]
+  server| [2026/11/29 16:50:49.438033, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:49.438253, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:49.438271, 3] ssh_kex_select_methods:  Negotiated curve25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:49.438275, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:49.438278, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:49.438280, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:49.438283, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:49.478280, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:49.478283, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:49.478285, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:49.478294, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Incorrect size for server Curve25519 public key: 33»
+----- [libssh-ossl, server under test] curve25519-sha256, test client defect: cl_zero (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_zero
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (574 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=curve25519-sha256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| READY
+  server| [2026/11/29 16:50:49.715023, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.715077, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.715080, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.715094, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=6, comp=517, payload=517]
+  server| [2026/11/29 16:50:49.715097, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:49.717260, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:49.717280, 3] ssh_kex_select_methods:  Negotiated curve25519-sha256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:49.717283, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:49.717286, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:49.717289, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:49.717292, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:49.755273, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:49.755276, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:49.755279, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:49.755498, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Cannot build k number»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp256, test client defect: normal (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect normal · 6a 25 64 c7 c1 56 e4 34 e5 0f 43 d0 2d 92 50 16 b6 72 2d f5 ee 13 13 c8 ab 90 92 1e 79 b4 1f f1 7e 63 73 1b 26 57 8c 19
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.061 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 dc 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 00 41 04 4f 80 4d 9e 0f 5c dc 06 da 87 49 31 37 d8 39 d7 57 a7 94 ec b9 0c 17 d6 3e 0b 26 ea 8f 50 ad bb 2a 58 a4 5b 3f 2a 3a 37 40 60 7a 8c 6e 26 2b ae 48 c6 b3 f7 0e 55 ad cf a6 79 b7 dd 03 f5 e4 14 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 d7 38 84 22 42 5c f6 ... (224 B)
+  peer| [   0.061 s]   REPLY: K_S 51 B, S_REPLY/Q_S 65 B (expected 65), signature 83 B, 0 B left over
+  peer| [   0.062 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.101 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.102 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.102 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:49.991996, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.992051, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.992054, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:49.992067, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:49.992070, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:49.993690, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:49.993711, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:49.993714, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:49.993717, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:49.993720, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:49.993722, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:50.034261, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:50.034264, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:50.034267, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:50.034896, 3] ssh_packet_server_ecdh_init:  SSH_MSG_KEXDH_REPLY sent
+  server| [2026/11/29 16:50:50.034919, 3] packet_send2:  packet: wrote [type=31, len=220, padding_size=7, comp=212, payload=212]
+  server| [2026/11/29 16:50:50.034922, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:50.034994, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:50.034997, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:50.035009, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:50.075338, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:50.075341, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:50.075351, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp256, test client defect: cl_short (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 64 B (correct: 65) · defect cl_short · bd 55 0f f3 d3 1b bb 77 7a 0a db ce 47 95 6b 1c 1e fa a3 25 8f 8a 5f 83 a3 b3 e5 5c 0b e0 f0 e7 9d b6 89 73 ef ab 27 4c
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (69 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.040 s)
+  server| READY
+  server| [2026/11/29 16:50:50.309249, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:50.309303, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:50.309307, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:50.309320, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:50.309323, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:50.310269, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:50.310289, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:50.310292, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:50.310295, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:50.310298, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:50.310301, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:50.350276, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:50.350279, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:50.350282, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:50.350515, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:50.350528, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Cannot build k number»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp256, test client defect: cl_long (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.020 s]   C_INIT/Q_C sent: 66 B (correct: 65) · defect cl_long · 52 95 45 6d 46 64 8b 27 84 30 9b 1e be 19 eb f3 ed 2f 14 ad a3 25 ce a4 fa ef 35 2d 8a 75 cc 23 00 98 75 78 cc 48 a8 00
+  peer| [   0.020 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (71 B payload)
+  peer| [   0.021 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+  server| READY
+  server| [2026/11/29 16:50:50.584896, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:50.584900, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:50.584903, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:50.586318, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:50.586323, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:50.586331, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:50.586351, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:50.586354, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:50.586357, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:50.586360, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:50.586363, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:50.586373, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:50.586376, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:50.586379, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:50.586595, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:50.586606, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Cannot build k number»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp256, test client defect: cl_offcurve (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect cl_offcurve · 16 0f 54 64 34 21 46 2f a9 37 06 0b 1c aa a2 01 33 61 48 5f 53 34 0a ff 1c ce ee 1d 16 ed b3 b4 5c 67 9a c6 1e 45 58 2c
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.059 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.040 s)
+  server| READY
+  server| [2026/11/29 16:50:50.716740, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:50.716797, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:50.716802, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:50.716815, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:50.716820, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:50.718344, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:50.718365, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:50.718369, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:50.718374, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:50.718378, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:50.718382, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:50.757265, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:50.757270, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:50.757274, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:50.757495, 1] evp_build_pkey:  Failed to import private key: error:0800006B:elliptic curve routines::point is not on curve
+  server| 
+  server| [2026/11/29 16:50:50.757509, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Cannot build k number»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp256, test client defect: cl_compressed (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp256,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 33 B (correct: 65) · defect cl_compressed · 03 83 4b b2 3a 43 11 e8 92 16 5e 8b 54 cd 6c 81 df 30 57 d0 9d 00 07 79 f9 a5 ee d4 7f 17 d5 ff 80
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.059 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 dc 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 00 41 04 19 9e 12 3a 79 20 27 f9 92 ad ea 5c 79 7f 71 43 93 6b b7 a6 61 09 17 a1 48 b1 e6 e8 25 af 52 dd 88 ab 6e d1 2b 5f 51 9b 4c 46 b2 fe 69 71 31 7c 50 cf 84 35 0c a4 08 eb bc c4 d5 7a 5d 6c f2 18 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 69 a7 63 cd dc 56 93 ... (224 B)
+  peer| [   0.059 s]   REPLY: K_S 51 B, S_REPLY/Q_S 65 B (expected 65), signature 83 B, 0 B left over
+  peer| [   0.060 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.099 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.100 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.100 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:51.002461, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.002511, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.002514, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.002527, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:51.002531, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:51.004013, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:51.004033, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:51.004036, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:51.004039, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:51.004042, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:51.004044, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:51.043267, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:51.043270, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:51.043273, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:51.043955, 3] ssh_packet_server_ecdh_init:  SSH_MSG_KEXDH_REPLY sent
+  server| [2026/11/29 16:50:51.043975, 3] packet_send2:  packet: wrote [type=31, len=220, padding_size=7, comp=212, payload=212]
+  server| [2026/11/29 16:50:51.043979, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:51.044042, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:51.044045, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:51.044057, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:51.085269, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:51.085272, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:51.085285, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp384, test client defect: normal (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp384 · defect normal
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 97 B (correct: 97) · defect normal · c9 8d 67 7e d9 68 a7 5c b1 6a 1d 79 bf c6 b9 02 8a 54 7d 5c 48 b1 d4 1a f4 97 26 e3 dd df 5b 6e e0 37 7f 49 71 f5 92 f4
+  peer| [   0.021 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (102 B payload)
+  peer| [   0.023 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 fc 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 00 61 04 ec 09 4f b3 36 83 e1 60 60 3b 98 03 47 fc e3 34 eb 21 20 74 01 65 38 a8 cd db 65 bc 4d fe fa fd 13 5b a7 a6 50 76 dc 75 71 77 86 83 29 de 70 ef 91 e8 35 c1 e5 c7 31 88 84 c1 c0 67 2d 44 12 2d 9e e0 4d 95 3f 86 98 c3 6b 0c 24 8c 16 63 65 f7 bb ff 7b 60 bb 45 69 d3 38 f8 7e 58 fa 0e ... (256 B)
+  peer| [   0.023 s]   REPLY: K_S 51 B, S_REPLY/Q_S 97 B (expected 97), signature 83 B, 0 B left over
+  peer| [   0.024 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.064 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.064 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.064 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:51.319616, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.319620, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.319623, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.320256, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:51.320260, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:51.320268, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:51.320285, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:51.320288, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:51.320291, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:51.320293, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:51.320296, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:51.321290, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:51.321293, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:51.321295, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:51.324464, 3] ssh_packet_server_ecdh_init:  SSH_MSG_KEXDH_REPLY sent
+  server| [2026/11/29 16:50:51.326109, 3] packet_send2:  packet: wrote [type=31, len=252, padding_size=7, comp=244, payload=244]
+  server| [2026/11/29 16:50:51.326113, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:51.326195, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:51.326198, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:51.326231, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:51.365362, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:51.365365, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:51.365378, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp384, test client defect: cl_short (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp384 · defect cl_short
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.020 s]   C_INIT/Q_C sent: 96 B (correct: 97) · defect cl_short · bf cb 34 e6 89 d7 f1 02 fa c0 75 f9 77 41 aa 85 e1 1f 18 82 de b7 bc 66 b0 12 9b be 3c 46 65 0b 0c cb 1c d2 28 1b 47 5d
+  peer| [   0.020 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (101 B payload)
+  peer| [   0.060 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.041 s)
+  server| READY
+  server| [2026/11/29 16:50:51.497304, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.497359, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.497364, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.497377, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:51.497383, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:51.499087, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:51.499108, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:51.499113, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:51.499117, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:51.499121, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:51.499126, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:51.538268, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:51.538272, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:51.538277, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:51.539755, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:51.539772, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Cannot build k number»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp384, test client defect: cl_long (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp384 · defect cl_long
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 98 B (correct: 97) · defect cl_long · 33 33 95 e1 e0 cf cd 88 59 23 c2 38 e6 ad 0a 92 d8 35 39 94 08 63 c8 33 2a c9 1a 42 4b b3 e9 59 fe 28 2b 9b ff 85 bb 00
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (103 B payload)
+  peer| [   0.061 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.042 s)
+  server| READY
+  server| [2026/11/29 16:50:51.773209, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.773282, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.773284, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:51.773298, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:51.773301, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:51.775068, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:51.775089, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:51.775093, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:51.775096, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:51.775099, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:51.775102, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:51.814264, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:51.814267, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:51.814269, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:51.815745, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  server| 
+  server| [2026/11/29 16:50:51.815759, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Cannot build k number»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp384, test client defect: cl_offcurve (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp384 · defect cl_offcurve
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.020 s]   C_INIT/Q_C sent: 97 B (correct: 97) · defect cl_offcurve · 80 1c 1e 81 52 26 3b 06 70 a5 73 6c 06 74 48 fa c5 a7 11 11 fd e5 d4 9f e4 68 56 19 65 8c 9a 5d ca 9d 05 af 98 b5 0d 3e
+  peer| [   0.020 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (102 B payload)
+  peer| [   0.062 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.042 s)
+  server| READY
+  server| [2026/11/29 16:50:52.052100, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:52.052153, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:52.052156, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:52.052170, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:52.052173, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:52.052320, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:52.052336, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:52.052339, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:52.052342, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:52.052345, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:52.052348, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:52.094273, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:52.094277, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:52.094279, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:52.095785, 1] evp_build_pkey:  Failed to import private key: error:0800006B:elliptic curve routines::point is not on curve
+  server| 
+  server| [2026/11/29 16:50:52.095799, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 9
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=-1 error=«Cannot build k number»
+----- [libssh-ossl, server under test] ecdh-sha2-nistp384, test client defect: cl_compressed (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp384 · defect cl_compressed
+  peer| [   0.018 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.018 s]   -> KEXINIT (575 B payload)
+  peer| [   0.018 s]   server KEXINIT: kex=ecdh-sha2-nistp384,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.019 s]   C_INIT/Q_C sent: 49 B (correct: 97) · defect cl_compressed · 16 9c 76 dd 94 ed 55 71 61 9b 03 24 92 b5 53 31 72 31 07 b2 07 4a 68 c2 2c ed a0 6a 6c db ca 06 5e bc 82 df a0 79 1c b7
+  peer| [   0.019 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (54 B payload)
+  peer| [   0.062 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 fc 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 c3 9b 5d 0c 71 fb 3e 0e ab 51 2a 80 2c 32 9a 8e f7 b6 71 a0 09 8e f1 1c 38 9f e6 b6 9b 27 c3 d5 00 00 00 61 04 f6 b0 16 b5 34 f3 33 3c 4f db c7 59 4f b1 a0 3a d6 45 5c 6b 8e 85 01 ed 9d 0a f7 75 39 aa 62 18 50 8b 0c fb 0a 45 e1 10 2c 80 3c 5f f7 a9 8c 00 d9 71 ea 04 ec e8 28 16 ee 95 58 ad 68 e9 c1 ae 6c b3 42 0a 22 e8 10 ea fb 23 78 27 2a ef 6a 77 35 3a 5d 78 6f 0d 56 e4 a4 2a 86 61 3b 80 ... (256 B)
+  peer| [   0.062 s]   REPLY: K_S 51 B, S_REPLY/Q_S 97 B (expected 97), signature 83 B, 0 B left over
+  peer| [   0.063 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.102 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.103 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.103 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| READY
+  server| [2026/11/29 16:50:52.329390, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:52.329442, 3] ssh_server_connection_callback:  SSH client banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:52.329445, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  server| [2026/11/29 16:50:52.329458, 3] packet_send2:  packet: wrote [type=20, len=524, padding_size=5, comp=518, payload=518]
+  server| [2026/11/29 16:50:52.329461, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  server| [2026/11/29 16:50:52.330261, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  server| [2026/11/29 16:50:52.330279, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,aes128-ctr,aes128-ctr,hmac-sha2-256,hmac-sha2-256,none,none,,
+  server| [2026/11/29 16:50:52.330282, 3] crypt_set_algorithms_server:  Set output algorithm aes128-ctr
+  server| [2026/11/29 16:50:52.330285, 3] crypt_set_algorithms_server:  Set HMAC output algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:52.330288, 3] crypt_set_algorithms_server:  Set input algorithm aes128-ctr
+  server| [2026/11/29 16:50:52.330291, 3] crypt_set_algorithms_server:  Set HMAC input algorithm to hmac-sha2-256
+  server| [2026/11/29 16:50:52.370268, 3] ssh_packet_process:  Dispatching handler for packet type 30
+  server| [2026/11/29 16:50:52.370271, 3] ssh_packet_kexdh_init:  Received SSH_MSG_KEXDH_INIT
+  server| [2026/11/29 16:50:52.370274, 3] ssh_packet_kexdh_init:  Calling next KEXDH handler
+  server| [2026/11/29 16:50:52.373567, 3] ssh_packet_server_ecdh_init:  SSH_MSG_KEXDH_REPLY sent
+  server| [2026/11/29 16:50:52.373592, 3] packet_send2:  packet: wrote [type=31, len=252, padding_size=7, comp=244, payload=244]
+  server| [2026/11/29 16:50:52.373596, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  server| [2026/11/29 16:50:52.373666, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:52.373669, 3] ssh_init_rekey_state:  Set rekey after 4294967296 blocks
+  server| [2026/11/29 16:50:52.373682, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  server| [2026/11/29 16:50:52.416262, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  server| [2026/11/29 16:50:52.416266, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  server| [2026/11/29 16:50:52.416281, 3] ssh_handle_key_exchange:  ssh_handle_key_exchange: current state : 7
+  server| RESULT_LIBSSH server: connection 1: ssh_handle_key_exchange=0 error=«»
+# end 29-11-2026 17:50:52

@@ -1,0 +1,701 @@
+# 29-11-2026 17:47:15 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# russh 0.65.4 (4977b1afba88); rustc 1.100.0 (0ef1bc386 2026-11-09) name = "aws-lc-rs"	version = "1.19.0" name = "curve25519-dalek"	version = "5.0.0" name = "ml-kem"	version = "0.3.4" name = "p256"	version = "0.14.0" name = "p384"	version = "0.14.0" name = "russh"	version = "0.65.4" 
+# test peer: python 3.14.2; asyncssh==2.24.1 cryptography==50.0.2 paramiko==5.1.0 ; liboqs 0.16.0 5a1a854b0dc9f2141bdc771c555ee60c37950183 2026-07-09 10:28:37 -0400
+# implementation: russh · side under test: client · repetitions: 2
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 1)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 31, seqn 2, len 1267
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID3CZGPMEKzFQ4uj/aV2Ri+iKk1SeKdT8UIFJPJ15ZZP") (certificate: false)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for NEWKEYS" }
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 21, seqn 3, len 1
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl has completed
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex done
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] disconnected IO(Custom { kind: UnexpectedEof, error: "early eof" })
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] disconnected: Error(IO(Custom { kind: UnexpectedEof, error: "early eof" }))
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] drop handle
+  client| (exit code 0)
+  client| RESULT_RUSSH client: connect succeeded; authentication: Err(SendError)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 50960)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.034 s]   -> KEXINIT (532 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.034 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.036 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · dc 25 d5 17 c3 88 08 e0 79 e5 ee 8a 50 1d 05 2c 5c ef 51 0b 26 85 e6 0f 2d 12 0e c3 aa 94 e1 14 33 87 8b 6a 44 d0 4d 24
+  peer| [   0.037 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.037 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.037 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 1)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 31, seqn 2, len 1266
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINtKLoHeskoVepVb+F6MjV7m+h+PAH4ssQrArLrRRNGr") (certificate: false)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 50976)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.037 s]   -> KEXINIT (532 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · 98 93 a4 04 24 86 f7 3f 27 c0 d9 e2 91 5a f5 b2 c2 46 39 d8 48 65 66 1e 29 1c 61 ea dd 12 47 26 b3 77 1e e3 74 81 5a 2c
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1266 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 1)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 31, seqn 2, len 1268
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGDxuSe5DKQa1ee9sgIFDMbJ6BXj/tA/DxPsfQsjDfHG") (certificate: false)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 50984)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.032 s]   -> KEXINIT (532 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.032 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.035 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · a9 e5 ea 06 62 ac ef 00 1a 47 a7 8c 95 92 28 ff 03 6f f4 fe b5 f3 d1 8e b8 df 2c bb f7 80 03 37 b7 2b cb 3f b6 8a 56 2d
+  peer| [   0.035 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.035 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.036 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 1)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 31, seqn 2, len 1268
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDk/cwY6hGiMzWSGNSATQ0K69VGg7pPkFaaozBW9Z8GK") (certificate: false)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 50990)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.034 s]   -> KEXINIT (532 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · fa 00 02 94 fd 81 18 71 df 33 e6 e4 e1 1c a7 43 6a d8 66 52 87 04 97 5a 22 cd 59 a1 9a bd 58 b6 59 fb 99 dd f0 0a 1d 00
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.078 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 1)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 31, seqn 2, len 1267
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDx1r7loGHCg6gD+kb9hnxR9x+zd/NasqU2pJzKoreKX") (certificate: false)
+  client| [2026-11-29T16:47:15Z DEBUG russh::kex::hybrid_mlkem] server sent a low-order curve25519 pubkey
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 51004)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.034 s]   -> KEXINIT (532 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · 07 c6 a4 41 9e 60 cf 3c 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] curve25519-sha256, test server defect: normal (repetition 1)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 20, seqn 1, len 528
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("curve25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: fa
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 31, seqn 2, len 179
+  client| [2026-11-29T16:47:15Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM6IlQQOXqCHykMJ1xpQYJIJrMP13ojFERXT56Z5HWyu") (certificate: false)
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for NEWKEYS" }
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] < msg type 21, seqn 3, len 1
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex impl has completed
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] kex done
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] disconnected IO(Custom { kind: UnexpectedEof, error: "early eof" })
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] disconnected: Error(IO(Custom { kind: UnexpectedEof, error: "early eof" }))
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:15Z DEBUG russh::client] drop handle
+  client| (exit code 0)
+  client| RESULT_RUSSH client: connect succeeded; authentication: Err(SendError)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect normal
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 51012)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.035 s]   -> KEXINIT (528 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.038 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · 80 f5 8f fa 0d f5 37 9f f4 c0 72 55 e9 50 17 11 84 41 ce 54 f8 8b f9 0d b4 bc a0 00 98 52 3b 3e
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.038 s] RESULT: ACCEPTS_NEWKEYS (after 0.000 s)
+----- [russh, client under test] curve25519-sha256, test server defect: cl_short (repetition 1)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 20, seqn 1, len 528
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("curve25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: fa
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 31, seqn 2, len 178
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICaPpk0ehX+BiRGWuOB/IzAp4EFYTa1gM4vjnQMjou3O") (certificate: false)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_short
+  peer| [   0.024 s] connection 1 from ('127.0.0.1', 51020)
+  peer| [   0.025 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.025 s]   -> KEXINIT (528 B payload)
+  peer| [   0.025 s]   client KEXINIT: kex=curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.065 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.068 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · 60 3c d3 2d bd a8 36 1e df 39 63 04 47 b1 fd 74 65 b8 d8 3f 35 5c 66 fa ea c2 65 ba 48 82 4f
+  peer| [   0.068 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (178 B payload)
+  peer| [   0.068 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.068 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] curve25519-sha256, test server defect: cl_long (repetition 1)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 20, seqn 1, len 528
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("curve25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: fa
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 31, seqn 2, len 180
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9KtmxWH2QN1mVuBC0Dz5kxWBhZtLHunismzDWKwsdl") (certificate: false)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_long
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 51030)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.036 s]   -> KEXINIT (528 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · 8b 36 ea 1f 70 fe 61 87 5c 2b bc a6 5c 33 ec 29 0d cc 24 b2 db ca 5a 4b be cd 8e b8 f0 57 e0 29 00
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] curve25519-sha256, test server defect: cl_zero (repetition 1)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 20, seqn 1, len 528
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("curve25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: fa
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 31, seqn 2, len 179
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFeaIR9cxzfM/g/4pdyINqRwa4oiGSzU2L04Vf5GNTTf") (certificate: false)
+  client| [2026-11-29T16:47:16Z DEBUG russh::kex::curve25519] server sent a low-order curve25519 pubkey
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_zero
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 51038)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.033 s]   -> KEXINIT (528 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.073 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.076 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 1)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 31, seqn 2, len 212
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFAxOmSBMxNmRQvs5G+ZZKyPE4mcB7oyecp+NuS7whtD") (certificate: false)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for NEWKEYS" }
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 21, seqn 3, len 1
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex impl has completed
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex done
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] disconnected IO(Custom { kind: UnexpectedEof, error: "early eof" })
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] disconnected: Error(IO(Custom { kind: UnexpectedEof, error: "early eof" }))
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] drop handle
+  client| (exit code 0)
+  client| RESULT_RUSSH client: connect succeeded; authentication: Err(SendError)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 51042)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.036 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.036 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · 8f 12 c3 32 70 fc 0e a6 a5 b7 f5 4a 20 44 65 36 89 47 39 61 89 74 7f 2c e5 cd 77 53 fc c6 74 76 64 cd a0 d5 b4 4b e6 db
+  peer| [   0.037 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.037 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.037 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 1)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 31, seqn 2, len 211
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICNw572SKyp9mfjZqEDBe6uzKQwKh4YuqgK8gLJ9lCj4") (certificate: false)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] disconnected during handshake KexInit
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: KexInit
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 51056)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.075 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · 1c b8 3d 9d 61 26 42 8f eb 6b 3c 25 2a fd 2e e1 5d 05 46 c4 44 4a d0 ea 51 6a e3 c7 72 ea 57 5a d7 46 f8 11 a8 9a 70 c8
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (211 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.076 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 1)
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:16Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:16Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 31, seqn 2, len 213
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA6AnhH+heVySE3iGp1gpALr2vJ5fjifs4f32/pa/sT+") (certificate: false)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] disconnected during handshake KexInit
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: KexInit
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 51058)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.075 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · e6 e1 c6 b0 59 3c ab 27 79 60 19 b8 c2 f5 76 15 a1 41 66 f4 6a 4a 31 4d 1f d2 14 8b a7 1a 87 29 df ee 5c 0d 66 96 f8 00
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (213 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.076 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 1)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 31, seqn 2, len 212
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOBiX4IIMxAgJv6Jv5z2SG+P7YIirERKhaxdaS46M02O") (certificate: false)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] disconnected during handshake KexInit
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: KexInit
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 51062)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.032 s]   -> KEXINIT (529 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.032 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.033 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · 73 5d 77 f0 ed 99 a4 fd de c1 69 d7 cf de 7d 92 81 f0 43 dd 5b 1a d6 73 6b 4e 8f b9 c1 8c 50 9c 30 b0 11 48 33 25 d2 9b
+  peer| [   0.033 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.033 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.033 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 1)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 31, seqn 2, len 180
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBI3VekpuoSMjSQvlgw0cSZ9Dmcbi15zD/s/j3TU8v2a") (certificate: false)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for NEWKEYS" }
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 21, seqn 3, len 1
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl has completed
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex done
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] disconnected IO(Custom { kind: UnexpectedEof, error: "early eof" })
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] disconnected: Error(IO(Custom { kind: UnexpectedEof, error: "early eof" }))
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] drop handle
+  client| (exit code 0)
+  client| RESULT_RUSSH client: connect succeeded; authentication: Err(SendError)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 51078)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.036 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 02 5a 19 7a 6c b0 dc c3 a8 f5 ae 1d 9a 4e 9f da 79 70 af f2 c1 11 04 25 2f 93 cd 12 59 84 fb e9 86
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.077 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 2)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 31, seqn 2, len 1267
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHzcWU7yRzPpJyrWnUikwe+T9eoG1rLltYuKZBcBHQJl") (certificate: false)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for NEWKEYS" }
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 21, seqn 3, len 1
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl has completed
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex done
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] disconnected IO(Custom { kind: UnexpectedEof, error: "early eof" })
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] disconnected: Error(IO(Custom { kind: UnexpectedEof, error: "early eof" }))
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] drop handle
+  client| (exit code 0)
+  client| RESULT_RUSSH client: connect succeeded; authentication: Err(SendError)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 51092)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.033 s]   -> KEXINIT (532 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.036 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · 58 f0 d0 99 f1 04 fb e7 9c 13 bf a9 bd 88 5c 95 00 d2 b2 36 8e c1 27 6b c7 1d 38 ce 45 f0 3c ba 44 bc 10 d6 51 ad 8a 03
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.037 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 2)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 31, seqn 2, len 1266
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINPsI330N7UnWLhE0fezzBtLeHmxkDELJbn0teyIfhbT") (certificate: false)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 51096)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.037 s]   -> KEXINIT (532 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · 1e 83 d0 48 ee c4 c1 3c 41 a1 d2 7e 57 2b bd f2 73 86 81 7c 80 8b 65 c3 df 26 f4 47 2c 98 ac 94 2b 40 fa 3d 4f ff c5 76
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1266 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 2)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 31, seqn 2, len 1268
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHXyI04MILpjj5W3YhH9tIqWgzsDp/AwNs44uRoKjZyS") (certificate: false)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 51112)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.036 s]   -> KEXINIT (532 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · 81 8a fa d9 6e f9 bf 00 0d 50 83 66 bf 2f 24 20 a1 19 34 5a 62 43 05 d2 8b 7d ee 62 44 9a 7b 3b 36 08 e5 30 39 a2 60 3c
+  peer| [   0.039 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.039 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.039 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 2)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] < msg type 31, seqn 2, len 1268
+  client| [2026-11-29T16:47:17Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL+yh40YQXVOgNN7ND9RXt9CG2OIbHLu9/EWHva/NuvA") (certificate: false)
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:17Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 51116)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.036 s]   -> KEXINIT (532 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.077 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · ff b7 ec 6d 32 bc e3 36 44 b7 0a 4c 9e 9a 55 4d b0 87 b8 ad ca a1 8b 28 c7 e3 b4 24 b0 69 ac b3 60 81 04 3b 8d 55 29 00
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 2)
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 20, seqn 1, len 532
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("mlkem768x25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 31, seqn 2, len 1267
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOPzozLSCKTmjBz5uTi5PeAh4YrPYHicpTcnTkD4zdkS") (certificate: false)
+  client| [2026-11-29T16:47:18Z DEBUG russh::kex::hybrid_mlkem] server sent a low-order curve25519 pubkey
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.023 s] connection 1 from ('127.0.0.1', 51118)
+  peer| [   0.023 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.023 s]   -> KEXINIT (532 B payload)
+  peer| [   0.023 s]   client KEXINIT: kex=mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.063 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.066 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · c9 38 51 6b a7 01 a6 8d 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.067 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.067 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.067 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] curve25519-sha256, test server defect: normal (repetition 2)
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 20, seqn 1, len 528
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("curve25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: fa
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 31, seqn 2, len 179
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDFUZiCnfcGv/AxTI6/8AS2nUcCxRGws+LyYIQO/9PHX") (certificate: false)
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for NEWKEYS" }
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 21, seqn 3, len 1
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex impl has completed
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex done
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] disconnected IO(Custom { kind: UnexpectedEof, error: "early eof" })
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] disconnected: Error(IO(Custom { kind: UnexpectedEof, error: "early eof" }))
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] drop handle
+  client| (exit code 0)
+  client| RESULT_RUSSH client: connect succeeded; authentication: Err(SendError)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect normal
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 51122)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.030 s]   -> KEXINIT (528 B payload)
+  peer| [   0.030 s]   client KEXINIT: kex=curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.071 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.073 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · 7f 61 06 54 0c 34 60 09 97 41 6b fa 03 1e b5 91 0e e4 2d be 67 90 00 f6 1f 47 6e cf 41 c5 38 4d
+  peer| [   0.074 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.074 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.074 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.074 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [russh, client under test] curve25519-sha256, test server defect: cl_short (repetition 2)
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 20, seqn 1, len 528
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("curve25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: fa
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 31, seqn 2, len 178
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINqG3CaJvem6wPup2jdlL9iku2m9T8ZN7ChRylj+hKp+") (certificate: false)
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_short
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 51124)
+  peer| [   0.031 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.031 s]   -> KEXINIT (528 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.072 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.075 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · 4a 67 53 24 05 08 2d e2 2e 63 f2 64 11 78 cd d8 a4 6c ee 34 21 62 1b 98 cb 50 91 60 ed e2 14
+  peer| [   0.075 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (178 B payload)
+  peer| [   0.075 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.075 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] curve25519-sha256, test server defect: cl_long (repetition 2)
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 20, seqn 1, len 528
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("curve25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: fa
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 31, seqn 2, len 180
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMxsmEtUEKPNROI5Ji56K5qIWdqmCWR86S2FDuO/03JW") (certificate: false)
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_long
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 51126)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.033 s]   -> KEXINIT (528 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · d6 be 50 0c cc ac b7 47 e3 4f 9c 50 10 b7 53 09 32 a8 60 1a 40 71 28 5c 65 64 6e 92 ab 87 8c 4e 00
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] curve25519-sha256, test server defect: cl_zero (repetition 2)
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 20, seqn 1, len 528
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("curve25519-sha256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: fa
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] < msg type 31, seqn 2, len 179
+  client| [2026-11-29T16:47:18Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILny+j37sw+wKUCu+oPXZ6960GfiSv46rl53B3CUjlSK") (certificate: false)
+  client| [2026-11-29T16:47:18Z DEBUG russh::kex::curve25519] server sent a low-order curve25519 pubkey
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] disconnected during handshake Kex
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:18Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: Kex
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_zero
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 51128)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.033 s]   -> KEXINIT (528 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.073 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 2)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 31, seqn 2, len 212
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILOg3xXUE4DoKwQELVlRCPrbfPcU3YCMKSYzmmiGBPKY") (certificate: false)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for NEWKEYS" }
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 21, seqn 3, len 1
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex impl has completed
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex done
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] disconnected IO(Custom { kind: UnexpectedEof, error: "early eof" })
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] disconnected: Error(IO(Custom { kind: UnexpectedEof, error: "early eof" }))
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] drop handle
+  client| (exit code 0)
+  client| RESULT_RUSSH client: connect succeeded; authentication: Err(SendError)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 51144)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.032 s]   -> KEXINIT (529 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.072 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.073 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · 16 71 bb 1e 29 1a 32 e5 89 79 49 fc 00 4c 4b 98 54 45 d1 3a 32 69 d6 fa 7e 97 83 87 76 e8 68 d8 99 a0 eb 82 cd 94 9c c4
+  peer| [   0.073 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.073 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.074 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.074 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 2)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 31, seqn 2, len 211
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDy4ieZYC7xf8rv6kyFJWI5PnHJQ15tczlAz2Fs9S2Jy") (certificate: false)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] disconnected during handshake KexInit
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: KexInit
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 51150)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.036 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · a0 cd e4 2d fc 36 e6 83 12 fe 0d 5e 6f 9b 79 27 3d f6 65 aa e8 b2 52 81 0b 70 85 d0 68 a4 55 90 f2 fc 8c 1a 0a 5f 31 64
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (211 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 2)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 31, seqn 2, len 213
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK8WQaM3w8oF7XJzyLEqnXGxEm+T9ol7wwDmVHw6LLcW") (certificate: false)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] disconnected during handshake KexInit
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: KexInit
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 51160)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · 7c 9a 55 79 86 a9 90 62 03 9a 7f e9 e8 88 9f 17 28 f8 b3 27 dd ba 38 07 ea e4 bc 06 c0 4f 80 57 f4 01 b3 85 33 25 c0 00
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (213 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 2)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 31, seqn 2, len 212
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICbcqrpW6m2Eo0SCnYePZ0LYoUfjUzvug6PdqvlU95fo") (certificate: false)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] disconnected during handshake KexInit
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex_done_signal sender was dropped RecvError(())
+  client| (exit code 0)
+  client| RESULT_RUSSH client: error in connect: KexInit
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 51172)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.074 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · b3 3e 1f b0 21 3d 52 62 a1 78 de 55 7a 8a 6a 66 da 6b 47 31 6e 74 77 6c a2 ed 85 f9 e1 00 17 ea fe 9b 03 97 fa 6d b0 6d
+  peer| [   0.074 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.074 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.074 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [russh, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 2)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] ssh id = Standard("SSH-2.0-russh_0.65.4")
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] beginning re-key
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 20, seqn 1, len 529
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] negotiated algorithms: Names { kex: Name("ecdh-sha2-nistp256"), key: Ed25519, cipher: Name("chacha20-poly1305@openssh.com"), client_mac: Name("hmac-sha2-512-etm@openssh.com"), server_mac: Name("hmac-sha2-512-etm@openssh.com"), server_compression: None, client_compression: None, ignore_guessed: false, guessed_ignored: false, host_key_is_certificate: f
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for DH response" }
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 31, seqn 2, len 180
+  client| [2026-11-29T16:47:19Z DEBUG russh::client::kex] received server host key: Ok("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKsrkFgbjnbo6ZdljrO6Atcn8y9BHmb2pU3oWYvwI/Hp") (certificate: false)
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex impl continues: ClientKex { cause: Initial, state: "waiting for NEWKEYS" }
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] < msg type 21, seqn 3, len 1
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex impl has completed
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] kex done
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] disconnected IO(Custom { kind: UnexpectedEof, error: "early eof" })
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] disconnected: Error(IO(Custom { kind: UnexpectedEof, error: "early eof" }))
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] drop session
+  client| [2026-11-29T16:47:19Z DEBUG russh::client] drop handle
+  client| (exit code 0)
+  client| RESULT_RUSSH client: connect succeeded; authentication: Err(SendError)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 51174)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-russh_0.65.4\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256,ssh-rsa
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.074 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 02 75 44 cd cc 85 49 a8 0a 23 ba 4a 71 c5 36 c1 d0 f2 63 4d 44 c8 b8 ce 06 23 04 48 ee d7 87 52 6d
+  peer| [   0.075 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.075 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.075 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.075 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+# end 29-11-2026 17:47:19

@@ -1,0 +1,37 @@
+# 29-11-2026 17:13:28 CET
+Turn off this advice by setting config variable advice.detachedHead to false
+
+openssh V_10_6_P2 d449e662b6b8b8cb20e852d8084c269af1c5e8f1
+Turn off this advice by setting config variable advice.detachedHead to false
+
+libssh libssh-0.12.2 07430deb9b97b751ec5ea5a7fc307f40bf042e0a
+Turn off this advice by setting config variable advice.detachedHead to false
+
+dropbear DROPBEAR_2026.94 28216cd9af822732a1549b78621c2ea9a76a0fe5
+Turn off this advice by setting config variable advice.detachedHead to false
+
+xcrypto v0.59.0 6c966a7517bfc4fa0f268afb1fe663013ed932a5
+Turn off this advice by setting config variable advice.detachedHead to false
+
+asyncssh v2.24.1 5dbdf18494589a6de7065f9fb89bd5d716f36a35
+Turn off this advice by setting config variable advice.detachedHead to false
+
+paramiko 5.1.0 0e9ccb91e0f9a68f2587233d523ad7fe46e730fe
+Turn off this advice by setting config variable advice.detachedHead to false
+
+russh v0.65.4 4977b1afba8802137ac93f3e2c8bf916c35f437c
+Turn off this advice by setting config variable advice.detachedHead to false
+
+wolfssh v1.6.0-stable 8221e4ee48c93da6cea3325a91de2ecc00ae5f56
+Turn off this advice by setting config variable advice.detachedHead to false
+
+libssh2 libssh2-1.11.1 a312b43325e3383c865a87bb1d26cb52e3292641
+openssh   mlkem768x25519-sha256=9 mlkem768nistp256-sha256=4 mlkem1024nistp384-sha384=0 sntrup761x25519-sha512=10
+libssh    mlkem768x25519-sha256=12 mlkem768nistp256-sha256=13 mlkem1024nistp384-sha384=11 sntrup761x25519-sha512=13
+dropbear  mlkem768x25519-sha256=3 mlkem768nistp256-sha256=0 mlkem1024nistp384-sha384=0 sntrup761x25519-sha512=3
+xcrypto   mlkem768x25519-sha256=2 mlkem768nistp256-sha256=0 mlkem1024nistp384-sha384=0 sntrup761x25519-sha512=0
+asyncssh  mlkem768x25519-sha256=3 mlkem768nistp256-sha256=2 mlkem1024nistp384-sha384=2 sntrup761x25519-sha512=4
+paramiko  mlkem768x25519-sha256=4 mlkem768nistp256-sha256=0 mlkem1024nistp384-sha384=0 sntrup761x25519-sha512=0
+russh     mlkem768x25519-sha256=3 mlkem768nistp256-sha256=0 mlkem1024nistp384-sha384=0 sntrup761x25519-sha512=1
+wolfssh   mlkem768x25519-sha256=4 mlkem768nistp256-sha256=3 mlkem1024nistp384-sha384=3 sntrup761x25519-sha512=0
+libssh2   mlkem768x25519-sha256=0 mlkem768nistp256-sha256=0 mlkem1024nistp384-sha384=0 sntrup761x25519-sha512=0

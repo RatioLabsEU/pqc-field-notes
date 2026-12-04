@@ -1,0 +1,547 @@
+# 29-11-2026 20:47:36 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# OpenSSL openssl-3.5.5 67b5686b4419b4cb8caa502711c41815f5279751 2026-01-27 13:42:37 +0000; OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# client side: illegal_parameter (02 2f) required for a malformed server share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.043 s]    server share: 1120 B (correct: 1120 B), defect normal; start 80de432de69ff1e8 ; end c743fe06a4a0305c6214f55728727fb0ccc2e3ee8136f66a28c7fa7b592ba937e84b0da2c169e037
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.549 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.549 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.549 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.549 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Early data was not sent
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.048 s]    server share: 1120 B (correct: 1120 B), defect normal; start 53f2ac9f78aa04c2 ; end 0a2e0b2e7f8448aa99855ae36d85a71eb976963ac5fa5cdfb9c1ff8cfe311c2747d72830e57c9d76
+  tls13_peer server| [   0.550 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.554 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.554 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.555 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.555 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| hello from tls13_peer (test server)
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 37861c0d767561c4 ; end 89195d62b3907665f626d71a24ff7d5d65515c173908f43944563aced02ae33fe8d132825364f428
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780413 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start df2a0cdde979b0c8 ; end 46d18227aa03b9eb55436cc1052853036022bfed8c7907161a24fe29a1950e4e9ccf503ce2fafa2a
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780442 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start b85aafdb1e996e59 ; end 697251a5466a0b0075fd021a4e1e849e5aacd147188c62fffd92873d62f48eb071547bc959fb3206
+  tls13_peer server| [   0.047 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780472 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start 07e9f7482e288fe6 ; end aa95ea79ad00a50072c97e5afe96b6c9589b864538e717495e4b9e1ea5b4ae221f60813bf503d403
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780502 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.050 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start d800056ce364dc35 ; end 4a44275c90443ecf6f0dc095a0c06101608ebfd3e330faf9c0f728473d6e24fa1f8936fc0cff0b00
+  tls13_peer server| [   0.051 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780532 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 4f619fc2b24697d4 ; end cde11542e0502d52bcf139c26afa51fd346c3bd3dc6a42a53c737ec232bc02a13307eebfeb6c4900
+  tls13_peer server| [   0.047 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780561 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start eac190bcfaaab3b9 ; end de4a7bc5248d185c0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.047 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780591 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 970cd4469a0760ef ; end 7550a06367e835080000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780620 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.046 s]    server share: 1153 B (correct: 1153 B), defect normal; start 043e0266410201c1 ; end 76a87f6e59bda70aba86134d6194296a25390fed92d26e84a5aac27784f8399cb1367a2cb797171f
+  tls13_peer server| [   0.547 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.552 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.552 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Early data was not sent
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.047 s]    server share: 1153 B (correct: 1153 B), defect normal; start 04681899dff740c2 ; end 31bccf647d10b13b3b622262cef8b38584ff27f683cca880bd028ee3aa0104dd5ea9783a33e108b7
+  tls13_peer server| [   0.548 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.550 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.550 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.550 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.550 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Early data was not sent
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 0426bc7e9a2645f4 ; end bb3fddf40b96f3f72603f7a972a4ed3a191ef413d8131892558fe46b05e678ee2ec5a1d982f2e39c
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780711 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 04cba3bed3bcf862 ; end 3c2e750919c542b6a8f05e88a565f0451a3632a2e697a764c64096dcb52d91d3d1e80d9acf0ba346
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780740 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04b6f0b98f2e34c3 ; end 01ac21c888753daa3d0edf7a4128afc620f9789c534c4676da3f4ea519df6948a2cb88132f1bff00
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780770 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 0470705cbf84d3b2 ; end e0dd0b036bd520cd6356a1e52db4c4a3beee6dd8b035e4782af4dc834dad0b509a1c73af15c6d900
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780799 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.050 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 04e73bef5c257c70 ; end 643efd4bb15c866d3c67b5d84996a275700cb6b8e7d6bc8fc5826d67ef5e67ca89a707fb1b278600
+  tls13_peer server| [   0.050 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780829 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 049a65d1935339ba ; end 50dec94a09ff319b234ee5bcbc08af50a08bed18c6a5d84a55d7bb91bb97fd4ced1e43898a939f00
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780858 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 0410bacf24bb6fdf ; end 134da79959c1a6a0f8b81d32096957e7e504d006808ef8a5b158d5fb54f9f1735abfa721e4489384
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780889 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 04f9134429dbbec1 ; end 1e5198f4632a78dd6b96ba17140da99c1c6883d8311bc964b1b30f22a56b7cd7caf56c6d9f1ea65d
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 780918 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.042 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 0706059f3d5f3f58 ; end 9be0e3676232a68c474f1a721f2574f9b2d1fe3b8766472baa55447190f5d6d4155ce3ab0632d97d
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.548 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.548 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.549 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.549 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| hello from tls13_peer (test server)
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.049 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 063bb98fa9342410 ; end 7e76008c8289572f507d965b34cd740a2ff5f30af8b78f0ef112f63362ddbda408905f5ad07c8b9d
+  tls13_peer server| [   0.550 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.554 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.554 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.554 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.554 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| hello from tls13_peer (test server)
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.047 s]    server share: 1665 B (correct: 1665 B), defect normal; start 045f6d21970dfb27 ; end 9874abb2b4a8af763eda341659233fd37c1dbbffa95041ed945c9a83b942253688a71737adc5b76c
+  tls13_peer server| [   0.550 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.552 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.553 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.553 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.553 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Early data was not sent
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.047 s]    server share: 1665 B (correct: 1665 B), defect normal; start 045d95ff1f49be95 ; end e63568f357ace167d367f724fbefb96a15ac54cdd6be28275e39500076910fbad80ec0e3bbf55de1
+  tls13_peer server| [   0.548 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.552 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.552 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Early data was not sent
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 045fd554fb8c7df7 ; end 616902a72b4bfa41dae03b888b2f307a13e9119a20c3b414dc81fad4f0dc2f0eb62d0bd21ba2efba
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 781087 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 04edad719405ada7 ; end 2efd3cc1f9699006dc5837fb840460ebb948458bf9d2b489306fc8a83066f040099f81055d0faff3
+  tls13_peer server| [   0.047 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 781116 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 0445189f30601491 ; end 8b12b3108556c846af7d20f4555b2f741729d92e2bf4ab4a89852a03ef5c25165b257bf5d3d1c500
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 781146 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.046 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 046681f227af23be ; end 4b523fe651cac5dc9dab2fe957bdf713cc55c887f690c541257ae35ce2785608dd745cbdf3ebcb00
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 781175 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.048 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 042aa1582bb47ab2 ; end 7b39b0d012a1d0a1d5be4f69f83eb7c14823fcf1e28e561590b5f764c83406d90677fb1f11d3e600
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 781205 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.052 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 042297983017e087 ; end 8c28e9fdf42e1224202d672b1dc0f12f5bc3dc2197bf7aa5dc2f480faeca75c46c4fefc7d5ec8800
+  tls13_peer server| [   0.053 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 781234 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 0486d1db90ed5e94 ; end 886fd863e35e2290ce141f2ba5186ba27db6d103369ee9dff57e0ce5d303dd480b1e90ad884a626e
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 781265 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 04a1fbdb7b41b738 ; end b95a844d130f827ae6511b8d968be653c722f7f7e4c8bf5e598f28edf9d398181270aaee5700d804
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 781294 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.045 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 06d129ed45324c74 ; end 4a27d6e027d10c5f5cc428b30b0ba74cfaf7a277327d15c26d64b63db1846193d72e24b4364981fe
+  tls13_peer server| [   0.546 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.551 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.551 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.552 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| hello from tls13_peer (test server)
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.043 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 0680dc9e9ef769f1 ; end 7d72e349ac1ae3b89bcb2f9b360f0155c3f2b058fb3e0afc3b1f51a18a4821c3496ee0fff24e5de1
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.549 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.549 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.550 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.550 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| hello from tls13_peer (test server)
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: x25519, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.037 s]    server share: 32 B (correct: 32 B), defect normal; start 305dd3496ca890b3 ; end 305dd3496ca890b31421617aa60d930cbf8c30790d7e7be1bed23b1d06bf7e08
+  tls13_peer server| [   0.538 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.541 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.541 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.541 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.541 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Early data was not sent
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: x25519, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.050 s]    server share: 32 B (correct: 32 B), defect normal; start d031a254c10f277e ; end d031a254c10f277eae898eb9c88163be4d1c9049a8f09007621f4be5369b416e
+  tls13_peer server| [   0.551 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.556 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.556 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.558 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.558 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| hello from tls13_peer (test server)
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: x25519, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 2ab20f692c3d672f ; end 2ab20f692c3d672fa52434f1d36204907d560146e5dce09c8ae12cd870cbbe
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781445 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: x25519, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start c05aa4f5edcc9894 ; end c05aa4f5edcc989400f04e8f129fa3fae5a27f940970cfcdec9cf0e8349d29
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781474 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: x25519, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 0e38f5f0c73e4bfa ; end 0e38f5f0c73e4bfa0b71cfad7f7a8ac9fbe945857c4a1a430f405cccddbc123700
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781504 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: x25519, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.039 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 5158a10597de6938 ; end 5158a10597de6938bb7599a77ae314f29ae82cdcc2c67bbea2d26c3798dc8a3c00
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781533 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: x25519, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781563 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: x25519, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781592 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: secp256r1, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.042 s]    server share: 65 B (correct: 65 B), defect normal; start 0478ba12386008a0 ; end f3ed9ea2bfcf5fc68373e89e1f0ff4b885a3d506824dd56393262a8a77824b5bb0bfda5bf9e8caf7
+  tls13_peer server| [   0.549 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.554 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.554 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.555 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.555 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| hello from tls13_peer (test server)
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: secp256r1, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.037 s]    server share: 65 B (correct: 65 B), defect normal; start 04a5ed530211c486 ; end f77008aedfb94b9760915c9633163dfac224b9b5b3e83edc89285fb16b7b5b162d700c7122e4975a
+  tls13_peer server| [   0.546 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.551 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.551 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.552 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Verify return code: 18 (self-signed certificate)
+  client| ---
+  client| hello from tls13_peer (test server)
+  client| DONE
+----- [client openssl-3.5.5] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.039 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 040f690f2dce1146 ; end 4cffe405da4752f1caa64c7d95f6fb213e58ad2dad1cc6b5026642cb28770079b482789c734107e4
+  tls13_peer server| [   0.039 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781683 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 04c2233e57aa0c7b ; end 672631c7f17b48f2d5c786d7e0253df01ffeaaa00486a1e865296e93ffbd4909ab15f10b7daf7d42
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781712 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.035 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 044ecc337608a55f ; end f286e843d155732cd3871df4ac7e5cff1534c0714591ce6afea8de6f11d4c5f69c90e2dc5e05ea5b
+  tls13_peer server| [   0.035 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781742 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.033 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 041603090268a1cc ; end 5549ae3f31f7a1c785ff162197bcc7ee81b1b536c406b357cb9d36b89e7b0ee38b7f6baef105803e
+  tls13_peer server| [   0.033 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781771 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.037 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 04d96ea5f7df55a5 ; end 298a6db91998c1f9a3c0bc8793c008b462649d6c686ad5a807861df70699dbc6ef297b7a06464c00
+  tls13_peer server| [   0.037 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781801 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---
+----- [client openssl-3.5.5] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 0400b10ac2bf66d8 ; end fad6163da1cd1640f1ba1026ec16c85133693caf1f8d2144be3fb37d0b40a50d04cac1b9c3f7fb00
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 781831 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No ALPN negotiated
+  client| Early data was not sent
+  client| Verify return code: 0 (ok)
+  client| ---

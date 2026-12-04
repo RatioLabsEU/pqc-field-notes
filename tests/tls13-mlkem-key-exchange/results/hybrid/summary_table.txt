@@ -1,0 +1,354 @@
+== tlsfuzzer
+openssl-3.5     tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4431 total 2583 pass 2581 fail 2 FAILING: secp256r1mlkem768: invalid ECDH point format: hybrid; secp384r1mlkem1024: invalid ECDH point format: hybrid
+openssl-3.5     tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4431 total 2583 pass 2581 fail 2 FAILING: secp256r1mlkem768: invalid ECDH point format: hybrid; secp384r1mlkem1024: invalid ECDH point format: hybrid
+openssl-3.5     tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 total 12 pass 12 fail 0 
+openssl-3.5     tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 total 12 pass 12 fail 0 
+openssl-master  tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4432 total 2583 pass 2581 fail 2 FAILING: secp256r1mlkem768: invalid ECDH point format: hybrid; secp384r1mlkem1024: invalid ECDH point format: hybrid
+openssl-master  tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4432 total 2583 pass 2581 fail 2 FAILING: secp256r1mlkem768: invalid ECDH point format: hybrid; secp384r1mlkem1024: invalid ECDH point format: hybrid
+openssl-master  tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 total 12 pass 12 fail 0 
+openssl-master  tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 total 12 pass 12 fail 0 
+boringssl       tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4433 total 777 pass 777 fail 0 
+boringssl       tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4433 total 777 pass 777 fail 0 
+boringssl       tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 total 12 pass 12 fail 0 
+boringssl       tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 total 12 pass 12 fail 0 
+wolfssl         tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4434 total 2583 pass 2583 fail 0 
+wolfssl         tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4434 total 2583 pass 2583 fail 0 
+wolfssl         tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 total 12 pass 12 fail 0 
+wolfssl         tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 total 12 pass 12 fail 0 
+go              tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4436 total 2583 pass 2583 fail 0 
+go              tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4436 total 2583 pass 2583 fail 0 
+go              tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 total 12 pass 12 fail 0 
+go              tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 total 12 pass 12 fail 0 
+rustls          tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4437 total 1552 pass 1552 fail 0 
+rustls          tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4437 total 1552 pass 1552 fail 0 
+rustls          tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 total 12 pass 12 fail 0 
+rustls          tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 total 12 pass 12 fail 0 
+nss             tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4438 total 2583 pass 2583 fail 0 
+nss             tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4438 total 2583 pass 2583 fail 0 
+nss             tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 total 12 pass 12 fail 0 
+nss             tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 total 12 pass 12 fail 0 
+botan           tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4439 total 2583 pass 2575 fail 8 FAILING: sanity; sanity; secp256r1mlkem768: basic connection; secp256r1mlkem768: basic connection with HRR; secp384r1mlkem1024: basic connection; secp384r1mlkem1024: basic connection with HRR; x25519mlkem768: basic connection; x25519mlkem768: basic connection with HRR
+botan           tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4439 total 2583 pass 2575 fail 8 FAILING: sanity; sanity; secp256r1mlkem768: basic connection; secp256r1mlkem768: basic connection with HRR; secp384r1mlkem1024: basic connection; secp384r1mlkem1024: basic connection with HRR; x25519mlkem768: basic connection; x25519mlkem768: basic connection with HRR
+botan           tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 total 12 pass 5 fail 7 FAILING: normal groups with 25497; normal groups with 25498; normal groups with secp256r1mlkem768; normal groups with secp384r1mlkem1024; normal groups with x25519mlkem768; sanity; sanity
+botan           tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 total 12 pass 5 fail 7 FAILING: normal groups with 25497; normal groups with 25498; normal groups with secp256r1mlkem768; normal groups with secp384r1mlkem1024; normal groups with x25519mlkem768; sanity; sanity
+gnutls          tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4435 total 2583 pass 2583 fail 0 
+gnutls          tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4435 total 2583 pass 2583 fail 0 
+gnutls          tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 total 12 pass 12 fail 0 
+gnutls          tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 total 12 pass 12 fail 0 
+
+== own cases (category; '!' if it changes between rounds)
+group                case                                     openssl-3.5  openssl-mast boringssl    wolfssl      go           rustls       nss          botan        gnutls      
+X25519MLKEM768       e.control                                ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       a.coef0=3329                             ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       a.coef0=4095                             ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       a.coef767=3329                           ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       b.+1                                     ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       b.-1                                     ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       b.ecdhe_only                             ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       b.mlkem_only                             ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       b.swapped                                ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       c.x25519 u=0                             ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       c.x25519 u=1                             ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       c.x25519 order 8 (e0eb7a7c...)           ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       c.x25519 order 8 (5f9c95bc...)           ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       c.x25519 u=p-1                           ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       c.x25519 u=p (non-canonical 0)           ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       c.x25519 u=p+1 (non-canonical 1)         ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       c.x25519 u=0 with bit 255                ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       c.x25519 order 8 (e0eb...) with bit 255  ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       d.repeated key_share                     free         free         free         free         free         free         free         free         free        
+X25519MLKEM768       d.repeated supported_groups              free         free         free         free         free         free         free         free         free        
+X25519MLKEM768       d.consistent HRR                         ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       d.preferred without key_share            free         free         free         free         free         free         free         free         free        
+X25519MLKEM768       d.HRR then 2nd CH for another group      free         free         free         free         free         free         free         free         free        
+X25519MLKEM768       d.HRR then 2nd CH with coef              ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       d.HRR then 2nd CH with bad ecdhe         ok           ok           ok           ok           ok           ok           ok           ok           ok          
+X25519MLKEM768       d.HRR then 2nd CH too long               ok           ok           ok           ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    e.control                                ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    a.coef0=3329                             ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    a.coef0=4095                             ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    a.coef767=3329                           ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    b.+1                                     ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    b.-1                                     ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    b.ecdhe_only                             ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    b.mlkem_only                             ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    b.swapped                                ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    c.y+1                                    ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    c.x=p                                    ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    c.0,0                                    ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    c.zeros                                  ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    c.hybrid_form                            free         free         -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    d.repeated key_share                     free         free         -            free         free         free         free         free         free        
+SecP256r1MLKEM768    d.repeated supported_groups              free         free         -            free         free         free         free         free         free        
+SecP256r1MLKEM768    d.consistent HRR                         ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    d.preferred without key_share            free         free         -            free         free         free         free         free         free        
+SecP256r1MLKEM768    d.HRR then 2nd CH for another group      free         free         -            free         free         free         free         free         free        
+SecP256r1MLKEM768    d.HRR then 2nd CH with coef              ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    d.HRR then 2nd CH with bad ecdhe         ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP256r1MLKEM768    d.HRR then 2nd CH too long               ok           ok           -            ok           ok           ok           ok           ok           ok          
+SecP384r1MLKEM1024   e.control                                ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   a.coef0=3329                             ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   a.coef0=4095                             ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   a.coef1023=3329                          ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   b.+1                                     ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   b.-1                                     ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   b.ecdhe_only                             ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   b.mlkem_only                             ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   b.swapped                                ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   c.y+1                                    ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   c.x=p                                    ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   c.0,0                                    ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   c.zeros                                  ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   c.hybrid_form                            free         free         -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   d.repeated key_share                     free         free         -            free         free         -            free         free         free        
+SecP384r1MLKEM1024   d.repeated supported_groups              free         free         -            free         free         -            free         free         free        
+SecP384r1MLKEM1024   d.consistent HRR                         ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   d.preferred without key_share            free         free         -            free         free         -            free         free         free        
+SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      free         free         -            free         free         -            free         free         free        
+SecP384r1MLKEM1024   d.HRR then 2nd CH with coef              ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   d.HRR then 2nd CH with bad ecdhe         ok           ok           -            ok           ok           -            ok           ok           ok          
+SecP384r1MLKEM1024   d.HRR then 2nd CH too long               ok           ok           -            ok           ok           -            ok           ok           ok          
+secp256r1            x.secp256r1 control                      ok           ok           ok           ok           ok           ok           ok           ok           ok          
+secp256r1            x.secp256r1 hybrid form                  ok           ok           ok           SHOULD       ok           ok           ok           ok           ok          
+x25519               x.x25519 u=0                             ok           ok           ok           SHOULD       ok           ok           ok           ok           ok          
+
+== detail of what is not 'ok'
+openssl-3.5     X25519MLKEM768       d.repeated key_share                     accepts (ServerHello X25519MLKEM768)
+openssl-master  X25519MLKEM768       d.repeated key_share                     accepts (ServerHello X25519MLKEM768)
+boringssl       X25519MLKEM768       d.repeated key_share                     aborts with illegal_parameter
+wolfssl         X25519MLKEM768       d.repeated key_share                     aborts with illegal_parameter
+go              X25519MLKEM768       d.repeated key_share                     accepts (ServerHello X25519MLKEM768)
+rustls          X25519MLKEM768       d.repeated key_share                     aborts with illegal_parameter
+nss             X25519MLKEM768       d.repeated key_share                     accepts (ServerHello X25519MLKEM768)
+botan           X25519MLKEM768       d.repeated key_share                     aborts with illegal_parameter
+gnutls          X25519MLKEM768       d.repeated key_share                     accepts (ServerHello X25519MLKEM768)
+openssl-3.5     X25519MLKEM768       d.repeated supported_groups              accepts (ServerHello X25519MLKEM768)
+openssl-master  X25519MLKEM768       d.repeated supported_groups              accepts (ServerHello X25519MLKEM768)
+boringssl       X25519MLKEM768       d.repeated supported_groups              accepts (ServerHello X25519MLKEM768)
+wolfssl         X25519MLKEM768       d.repeated supported_groups              accepts (ServerHello X25519MLKEM768)
+go              X25519MLKEM768       d.repeated supported_groups              accepts (ServerHello X25519MLKEM768)
+rustls          X25519MLKEM768       d.repeated supported_groups              accepts (ServerHello X25519MLKEM768)
+nss             X25519MLKEM768       d.repeated supported_groups              accepts (ServerHello X25519MLKEM768)
+botan           X25519MLKEM768       d.repeated supported_groups              accepts (ServerHello X25519MLKEM768)
+gnutls          X25519MLKEM768       d.repeated supported_groups              accepts (ServerHello X25519MLKEM768)
+openssl-3.5     X25519MLKEM768       d.preferred without key_share            chooses x25519 without HRR
+openssl-master  X25519MLKEM768       d.preferred without key_share            chooses x25519 without HRR
+boringssl       X25519MLKEM768       d.preferred without key_share            HRR(X25519MLKEM768); after the 2nd ClientHello: server_hello(X25519MLKEM768)
+wolfssl         X25519MLKEM768       d.preferred without key_share            chooses x25519 without HRR
+go              X25519MLKEM768       d.preferred without key_share            HRR(X25519MLKEM768); after the 2nd ClientHello: server_hello(X25519MLKEM768)
+rustls          X25519MLKEM768       d.preferred without key_share            HRR(X25519MLKEM768); after the 2nd ClientHello: server_hello(X25519MLKEM768)
+nss             X25519MLKEM768       d.preferred without key_share            HRR(X25519MLKEM768); after the 2nd ClientHello: server_hello(X25519MLKEM768)
+botan           X25519MLKEM768       d.preferred without key_share            HRR(X25519MLKEM768); after the 2nd ClientHello: server_hello(X25519MLKEM768)
+gnutls          X25519MLKEM768       d.preferred without key_share            HRR(X25519MLKEM768); after the 2nd ClientHello: server_hello(X25519MLKEM768)
+openssl-3.5     X25519MLKEM768       d.HRR then 2nd CH for another group      HRR(X25519MLKEM768) and then aborts with illegal_parameter
+openssl-master  X25519MLKEM768       d.HRR then 2nd CH for another group      HRR(X25519MLKEM768) and then aborts with illegal_parameter
+boringssl       X25519MLKEM768       d.HRR then 2nd CH for another group      HRR(X25519MLKEM768) and then aborts with illegal_parameter
+wolfssl         X25519MLKEM768       d.HRR then 2nd CH for another group      HRR(X25519MLKEM768) and then aborts with illegal_parameter
+go              X25519MLKEM768       d.HRR then 2nd CH for another group      HRR(X25519MLKEM768) and then aborts with illegal_parameter
+rustls          X25519MLKEM768       d.HRR then 2nd CH for another group      HRR(X25519MLKEM768) and then aborts with illegal_parameter
+nss             X25519MLKEM768       d.HRR then 2nd CH for another group      HRR(X25519MLKEM768) and then aborts with illegal_parameter
+botan           X25519MLKEM768       d.HRR then 2nd CH for another group      HRR(X25519MLKEM768) and then aborts with illegal_parameter
+gnutls          X25519MLKEM768       d.HRR then 2nd CH for another group      HRR(X25519MLKEM768) and then aborts with handshake_failure
+openssl-3.5     SecP256r1MLKEM768    c.hybrid_form                            accepts the uncompressed form other than 0x04 (ServerHello)
+openssl-master  SecP256r1MLKEM768    c.hybrid_form                            accepts the uncompressed form other than 0x04 (ServerHello)
+openssl-3.5     SecP256r1MLKEM768    d.repeated key_share                     accepts (ServerHello SecP256r1MLKEM768)
+openssl-master  SecP256r1MLKEM768    d.repeated key_share                     accepts (ServerHello SecP256r1MLKEM768)
+wolfssl         SecP256r1MLKEM768    d.repeated key_share                     aborts with illegal_parameter
+go              SecP256r1MLKEM768    d.repeated key_share                     accepts (ServerHello SecP256r1MLKEM768)
+rustls          SecP256r1MLKEM768    d.repeated key_share                     aborts with illegal_parameter
+nss             SecP256r1MLKEM768    d.repeated key_share                     accepts (ServerHello SecP256r1MLKEM768)
+botan           SecP256r1MLKEM768    d.repeated key_share                     aborts with illegal_parameter
+gnutls          SecP256r1MLKEM768    d.repeated key_share                     accepts (ServerHello SecP256r1MLKEM768)
+openssl-3.5     SecP256r1MLKEM768    d.repeated supported_groups              accepts (ServerHello SecP256r1MLKEM768)
+openssl-master  SecP256r1MLKEM768    d.repeated supported_groups              accepts (ServerHello SecP256r1MLKEM768)
+wolfssl         SecP256r1MLKEM768    d.repeated supported_groups              accepts (ServerHello SecP256r1MLKEM768)
+go              SecP256r1MLKEM768    d.repeated supported_groups              accepts (ServerHello SecP256r1MLKEM768)
+rustls          SecP256r1MLKEM768    d.repeated supported_groups              accepts (ServerHello SecP256r1MLKEM768)
+nss             SecP256r1MLKEM768    d.repeated supported_groups              accepts (ServerHello SecP256r1MLKEM768)
+botan           SecP256r1MLKEM768    d.repeated supported_groups              accepts (ServerHello SecP256r1MLKEM768)
+gnutls          SecP256r1MLKEM768    d.repeated supported_groups              accepts (ServerHello SecP256r1MLKEM768)
+openssl-3.5     SecP256r1MLKEM768    d.preferred without key_share            chooses x25519 without HRR
+openssl-master  SecP256r1MLKEM768    d.preferred without key_share            chooses x25519 without HRR
+wolfssl         SecP256r1MLKEM768    d.preferred without key_share            chooses x25519 without HRR
+go              SecP256r1MLKEM768    d.preferred without key_share            HRR(SecP256r1MLKEM768); after the 2nd ClientHello: server_hello(SecP256r1MLKEM768)
+rustls          SecP256r1MLKEM768    d.preferred without key_share            HRR(SecP256r1MLKEM768); after the 2nd ClientHello: server_hello(SecP256r1MLKEM768)
+nss             SecP256r1MLKEM768    d.preferred without key_share            HRR(SecP256r1MLKEM768); after the 2nd ClientHello: server_hello(SecP256r1MLKEM768)
+botan           SecP256r1MLKEM768    d.preferred without key_share            HRR(SecP256r1MLKEM768); after the 2nd ClientHello: server_hello(SecP256r1MLKEM768)
+gnutls          SecP256r1MLKEM768    d.preferred without key_share            HRR(SecP256r1MLKEM768); after the 2nd ClientHello: server_hello(SecP256r1MLKEM768)
+openssl-3.5     SecP256r1MLKEM768    d.HRR then 2nd CH for another group      HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+openssl-master  SecP256r1MLKEM768    d.HRR then 2nd CH for another group      HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+wolfssl         SecP256r1MLKEM768    d.HRR then 2nd CH for another group      HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+go              SecP256r1MLKEM768    d.HRR then 2nd CH for another group      HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+rustls          SecP256r1MLKEM768    d.HRR then 2nd CH for another group      HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+nss             SecP256r1MLKEM768    d.HRR then 2nd CH for another group      HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+botan           SecP256r1MLKEM768    d.HRR then 2nd CH for another group      HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+gnutls          SecP256r1MLKEM768    d.HRR then 2nd CH for another group      HRR(SecP256r1MLKEM768) and then aborts with handshake_failure
+openssl-3.5     SecP384r1MLKEM1024   c.hybrid_form                            accepts the uncompressed form other than 0x04 (ServerHello)
+openssl-master  SecP384r1MLKEM1024   c.hybrid_form                            accepts the uncompressed form other than 0x04 (ServerHello)
+openssl-3.5     SecP384r1MLKEM1024   d.repeated key_share                     accepts (ServerHello SecP384r1MLKEM1024)
+openssl-master  SecP384r1MLKEM1024   d.repeated key_share                     accepts (ServerHello SecP384r1MLKEM1024)
+wolfssl         SecP384r1MLKEM1024   d.repeated key_share                     aborts with illegal_parameter
+go              SecP384r1MLKEM1024   d.repeated key_share                     accepts (ServerHello SecP384r1MLKEM1024)
+nss             SecP384r1MLKEM1024   d.repeated key_share                     accepts (ServerHello SecP384r1MLKEM1024)
+botan           SecP384r1MLKEM1024   d.repeated key_share                     aborts with illegal_parameter
+gnutls          SecP384r1MLKEM1024   d.repeated key_share                     accepts (ServerHello SecP384r1MLKEM1024)
+openssl-3.5     SecP384r1MLKEM1024   d.repeated supported_groups              accepts (ServerHello SecP384r1MLKEM1024)
+openssl-master  SecP384r1MLKEM1024   d.repeated supported_groups              accepts (ServerHello SecP384r1MLKEM1024)
+wolfssl         SecP384r1MLKEM1024   d.repeated supported_groups              accepts (ServerHello SecP384r1MLKEM1024)
+go              SecP384r1MLKEM1024   d.repeated supported_groups              accepts (ServerHello SecP384r1MLKEM1024)
+nss             SecP384r1MLKEM1024   d.repeated supported_groups              accepts (ServerHello SecP384r1MLKEM1024)
+botan           SecP384r1MLKEM1024   d.repeated supported_groups              accepts (ServerHello SecP384r1MLKEM1024)
+gnutls          SecP384r1MLKEM1024   d.repeated supported_groups              accepts (ServerHello SecP384r1MLKEM1024)
+openssl-3.5     SecP384r1MLKEM1024   d.preferred without key_share            chooses x25519 without HRR
+openssl-master  SecP384r1MLKEM1024   d.preferred without key_share            chooses x25519 without HRR
+wolfssl         SecP384r1MLKEM1024   d.preferred without key_share            chooses x25519 without HRR
+go              SecP384r1MLKEM1024   d.preferred without key_share            HRR(SecP384r1MLKEM1024); after the 2nd ClientHello: server_hello(SecP384r1MLKEM1024)
+nss             SecP384r1MLKEM1024   d.preferred without key_share            chooses x25519 without HRR
+botan           SecP384r1MLKEM1024   d.preferred without key_share            HRR(SecP384r1MLKEM1024); after the 2nd ClientHello: server_hello(SecP384r1MLKEM1024)
+gnutls          SecP384r1MLKEM1024   d.preferred without key_share            HRR(SecP384r1MLKEM1024); after the 2nd ClientHello: server_hello(SecP384r1MLKEM1024)
+openssl-3.5     SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      HRR(SecP384r1MLKEM1024) and then aborts with illegal_parameter
+openssl-master  SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      HRR(SecP384r1MLKEM1024) and then aborts with illegal_parameter
+wolfssl         SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      HRR(SecP384r1MLKEM1024) and then aborts with illegal_parameter
+go              SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      HRR(SecP384r1MLKEM1024) and then aborts with illegal_parameter
+nss             SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      HRR(SecP384r1MLKEM1024) and then aborts with illegal_parameter
+botan           SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      HRR(SecP384r1MLKEM1024) and then aborts with illegal_parameter
+gnutls          SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      HRR(SecP384r1MLKEM1024) and then aborts with handshake_failure
+wolfssl         secp256r1            x.secp256r1 hybrid form                  aborts (after sending ServerHello) with close_notify, which is not an error alert (RFC 9846 §6.2: SHOULD send an appropriate fatal alert)
+wolfssl         x25519               x.x25519 u=0                             aborts (after sending ServerHello) with close_notify, which is not an error alert (RFC 9846 §6.2: SHOULD send an appropriate fatal alert)
+
+== client side
+openssl-3.5     X25519MLKEM768       control        ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+openssl-3.5     X25519MLKEM768       ct_short       alert internal_error (level 2)
+openssl-3.5     X25519MLKEM768       ct_long        alert internal_error (level 2)
+openssl-3.5     X25519MLKEM768       ecdhe_only     alert internal_error (level 2)
+openssl-3.5     X25519MLKEM768       ecdhe_invalid  alert internal_error (level 2)
+openssl-3.5     SecP256r1MLKEM768    control        ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+openssl-3.5     SecP256r1MLKEM768    ct_short       alert internal_error (level 2)
+openssl-3.5     SecP256r1MLKEM768    ct_long        alert internal_error (level 2)
+openssl-3.5     SecP256r1MLKEM768    ecdhe_only     alert internal_error (level 2)
+openssl-3.5     SecP256r1MLKEM768    ecdhe_invalid  alert internal_error (level 2)
+openssl-3.5     SecP256r1MLKEM768    ecdhe_06       ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+openssl-3.5     SecP384r1MLKEM1024   control        ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+openssl-3.5     SecP384r1MLKEM1024   ct_short       alert internal_error (level 2)
+openssl-3.5     SecP384r1MLKEM1024   ct_long        alert internal_error (level 2)
+openssl-3.5     SecP384r1MLKEM1024   ecdhe_only     alert internal_error (level 2)
+openssl-3.5     SecP384r1MLKEM1024   ecdhe_invalid  alert internal_error (level 2)
+openssl-3.5     SecP384r1MLKEM1024   ecdhe_06       ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+openssl-master  X25519MLKEM768       control        ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+openssl-master  X25519MLKEM768       ct_short       alert internal_error (level 2)
+openssl-master  X25519MLKEM768       ct_long        alert internal_error (level 2)
+openssl-master  X25519MLKEM768       ecdhe_only     alert internal_error (level 2)
+openssl-master  X25519MLKEM768       ecdhe_invalid  alert internal_error (level 2)
+openssl-master  SecP256r1MLKEM768    control        ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+openssl-master  SecP256r1MLKEM768    ct_short       alert internal_error (level 2)
+openssl-master  SecP256r1MLKEM768    ct_long        alert internal_error (level 2)
+openssl-master  SecP256r1MLKEM768    ecdhe_only     alert internal_error (level 2)
+openssl-master  SecP256r1MLKEM768    ecdhe_invalid  alert internal_error (level 2)
+openssl-master  SecP256r1MLKEM768    ecdhe_06       ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+openssl-master  SecP384r1MLKEM1024   control        ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+openssl-master  SecP384r1MLKEM1024   ct_short       alert internal_error (level 2)
+openssl-master  SecP384r1MLKEM1024   ct_long        alert internal_error (level 2)
+openssl-master  SecP384r1MLKEM1024   ecdhe_only     alert internal_error (level 2)
+openssl-master  SecP384r1MLKEM1024   ecdhe_invalid  alert internal_error (level 2)
+openssl-master  SecP384r1MLKEM1024   ecdhe_06       ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2))
+boringssl       X25519MLKEM768       control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+boringssl       X25519MLKEM768       ct_short       alert internal_error (level 2)
+boringssl       X25519MLKEM768       ct_long        alert internal_error (level 2)
+boringssl       X25519MLKEM768       ecdhe_only     alert internal_error (level 2)
+boringssl       X25519MLKEM768       ecdhe_invalid  alert internal_error (level 2)
+wolfssl         X25519MLKEM768       control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+wolfssl         X25519MLKEM768       ct_short       alert illegal_parameter (level 2)
+wolfssl         X25519MLKEM768       ct_long        alert illegal_parameter (level 2)
+wolfssl         X25519MLKEM768       ecdhe_only     alert illegal_parameter (level 2)
+wolfssl         X25519MLKEM768       ecdhe_invalid  alert illegal_parameter (level 2)
+wolfssl         SecP256r1MLKEM768    control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+wolfssl         SecP256r1MLKEM768    ct_short       alert illegal_parameter (level 2)
+wolfssl         SecP256r1MLKEM768    ct_long        alert illegal_parameter (level 2)
+wolfssl         SecP256r1MLKEM768    ecdhe_only     alert illegal_parameter (level 2)
+wolfssl         SecP256r1MLKEM768    ecdhe_invalid  alert illegal_parameter (level 2)
+wolfssl         SecP256r1MLKEM768    ecdhe_06       alert illegal_parameter (level 2)
+wolfssl         SecP384r1MLKEM1024   control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+wolfssl         SecP384r1MLKEM1024   ct_short       alert illegal_parameter (level 2)
+wolfssl         SecP384r1MLKEM1024   ct_long        alert illegal_parameter (level 2)
+wolfssl         SecP384r1MLKEM1024   ecdhe_only     alert illegal_parameter (level 2)
+wolfssl         SecP384r1MLKEM1024   ecdhe_invalid  alert illegal_parameter (level 2)
+wolfssl         SecP384r1MLKEM1024   ecdhe_06       alert illegal_parameter (level 2)
+go              X25519MLKEM768       control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+go              X25519MLKEM768       ct_short       alert illegal_parameter (level 2)
+go              X25519MLKEM768       ct_long        alert illegal_parameter (level 2)
+go              X25519MLKEM768       ecdhe_only     alert illegal_parameter (level 2)
+go              X25519MLKEM768       ecdhe_invalid  alert illegal_parameter (level 2)
+go              SecP256r1MLKEM768    control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+go              SecP256r1MLKEM768    ct_short       alert illegal_parameter (level 2)
+go              SecP256r1MLKEM768    ct_long        alert illegal_parameter (level 2)
+go              SecP256r1MLKEM768    ecdhe_only     alert illegal_parameter (level 2)
+go              SecP256r1MLKEM768    ecdhe_invalid  alert illegal_parameter (level 2)
+go              SecP256r1MLKEM768    ecdhe_06       alert illegal_parameter (level 2)
+go              SecP384r1MLKEM1024   control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+go              SecP384r1MLKEM1024   ct_short       alert illegal_parameter (level 2)
+go              SecP384r1MLKEM1024   ct_long        alert illegal_parameter (level 2)
+go              SecP384r1MLKEM1024   ecdhe_only     alert illegal_parameter (level 2)
+go              SecP384r1MLKEM1024   ecdhe_invalid  alert illegal_parameter (level 2)
+go              SecP384r1MLKEM1024   ecdhe_06       alert illegal_parameter (level 2)
+rustls          X25519MLKEM768       control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+rustls          X25519MLKEM768       ct_short       alert illegal_parameter (level 2)
+rustls          X25519MLKEM768       ct_long        alert illegal_parameter (level 2)
+rustls          X25519MLKEM768       ecdhe_only     alert illegal_parameter (level 2)
+rustls          X25519MLKEM768       ecdhe_invalid  alert illegal_parameter (level 2)
+rustls          SecP256r1MLKEM768    control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+rustls          SecP256r1MLKEM768    ct_short       alert illegal_parameter (level 2)
+rustls          SecP256r1MLKEM768    ct_long        alert illegal_parameter (level 2)
+rustls          SecP256r1MLKEM768    ecdhe_only     alert illegal_parameter (level 2)
+rustls          SecP256r1MLKEM768    ecdhe_invalid  alert illegal_parameter (level 2)
+rustls          SecP256r1MLKEM768    ecdhe_06       alert illegal_parameter (level 2)
+nss             X25519MLKEM768       control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+nss             X25519MLKEM768       ct_short       alert illegal_parameter (level 2)
+nss             X25519MLKEM768       ct_long        alert illegal_parameter (level 2)
+nss             X25519MLKEM768       ecdhe_only     alert illegal_parameter (level 2)
+nss             X25519MLKEM768       ecdhe_invalid  alert illegal_parameter (level 2)
+nss             SecP256r1MLKEM768    control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+nss             SecP256r1MLKEM768    ct_short       alert illegal_parameter (level 2)
+nss             SecP256r1MLKEM768    ct_long        alert illegal_parameter (level 2)
+nss             SecP256r1MLKEM768    ecdhe_only     alert illegal_parameter (level 2)
+nss             SecP256r1MLKEM768    ecdhe_invalid  alert illegal_parameter (level 2)
+nss             SecP256r1MLKEM768    ecdhe_06       alert illegal_parameter (level 2)
+nss             SecP384r1MLKEM1024   control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+nss             SecP384r1MLKEM1024   ct_short       alert illegal_parameter (level 2)
+nss             SecP384r1MLKEM1024   ct_long        alert illegal_parameter (level 2)
+nss             SecP384r1MLKEM1024   ecdhe_only     alert illegal_parameter (level 2)
+nss             SecP384r1MLKEM1024   ecdhe_invalid  alert illegal_parameter (level 2)
+nss             SecP384r1MLKEM1024   ecdhe_06       alert illegal_parameter (level 2)
+botan           X25519MLKEM768       control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+botan           X25519MLKEM768       ct_short       alert illegal_parameter (level 2)
+botan           X25519MLKEM768       ct_long        alert illegal_parameter (level 2)
+botan           X25519MLKEM768       ecdhe_only     alert illegal_parameter (level 2)
+botan           X25519MLKEM768       ecdhe_invalid  alert illegal_parameter (level 2)
+botan           SecP256r1MLKEM768    control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+botan           SecP256r1MLKEM768    ct_short       alert illegal_parameter (level 2)
+botan           SecP256r1MLKEM768    ct_long        alert illegal_parameter (level 2)
+botan           SecP256r1MLKEM768    ecdhe_only     alert illegal_parameter (level 2)
+botan           SecP256r1MLKEM768    ecdhe_invalid  alert illegal_parameter (level 2)
+botan           SecP256r1MLKEM768    ecdhe_06       alert illegal_parameter (level 2)
+botan           SecP384r1MLKEM1024   control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+botan           SecP384r1MLKEM1024   ct_short       alert illegal_parameter (level 2)
+botan           SecP384r1MLKEM1024   ct_long        alert illegal_parameter (level 2)
+botan           SecP384r1MLKEM1024   ecdhe_only     alert illegal_parameter (level 2)
+botan           SecP384r1MLKEM1024   ecdhe_invalid  alert illegal_parameter (level 2)
+botan           SecP384r1MLKEM1024   ecdhe_06       alert illegal_parameter (level 2)
+gnutls          X25519MLKEM768       control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+gnutls          X25519MLKEM768       ct_short       alert illegal_parameter (level 2)
+gnutls          X25519MLKEM768       ct_long        alert illegal_parameter (level 2)
+gnutls          X25519MLKEM768       ecdhe_only     alert illegal_parameter (level 2)
+gnutls          X25519MLKEM768       ecdhe_invalid  alert illegal_parameter (level 2)
+gnutls          SecP256r1MLKEM768    control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+gnutls          SecP256r1MLKEM768    ct_short       alert illegal_parameter (level 2)
+gnutls          SecP256r1MLKEM768    ct_long        alert illegal_parameter (level 2)
+gnutls          SecP256r1MLKEM768    ecdhe_only     alert illegal_parameter (level 2)
+gnutls          SecP256r1MLKEM768    ecdhe_invalid  alert illegal_parameter (level 2)
+gnutls          SecP256r1MLKEM768    ecdhe_06       alert illegal_parameter (level 2)
+gnutls          SecP384r1MLKEM1024   control        ACCEPTS the ServerHello (installed handshake keys; answered with an encrypted record)
+gnutls          SecP384r1MLKEM1024   ct_short       alert illegal_parameter (level 2)
+gnutls          SecP384r1MLKEM1024   ct_long        alert illegal_parameter (level 2)
+gnutls          SecP384r1MLKEM1024   ecdhe_only     alert illegal_parameter (level 2)
+gnutls          SecP384r1MLKEM1024   ecdhe_invalid  alert illegal_parameter (level 2)
+gnutls          SecP384r1MLKEM1024   ecdhe_06       alert illegal_parameter (level 2)

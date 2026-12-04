@@ -1,0 +1,2 @@
+SLH-DSA==0.2.5
+pqcrypto==1.0.0

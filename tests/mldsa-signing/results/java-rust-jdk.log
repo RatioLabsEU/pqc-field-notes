@@ -1,0 +1,332 @@
+#### 21-11-2026 12:08 UTC, x86_64, 2 cores, CPU: avx2 avx512f 
+#### Bouncy Castle bcprov-jdk18on-1.87.jar from Maven Central (sha256 12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa; sha1 matches the published .sha1); openjdk version "25.0.5.0.2" 2026-10-22 LTS
+## mode msg
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Bouncy Castle 1.87 ML-DSA-44 (msg)       vectors=159 tested=159 pass=157 (identical signature 150, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 66, expanded+mu 7, seed 78, seed+mu 8]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Bouncy Castle 1.87 ML-DSA-65 (msg)       vectors=183 tested=183 pass=181 (identical signature 174, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 68, expanded+mu 10, seed 88, seed+mu 17]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Bouncy Castle 1.87 ML-DSA-87 (msg)       vectors=165 tested=165 pass=163 (identical signature 156, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 59, expanded+mu 10, seed 79, seed+mu 17]
+## mode mu
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Bouncy Castle 1.87 ML-DSA-44 (mu)        vectors=159 tested=159 pass=157 (identical signature 150, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 3, expanded+mu 70, seed 4, seed+mu 82]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Bouncy Castle 1.87 ML-DSA-65 (mu)        vectors=183 tested=183 pass=181 (identical signature 174, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 3, expanded+mu 75, seed 4, seed+mu 101]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Bouncy Castle 1.87 ML-DSA-87 (mu)        vectors=165 tested=165 pass=163 (identical signature 156, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 3, expanded+mu 66, seed 4, seed+mu 92]
+#### 21-11-2026 12:08 UTC, x86_64, 2 cores, CPU: avx2 avx512f 
+#### rustc 1.100.0 (0ef1bc386 2026-11-09), RUSTFLAGS="-C target-cpu=native"
+   version = "0.0.12"
+   source = "git+https://github.com/cryspen/libcrux?rev=24330863b3d1d4179e4bcea8cef6bf6fa313057e#24330863b3d1d4179e4bcea8cef6bf6fa313057e"
+   version = "0.1.2"
+   source = "git+https://github.com/RustCrypto/signatures?rev=8d3230a534530dea0d7657cfc591418490a141ff#8d3230a534530dea0d7657cfc591418490a141ff"
+## rustcrypto, mode msg
+rustcrypto ML-DSA-44 (msg)               vectors=159 tested=159 pass=159 (identical signature 150, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 63, expanded+mu 7, expanded+sign_internal 1, seed 77, seed+mu 8, seed+sign_internal 1]
+rustcrypto ML-DSA-65 (msg)               vectors=183 tested=183 pass=183 (identical signature 174, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 65, expanded+mu 10, expanded+sign_internal 1, seed 87, seed+mu 17, seed+sign_internal 1]
+rustcrypto ML-DSA-87 (msg)               vectors=165 tested=165 pass=165 (identical signature 156, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 56, expanded+mu 10, expanded+sign_internal 1, seed 78, seed+mu 17, seed+sign_internal 1]
+## rustcrypto, mode mu
+rustcrypto ML-DSA-44 (mu)                vectors=159 tested=159 pass=159 (identical signature 150, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 3, expanded+mu 67, expanded+sign_internal 1, seed 4, seed+mu 81, seed+sign_internal 1]
+rustcrypto ML-DSA-65 (mu)                vectors=183 tested=183 pass=183 (identical signature 174, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 3, expanded+mu 72, expanded+sign_internal 1, seed 4, seed+mu 100, seed+sign_internal 1]
+rustcrypto ML-DSA-87 (mu)                vectors=165 tested=165 pass=165 (identical signature 156, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 3, expanded+mu 63, expanded+sign_internal 1, seed 4, seed+mu 91, seed+sign_internal 1]
+## libcrux-auto, mode msg
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (libcrux does not sign with external μ through its public interface)  [valid: ManySteps,ValidSignature,Internal]
+      1   no interface (libcrux does not sign with external μ through its public interface)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+libcrux-auto ML-DSA-44 (msg)             vectors=159 tested=144 pass=142 (identical signature 135, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=15   no result=0   [via: expanded 66, seed 78]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (libcrux does not sign with external μ through its public interface)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+libcrux-auto ML-DSA-65 (msg)             vectors=183 tested=156 pass=154 (identical signature 147, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 68, seed 88]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (libcrux does not sign with external μ through its public interface)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+libcrux-auto ML-DSA-87 (msg)             vectors=165 tested=138 pass=136 (identical signature 129, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 59, seed 79]
+## libcrux-portable, mode msg
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (libcrux does not sign with external μ through its public interface)  [valid: ManySteps,ValidSignature,Internal]
+      1   no interface (libcrux does not sign with external μ through its public interface)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+libcrux-portable ML-DSA-44 (msg)         vectors=159 tested=144 pass=142 (identical signature 135, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=15   no result=0   [via: expanded 66, seed 78]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (libcrux does not sign with external μ through its public interface)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+libcrux-portable ML-DSA-65 (msg)         vectors=183 tested=156 pass=154 (identical signature 147, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 68, seed 88]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (libcrux does not sign with external μ through its public interface)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+libcrux-portable ML-DSA-87 (msg)         vectors=165 tested=138 pass=136 (identical signature 129, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 59, seed 79]
+## libcrux-avx2, mode msg
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (libcrux does not sign with external μ through its public interface)  [valid: ManySteps,ValidSignature,Internal]
+      1   no interface (libcrux does not sign with external μ through its public interface)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+libcrux-avx2 ML-DSA-44 (msg)             vectors=159 tested=144 pass=142 (identical signature 135, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=15   no result=0   [via: expanded 66, seed 78]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (libcrux does not sign with external μ through its public interface)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+libcrux-avx2 ML-DSA-65 (msg)             vectors=183 tested=156 pass=154 (identical signature 147, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 68, seed 88]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (libcrux does not sign with external μ through its public interface)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (libcrux does not sign with external μ through its public interface)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+libcrux-avx2 ML-DSA-87 (msg)             vectors=165 tested=138 pass=136 (identical signature 129, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 59, seed 79]
+#### 21-11-2026 12:13 UTC, x86_64, 2 cores, CPU: avx2 avx512f 
+#### OpenJDK 24.0.2 (Temurin-24.0.2+12), mode def (no options, rounds: 40)
+   OpenJDK 24.0.2+12: imports seed = false
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      4   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      3   no interface (this version does not import seeds)  [invalid: IncorrectPrivateKeyLength]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 24 ML-DSA-44 (def)               vectors=159 tested=134 pass=132 (identical signature 130, verified only 0, correct rejection 2)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=25   no result=0   [via: expanded 63, expanded-derived 71]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      3   no interface (this version does not import seeds)  [invalid: IncorrectPrivateKeyLength]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 24 ML-DSA-65 (def)               vectors=183 tested=146 pass=144 (identical signature 142, verified only 0, correct rejection 2)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=37   no result=0   [via: expanded 65, expanded-derived 81]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      3   no interface (this version does not import seeds)  [invalid: IncorrectPrivateKeyLength]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 24 ML-DSA-87 (def)               vectors=165 tested=128 pass=126 (identical signature 124, verified only 0, correct rejection 2)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=37   no result=0   [via: expanded 56, expanded-derived 72]
+#### OpenJDK 24.0.2 (Temurin-24.0.2+12), mode int (-Xint, rounds: 1)
+   OpenJDK 24.0.2+12: imports seed = false
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      4   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      3   no interface (this version does not import seeds)  [invalid: IncorrectPrivateKeyLength]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 24 ML-DSA-44 (int)               vectors=159 tested=134 pass=132 (identical signature 130, verified only 0, correct rejection 2)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=25   no result=0   [via: expanded 63, expanded-derived 71]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      3   no interface (this version does not import seeds)  [invalid: IncorrectPrivateKeyLength]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 24 ML-DSA-65 (int)               vectors=183 tested=146 pass=144 (identical signature 142, verified only 0, correct rejection 2)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=37   no result=0   [via: expanded 65, expanded-derived 81]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      3   no interface (this version does not import seeds)  [invalid: IncorrectPrivateKeyLength]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 24 ML-DSA-87 (int)               vectors=165 tested=128 pass=126 (identical signature 124, verified only 0, correct rejection 2)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=37   no result=0   [via: expanded 56, expanded-derived 72]
+#### OpenJDK 25.0.5.1 (Temurin-25.0.5.1+2), mode def (no options, rounds: 40)
+   OpenJDK 25.0.5.1+2-LTS: imports seed = true
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      4   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 25 ML-DSA-44 (def)               vectors=159 tested=137 pass=135 (identical signature 130, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=22   no result=0   [via: expanded 63, seed 74]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 25 ML-DSA-65 (def)               vectors=183 tested=149 pass=147 (identical signature 142, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 65, seed 84]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 25 ML-DSA-87 (def)               vectors=165 tested=131 pass=129 (identical signature 124, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 56, seed 75]
+#### OpenJDK 25.0.5.1 (Temurin-25.0.5.1+2), mode int (-Xint, rounds: 1)
+   OpenJDK 25.0.5.1+2-LTS: imports seed = true
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      4   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 25 ML-DSA-44 (int)               vectors=159 tested=137 pass=135 (identical signature 130, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=22   no result=0   [via: expanded 63, seed 74]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 25 ML-DSA-65 (int)               vectors=183 tested=149 pass=147 (identical signature 142, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 65, seed 84]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 25 ML-DSA-87 (int)               vectors=165 tested=131 pass=129 (identical signature 124, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 56, seed 75]
+#### OpenJDK 26.0.2.1 (Temurin-26.0.2.1+1), mode def (no options, rounds: 40)
+   OpenJDK 26.0.2.1+1: imports seed = true
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      4   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 26 ML-DSA-44 (def)               vectors=159 tested=137 pass=135 (identical signature 130, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=22   no result=0   [via: expanded 63, seed 74]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 26 ML-DSA-65 (def)               vectors=183 tested=149 pass=147 (identical signature 142, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 65, seed 84]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 26 ML-DSA-87 (def)               vectors=165 tested=131 pass=129 (identical signature 124, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 56, seed 75]
+#### OpenJDK 26.0.2.1 (Temurin-26.0.2.1+1), mode int (-Xint, rounds: 1)
+   OpenJDK 26.0.2.1+1: imports seed = true
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      4   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 26 ML-DSA-44 (int)               vectors=159 tested=137 pass=135 (identical signature 130, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=22   no result=0   [via: expanded 63, seed 74]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 26 ML-DSA-65 (int)               vectors=183 tested=149 pass=147 (identical signature 142, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 65, seed 84]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 26 ML-DSA-87 (int)               vectors=165 tested=131 pass=129 (identical signature 124, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 56, seed 75]
+#### OpenJDK 27.0.1.1 (Temurin-27.0.1.1+4), mode def (no options, rounds: 40)
+   OpenJDK 27.0.1.1+4: imports seed = true
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      4   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 27 ML-DSA-44 (def)               vectors=159 tested=137 pass=135 (identical signature 130, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=22   no result=0   [via: expanded 63, seed 74]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 27 ML-DSA-65 (def)               vectors=183 tested=149 pass=147 (identical signature 142, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 65, seed 84]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 27 ML-DSA-87 (def)               vectors=165 tested=131 pass=129 (identical signature 124, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 56, seed 75]
+#### OpenJDK 27.0.1.1 (Temurin-27.0.1.1+4), mode int (-Xint, rounds: 1)
+   OpenJDK 27.0.1.1+4: imports seed = true
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      4   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 27 ML-DSA-44 (int)               vectors=159 tested=137 pass=135 (identical signature 130, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=22   no result=0   [via: expanded 63, seed 74]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 27 ML-DSA-65 (int)               vectors=183 tested=149 pass=147 (identical signature 142, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 65, seed 84]
+     10   no interface (Java does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Java does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Java does not sign with external μ)  [valid: ValidSignature,Internal]
+      4   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature]
+      2   no interface (Java takes no context in ML-DSA)  [invalid: InvalidContext]
+      1   no interface (Java takes no context in ML-DSA)  [valid: ValidSignature,BoundaryCondition]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+OpenJDK 27 ML-DSA-87 (int)               vectors=165 tested=131 pass=129 (identical signature 124, verified only 0, correct rejection 5)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=34   no result=0   [via: expanded 56, seed 75]

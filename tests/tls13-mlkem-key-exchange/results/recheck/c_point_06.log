@@ -1,0 +1,239 @@
+# 29-11-2026 18:56:56 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# OpenSSL master 2c112b259312115ff6a880cf6a3cf47acc7f8b8d 2026-11-26 15:30:03 +0100; OpenSSL 4.2.0-dev  (Library: OpenSSL 4.2.0-dev )
+# OpenSSL openssl-3.6.5 c8bd5a57108599ac650bbae77fcabe3109dab2e8 2026-09-29 13:57:30 +0000; OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)
+# OpenSSL openssl-3.5.9 45e844fa2a14ec92d146bd8f5778ac130b6625fb 2026-09-29 14:05:00 +0000; OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+# python: Python 3.14.2; cryptography==50.0.2
+----- [openssl-master s_server] client: SecP256r1MLKEM768, share normal
+  client| [   0.061 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect normal
+  client| [   0.064 s]    server Finished VERIFIED
+  client| [   0.105 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server| SSL-Session:
+  s_server|     Protocol  : TLSv1.3
+  s_server|     Cipher    : TLS_AES_128_GCM_SHA256
+  s_server|     Session-ID: 
+----- [openssl-master s_server] client: SecP256r1MLKEM768, share ecdhe_06
+  client| [   0.036 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_06
+  client| [   0.037 s]    server Finished VERIFIED
+  client| [   0.080 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server| SSL-Session:
+  s_server|     Protocol  : TLSv1.3
+  s_server|     Cipher    : TLS_AES_128_GCM_SHA256
+  s_server|     Session-ID: 
+----- [openssl-master s_server] client: SecP384r1MLKEM1024, share normal
+  client| [   0.029 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect normal
+  client| [   0.035 s]    server Finished VERIFIED
+  client| [   0.075 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server| SSL-Session:
+  s_server|     Protocol  : TLSv1.3
+  s_server|     Cipher    : TLS_AES_128_GCM_SHA256
+  s_server|     Session-ID: 
+----- [openssl-master s_server] client: SecP384r1MLKEM1024, share ecdhe_06
+  client| [   0.029 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_06
+  client| [   0.034 s]    server Finished VERIFIED
+  client| [   0.079 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server| SSL-Session:
+  s_server|     Protocol  : TLSv1.3
+  s_server|     Cipher    : TLS_AES_128_GCM_SHA256
+  s_server|     Session-ID: 
+----- [openssl-master s_server] client: secp256r1, share normal
+  client| [   0.022 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.024 s]    server Finished VERIFIED
+  client| [   0.068 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server| SSL-Session:
+  s_server|     Protocol  : TLSv1.3
+  s_server|     Cipher    : TLS_AES_128_GCM_SHA256
+  s_server|     Session-ID: 
+----- [openssl-master s_server] client: secp256r1, share ecdhe_06
+  client| [   0.046 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_06
+  client| [   0.047 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  s_server| Using default temp DH parameters
+  s_server| 400738E4D97C0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:631:
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+----- [openssl-master s_server] client: secp384r1, share normal
+  client| [   0.022 s]    client share secp384r1: 97 B (correct 97), defect normal
+  client| [   0.031 s]    server Finished VERIFIED
+  client| [   0.075 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp384r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server| SSL-Session:
+  s_server|     Protocol  : TLSv1.3
+  s_server|     Cipher    : TLS_AES_128_GCM_SHA256
+  s_server|     Session-ID: 
+----- [openssl-master s_server] client: secp384r1, share ecdhe_06
+  client| [   0.047 s]    client share secp384r1: 97 B (correct 97), defect ecdhe_06
+  client| [   0.049 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp384r1 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  s_server| Using default temp DH parameters
+  s_server| 40E7E9CF027E0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:631:
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+----- [openssl-3.6 s_server] client: SecP256r1MLKEM768, share normal
+  client| [   0.029 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect normal
+  client| [   0.031 s]    server Finished VERIFIED
+  client| [   0.074 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.6 s_server] client: SecP256r1MLKEM768, share ecdhe_06
+  client| [   0.061 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_06
+  client| [   0.065 s]    server Finished VERIFIED
+  client| [   0.108 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.6 s_server] client: SecP384r1MLKEM1024, share normal
+  client| [   0.049 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect normal
+  client| [   0.058 s]    server Finished VERIFIED
+  client| [   0.099 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.6 s_server] client: SecP384r1MLKEM1024, share ecdhe_06
+  client| [   0.060 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_06
+  client| [   0.070 s]    server Finished VERIFIED
+  client| [   0.115 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.6 s_server] client: secp256r1, share normal
+  client| [   0.021 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.066 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.6 s_server] client: secp256r1, share ecdhe_06
+  client| [   0.046 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_06
+  client| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  s_server| Using default temp DH parameters
+  s_server| 40C7C4F8C97F0000:error:0A000132:SSL routines:tls_accept_ksgroup:bad ecpoint:ssl/statem/extensions_srvr.c:637:
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+----- [openssl-3.6 s_server] client: secp384r1, share normal
+  client| [   0.043 s]    client share secp384r1: 97 B (correct 97), defect normal
+  client| [   0.056 s]    server Finished VERIFIED
+  client| [   0.098 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp384r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.6 s_server] client: secp384r1, share ecdhe_06
+  client| [   0.022 s]    client share secp384r1: 97 B (correct 97), defect ecdhe_06
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp384r1 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  s_server| Using default temp DH parameters
+  s_server| 40071AFEE47C0000:error:0A000132:SSL routines:tls_accept_ksgroup:bad ecpoint:ssl/statem/extensions_srvr.c:637:
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+----- [openssl-3.5 s_server] client: SecP256r1MLKEM768, share normal
+  client| [   0.040 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect normal
+  client| [   0.043 s]    server Finished VERIFIED
+  client| [   0.084 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.5 s_server] client: SecP256r1MLKEM768, share ecdhe_06
+  client| [   0.062 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_06
+  client| [   0.065 s]    server Finished VERIFIED
+  client| [   0.107 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.5 s_server] client: SecP384r1MLKEM1024, share normal
+  client| [   0.063 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect normal
+  client| [   0.072 s]    server Finished VERIFIED
+  client| [   0.114 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.5 s_server] client: SecP384r1MLKEM1024, share ecdhe_06
+  client| [   0.078 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_06
+  client| [   0.088 s]    server Finished VERIFIED
+  client| [   0.129 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.5 s_server] client: secp256r1, share normal
+  client| [   0.048 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.052 s]    server Finished VERIFIED
+  client| [   0.093 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.5 s_server] client: secp256r1, share ecdhe_06
+  client| [   0.040 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_06
+  client| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  s_server| Using default temp DH parameters
+  s_server| 4007C9CA25700000:error:0A000132:SSL routines:tls_accept_ksgroup:bad ecpoint:ssl/statem/extensions_srvr.c:637:
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+----- [openssl-3.5 s_server] client: secp384r1, share normal
+  client| [   0.033 s]    client share secp384r1: 97 B (correct 97), defect normal
+  client| [   0.038 s]    server Finished VERIFIED
+  client| [   0.082 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp384r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+  s_server| Using default temp DH parameters
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())
+  s_server|    0 client connects that finished
+----- [openssl-3.5 s_server] client: secp384r1, share ecdhe_06
+  client| [   0.046 s]    client share secp384r1: 97 B (correct 97), defect ecdhe_06
+  client| [   0.049 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp384r1 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  s_server| Using default temp DH parameters
+  s_server| 40F70E282D740000:error:0A000132:SSL routines:tls_accept_ksgroup:bad ecpoint:ssl/statem/extensions_srvr.c:637:
+  s_server|    0 items in the session cache
+  s_server|    0 client connects (SSL_connect())
+  s_server|    0 client renegotiates (SSL_connect())

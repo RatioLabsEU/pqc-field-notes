@@ -1,0 +1,1051 @@
+# Date: 29-11-2026 22:00 CET
+# Machine: Linux x86_64, INTEL(R) XEON(R) PLATINUM 8573C, 2 cores
+# Network: everything inside 'unshare -rn' (own network namespace with only lo); server on 127.0.0.1:4431
+# Implementation: OpenSSL openssl-3.5.9, commit 45e844fa2a14ec92d146bd8f5778ac130b6625fb 2026-09-29 14:05:00 +0000
+# Implementation: OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+# Implementation: Configure no-shared no-docs no-tests linux-x86_64
+# Tools: tlsfuzzer 51aad6e9ae42f5b045fa9b76129fe0746631784d 2026-11-18 16:24:32 +0100
+# Tools: tlslite-ng 7e95ea1a86c0d42d8d931ff14134d31f01ce1d76 2026-08-03 12:53:11 +0200 (0.9.0b2)
+# Tools: python 3.14.2, ecdsa==0.19.2 kyber-py==1.2.0 
+# Hybrid groups enabled in the server: X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024
+# Rounds: 2 of tlsfuzzer (-n 0) and 2 of our own cases
+
+== server: /tmp/tls13-hybrid/inst/openssl-3.5/bin/openssl s_server -accept 127.0.0.1:4431 -cert /tmp/tls13-hybrid/certs/rsa.crt -key /tmp/tls13-hybrid/certs/rsa.key -groups X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:secp256r1:secp384r1 -www -quiet 
+== tlsfuzzer test-tls13-mlkem.py, round 1: -h 127.0.0.1 -p 4431 --kems x25519mlkem768,secp256r1mlkem768,secp384r1mlkem1024 -n 0 
+secp256r1mlkem768: invalid ECDH point format: hybrid ...
+Error encountered while processing node ExpectAlert(level=2, description=47) (child: <tlsfuzzer.expect.ExpectClose object at 0x7798f4a838f0>) with last message being: <tlslite.messages.Message object at 0x7798f4337cb0>
+Error while processing
+Traceback (most recent call last):
+  File "/tmp/tls13-hybrid/src/tlsfuzzer/tlsfuzzer/_apps/test_tls13_mlkem.py", line 457, in main
+    runner.run()
+    ~~~~~~~~~~^^
+  File "/tmp/tls13-hybrid/src/tlsfuzzer/tlsfuzzer/runner.py", line 235, in run
+    raise AssertionError("Unexpected message from peer: " +
+    ...<4 lines>...
+                                        RecordHeader2)))
+AssertionError: Unexpected message from peer: Handshake(server_hello)
+
+secp384r1mlkem1024: invalid ECDH point format: hybrid ...
+Error encountered while processing node ExpectAlert(level=2, description=47) (child: <tlsfuzzer.expect.ExpectClose object at 0x7798f44fb7d0>) with last message being: <tlslite.messages.Message object at 0x7798f4279970>
+Error while processing
+Traceback (most recent call last):
+  File "/tmp/tls13-hybrid/src/tlsfuzzer/tlsfuzzer/_apps/test_tls13_mlkem.py", line 457, in main
+    runner.run()
+    ~~~~~~~~~~^^
+  File "/tmp/tls13-hybrid/src/tlsfuzzer/tlsfuzzer/runner.py", line 235, in run
+    raise AssertionError("Unexpected message from peer: " +
+    ...<4 lines>...
+                                        RecordHeader2)))
+AssertionError: Unexpected message from peer: Handshake(server_hello)
+
+Test hybrid ML-KEM key share support
+Verify that hybrid ML-KEM key exchange groups are supported and
+basic error handling is implemented correctly.
+
+Test end
+====================
+version: 6
+====================
+TOTAL: 2583
+SKIP: 0
+PASS: 2581
+XFAIL: 0
+FAIL: 2
+XPASS: 0
+====================
+FAILED:
+	'secp256r1mlkem768: invalid ECDH point format: hybrid'
+	'secp384r1mlkem1024: invalid ECDH point format: hybrid'
+
+== tlsfuzzer test-tls13-mlkem.py, round 2: -h 127.0.0.1 -p 4431 --kems x25519mlkem768,secp256r1mlkem768,secp384r1mlkem1024 -n 0 
+secp384r1mlkem1024: invalid ECDH point format: hybrid ...
+Error encountered while processing node ExpectAlert(level=2, description=47) (child: <tlsfuzzer.expect.ExpectClose object at 0x7dc10bfbd7f0>) with last message being: <tlslite.messages.Message object at 0x7dc10bdfa4b0>
+Error while processing
+Traceback (most recent call last):
+  File "/tmp/tls13-hybrid/src/tlsfuzzer/tlsfuzzer/_apps/test_tls13_mlkem.py", line 457, in main
+    runner.run()
+    ~~~~~~~~~~^^
+  File "/tmp/tls13-hybrid/src/tlsfuzzer/tlsfuzzer/runner.py", line 235, in run
+    raise AssertionError("Unexpected message from peer: " +
+    ...<4 lines>...
+                                        RecordHeader2)))
+AssertionError: Unexpected message from peer: Handshake(server_hello)
+
+secp256r1mlkem768: invalid ECDH point format: hybrid ...
+Error encountered while processing node ExpectAlert(level=2, description=47) (child: <tlsfuzzer.expect.ExpectClose object at 0x7dc10c51dc70>) with last message being: <tlslite.messages.Message object at 0x7dc10bdf9cd0>
+Error while processing
+Traceback (most recent call last):
+  File "/tmp/tls13-hybrid/src/tlsfuzzer/tlsfuzzer/_apps/test_tls13_mlkem.py", line 457, in main
+    runner.run()
+    ~~~~~~~~~~^^
+  File "/tmp/tls13-hybrid/src/tlsfuzzer/tlsfuzzer/runner.py", line 235, in run
+    raise AssertionError("Unexpected message from peer: " +
+    ...<4 lines>...
+                                        RecordHeader2)))
+AssertionError: Unexpected message from peer: Handshake(server_hello)
+
+Test hybrid ML-KEM key share support
+Verify that hybrid ML-KEM key exchange groups are supported and
+basic error handling is implemented correctly.
+
+Test end
+====================
+version: 6
+====================
+TOTAL: 2583
+SKIP: 0
+PASS: 2581
+XFAIL: 0
+FAIL: 2
+XPASS: 0
+====================
+FAILED:
+	'secp256r1mlkem768: invalid ECDH point format: hybrid'
+	'secp384r1mlkem1024: invalid ECDH point format: hybrid'
+
+== tlsfuzzer test-no-mlkem-in-old-tls.py, round 1: -h 127.0.0.1 -p 4431 -C TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 -M
+Verify that hybrid ML-KEM key exchange groups don't work
+in TLS 1.2
+
+Test end
+====================
+version: 3
+====================
+TOTAL: 12
+SKIP: 0
+PASS: 12
+XFAIL: 0
+FAIL: 0
+XPASS: 0
+====================
+
+== tlsfuzzer test-no-mlkem-in-old-tls.py, round 2: -h 127.0.0.1 -p 4431 -C TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 -M
+Verify that hybrid ML-KEM key exchange groups don't work
+in TLS 1.2
+
+Test end
+====================
+version: 3
+====================
+TOTAL: 12
+SKIP: 0
+PASS: 12
+XFAIL: 0
+FAIL: 0
+XPASS: 0
+====================
+
+== own cases (server_cases.py), 2 rounds
+[r1] X25519MLKEM768       e.control                                CONFORMS       ServerHello(X25519MLKEM768)
+        -> ClientHello 1376 B: valid client share, 1216 B
+        <- ServerHello(X25519MLKEM768, server share 1120 B), 4 encrypted records after it
+[r1] X25519MLKEM768       a.coef0=3329                             CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: coefficient 0 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       a.coef0=4095                             CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: coefficient 0 = 4095; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       a.coef767=3329                           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: coefficient 767 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       b.+1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1377 B: length 1217 B (correct 1216 B)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       b.-1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1375 B: length 1215 B (correct 1216 B)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       b.ecdhe_only                             CONFORMS       illegal_parameter
+        -> ClientHello 192 B: length 32 B (correct 1216 B)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       b.mlkem_only                             CONFORMS       illegal_parameter
+        -> ClientHello 1344 B: length 1184 B (correct 1216 B)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       b.swapped                                CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: length 1216 B (correct 1216 B)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       c.x25519 u=0                             CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=0 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       c.x25519 u=1                             CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=1 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       c.x25519 order 8 (e0eb7a7c...)           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 order 8 (e0eb7a7c...) (checked: all-zero secret)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       c.x25519 order 8 (5f9c95bc...)           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 order 8 (5f9c95bc...) (checked: all-zero secret)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       c.x25519 u=p-1                           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=p-1 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       c.x25519 u=p (non-canonical 0)           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=p (non-canonical 0) (checked: all-zero secret)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       c.x25519 u=p+1 (non-canonical 1)         CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=p+1 (non-canonical 1) (checked: all-zero secret)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       c.x25519 u=0 with bit 255                CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=0 with bit 255 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       c.x25519 order 8 (e0eb...) with bit 255  CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 order 8 (e0eb...) with bit 255 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       d.repeated key_share                     FREE           accepts (ServerHello X25519MLKEM768)
+        -> ClientHello 2596 B: two valid KeyShareEntry values for X25519MLKEM768
+        <- ServerHello(X25519MLKEM768, server share 1120 B), 4 encrypted records after it
+[r1] X25519MLKEM768       d.repeated supported_groups              FREE           accepts (ServerHello X25519MLKEM768)
+        -> ClientHello 1378 B: supported_groups = [X25519MLKEM768, X25519MLKEM768]
+        <- ServerHello(X25519MLKEM768, server share 1120 B), 4 encrypted records after it
+[r1] X25519MLKEM768       d.consistent HRR                         CONFORMS       HRR(X25519MLKEM768) and ServerHello(X25519MLKEM768)
+        -> ClientHello 156 B: supported_groups = [X25519MLKEM768], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 1376 B: 2nd ClientHello with a key_share of X25519MLKEM768 only
+        <- ServerHello(X25519MLKEM768, server share 1120 B), 4 encrypted records after it
+[r1] X25519MLKEM768       d.preferred without key_share            FREE           chooses x25519 without HRR
+        -> ClientHello 194 B: supported_groups = [X25519MLKEM768, x25519], key_share x25519 only
+        <- ServerHello(x25519, server share 32 B), 4 encrypted records after it
+[r1] X25519MLKEM768       d.HRR then 2nd CH for another group      FREE           HRR(X25519MLKEM768) and then aborts with illegal_parameter
+        -> ClientHello 158 B: supported_groups = [X25519MLKEM768, x25519], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 194 B: 2nd ClientHello with a key_share of x25519 (the HRR asked for X25519MLKEM768)
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       d.HRR then 2nd CH with coef              CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [X25519MLKEM768], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 1376 B: 2nd ClientHello with ek with coefficient 0 = 4095
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       d.HRR then 2nd CH with bad ecdhe         CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [X25519MLKEM768], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 1376 B: 2nd ClientHello with X25519 u=0
+        <- alert illegal_parameter
+[r1] X25519MLKEM768       d.HRR then 2nd CH too long               CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [X25519MLKEM768], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 1377 B: 2nd ClientHello with one extra byte
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    e.control                                CONFORMS       ServerHello(SecP256r1MLKEM768)
+        -> ClientHello 1409 B: valid client share, 1249 B
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r1] SecP256r1MLKEM768    a.coef0=3329                             CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: coefficient 0 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    a.coef0=4095                             CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: coefficient 0 = 4095; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    a.coef767=3329                           CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: coefficient 767 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    b.+1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1410 B: length 1250 B (correct 1249 B)
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    b.-1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1408 B: length 1248 B (correct 1249 B)
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    b.ecdhe_only                             CONFORMS       illegal_parameter
+        -> ClientHello 225 B: length 65 B (correct 1249 B)
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    b.mlkem_only                             CONFORMS       illegal_parameter
+        -> ClientHello 1344 B: length 1184 B (correct 1249 B)
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    b.swapped                                CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: length 1249 B (correct 1249 B)
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    c.y+1                                    CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: ECDHE share y+1: prefix 0x04
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    c.x=p                                    CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: ECDHE share x=p: prefix 0x04
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    c.0,0                                    CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: ECDHE share 0,0: prefix 0x04
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    c.zeros                                  CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: ECDHE share zeros: prefix 0x00
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    c.hybrid_form                            FREE           accepts the uncompressed form other than 0x04 (ServerHello)
+        -> ClientHello 1409 B: ECDHE share hybrid_form: prefix 0x07
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r1] SecP256r1MLKEM768    d.repeated key_share                     FREE           accepts (ServerHello SecP256r1MLKEM768)
+        -> ClientHello 2662 B: two valid KeyShareEntry values for SecP256r1MLKEM768
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r1] SecP256r1MLKEM768    d.repeated supported_groups              FREE           accepts (ServerHello SecP256r1MLKEM768)
+        -> ClientHello 1411 B: supported_groups = [SecP256r1MLKEM768, SecP256r1MLKEM768]
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r1] SecP256r1MLKEM768    d.consistent HRR                         CONFORMS       HRR(SecP256r1MLKEM768) and ServerHello(SecP256r1MLKEM768)
+        -> ClientHello 156 B: supported_groups = [SecP256r1MLKEM768], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 1409 B: 2nd ClientHello with a key_share of SecP256r1MLKEM768 only
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r1] SecP256r1MLKEM768    d.preferred without key_share            FREE           chooses x25519 without HRR
+        -> ClientHello 194 B: supported_groups = [SecP256r1MLKEM768, x25519], key_share x25519 only
+        <- ServerHello(x25519, server share 32 B), 4 encrypted records after it
+[r1] SecP256r1MLKEM768    d.HRR then 2nd CH for another group      FREE           HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+        -> ClientHello 158 B: supported_groups = [SecP256r1MLKEM768, x25519], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 194 B: 2nd ClientHello with a key_share of x25519 (the HRR asked for SecP256r1MLKEM768)
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    d.HRR then 2nd CH with coef              CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP256r1MLKEM768], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 1409 B: 2nd ClientHello with ek with coefficient 0 = 4095
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    d.HRR then 2nd CH with bad ecdhe         CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP256r1MLKEM768], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 1409 B: 2nd ClientHello with point off the curve
+        <- alert illegal_parameter
+[r1] SecP256r1MLKEM768    d.HRR then 2nd CH too long               CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP256r1MLKEM768], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 1410 B: 2nd ClientHello with one extra byte
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   e.control                                CONFORMS       ServerHello(SecP384r1MLKEM1024)
+        -> ClientHello 1825 B: valid client share, 1665 B
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r1] SecP384r1MLKEM1024   a.coef0=3329                             CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: coefficient 0 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   a.coef0=4095                             CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: coefficient 0 = 4095; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   a.coef1023=3329                          CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: coefficient 1023 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   b.+1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1826 B: length 1666 B (correct 1665 B)
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   b.-1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1824 B: length 1664 B (correct 1665 B)
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   b.ecdhe_only                             CONFORMS       illegal_parameter
+        -> ClientHello 257 B: length 97 B (correct 1665 B)
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   b.mlkem_only                             CONFORMS       illegal_parameter
+        -> ClientHello 1728 B: length 1568 B (correct 1665 B)
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   b.swapped                                CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: length 1665 B (correct 1665 B)
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   c.y+1                                    CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: ECDHE share y+1: prefix 0x04
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   c.x=p                                    CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: ECDHE share x=p: prefix 0x04
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   c.0,0                                    CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: ECDHE share 0,0: prefix 0x04
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   c.zeros                                  CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: ECDHE share zeros: prefix 0x00
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   c.hybrid_form                            FREE           accepts the uncompressed form other than 0x04 (ServerHello)
+        -> ClientHello 1825 B: ECDHE share hybrid_form: prefix 0x07
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r1] SecP384r1MLKEM1024   d.repeated key_share                     FREE           accepts (ServerHello SecP384r1MLKEM1024)
+        -> ClientHello 3494 B: two valid KeyShareEntry values for SecP384r1MLKEM1024
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r1] SecP384r1MLKEM1024   d.repeated supported_groups              FREE           accepts (ServerHello SecP384r1MLKEM1024)
+        -> ClientHello 1827 B: supported_groups = [SecP384r1MLKEM1024, SecP384r1MLKEM1024]
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r1] SecP384r1MLKEM1024   d.consistent HRR                         CONFORMS       HRR(SecP384r1MLKEM1024) and ServerHello(SecP384r1MLKEM1024)
+        -> ClientHello 156 B: supported_groups = [SecP384r1MLKEM1024], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 1825 B: 2nd ClientHello with a key_share of SecP384r1MLKEM1024 only
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r1] SecP384r1MLKEM1024   d.preferred without key_share            FREE           chooses x25519 without HRR
+        -> ClientHello 194 B: supported_groups = [SecP384r1MLKEM1024, x25519], key_share x25519 only
+        <- ServerHello(x25519, server share 32 B), 4 encrypted records after it
+[r1] SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      FREE           HRR(SecP384r1MLKEM1024) and then aborts with illegal_parameter
+        -> ClientHello 158 B: supported_groups = [SecP384r1MLKEM1024, x25519], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 194 B: 2nd ClientHello with a key_share of x25519 (the HRR asked for SecP384r1MLKEM1024)
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   d.HRR then 2nd CH with coef              CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP384r1MLKEM1024], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 1825 B: 2nd ClientHello with ek with coefficient 0 = 4095
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   d.HRR then 2nd CH with bad ecdhe         CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP384r1MLKEM1024], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 1825 B: 2nd ClientHello with point off the curve
+        <- alert illegal_parameter
+[r1] SecP384r1MLKEM1024   d.HRR then 2nd CH too long               CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP384r1MLKEM1024], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 1826 B: 2nd ClientHello with one extra byte
+        <- alert illegal_parameter
+[r1] secp256r1            x.secp256r1 control                      CONFORMS       ServerHello(secp256r1)
+        -> ClientHello 225 B: valid secp256r1
+        <- ServerHello(secp256r1, server share 65 B), 4 encrypted records after it
+[r1] secp256r1            x.secp256r1 hybrid form                  CONFORMS       illegal_parameter
+        -> ClientHello 225 B: secp256r1 with prefix 0x06
+        <- alert illegal_parameter
+[r1] x25519               x.x25519 u=0                             CONFORMS       illegal_parameter
+        -> ClientHello 192 B: x25519 u=0
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       e.control                                CONFORMS       ServerHello(X25519MLKEM768)
+        -> ClientHello 1376 B: valid client share, 1216 B
+        <- ServerHello(X25519MLKEM768, server share 1120 B), 4 encrypted records after it
+[r2] X25519MLKEM768       a.coef0=3329                             CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: coefficient 0 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       a.coef0=4095                             CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: coefficient 0 = 4095; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       a.coef767=3329                           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: coefficient 767 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       b.+1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1377 B: length 1217 B (correct 1216 B)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       b.-1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1375 B: length 1215 B (correct 1216 B)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       b.ecdhe_only                             CONFORMS       illegal_parameter
+        -> ClientHello 192 B: length 32 B (correct 1216 B)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       b.mlkem_only                             CONFORMS       illegal_parameter
+        -> ClientHello 1344 B: length 1184 B (correct 1216 B)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       b.swapped                                CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: length 1216 B (correct 1216 B)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       c.x25519 u=0                             CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=0 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       c.x25519 u=1                             CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=1 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       c.x25519 order 8 (e0eb7a7c...)           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 order 8 (e0eb7a7c...) (checked: all-zero secret)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       c.x25519 order 8 (5f9c95bc...)           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 order 8 (5f9c95bc...) (checked: all-zero secret)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       c.x25519 u=p-1                           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=p-1 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       c.x25519 u=p (non-canonical 0)           CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=p (non-canonical 0) (checked: all-zero secret)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       c.x25519 u=p+1 (non-canonical 1)         CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=p+1 (non-canonical 1) (checked: all-zero secret)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       c.x25519 u=0 with bit 255                CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 u=0 with bit 255 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       c.x25519 order 8 (e0eb...) with bit 255  CONFORMS       illegal_parameter
+        -> ClientHello 1376 B: X25519 order 8 (e0eb...) with bit 255 (checked: all-zero secret)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       d.repeated key_share                     FREE           accepts (ServerHello X25519MLKEM768)
+        -> ClientHello 2596 B: two valid KeyShareEntry values for X25519MLKEM768
+        <- ServerHello(X25519MLKEM768, server share 1120 B), 4 encrypted records after it
+[r2] X25519MLKEM768       d.repeated supported_groups              FREE           accepts (ServerHello X25519MLKEM768)
+        -> ClientHello 1378 B: supported_groups = [X25519MLKEM768, X25519MLKEM768]
+        <- ServerHello(X25519MLKEM768, server share 1120 B), 4 encrypted records after it
+[r2] X25519MLKEM768       d.consistent HRR                         CONFORMS       HRR(X25519MLKEM768) and ServerHello(X25519MLKEM768)
+        -> ClientHello 156 B: supported_groups = [X25519MLKEM768], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 1376 B: 2nd ClientHello with a key_share of X25519MLKEM768 only
+        <- ServerHello(X25519MLKEM768, server share 1120 B), 4 encrypted records after it
+[r2] X25519MLKEM768       d.preferred without key_share            FREE           chooses x25519 without HRR
+        -> ClientHello 194 B: supported_groups = [X25519MLKEM768, x25519], key_share x25519 only
+        <- ServerHello(x25519, server share 32 B), 4 encrypted records after it
+[r2] X25519MLKEM768       d.HRR then 2nd CH for another group      FREE           HRR(X25519MLKEM768) and then aborts with illegal_parameter
+        -> ClientHello 158 B: supported_groups = [X25519MLKEM768, x25519], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 194 B: 2nd ClientHello with a key_share of x25519 (the HRR asked for X25519MLKEM768)
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       d.HRR then 2nd CH with coef              CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [X25519MLKEM768], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 1376 B: 2nd ClientHello with ek with coefficient 0 = 4095
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       d.HRR then 2nd CH with bad ecdhe         CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [X25519MLKEM768], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 1376 B: 2nd ClientHello with X25519 u=0
+        <- alert illegal_parameter
+[r2] X25519MLKEM768       d.HRR then 2nd CH too long               CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [X25519MLKEM768], empty key_share
+        <- HelloRetryRequest(X25519MLKEM768)
+        -> ClientHello 2 1377 B: 2nd ClientHello with one extra byte
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    e.control                                CONFORMS       ServerHello(SecP256r1MLKEM768)
+        -> ClientHello 1409 B: valid client share, 1249 B
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r2] SecP256r1MLKEM768    a.coef0=3329                             CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: coefficient 0 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    a.coef0=4095                             CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: coefficient 0 = 4095; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    a.coef767=3329                           CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: coefficient 767 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    b.+1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1410 B: length 1250 B (correct 1249 B)
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    b.-1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1408 B: length 1248 B (correct 1249 B)
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    b.ecdhe_only                             CONFORMS       illegal_parameter
+        -> ClientHello 225 B: length 65 B (correct 1249 B)
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    b.mlkem_only                             CONFORMS       illegal_parameter
+        -> ClientHello 1344 B: length 1184 B (correct 1249 B)
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    b.swapped                                CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: length 1249 B (correct 1249 B)
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    c.y+1                                    CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: ECDHE share y+1: prefix 0x04
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    c.x=p                                    CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: ECDHE share x=p: prefix 0x04
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    c.0,0                                    CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: ECDHE share 0,0: prefix 0x04
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    c.zeros                                  CONFORMS       illegal_parameter
+        -> ClientHello 1409 B: ECDHE share zeros: prefix 0x00
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    c.hybrid_form                            FREE           accepts the uncompressed form other than 0x04 (ServerHello)
+        -> ClientHello 1409 B: ECDHE share hybrid_form: prefix 0x07
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r2] SecP256r1MLKEM768    d.repeated key_share                     FREE           accepts (ServerHello SecP256r1MLKEM768)
+        -> ClientHello 2662 B: two valid KeyShareEntry values for SecP256r1MLKEM768
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r2] SecP256r1MLKEM768    d.repeated supported_groups              FREE           accepts (ServerHello SecP256r1MLKEM768)
+        -> ClientHello 1411 B: supported_groups = [SecP256r1MLKEM768, SecP256r1MLKEM768]
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r2] SecP256r1MLKEM768    d.consistent HRR                         CONFORMS       HRR(SecP256r1MLKEM768) and ServerHello(SecP256r1MLKEM768)
+        -> ClientHello 156 B: supported_groups = [SecP256r1MLKEM768], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 1409 B: 2nd ClientHello with a key_share of SecP256r1MLKEM768 only
+        <- ServerHello(SecP256r1MLKEM768, server share 1153 B), 4 encrypted records after it
+[r2] SecP256r1MLKEM768    d.preferred without key_share            FREE           chooses x25519 without HRR
+        -> ClientHello 194 B: supported_groups = [SecP256r1MLKEM768, x25519], key_share x25519 only
+        <- ServerHello(x25519, server share 32 B), 4 encrypted records after it
+[r2] SecP256r1MLKEM768    d.HRR then 2nd CH for another group      FREE           HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+        -> ClientHello 158 B: supported_groups = [SecP256r1MLKEM768, x25519], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 194 B: 2nd ClientHello with a key_share of x25519 (the HRR asked for SecP256r1MLKEM768)
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    d.HRR then 2nd CH with coef              CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP256r1MLKEM768], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 1409 B: 2nd ClientHello with ek with coefficient 0 = 4095
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    d.HRR then 2nd CH with bad ecdhe         CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP256r1MLKEM768], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 1409 B: 2nd ClientHello with point off the curve
+        <- alert illegal_parameter
+[r2] SecP256r1MLKEM768    d.HRR then 2nd CH too long               CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP256r1MLKEM768], empty key_share
+        <- HelloRetryRequest(SecP256r1MLKEM768)
+        -> ClientHello 2 1410 B: 2nd ClientHello with one extra byte
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   e.control                                CONFORMS       ServerHello(SecP384r1MLKEM1024)
+        -> ClientHello 1825 B: valid client share, 1665 B
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r2] SecP384r1MLKEM1024   a.coef0=3329                             CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: coefficient 0 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   a.coef0=4095                             CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: coefficient 0 = 4095; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   a.coef1023=3329                          CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: coefficient 1023 = 3329; rest of ek valid; ECDHE share valid
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   b.+1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1826 B: length 1666 B (correct 1665 B)
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   b.-1                                     CONFORMS       illegal_parameter
+        -> ClientHello 1824 B: length 1664 B (correct 1665 B)
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   b.ecdhe_only                             CONFORMS       illegal_parameter
+        -> ClientHello 257 B: length 97 B (correct 1665 B)
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   b.mlkem_only                             CONFORMS       illegal_parameter
+        -> ClientHello 1728 B: length 1568 B (correct 1665 B)
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   b.swapped                                CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: length 1665 B (correct 1665 B)
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   c.y+1                                    CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: ECDHE share y+1: prefix 0x04
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   c.x=p                                    CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: ECDHE share x=p: prefix 0x04
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   c.0,0                                    CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: ECDHE share 0,0: prefix 0x04
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   c.zeros                                  CONFORMS       illegal_parameter
+        -> ClientHello 1825 B: ECDHE share zeros: prefix 0x00
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   c.hybrid_form                            FREE           accepts the uncompressed form other than 0x04 (ServerHello)
+        -> ClientHello 1825 B: ECDHE share hybrid_form: prefix 0x06
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r2] SecP384r1MLKEM1024   d.repeated key_share                     FREE           accepts (ServerHello SecP384r1MLKEM1024)
+        -> ClientHello 3494 B: two valid KeyShareEntry values for SecP384r1MLKEM1024
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r2] SecP384r1MLKEM1024   d.repeated supported_groups              FREE           accepts (ServerHello SecP384r1MLKEM1024)
+        -> ClientHello 1827 B: supported_groups = [SecP384r1MLKEM1024, SecP384r1MLKEM1024]
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r2] SecP384r1MLKEM1024   d.consistent HRR                         CONFORMS       HRR(SecP384r1MLKEM1024) and ServerHello(SecP384r1MLKEM1024)
+        -> ClientHello 156 B: supported_groups = [SecP384r1MLKEM1024], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 1825 B: 2nd ClientHello with a key_share of SecP384r1MLKEM1024 only
+        <- ServerHello(SecP384r1MLKEM1024, server share 1665 B), 4 encrypted records after it
+[r2] SecP384r1MLKEM1024   d.preferred without key_share            FREE           chooses x25519 without HRR
+        -> ClientHello 194 B: supported_groups = [SecP384r1MLKEM1024, x25519], key_share x25519 only
+        <- ServerHello(x25519, server share 32 B), 4 encrypted records after it
+[r2] SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      FREE           HRR(SecP384r1MLKEM1024) and then aborts with illegal_parameter
+        -> ClientHello 158 B: supported_groups = [SecP384r1MLKEM1024, x25519], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 194 B: 2nd ClientHello with a key_share of x25519 (the HRR asked for SecP384r1MLKEM1024)
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   d.HRR then 2nd CH with coef              CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP384r1MLKEM1024], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 1825 B: 2nd ClientHello with ek with coefficient 0 = 4095
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   d.HRR then 2nd CH with bad ecdhe         CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP384r1MLKEM1024], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 1825 B: 2nd ClientHello with point off the curve
+        <- alert illegal_parameter
+[r2] SecP384r1MLKEM1024   d.HRR then 2nd CH too long               CONFORMS       illegal_parameter
+        -> ClientHello 156 B: supported_groups = [SecP384r1MLKEM1024], empty key_share
+        <- HelloRetryRequest(SecP384r1MLKEM1024)
+        -> ClientHello 2 1826 B: 2nd ClientHello with one extra byte
+        <- alert illegal_parameter
+[r2] secp256r1            x.secp256r1 control                      CONFORMS       ServerHello(secp256r1)
+        -> ClientHello 225 B: valid secp256r1
+        <- ServerHello(secp256r1, server share 65 B), 4 encrypted records after it
+[r2] secp256r1            x.secp256r1 hybrid form                  CONFORMS       illegal_parameter
+        -> ClientHello 225 B: secp256r1 with prefix 0x06
+        <- alert illegal_parameter
+[r2] x25519               x.x25519 u=0                             CONFORMS       illegal_parameter
+        -> ClientHello 192 B: x25519 u=0
+        <- alert illegal_parameter
+
+== SUMMARY (2 rounds). A result counts only if it is the same in every round.
+X25519MLKEM768       e.control                                CONFORMS       stable   ServerHello(X25519MLKEM768)
+X25519MLKEM768       a.coef0=3329                             CONFORMS       stable   illegal_parameter
+X25519MLKEM768       a.coef0=4095                             CONFORMS       stable   illegal_parameter
+X25519MLKEM768       a.coef767=3329                           CONFORMS       stable   illegal_parameter
+X25519MLKEM768       b.+1                                     CONFORMS       stable   illegal_parameter
+X25519MLKEM768       b.-1                                     CONFORMS       stable   illegal_parameter
+X25519MLKEM768       b.ecdhe_only                             CONFORMS       stable   illegal_parameter
+X25519MLKEM768       b.mlkem_only                             CONFORMS       stable   illegal_parameter
+X25519MLKEM768       b.swapped                                CONFORMS       stable   illegal_parameter
+X25519MLKEM768       c.x25519 u=0                             CONFORMS       stable   illegal_parameter
+X25519MLKEM768       c.x25519 u=1                             CONFORMS       stable   illegal_parameter
+X25519MLKEM768       c.x25519 order 8 (e0eb7a7c...)           CONFORMS       stable   illegal_parameter
+X25519MLKEM768       c.x25519 order 8 (5f9c95bc...)           CONFORMS       stable   illegal_parameter
+X25519MLKEM768       c.x25519 u=p-1                           CONFORMS       stable   illegal_parameter
+X25519MLKEM768       c.x25519 u=p (non-canonical 0)           CONFORMS       stable   illegal_parameter
+X25519MLKEM768       c.x25519 u=p+1 (non-canonical 1)         CONFORMS       stable   illegal_parameter
+X25519MLKEM768       c.x25519 u=0 with bit 255                CONFORMS       stable   illegal_parameter
+X25519MLKEM768       c.x25519 order 8 (e0eb...) with bit 255  CONFORMS       stable   illegal_parameter
+X25519MLKEM768       d.repeated key_share                     FREE           stable   accepts (ServerHello X25519MLKEM768)
+X25519MLKEM768       d.repeated supported_groups              FREE           stable   accepts (ServerHello X25519MLKEM768)
+X25519MLKEM768       d.consistent HRR                         CONFORMS       stable   HRR(X25519MLKEM768) and ServerHello(X25519MLKEM768)
+X25519MLKEM768       d.preferred without key_share            FREE           stable   chooses x25519 without HRR
+X25519MLKEM768       d.HRR then 2nd CH for another group      FREE           stable   HRR(X25519MLKEM768) and then aborts with illegal_parameter
+X25519MLKEM768       d.HRR then 2nd CH with coef              CONFORMS       stable   illegal_parameter
+X25519MLKEM768       d.HRR then 2nd CH with bad ecdhe         CONFORMS       stable   illegal_parameter
+X25519MLKEM768       d.HRR then 2nd CH too long               CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    e.control                                CONFORMS       stable   ServerHello(SecP256r1MLKEM768)
+SecP256r1MLKEM768    a.coef0=3329                             CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    a.coef0=4095                             CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    a.coef767=3329                           CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    b.+1                                     CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    b.-1                                     CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    b.ecdhe_only                             CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    b.mlkem_only                             CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    b.swapped                                CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    c.y+1                                    CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    c.x=p                                    CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    c.0,0                                    CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    c.zeros                                  CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    c.hybrid_form                            FREE           stable   accepts the uncompressed form other than 0x04 (ServerHello)
+SecP256r1MLKEM768    d.repeated key_share                     FREE           stable   accepts (ServerHello SecP256r1MLKEM768)
+SecP256r1MLKEM768    d.repeated supported_groups              FREE           stable   accepts (ServerHello SecP256r1MLKEM768)
+SecP256r1MLKEM768    d.consistent HRR                         CONFORMS       stable   HRR(SecP256r1MLKEM768) and ServerHello(SecP256r1MLKEM768)
+SecP256r1MLKEM768    d.preferred without key_share            FREE           stable   chooses x25519 without HRR
+SecP256r1MLKEM768    d.HRR then 2nd CH for another group      FREE           stable   HRR(SecP256r1MLKEM768) and then aborts with illegal_parameter
+SecP256r1MLKEM768    d.HRR then 2nd CH with coef              CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    d.HRR then 2nd CH with bad ecdhe         CONFORMS       stable   illegal_parameter
+SecP256r1MLKEM768    d.HRR then 2nd CH too long               CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   e.control                                CONFORMS       stable   ServerHello(SecP384r1MLKEM1024)
+SecP384r1MLKEM1024   a.coef0=3329                             CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   a.coef0=4095                             CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   a.coef1023=3329                          CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   b.+1                                     CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   b.-1                                     CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   b.ecdhe_only                             CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   b.mlkem_only                             CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   b.swapped                                CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   c.y+1                                    CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   c.x=p                                    CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   c.0,0                                    CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   c.zeros                                  CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   c.hybrid_form                            FREE           stable   accepts the uncompressed form other than 0x04 (ServerHello)
+SecP384r1MLKEM1024   d.repeated key_share                     FREE           stable   accepts (ServerHello SecP384r1MLKEM1024)
+SecP384r1MLKEM1024   d.repeated supported_groups              FREE           stable   accepts (ServerHello SecP384r1MLKEM1024)
+SecP384r1MLKEM1024   d.consistent HRR                         CONFORMS       stable   HRR(SecP384r1MLKEM1024) and ServerHello(SecP384r1MLKEM1024)
+SecP384r1MLKEM1024   d.preferred without key_share            FREE           stable   chooses x25519 without HRR
+SecP384r1MLKEM1024   d.HRR then 2nd CH for another group      FREE           stable   HRR(SecP384r1MLKEM1024) and then aborts with illegal_parameter
+SecP384r1MLKEM1024   d.HRR then 2nd CH with coef              CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   d.HRR then 2nd CH with bad ecdhe         CONFORMS       stable   illegal_parameter
+SecP384r1MLKEM1024   d.HRR then 2nd CH too long               CONFORMS       stable   illegal_parameter
+secp256r1            x.secp256r1 control                      CONFORMS       stable   ServerHello(secp256r1)
+secp256r1            x.secp256r1 hybrid form                  CONFORMS       stable   illegal_parameter
+x25519               x.x25519 u=0                             CONFORMS       stable   illegal_parameter
+
+== CITATIONS
+- [SH_OK] RFC 10024 §4.2: size of the server share 1120 / 1153 / 1665 B; RFC 9954 §3.2 fixed lengths.
+- [IP] RFC 10024 §4.2: "For all groups, the server MUST perform the encapsulation key check described in Section 7.2 of [NIST-FIPS-203] on the client's encapsulation key and abort with an illegal_parameter alert if it fails."
+- [IP_long] RFC 10024 §4.1 (fixed sizes 1216/1249/1665 B) + §4.2 (the check of FIPS 203 §7.2, whose "Type check" is the length 384k+32) + RFC 9954 §3.2 "the representation and length of elements MUST be fixed once the algorithm is fixed."
+- [IP] RFC 10024 §4.2: "For all groups, the server MUST perform the encapsulation key check described in Section 7.2 of [NIST-FIPS-203] on the client's encapsulation key and abort with an illegal_parameter alert if it fails." / RFC 10024 §4.2: "For all groups, both client and server MUST process the ECDHE part as described in Section 4.3.8.2 of [RFC9846], including all validity checks, and abort with an illegal_parameter alert if it fails."
+- [IP] RFC 10024 §4.3: "both client and server MUST calculate the ECDHE part of the shared secret as described in Section 7.4.2 of [RFC9846], including the all-zero shared secret check for X25519, and abort the connection with an illegal_parameter alert if it fails."
+- [FREE_IP] RFC 9846 §4.3.8: "Clients MUST NOT offer multiple KeyShareEntry values for the same group. [...] Servers MAY check for violations of these rules and abort the handshake with an "illegal_parameter" alert if one is violated."
+- [FREE_IP] RFC 9846 §4.3.7: "The "named_group_list" MUST NOT contain any duplicate entries.  A recipient MAY abort a connection with a fatal "illegal_parameter" alert if it detects a duplicate entry."
+- [HRR_OK] RFC 9846 §4.2.1: "If the server selects an asymmetric key exchange group and the client did not offer a compatible "key_share" extension in the initial ClientHello, the server MUST respond with a HelloRetryRequest (Section 4.2.4) message."
+- [FREE_CHOICE] RFC 9846 §4.3.8: "Servers that wish to respect the client's group preferences SHOULD first select a group based on "supported_groups" and then either send a ServerHello or a HelloRetryRequest depending on the contents of KeyshareClientHello."
+- [FREE_CH2] RFC 9846 §4.2.2 / §4.3.8: the client "MUST replace the original "key_share" extension with one containing only a new KeyShareEntry for the group indicated in the selected_group field". The standard does not say what the server does if the client does not comply.
+- [IP] RFC 10024 §4.2: "For all groups, both client and server MUST process the ECDHE part as described in Section 4.3.8.2 of [RFC9846], including all validity checks, and abort with an illegal_parameter alert if it fails."
+- [IP_form] RFC 10024 §4.1: "The ECDHE share is the serialized value of the uncompressed ECDHE point representation as defined in Section 4.3.8.2 of [RFC9846]." (struct with legacy_form = 4). There is no explicit MUST to reject another encoding of a valid point.
+- [IP_form] RFC 9846 §4.3.8.2 (struct UncompressedPointRepresentation, legacy_form = 4)
+- [IP_classic] RFC 9846 §7.4.2: "Implementations MUST check whether the computed Diffie-Hellman shared secret is the all-zero value and abort if so"
+- [alerts] RFC 9846 §6.2: "SHOULD send an appropriate fatal alert and MUST close the connection [...] The phrases [...] "abort the handshake with an X alert" mean that the implementation MUST send alert X if it sends any alert."
+== full handshake with the point in hybrid encoding 0x06/0x07 (hybrid_point_handshake.py, tlsfuzzer)
+-- secp256r1mlkem768 round 1: ECDHE share sent: prefix 0x06, 1249 bytes of key_share RESULT: handshake COMPLETE with the point in hybrid encoding (server Finished verified, application data received) 
+-- secp256r1mlkem768 round 2: ECDHE share sent: prefix 0x07, 1249 bytes of key_share RESULT: handshake COMPLETE with the point in hybrid encoding (server Finished verified, application data received) 
+-- secp384r1mlkem1024 round 1: ECDHE share sent: prefix 0x06, 1665 bytes of key_share RESULT: handshake COMPLETE with the point in hybrid encoding (server Finished verified, application data received) 
+-- secp384r1mlkem1024 round 2: ECDHE share sent: prefix 0x06, 1665 bytes of key_share RESULT: handshake COMPLETE with the point in hybrid encoding (server Finished verified, application data received) 
+-- secp256r1 round 1: ECDHE share sent: prefix 0x06, 65 bytes of key_share Error encountered while processing node ExpectServerHello() (child: <tlsfuzzer.expect.ExpectChangeCipherSpec object at 0x76c61218d160>) with last message being: <tlslite.messages.Message object at 0x76c6124725d0> RESULT: does not complete: Unexpected message from peer: Alert(fatal, illegal_parameter) 
+-- secp256r1 round 2: ECDHE share sent: prefix 0x06, 65 bytes of key_share Error encountered while processing node ExpectServerHello() (child: <tlsfuzzer.expect.ExpectChangeCipherSpec object at 0x78d2b3251160>) with last message being: <tlslite.messages.Message object at 0x78d2b353a5d0> RESULT: does not complete: Unexpected message from peer: Alert(fatal, illegal_parameter) 
+== control: valid full handshake with tlsfuzzer, without and with HRR (valid_handshake.py)
+-- x25519mlkem768 direct round 1: RESULT: handshake complete with x25519mlkem768 (server Finished verified, application data received)
+-- x25519mlkem768 direct round 2: RESULT: handshake complete with x25519mlkem768 (server Finished verified, application data received)
+-- x25519mlkem768 hrr round 1: RESULT: handshake complete after HRR with x25519mlkem768 (server Finished verified, application data received)
+-- x25519mlkem768 hrr round 2: RESULT: handshake complete after HRR with x25519mlkem768 (server Finished verified, application data received)
+-- secp256r1mlkem768 direct round 1: RESULT: handshake complete with secp256r1mlkem768 (server Finished verified, application data received)
+-- secp256r1mlkem768 direct round 2: RESULT: handshake complete with secp256r1mlkem768 (server Finished verified, application data received)
+-- secp256r1mlkem768 hrr round 1: RESULT: handshake complete after HRR with secp256r1mlkem768 (server Finished verified, application data received)
+-- secp256r1mlkem768 hrr round 2: RESULT: handshake complete after HRR with secp256r1mlkem768 (server Finished verified, application data received)
+-- secp384r1mlkem1024 direct round 1: RESULT: handshake complete with secp384r1mlkem1024 (server Finished verified, application data received)
+-- secp384r1mlkem1024 direct round 2: RESULT: handshake complete with secp384r1mlkem1024 (server Finished verified, application data received)
+-- secp384r1mlkem1024 hrr round 1: RESULT: handshake complete after HRR with secp384r1mlkem1024 (server Finished verified, application data received)
+-- secp384r1mlkem1024 hrr round 2: RESULT: handshake complete after HRR with secp384r1mlkem1024 (server Finished verified, application data received)
+== end 29-11-2026 22:02 CET
+
+== CLIENT SIDE (bad_server.py on 127.0.0.1:5443; 2 repetitions per case) 29-11-2026 22:09 CET
+   Requires: control -> the client continues the handshake; ct_short/ct_long/ecdhe_only -> illegal_parameter
+   (RFC 10024 §4.2: "the client MUST check if the ciphertext length matches the selected group and abort
+   with an illegal_parameter alert if it fails"); ecdhe_invalid -> illegal_parameter (RFC 10024 §4.2 and §4.3).
+-- [X25519MLKEM768] control rep 1: bad_server: X25519MLKEM768 control: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 1120 B (control)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 4077DEF54F780000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 4077DEF54F780000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+-- [X25519MLKEM768] control rep 2: bad_server: X25519MLKEM768 control: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 1120 B (control)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 4047AE1CF7700000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 4047AE1CF7700000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+-- [X25519MLKEM768] ct_short rep 1: bad_server: X25519MLKEM768 ct_short: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 1119 B (ct_short)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40678CC2AB770000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1119
+     client> 40678CC2AB770000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [X25519MLKEM768] ct_short rep 2: bad_server: X25519MLKEM768 ct_short: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 1119 B (ct_short)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40B7EBD98A7B0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1119
+     client> 40B7EBD98A7B0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [X25519MLKEM768] ct_long rep 1: bad_server: X25519MLKEM768 ct_long: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 1121 B (ct_long)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40F74B1F277C0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1121
+     client> 40F74B1F277C0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [X25519MLKEM768] ct_long rep 2: bad_server: X25519MLKEM768 ct_long: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 1121 B (ct_long)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 4097E57786720000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1121
+     client> 4097E57786720000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [X25519MLKEM768] ecdhe_only rep 1: bad_server: X25519MLKEM768 ecdhe_only: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 32 B (ecdhe_only)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40479172E3700000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 32
+     client> 40479172E3700000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [X25519MLKEM768] ecdhe_only rep 2: bad_server: X25519MLKEM768 ecdhe_only: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 32 B (ecdhe_only)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40A7C06978700000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 32
+     client> 40A7C06978700000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [X25519MLKEM768] ecdhe_invalid rep 1: bad_server: X25519MLKEM768 ecdhe_invalid: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 1120 B (ecdhe_invalid)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40A77975F2760000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+     client> 40A77975F2760000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [X25519MLKEM768] ecdhe_invalid rep 2: bad_server: X25519MLKEM768 ecdhe_invalid: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['X25519MLKEM768']; key_share for ['X25519MLKEM768']
+     [1]   -> ServerHello(X25519MLKEM768) with a server share of 1120 B (ecdhe_invalid)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40D7425736760000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+     client> 40D7425736760000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] control rep 1: bad_server: SecP256r1MLKEM768 control: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1153 B (control)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40E72C2BD2790000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 40E72C2BD2790000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+-- [SecP256r1MLKEM768] control rep 2: bad_server: SecP256r1MLKEM768 control: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1153 B (control)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40F7276C8B7E0000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 40F7276C8B7E0000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+-- [SecP256r1MLKEM768] ct_short rep 1: bad_server: SecP256r1MLKEM768 ct_short: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1152 B (ct_short)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 404722D8967B0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1152
+     client> 404722D8967B0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] ct_short rep 2: bad_server: SecP256r1MLKEM768 ct_short: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1152 B (ct_short)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40879ADF4F740000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1152
+     client> 40879ADF4F740000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] ct_long rep 1: bad_server: SecP256r1MLKEM768 ct_long: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1154 B (ct_long)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 4097676A177F0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1154
+     client> 4097676A177F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] ct_long rep 2: bad_server: SecP256r1MLKEM768 ct_long: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1154 B (ct_long)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 401722D4AD790000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1154
+     client> 401722D4AD790000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] ecdhe_only rep 1: bad_server: SecP256r1MLKEM768 ecdhe_only: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 65 B (ecdhe_only)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 4027FC4D6C7C0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 65
+     client> 4027FC4D6C7C0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] ecdhe_only rep 2: bad_server: SecP256r1MLKEM768 ecdhe_only: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 65 B (ecdhe_only)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40B73C2ABE7C0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 65
+     client> 40B73C2ABE7C0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] ecdhe_invalid rep 1: bad_server: SecP256r1MLKEM768 ecdhe_invalid: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1153 B (ecdhe_invalid)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40A7991C387B0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+     client> 40A7991C387B0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] ecdhe_invalid rep 2: bad_server: SecP256r1MLKEM768 ecdhe_invalid: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1153 B (ecdhe_invalid)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40975D61A2760000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+     client> 40975D61A2760000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] ecdhe_06 rep 1: bad_server: SecP256r1MLKEM768 ecdhe_06: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1153 B (ecdhe_06)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40F7684B5D750000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 40F7684B5D750000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+-- [SecP256r1MLKEM768] ecdhe_06 rep 2: bad_server: SecP256r1MLKEM768 ecdhe_06: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['SecP256r1MLKEM768']; key_share for ['SecP256r1MLKEM768']
+     [1]   -> ServerHello(SecP256r1MLKEM768) with a server share of 1153 B (ecdhe_06)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 406749FFE1790000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 406749FFE1790000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+-- [SecP384r1MLKEM1024] control rep 1: bad_server: SecP384r1MLKEM1024 control: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1665 B (control)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40C785BB447C0000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 40C785BB447C0000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+-- [SecP384r1MLKEM1024] control rep 2: bad_server: SecP384r1MLKEM1024 control: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1665 B (control)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40770F40E3710000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 40770F40E3710000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+-- [SecP384r1MLKEM1024] ct_short rep 1: bad_server: SecP384r1MLKEM1024 ct_short: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1664 B (ct_short)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 406746AD7D7F0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1664
+     client> 406746AD7D7F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] ct_short rep 2: bad_server: SecP384r1MLKEM1024 ct_short: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1664 B (ct_short)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40A7620450720000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1664
+     client> 40A7620450720000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] ct_long rep 1: bad_server: SecP384r1MLKEM1024 ct_long: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1666 B (ct_long)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 4017849614700000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1666
+     client> 4017849614700000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] ct_long rep 2: bad_server: SecP384r1MLKEM1024 ct_long: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1666 B (ct_long)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 4037E6ABB87D0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1666
+     client> 4037E6ABB87D0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] ecdhe_only rep 1: bad_server: SecP384r1MLKEM1024 ecdhe_only: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 97 B (ecdhe_only)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40374D6DF0780000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 97
+     client> 40374D6DF0780000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] ecdhe_only rep 2: bad_server: SecP384r1MLKEM1024 ecdhe_only: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 97 B (ecdhe_only)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40E759ECB2740000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 97
+     client> 40E759ECB2740000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] ecdhe_invalid rep 1: bad_server: SecP384r1MLKEM1024 ecdhe_invalid: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1665 B (ecdhe_invalid)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40278BA168750000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+     client> 40278BA168750000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] ecdhe_invalid rep 2: bad_server: SecP384r1MLKEM1024 ecdhe_invalid: alert internal_error (level 2); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1665 B (ecdhe_invalid)
+     [1]   <- alert internal_error (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40D7E2F93C770000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+     client> 40D7E2F93C770000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] ecdhe_06 rep 1: bad_server: SecP384r1MLKEM1024 ecdhe_06: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1665 B (ecdhe_06)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40E7EABD80740000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 40E7EABD80740000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+-- [SecP384r1MLKEM1024] ecdhe_06 rep 2: bad_server: SecP384r1MLKEM1024 ecdhe_06: ACCEPTS the ServerHello (tried to decrypt the padding: alert bad_record_mac (level 2)); client exited with 1
+     [1]   ClientHello: groups offered ['SecP384r1MLKEM1024']; key_share for ['SecP384r1MLKEM1024']
+     [1]   -> ServerHello(SecP384r1MLKEM1024) with a server share of 1665 B (ecdhe_06)
+     [1]   <- nothing in 3 s (the client did not abort while processing the ServerHello)
+     [1]   -> encrypted padding record (64 B)
+     [1]   <- alert bad_record_mac (level 2)
+     client> Connecting to 127.0.0.1
+     client> 40F793EC78730000:error:0A000119:SSL routines:tls_get_more_records:decryption failed or bad record mac:ssl/record/methods/tls_common.c:873:
+     client> 40F793EC78730000:error:0A000139:SSL routines::record layer failure:ssl/record/rec_layer_s3.c:698:
+
+== CLIENT SIDE, full handshake with tlslite_long_share_server.py (tlslite-ng) on 127.0.0.1:5444; 2 repetitions 29-11-2026 22:09 CET
+   normal -> the handshake completes; long (server share with one extra 0x00 byte at the end) -> the client must abort with illegal_parameter
+-- [X25519MLKEM768] normal rep 1: tlslite_server: handshake COMPLETE (the client accepted the ServerHello, verified our Finished and sent its own); client exited with 0
+     client> Negotiated TLS1.3 group: X25519MLKEM768
+     client> DONE
+-- [X25519MLKEM768] normal rep 2: tlslite_server: handshake COMPLETE (the client accepted the ServerHello, verified our Finished and sent its own); client exited with 0
+     client> Negotiated TLS1.3 group: X25519MLKEM768
+     client> DONE
+-- [X25519MLKEM768] long rep 1: tlslite_server: the handshake does not complete: TLSRemoteAlert(Alert(level=2, description=80)); client exited with 1
+     client> 40A7D12FFE7A0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1121
+     client> 40A7D12FFE7A0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [X25519MLKEM768] long rep 2: tlslite_server: the handshake does not complete: TLSRemoteAlert(Alert(level=2, description=80)); client exited with 1
+     client> 40B7D203F1740000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1121
+     client> 40B7D203F1740000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] normal rep 1: tlslite_server: handshake COMPLETE (the client accepted the ServerHello, verified our Finished and sent its own); client exited with 0
+     client> Negotiated TLS1.3 group: SecP256r1MLKEM768
+     client> DONE
+-- [SecP256r1MLKEM768] normal rep 2: tlslite_server: handshake COMPLETE (the client accepted the ServerHello, verified our Finished and sent its own); client exited with 0
+     client> Negotiated TLS1.3 group: SecP256r1MLKEM768
+     client> DONE
+-- [SecP256r1MLKEM768] long rep 1: tlslite_server: the handshake does not complete: TLSRemoteAlert(Alert(level=2, description=80)); client exited with 1
+     client> 405749977A790000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1154
+     client> 405749977A790000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP256r1MLKEM768] long rep 2: tlslite_server: the handshake does not complete: TLSRemoteAlert(Alert(level=2, description=80)); client exited with 1
+     client> 4077D9B75C780000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1154
+     client> 4077D9B75C780000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] normal rep 1: tlslite_server: handshake COMPLETE (the client accepted the ServerHello, verified our Finished and sent its own); client exited with 0
+     client> Negotiated TLS1.3 group: SecP384r1MLKEM1024
+     client> DONE
+-- [SecP384r1MLKEM1024] normal rep 2: tlslite_server: handshake COMPLETE (the client accepted the ServerHello, verified our Finished and sent its own); client exited with 0
+     client> Negotiated TLS1.3 group: SecP384r1MLKEM1024
+     client> DONE
+-- [SecP384r1MLKEM1024] long rep 1: tlslite_server: the handshake does not complete: TLSRemoteAlert(Alert(level=2, description=80)); client exited with 1
+     client> 4077E8C3C3760000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1666
+     client> 4077E8C3C3760000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+-- [SecP384r1MLKEM1024] long rep 2: tlslite_server: the handshake does not complete: TLSRemoteAlert(Alert(level=2, description=80)); client exited with 1
+     client> 4067C6E5707B0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1666
+     client> 4067C6E5707B0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:

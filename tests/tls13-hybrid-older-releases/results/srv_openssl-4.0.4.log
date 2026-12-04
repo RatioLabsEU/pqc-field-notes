@@ -1,0 +1,397 @@
+# 03-12-2026 16:58:38 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# OpenSSL openssl-4.0.4 17b1bb350226597ba99c8670164dc63576f0d715 2026-12-01 14:16:56 +0000; OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# server side: illegal_parameter (02 2f) required for a malformed client share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: normal (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.022 s]    recv 2437 B: 16 03 03 04 ba 02 00 04 b6 03 03 83 e1 69 15 34 73 91 66 c4 81 54 fe 45 6b fe d6 fd 7a 45 0e 18 0f a6 37 cb d4 d9 4a 82 ... (2437 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea 70 eb c6 76 3b 4e 42 9a 77 b3 73 b2 79 9d 58 88 bc 85 cb 89 e1 4a bd 18 55 be df 9e f5 b4 99 86 7d 36 48 ... (239 B)
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea 88 88 20 dc d4 cf ad cf 9f dc 29 88 73 05 13 8d 89 2f 99 0c 12 22 d5 d4 b3 37 0f 2e af ef 03 d1 2b 92 9d ... (239 B)
+  client| [   0.064 s]    recv 4562 B: 17 03 03 11 cd bc 88 cb 1c 01 fa 77 61 48 d6 c8 ba bc 8b 5e f3 b0 cf 73 48 ab 28 0e fc de 97 a6 3f e6 bc 5f 44 fb 43 18 ... (4562 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 95 c0 27 e7 19 e2 d1 e2 c3 ce ba 2b e7 c1 63 73 c7 bc 79
+  client| [   0.065 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: normal (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.022 s]    recv 2437 B: 16 03 03 04 ba 02 00 04 b6 03 03 d3 24 0f 3a a8 91 37 07 da 13 f1 5f fc a0 68 79 ca 11 55 bd cf 44 ab 51 3b 55 7c e9 1a ... (2437 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea ee 49 e0 8e 68 d1 a1 d3 bb a8 03 0f 29 02 40 39 e5 4f 5f f1 c5 90 b3 dc 44 dc 0b 69 d0 60 20 e4 0f 06 d0 ... (239 B)
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea c3 67 3c af b4 27 9a 3e 13 56 02 61 51 8b fc 53 4a 62 a7 3b 4c 63 e6 54 46 27 0d 09 e9 e0 47 7b 3c eb 31 ... (239 B)
+  client| [   0.064 s]    recv 4562 B: 17 03 03 11 cd 97 87 f6 1e 49 03 43 b6 2a 3b fe ad 64 c8 74 43 f7 80 61 b0 1b 78 2d 37 8d 9b 3e 2d b2 1b 44 c3 eb c4 b9 ... (4562 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 e7 89 d1 6d 28 ec b9 ab 52 00 95 37 d3 7e 94 c4 17 c0 b5
+  client| [   0.064 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: short (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 36901 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40972B6C74750000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 40972B6C74750000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: short (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 36941 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40E75602CD7C0000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 40E75602CD7C0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.021 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 36981 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40D76B66C77E0000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 40D76B66C77E0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37021 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 4067663B5E730000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 4067663B5E730000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: coef (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37062 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40473C8A31790000:error:1C80009E:Provider routines:parse_pubkey:invalid key:crypto/ml_kem/ml_kem.c:1306:ML-KEM-768 invalid public 't' vector
+  server| 40473C8A31790000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: coef (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37100 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 4047B2478C770000:error:1C80009E:Provider routines:parse_pubkey:invalid key:crypto/ml_kem/ml_kem.c:1306:ML-KEM-768 invalid public 't' vector
+  server| 4047B2478C770000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37144 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40177088D97B0000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  server| 40177088D97B0000:error:0A00006C:SSL routines:ssl_encapsulate:bad key share:ssl/s3_lib.c:5629:
+----- [server openssl-4.0.4] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 2)
+  client| [   0.021 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37183 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40F7410FE37D0000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  server| 40F7410FE37D0000:error:0A00006C:SSL routines:ssl_encapsulate:bad key share:ssl/s3_lib.c:5629:
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: normal (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect normal
+  client| [   0.022 s]    recv 2486 B: 16 03 03 04 db 02 00 04 d7 03 03 f5 51 ef ce d5 bf ec 45 f9 c2 2f 45 33 2d 8f e3 f2 01 9c 0f ea 2a 55 cb d5 31 41 af 2d ... (2486 B)
+  client| [   0.022 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea 22 50 22 d1 f8 0a 89 7e cb b2 03 11 dd d9 c7 5a 2a 21 da 65 57 d6 80 d4 b3 fe d1 05 ae 31 ff 68 0f 7b 8d ... (239 B)
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea 05 e0 fa e3 2e b5 dd 87 fa d1 4a 85 e4 52 d3 8a 95 1e e4 28 14 f3 5c 9c 39 28 ab 29 ae 96 4c d8 83 5e 2e ... (239 B)
+  client| [   0.064 s]    recv 4568 B: 17 03 03 11 d3 c8 a8 33 6b 63 ab 10 ad 71 ec 18 13 9b d1 77 6c 7a 40 15 69 36 b2 06 86 ce 1e 75 da 37 47 76 3f 49 6a 67 ... (4568 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 7d 96 8a 4b 6a a3 2b 9a 55 a3 74 9d 86 29 49 d2 79 a7 2c
+  client| [   0.064 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: normal (repetition 2)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect normal
+  client| [   0.022 s]    recv 2486 B: 16 03 03 04 db 02 00 04 d7 03 03 18 82 a9 e1 7b 10 3c 07 37 c7 97 96 6f 03 f0 9e b9 84 82 34 02 5e fd e3 bd 69 87 6c df ... (2486 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea 55 68 73 7e 83 53 2b 89 59 ca ec 0f 75 f9 82 7e c8 06 45 f8 af 1f 17 4e f7 b6 66 6a ae 32 70 73 0a 29 08 ... (239 B)
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea 79 4f 56 5e eb c7 0e ca 03 d2 1b 5b c8 56 11 0d 75 76 06 c3 9f b7 b6 05 b2 cf 72 c2 d2 79 9a 90 c3 d0 d6 ... (239 B)
+  client| [   0.065 s]    recv 4568 B: 17 03 03 11 d3 30 ec 3a 13 ca 67 d0 58 9a ac 55 d5 fb 51 60 f7 f6 f5 42 e6 8c b2 ab 32 94 e7 de d0 4c 13 dc 6c d8 29 c9 ... (4568 B)
+  client| [   0.065 s]    recv 24 B: 17 03 03 00 13 50 0f c4 d5 96 e1 90 f2 f4 ea 36 9f d4 c5 64 f0 21 95 e8
+  client| [   0.065 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: short (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1248 B (correct 1249), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37325 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 405731214B740000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 405731214B740000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: short (repetition 2)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1248 B (correct 1249), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37365 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 4007FC3E437D0000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 4007FC3E437D0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1250 B (correct 1249), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37404 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40077628B8710000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 40077628B8710000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.024 s]    client share SecP256r1MLKEM768: 1250 B (correct 1249), defect extra_end
+  client| [   0.024 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.024 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37445 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40F7E112297D0000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 40F7E112297D0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: coef (repetition 1)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect coef
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37484 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 403706511F760000:error:1C80009E:Provider routines:parse_pubkey:invalid key:crypto/ml_kem/ml_kem.c:1306:ML-KEM-768 invalid public 't' vector
+  server| 403706511F760000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: coef (repetition 2)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect coef
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37527 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40375ACA7C7E0000:error:1C80009E:Provider routines:parse_pubkey:invalid key:crypto/ml_kem/ml_kem.c:1306:ML-KEM-768 invalid public 't' vector
+  server| 40375ACA7C7E0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_off_curve
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37566 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40972321D7750000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:912:
+  server| 40972321D7750000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_off_curve
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37607 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 405783F47C750000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:912:
+  server| 405783F47C750000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_06 (repetition 1)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_06
+  client| [   0.023 s]    recv 2486 B: 16 03 03 04 db 02 00 04 d7 03 03 94 37 cc 7a 9e bb 87 0b 29 ad ca 1b 94 5c e6 fb bb 48 c0 99 a4 4b 68 80 fd 8c f6 e6 13 ... (2486 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea 7c 70 98 61 2e 72 99 85 d0 bf 34 49 83 48 33 4d c0 15 eb 56 c2 0f c3 67 06 68 0f a0 67 81 d3 95 bb 16 14 ... (239 B)
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea e3 44 a6 23 5a f6 6e 9a 6b 3f 9d fe ae 50 e2 64 ea d5 4e 2e c1 7f c8 a4 a3 50 13 90 88 73 0a 3e 13 f5 36 ... (239 B)
+  client| [   0.065 s]    recv 4568 B: 17 03 03 11 d3 90 4c bf 55 95 ed 52 4c 61 52 d9 a0 54 37 bb 0a d7 59 ed 43 ef 58 f6 ed 65 36 a3 be 76 e6 29 83 9f 6a ef ... (4568 B)
+  client| [   0.065 s]    recv 24 B: 17 03 03 00 13 bf ad 76 ad 75 52 32 7f 59 80 06 61 d8 a8 15 9a 98 e6 5f
+  client| [   0.065 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_06 (repetition 2)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_06
+  client| [   0.022 s]    recv 2486 B: 16 03 03 04 db 02 00 04 d7 03 03 bb c5 4d 29 8e ea 25 9e 2c 8a 1a 1b 1a a6 22 71 17 ab 3e d8 5a ca fc 08 e1 d5 03 a6 dd ... (2486 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea 20 be 09 48 b3 e8 fa c9 fd 2b 87 87 b5 9b 6e 08 ec 96 d6 f6 e3 6a 84 9c e5 79 27 b9 df 4d 6c 4e c4 fa 88 ... (239 B)
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea 12 df 5f 16 d5 c4 0a e3 ec 15 19 ea 75 85 3c d4 8b 48 c8 03 7a 8c a9 0e 10 54 13 e3 a1 3e ff 83 06 3e 13 ... (239 B)
+  client| [   0.064 s]    recv 4568 B: 17 03 03 11 d3 fa 6b 92 13 a3 79 40 58 90 6e 82 b9 5f 27 a1 0c b9 26 73 d6 0f a7 bb fb 68 0e bc 85 79 7b fe a5 ff f1 bc ... (4568 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 c6 9c 93 3e 36 cc a1 92 a9 cb fa 21 d9 90 ce 2d c6 8e 1e
+  client| [   0.064 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: normal (repetition 1)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect normal
+  client| [   0.024 s]    recv 2998 B: 16 03 03 06 db 02 00 06 d7 03 03 f8 37 b8 5a d9 3d 4b 8a 39 c0 58 82 27 60 4b 6f 04 b8 af 49 2c 7d 24 d5 c0 07 ca c1 57 ... (2998 B)
+  client| [   0.025 s]    server Finished VERIFIED
+  client| [   0.066 s]    recv 239 B: 17 03 03 00 ea a4 91 ed 57 c7 d9 47 23 12 1c 48 a3 66 20 f7 60 d8 f1 10 50 07 ac 5c 93 5c b9 b4 38 7d e0 b8 ad 67 51 78 ... (239 B)
+  client| [   0.066 s]    recv 239 B: 17 03 03 00 ea f8 06 c9 40 b0 bf 68 e3 a7 29 56 30 d7 a9 30 a6 c4 7e 2d b8 8d ce 72 ef a9 c9 b8 da 31 e7 f7 fd 8c a5 ae ... (239 B)
+  client| [   0.067 s]    recv 4570 B: 17 03 03 11 d5 4c d2 bc 5f fb 8b dc b7 f4 ca fc f7 ca 0b f0 8e aa 2d 04 b1 19 ed c1 f9 31 b4 fe bc a7 cd b6 25 6f 41 6f ... (4570 B)
+  client| [   0.067 s]    recv 24 B: 17 03 03 00 13 8e 6d b7 d3 81 73 2d 1b cb 36 aa ce b4 60 29 6e 92 bb 70
+  client| [   0.067 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: normal (repetition 2)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect normal
+  client| [   0.025 s]    recv 2998 B: 16 03 03 06 db 02 00 06 d7 03 03 f1 86 b8 0a c9 fd 70 80 28 44 20 79 0c 29 7f ba a5 55 2d 60 49 1e 56 f6 0f db 81 9e bf ... (2998 B)
+  client| [   0.026 s]    server Finished VERIFIED
+  client| [   0.067 s]    recv 239 B: 17 03 03 00 ea 4d 8a 81 b3 83 a4 e1 ec 84 38 01 ca 2c 8c d0 a6 7e 75 24 a3 c2 96 b3 21 ff 42 7b 34 9e 4d 08 48 21 d5 3a ... (239 B)
+  client| [   0.067 s]    recv 239 B: 17 03 03 00 ea 3a b1 f3 45 48 70 16 dd 18 aa 4f 93 63 a7 b5 cb 0f d3 91 27 9f 09 79 44 62 38 d9 29 b8 4f 31 fd 96 3b 80 ... (239 B)
+  client| [   0.068 s]    recv 4570 B: 17 03 03 11 d5 d4 63 08 aa a7 18 c3 0c a2 e3 12 09 af 30 66 23 0b 47 7b 2c a9 5a c2 e9 da 39 e3 a1 2d 1f 8f b6 b2 6b 5a ... (4570 B)
+  client| [   0.068 s]    recv 24 B: 17 03 03 00 13 3e 49 7c c8 3a 3b 65 df 84 3c 3d 5f d0 db 94 64 97 bb 03
+  client| [   0.068 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: short (repetition 1)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1664 B (correct 1665), defect short
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37810 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40378A33C67F0000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 40378A33C67F0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: short (repetition 2)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1664 B (correct 1665), defect short
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37851 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 401707ADF2710000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 401707ADF2710000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: extra_end (repetition 1)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1666 B (correct 1665), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37892 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 4087116DEA740000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 4087116DEA740000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: extra_end (repetition 2)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1666 B (correct 1665), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37931 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 4097B71189780000:error:1C80009E:Provider routines:mlx_kem_set_params:invalid key:providers/implementations/keymgmt/mlx_kmgmt.c:622:
+  server| 4097B71189780000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: coef (repetition 1)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect coef
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 37972 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40E75C1E67760000:error:1C80009E:Provider routines:parse_pubkey:invalid key:crypto/ml_kem/ml_kem.c:1306:ML-KEM-1024 invalid public 't' vector
+  server| 40E75C1E67760000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: coef (repetition 2)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect coef
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38013 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40A73205967F0000:error:1C80009E:Provider routines:parse_pubkey:invalid key:crypto/ml_kem/ml_kem.c:1306:ML-KEM-1024 invalid public 't' vector
+  server| 40A73205967F0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_off_curve
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38071 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40D7462F1C7E0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:912:
+  server| 40D7462F1C7E0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_off_curve
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38112 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 4057B4B4D2710000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:912:
+  server| 4057B4B4D2710000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_06 (repetition 1)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_06
+  client| [   0.024 s]    recv 2998 B: 16 03 03 06 db 02 00 06 d7 03 03 84 53 80 7c b1 b7 68 8b 27 be 8a 2d ae 32 66 a1 c5 82 57 5c 70 35 93 e1 73 f5 d8 fe c8 ... (2998 B)
+  client| [   0.025 s]    server Finished VERIFIED
+  client| [   0.067 s]    recv 239 B: 17 03 03 00 ea ab fb a7 82 f8 10 24 e8 fe e8 66 18 1c fe 5f 60 c3 71 67 3a 1e f9 cc 52 3a 0b 9f 9e 0c 50 24 e2 31 d1 cb ... (239 B)
+  client| [   0.067 s]    recv 239 B: 17 03 03 00 ea 1a a5 96 20 1c cb 35 72 c0 65 9c 58 ea 55 39 e4 35 ae d8 d7 40 42 22 35 b6 ab d5 18 4d ee a6 0a b0 fc d4 ... (239 B)
+  client| [   0.067 s]    recv 4570 B: 17 03 03 11 d5 d6 f7 2d c2 10 75 30 4f d5 43 b6 68 0f e9 26 57 2a c9 3f 47 83 e8 13 5c 06 5e fb 0c 3d 2d 86 84 a7 a6 c8 ... (4570 B)
+  client| [   0.067 s]    recv 24 B: 17 03 03 00 13 9e df ed 28 f8 fa ab 83 5a ac 3b 1b ad 88 ff fc b6 0d d2
+  client| [   0.067 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_06 (repetition 2)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_06
+  client| [   0.024 s]    recv 2998 B: 16 03 03 06 db 02 00 06 d7 03 03 bf d3 be 20 e7 a8 c1 ca ab 01 d0 1f 71 4b 5c c1 db f1 88 d2 18 71 0d a4 f4 41 72 a7 97 ... (2998 B)
+  client| [   0.025 s]    server Finished VERIFIED
+  client| [   0.066 s]    recv 239 B: 17 03 03 00 ea 9e f5 cc df 02 59 fb dd 9f d4 b1 3f cd c4 97 3e dc 41 57 2a 5c 17 8f 55 d9 71 6f d5 21 fd 41 fb 1b 0f fd ... (239 B)
+  client| [   0.066 s]    recv 239 B: 17 03 03 00 ea 45 ca 41 f8 a2 1c 61 12 fa 37 34 55 3c 16 28 d3 f7 59 af 1e 28 9a 89 44 38 93 fd 23 5d a9 c7 d7 29 23 ee ... (239 B)
+  client| [   0.066 s]    recv 4570 B: 17 03 03 11 d5 13 47 31 07 47 75 9e 92 fc cd 4e 4a a7 22 7b d3 06 fc ea 35 e4 0b 2b d8 d5 c7 b7 93 42 5e e5 eb 83 7c b0 ... (4570 B)
+  client| [   0.066 s]    recv 24 B: 17 03 03 00 13 37 ec 3c c9 48 16 97 b4 f3 65 cb 53 26 e6 65 45 a8 c6 33
+  client| [   0.066 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 ecdhe_06: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: x25519, client share: normal (repetition 1)
+  client| [   0.020 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.022 s]    recv 1365 B: 16 03 03 00 7a 02 00 00 76 03 03 98 aa 40 91 34 16 c1 58 ce 0a 75 a4 0d ed 2e 75 99 95 d3 be 1b 8e 79 17 5e 1f 12 a3 b7 ... (1365 B)
+  client| [   0.022 s]    server Finished VERIFIED
+  client| [   0.063 s]    recv 239 B: 17 03 03 00 ea 7d 63 1f 33 7d 70 7c d3 10 25 a6 ac 71 1e c2 3e 2f e8 98 47 84 ec 9c 2d df 9c 98 6c d3 5f db 10 7f 08 f0 ... (239 B)
+  client| [   0.064 s]    recv 239 B: 17 03 03 00 ea da a2 10 88 da 18 fb 5b f0 c6 86 b3 46 0c 42 28 7d ef 29 64 9d 28 75 dd b6 b7 7d f6 71 34 61 1b 4c b8 e8 ... (239 B)
+  client| [   0.064 s]    recv 4546 B: 17 03 03 11 bd f8 72 02 7f e8 a9 fb 46 7f 6e 60 de fa 43 bc d1 1b e9 62 9a cb 24 65 56 b3 aa e5 66 83 82 fc 22 bb ae b1 ... (4546 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 7d 67 7d 90 b2 00 b6 75 a6 44 69 96 01 eb 0d 7f 88 f5 b6
+  client| [   0.064 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: x25519, client share: normal (repetition 2)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.021 s]    recv 1365 B: 16 03 03 00 7a 02 00 00 76 03 03 20 28 16 71 47 b6 6a 4c 60 08 ad 5b 57 b0 ca 17 45 92 8b 0a 5b 47 45 2e b6 4f 30 d8 77 ... (1365 B)
+  client| [   0.022 s]    server Finished VERIFIED
+  client| [   0.063 s]    recv 239 B: 17 03 03 00 ea ed 61 cb 90 42 f0 3d 55 c1 a5 96 e4 8a 84 44 0b 04 d6 48 51 e1 90 ba e4 50 aa 9f c3 cc 6d 0e f2 8d 51 72 ... (239 B)
+  client| [   0.063 s]    recv 239 B: 17 03 03 00 ea 84 3c cf e3 93 85 81 b7 88 12 0f 84 2e e6 3b 04 b1 c0 1a a2 80 06 14 5b 82 41 6f 6f 25 6e 97 4b e9 e8 e1 ... (239 B)
+  client| [   0.063 s]    recv 4546 B: 17 03 03 11 bd 57 81 71 be de 96 b9 84 d7 d1 49 6c fd 87 6e 87 44 72 f2 94 53 cb da 64 65 e1 50 64 7a 00 94 65 b5 e9 b1 ... (4546 B)
+  client| [   0.063 s]    recv 24 B: 17 03 03 00 13 68 67 d3 4b 9a 7a 47 8e 06 6a 02 83 b6 f8 1e 66 de 88 3c
+  client| [   0.063 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: x25519, client share: short (repetition 1)
+  client| [   0.020 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38315 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 4037F61211700000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: x25519, client share: short (repetition 2)
+  client| [   0.019 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.019 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.019 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38354 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40470527D1760000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: x25519, client share: extra_end (repetition 1)
+  client| [   0.020 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38397 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 405767C2E57A0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: x25519, client share: extra_end (repetition 2)
+  client| [   0.020 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38437 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 4007B1C3F0760000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: x25519, client share: ecdhe_zero (repetition 1)
+  client| [   0.020 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38478 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40F7A41A36730000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  server| 40F7A41A36730000:error:0A00006C:SSL routines:ssl_derive:bad key share:ssl/s3_lib.c:5524:
+----- [server openssl-4.0.4] tls13_peer client: x25519, client share: ecdhe_zero (repetition 2)
+  client| [   0.020 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38517 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40875B4756710000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  server| 40875B4756710000:error:0A00006C:SSL routines:ssl_derive:bad key share:ssl/s3_lib.c:5524:
+----- [server openssl-4.0.4] tls13_peer client: secp256r1, client share: normal (repetition 1)
+  client| [   0.015 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.016 s]    recv 1398 B: 16 03 03 00 9b 02 00 00 97 03 03 20 7e cb b8 f5 40 42 4a 74 d3 9b a5 94 25 cd 47 0f fe 33 53 08 21 a1 5a d1 ec 16 1a 8a ... (1398 B)
+  client| [   0.017 s]    server Finished VERIFIED
+  client| [   0.058 s]    recv 239 B: 17 03 03 00 ea d4 dd a3 1a 5e 35 5d 9a fa a2 2f a6 77 52 9a d0 02 9c cd 18 d7 fa c9 ad be b0 0f 5d 1a 81 03 38 a2 de 8c ... (239 B)
+  client| [   0.058 s]    recv 239 B: 17 03 03 00 ea 9c ee 2d 85 91 8d ba 7c 04 a0 78 32 04 65 0c 8f 0f a0 7d d6 12 15 1d 10 ab e7 f6 29 6d 3c 8f a6 d5 23 7f ... (239 B)
+  client| [   0.058 s]    recv 4552 B: 17 03 03 11 c3 9d 1c 8d 57 a4 75 c5 fa 9f 2c 30 d8 86 e9 34 73 53 6c c0 65 56 2f 5d c7 64 a2 73 7b e8 cc cb 52 44 c9 77 ... (4552 B)
+  client| [   0.058 s]    recv 24 B: 17 03 03 00 13 19 c4 7d 9b 20 8b ff 06 af 95 6c 34 f9 11 7d fe 83 ff a1
+  client| [   0.058 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: secp256r1, client share: normal (repetition 2)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.016 s]    recv 1398 B: 16 03 03 00 9b 02 00 00 97 03 03 08 c0 57 22 dc b4 2e 94 7e a0 d0 1e 39 5c 0d c3 61 28 c3 e8 a5 c2 64 61 fe e3 ab 26 74 ... (1398 B)
+  client| [   0.017 s]    server Finished VERIFIED
+  client| [   0.058 s]    recv 239 B: 17 03 03 00 ea 83 7a e0 22 4f 4a c7 38 cf 8a d2 6b 51 21 f8 3e 53 f9 c0 93 6a aa 5c 44 f3 1f 87 a8 89 ec bf 68 2e 52 c0 ... (239 B)
+  client| [   0.058 s]    recv 239 B: 17 03 03 00 ea 2b b6 df b8 00 08 6c 44 38 05 1c 84 1f 88 01 28 dc 39 e2 f6 59 04 f8 ae 2f 03 9d dd 61 99 85 50 c9 25 6a ... (239 B)
+  client| [   0.058 s]    recv 4552 B: 17 03 03 11 c3 a7 53 9f 27 5c 04 f4 11 5d c4 be e9 7b 14 9d f9 f5 98 9f 6d 3e 9f ba 54 d4 2f 3b 45 bc c9 b0 ba 62 82 ba ... (4552 B)
+  client| [   0.058 s]    recv 24 B: 17 03 03 00 13 62 05 30 e9 c8 dd 9e 15 cd d2 ae 8b 7f 34 a6 e7 d9 5a ac
+  client| [   0.058 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 ok\r\nContent-type: text/html\r\n\r\n<HTML><BODY BGCOLOR="#ffffff">\n<pre>'
+----- [server openssl-4.0.4] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.015 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.015 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38639 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 40D7BDE1537C0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:912:
+  server| 40D7BDE1537C0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:
+----- [server openssl-4.0.4] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.015 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.015 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.015 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 38679 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 4007149E167D0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:912:
+  server| 4007149E167D0000:error:0A00006C:SSL routines:tls_accept_ksgroup:bad key share:ssl/statem/extensions_srvr.c:644:

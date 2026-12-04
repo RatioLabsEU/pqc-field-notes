@@ -1,0 +1,377 @@
+# 29-11-2026 21:19:09 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# wolfSSL v5.8.0-stable b077c81eb635392e694ccedbab8b644297ec0285 2025-04-24 15:10:41 -0700 (5.8.0); configure --enable-tls13 --enable-curve25519 --enable-ecc --disable-shared --enable-static --enable-mlkem
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# server side: illegal_parameter (02 2f) required for a malformed client share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: normal (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.021 s]    recv 1215 B: 16 03 03 04 ba 02 00 04 b6 03 03 c2 b5 57 99 1b 89 9a 4a 81 2e f0 cb 2e 3d a0 16 10 9a 42 75 c5 cd 58 5c da 73 7f 7a 9b ... (1215 B)
+  client| [   0.021 s]    recv 872 B: 17 03 03 00 17 f7 fe 3b cd 8b fd 1a 89 6c 95 97 89 3b b1 2c df f8 21 d3 29 a6 7c 24 17 03 03 03 47 7c 06 94 4f 3f 70 f2 ... (872 B)
+  client| [   0.023 s]    recv 286 B: 17 03 03 01 19 e8 75 fa 66 a9 7b 56 62 e5 f8 0d cc f2 c3 4f 37 3a e0 0e ce 70 2c be d8 4b 14 9a 91 64 de e8 ec b6 88 e1 ... (286 B)
+  client| [   0.023 s]    recv 58 B: 17 03 03 00 35 69 b6 22 cf a0 ad 78 60 aa 3d 41 2e a2 27 7c a4 2d 83 a7 83 e8 2f 0e b4 20 25 46 bd 4f 9a a8 a5 2c 0e c6 ... (58 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 247 B: 17 03 03 00 f2 d7 9f 5d cc 88 38 82 93 50 08 a1 d0 47 3f 95 26 d0 fb 63 d6 6f dd e1 42 0c 77 90 d3 24 41 eb 54 8e f9 39 ... (247 B)
+  client| [   0.065 s]    recv 24 B: 17 03 03 00 13 cf 71 a7 c4 af 23 df 4c 7d a3 6f 6c 69 9e 9b 16 43 42 74
+  client| [   0.065 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: normal (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.020 s]    recv 1215 B: 16 03 03 04 ba 02 00 04 b6 03 03 ed 53 c8 e9 9a 7f 45 5e 24 af 69 93 79 6d 55 fe 32 36 ac 0e 34 ef 62 f0 7c 00 c1 ee bf ... (1215 B)
+  client| [   0.021 s]    recv 872 B: 17 03 03 00 17 b7 4e ef 0e 96 c8 98 81 27 71 d1 08 44 9c 61 78 0b 0a 5f 1e bb e5 72 17 03 03 03 47 2a f9 87 31 19 ad a5 ... (872 B)
+  client| [   0.023 s]    recv 286 B: 17 03 03 01 19 52 33 ba 42 e0 ab e7 35 8d 8a 07 fa cc b0 a4 4a 64 fc 0a 7f 29 c8 81 70 c0 63 3a 6c 49 21 ad 07 d6 1b 99 ... (286 B)
+  client| [   0.023 s]    recv 58 B: 17 03 03 00 35 15 3e bc 90 f4 a4 ac 54 cf 05 31 14 6c 46 a2 89 cb 25 c6 9b 57 bc 74 f3 2d da 5b fa 46 aa bb f9 06 11 ab ... (58 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.065 s]    recv 247 B: 17 03 03 00 f2 4d 24 1e 24 f9 f1 21 8c 63 f9 18 3c bd d2 33 7e cf 76 d9 d4 22 dc a8 7f 80 70 ee 52 a1 69 a6 f3 51 c1 03 ... (247 B)
+  client| [   0.065 s]    recv 24 B: 17 03 03 00 13 85 61 0a d9 25 e8 1f be d9 fc ad b2 0a 08 13 80 3a 88 5e
+  client| [   0.065 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: short (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| RESULT X25519MLKEM768 short: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: short (repetition 2)
+  client| [   0.021 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| RESULT X25519MLKEM768 short: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| RESULT X25519MLKEM768 extra_end: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| RESULT X25519MLKEM768 extra_end: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: coef (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.020 s]    recv 1215 B: 16 03 03 04 ba 02 00 04 b6 03 03 0a 93 6e 38 76 74 e3 ca 6e 8d 2d bd 9b 18 93 f8 fb 9e ea 98 23 fa da 4f c3 20 30 a1 83 ... (1215 B)
+  client| [   0.020 s]    recv 28 B: 17 03 03 00 17 29 fe d6 44 04 4d 54 54 9a 9c f9 c3 e4 da 1e 19 0b c5 7d 6d ee 82 aa
+  client| [   0.021 s]    recv 844 B: 17 03 03 03 47 93 e1 d7 fb 2f 73 28 b8 1d 84 cd 85 54 cc fb 56 49 76 f4 15 fc 07 a0 57 bc e8 c0 b7 f4 f1 0f 8b 27 9f bd ... (844 B)
+  client| [   0.023 s]    recv 286 B: 17 03 03 01 19 59 8d d5 c6 db 10 10 b3 32 28 7a 9d 88 c0 a9 69 58 d9 d2 b3 b9 ed fc 6d 9d f5 d5 91 1b b0 fb 8d f3 4a 74 ... (286 B)
+  client| [   0.023 s]    recv 58 B: 17 03 03 00 35 7c 2b 5c d5 d9 c6 00 85 d2 c7 4f 9d cc 4f e1 05 50 f9 af 50 7f 37 a3 08 6f b7 78 82 b4 05 20 fd 0d 12 e3 ... (58 B)
+  client| RESULT X25519MLKEM768 coef: ServerHello(X25519MLKEM768) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; no close from the
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: coef (repetition 2)
+  client| [   0.024 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.027 s]    recv 2087 B: 16 03 03 04 ba 02 00 04 b6 03 03 fc 3b 43 95 17 4a 60 9d ab bf ae a0 fd 65 82 b7 48 64 b5 7c e3 06 82 51 86 bd a1 fe bb ... (2087 B)
+  client| [   0.028 s]    recv 286 B: 17 03 03 01 19 15 8f 85 93 2c b5 0a dc 65 45 ba 72 28 77 67 eb 4c 08 37 55 e1 5c 17 ad 29 c4 29 a9 5d f3 71 16 0c c7 4e ... (286 B)
+  client| [   0.028 s]    recv 58 B: 17 03 03 00 35 50 b1 d3 1d 3d 43 4a 58 1c d0 a3 22 03 63 ef 26 4d ce 84 04 94 9a f1 eb 68 ad 71 5d e5 2c 4e 22 3d ba bb ... (58 B)
+  client| RESULT X25519MLKEM768 coef: ServerHello(X25519MLKEM768) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; no close from the
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 1)
+  client| [   0.019 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 854133 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 2)
+  client| [   0.026 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 854162 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: normal (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect normal
+  client| [   0.021 s]    recv 1248 B: 16 03 03 04 db 02 00 04 d7 03 03 2d 98 4b ff b1 ab a1 f3 1a 55 70 2a 7b 8a 79 b2 1e 4c ee 56 be 79 e5 fd e0 8d 6b ff 69 ... (1248 B)
+  client| [   0.022 s]    recv 872 B: 17 03 03 00 17 f2 f8 59 1c cc a2 1a 88 0e 1c aa ec 14 ed 04 65 09 23 07 55 72 b9 32 17 03 03 03 47 b1 88 b9 f0 c3 80 aa ... (872 B)
+  client| [   0.024 s]    recv 286 B: 17 03 03 01 19 7d 0a 5d 21 00 5b ea b6 b3 a3 6d 56 39 a4 e4 8b c0 19 92 ce 46 6f da d0 05 69 7b d1 d2 54 54 74 af 52 8b ... (286 B)
+  client| [   0.024 s]    recv 58 B: 17 03 03 00 35 ea 89 2a 6b 96 a4 6a 18 38 ad 18 c6 c4 ef 18 68 f6 06 5c a9 e3 f0 44 70 da 68 4d 68 39 ea ef c5 15 75 7e ... (58 B)
+  client| [   0.024 s]    server Finished VERIFIED
+  client| [   0.066 s]    recv 247 B: 17 03 03 00 f2 95 49 3f bc 2e 42 cf 8d 6a 13 0e 6d 58 1c ee 98 6e 2d 2f 88 c8 2a 89 6d df 66 7d cd f4 39 45 2c b1 c4 ab ... (247 B)
+  client| [   0.066 s]    recv 24 B: 17 03 03 00 13 71 20 82 83 52 c1 22 55 96 a9 ff 07 74 1e ca 6b d7 fb f8
+  client| [   0.066 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: normal (repetition 2)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect normal
+  client| [   0.021 s]    recv 1248 B: 16 03 03 04 db 02 00 04 d7 03 03 06 85 ac 6a a7 57 cf 4c 2e 3d db e0 4b 85 06 d3 56 fb 6b 88 96 18 90 07 15 1b d0 d9 6f ... (1248 B)
+  client| [   0.021 s]    recv 872 B: 17 03 03 00 17 68 41 07 e2 46 df 96 50 ab da ee 0e 63 c5 75 f3 4d 02 2e b0 2d 8f 37 17 03 03 03 47 9c d7 c9 f2 8e d0 85 ... (872 B)
+  client| [   0.023 s]    recv 286 B: 17 03 03 01 19 67 6f 91 cd 5f 6d b9 21 dd 1f 6c 5c 17 63 70 c7 9f e2 ae 00 52 b0 6c 30 94 16 f6 e8 67 75 31 8a 11 c0 1b ... (286 B)
+  client| [   0.023 s]    recv 58 B: 17 03 03 00 35 0c 06 91 d0 b6 c6 a9 98 11 bb a9 0a 50 b0 06 19 dc c8 8e 8a 6f 34 4c d3 7f b2 82 66 d8 3d 67 53 40 39 ce ... (58 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 247 B: 17 03 03 00 f2 f9 33 bc dd 74 2e be 66 b4 fc e9 c2 79 70 7c 75 42 2c 34 a9 41 31 eb bc a1 4b dc d9 0f 91 8e ff 78 9b dd ... (247 B)
+  client| [   0.065 s]    recv 24 B: 17 03 03 00 13 56 97 6a db 82 ef a8 86 5e 32 9f ae 89 6d 5c a0 a6 de 9a
+  client| [   0.065 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: short (repetition 1)
+  client| [   0.022 s]    client share SecP256r1MLKEM768: 1248 B (correct 1249), defect short
+  client| RESULT SecP256r1MLKEM768 short: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: short (repetition 2)
+  client| [   0.021 s]    client share SecP256r1MLKEM768: 1248 B (correct 1249), defect short
+  client| RESULT SecP256r1MLKEM768 short: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1250 B (correct 1249), defect extra_end
+  client| RESULT SecP256r1MLKEM768 extra_end: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.023 s]    client share SecP256r1MLKEM768: 1250 B (correct 1249), defect extra_end
+  client| RESULT SecP256r1MLKEM768 extra_end: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: coef (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect coef
+  client| [   0.021 s]    recv 1248 B: 16 03 03 04 db 02 00 04 d7 03 03 5f c7 21 13 40 f3 6c 28 bd 00 07 29 99 8c 1f 46 74 4a 01 0b 9b cc f5 f6 65 0d 45 88 29 ... (1248 B)
+  client| [   0.021 s]    recv 28 B: 17 03 03 00 17 f7 99 c7 57 fc a4 6a 43 3b f0 a4 d2 59 74 28 94 ab 4f f8 da 04 05 ef
+  client| [   0.021 s]    recv 844 B: 17 03 03 03 47 f0 01 c9 1d 2a 65 c3 7c 8a 97 62 54 54 3f 60 15 e1 49 3c 2d 93 5e 6d 28 e7 8e c4 39 43 6d b4 3b 25 e2 41 ... (844 B)
+  client| [   0.023 s]    recv 286 B: 17 03 03 01 19 d3 51 68 fa 50 c1 0e 21 2b 97 9c 9c b6 17 1c fb 5e 7e c0 94 63 94 5f e7 60 ff 86 55 00 c3 69 b0 59 4c 6a ... (286 B)
+  client| [   0.023 s]    recv 58 B: 17 03 03 00 35 06 5a e7 18 b7 4d 11 ee 09 52 7f dd 15 2c 6b 43 2b ca 75 b3 16 96 ad 4e 2f 66 99 dc ef 78 6e 69 79 39 c6 ... (58 B)
+  client| RESULT SecP256r1MLKEM768 coef: ServerHello(SecP256r1MLKEM768) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; no close fr
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: coef (repetition 2)
+  client| [   0.026 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect coef
+  client| [   0.027 s]    recv 1248 B: 16 03 03 04 db 02 00 04 d7 03 03 91 08 ca 56 dd 56 3f ce 60 e4 b0 00 af 9e 50 c9 bc d5 03 71 c8 87 24 e5 39 21 19 f9 3c ... (1248 B)
+  client| [   0.027 s]    recv 28 B: 17 03 03 00 17 05 c2 db 13 dc 50 f0 23 77 f6 ed 8e c5 0a 03 2a 12 61 ac 02 9e 74 fc
+  client| [   0.027 s]    recv 844 B: 17 03 03 03 47 24 09 52 a1 76 d8 b0 4e 78 58 93 4e 33 09 b7 f3 42 26 3e 18 06 3e 1b 33 4a 33 96 5e 1b 4c 07 96 65 69 44 ... (844 B)
+  client| [   0.029 s]    recv 286 B: 17 03 03 01 19 c8 51 df 13 d7 e2 60 36 9f 04 42 cf 66 12 cc 69 3f 7c 34 3d 7d a7 99 e3 aa 94 49 d5 45 54 e0 54 9f 28 cc ... (286 B)
+  client| [   0.029 s]    recv 58 B: 17 03 03 00 35 41 f2 04 6a dd f1 6f 19 85 c2 5e 15 eb 75 3c 4b bf a5 70 72 d1 da 39 2d c7 22 c5 fb 91 d9 fc 3f 49 22 82 ... (58 B)
+  client| RESULT SecP256r1MLKEM768 coef: ServerHello(SecP256r1MLKEM768) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; no close fr
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_off_curve
+  client| [   0.021 s]    recv 1248 B: 16 03 03 04 db 02 00 04 d7 03 03 cd 47 66 21 72 3f 9e 54 4e 57 ac 4e 5c 2a 12 2f 67 88 59 8f 7a 63 cc 3f 06 15 89 e3 fb ... (1248 B)
+  client| [   0.021 s]    recv 28 B: 17 03 03 00 17 25 8b 83 08 a5 f1 ed 80 ab e2 c9 f0 ab 3a bf 71 a5 db 2e ac 30 5e 29
+  client| [   0.021 s]    recv 844 B: 17 03 03 03 47 aa 00 64 1e ba 6e 01 22 4f 2c 7b 88 c6 6a a1 19 d5 7d 61 89 44 50 8b 8d a2 f4 64 13 8b 7e bb 64 be e1 22 ... (844 B)
+  client| [   0.023 s]    recv 286 B: 17 03 03 01 19 ca fa 13 45 02 a8 0e 7e 48 7b e6 4b 49 16 77 21 46 5b 9f d0 45 b4 19 23 6c 4c 5c 1f d3 a3 a2 0b 6e 10 f3 ... (286 B)
+  client| [   0.023 s]    recv 58 B: 17 03 03 00 35 08 77 c9 38 fc 7c 4a b9 9a 22 94 55 9b 01 46 a5 99 6d 29 6e f5 65 c6 9a fa 02 ce 93 90 be 1a 1e e8 e3 13 ... (58 B)
+  client| RESULT SecP256r1MLKEM768 ecdhe_off_curve: ServerHello(SecP256r1MLKEM768) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; 
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_off_curve
+  client| [   0.021 s]    recv 1248 B: 16 03 03 04 db 02 00 04 d7 03 03 8a f4 e7 5d 05 c2 65 2f 55 1d 4e a6 44 9f af eb 3e c7 d4 5b 89 93 86 71 58 b9 00 af 3b ... (1248 B)
+  client| [   0.021 s]    recv 28 B: 17 03 03 00 17 dc 1e 1e 9b b8 11 d7 eb cf 9c 9f 6c 85 c3 57 03 7b fd 90 62 69 2a c9
+  client| [   0.021 s]    recv 844 B: 17 03 03 03 47 be ab ea 4e bb 6e e7 30 13 89 1c 7f b2 1b 39 18 e8 27 79 10 fd e5 23 e3 75 38 21 8c b8 e5 5f 4b ee 96 52 ... (844 B)
+  client| [   0.024 s]    recv 286 B: 17 03 03 01 19 39 9a c2 9c c6 4b 65 17 28 65 5a fa ec b8 09 fd 49 1a d1 e2 b6 98 94 50 76 4d df 1b eb 4d d5 9e 65 02 44 ... (286 B)
+  client| [   0.024 s]    recv 58 B: 17 03 03 00 35 68 6c 15 ff fd 8f 7c ec 91 95 44 e8 40 40 26 cd 7e 8e 9b d3 15 00 24 53 b9 a3 d2 13 b6 35 0b 26 d8 ec 71 ... (58 B)
+  client| RESULT SecP256r1MLKEM768 ecdhe_off_curve: ServerHello(SecP256r1MLKEM768) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; 
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_06 (repetition 1)
+  client| [   0.025 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_06
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 854677 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP256r1MLKEM768, client share: ecdhe_06 (repetition 2)
+  client| [   0.020 s]    client share SecP256r1MLKEM768: 1249 B (correct 1249), defect ecdhe_06
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP256r1MLKEM768 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 854707 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: normal (repetition 1)
+  client| [   0.025 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect normal
+  client| [   0.028 s]    recv 1760 B: 16 03 03 06 db 02 00 06 d7 03 03 2e 5c 03 3c 19 62 80 de bf 3b 69 00 a5 4a 11 88 78 c9 87 e5 05 a6 d5 f4 8e f6 1d 3f ce ... (1760 B)
+  client| [   0.029 s]    recv 872 B: 17 03 03 00 17 b3 63 96 1d d4 84 05 cd d1 af 3c f8 56 1d 58 05 7f 9d 2b ba 05 b6 b3 17 03 03 03 47 c8 88 c1 00 49 a0 02 ... (872 B)
+  client| [   0.030 s]    recv 286 B: 17 03 03 01 19 0a 1a 65 f6 e5 99 33 90 38 05 a4 b9 96 6b cb 9c a5 34 fe 01 c5 3a 01 13 a0 f5 83 8d c9 c3 5c 7b 4d 89 14 ... (286 B)
+  client| [   0.030 s]    recv 58 B: 17 03 03 00 35 19 6b 8d 92 7e 01 bf 45 92 ff 2e 82 ae 13 16 63 ef 07 22 4c 17 09 d7 2e 4a 8e 4d cf bd 53 42 4d a5 c4 ec ... (58 B)
+  client| [   0.031 s]    server Finished VERIFIED
+  client| [   0.072 s]    recv 247 B: 17 03 03 00 f2 19 fb 1b e6 ad 4f cd e6 c4 c5 c5 4f 62 33 0d fd 21 df e2 1e 73 03 44 05 94 75 59 9f 00 54 31 d5 8d a7 64 ... (247 B)
+  client| [   0.072 s]    recv 24 B: 17 03 03 00 13 ad 9e ef 3e 9d 17 eb 8a ad 23 d0 6c d3 4f 2d 44 83 5f b3
+  client| [   0.072 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: normal (repetition 2)
+  client| [   0.023 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect normal
+  client| [   0.025 s]    recv 1760 B: 16 03 03 06 db 02 00 06 d7 03 03 a4 33 26 3b 6e 29 d7 70 6c 01 c1 79 69 c6 04 01 0c ad 82 82 fe 74 f1 87 07 c0 ad 8f cf ... (1760 B)
+  client| [   0.026 s]    recv 872 B: 17 03 03 00 17 c8 a2 e3 d1 03 c8 88 f7 61 e8 32 fa f9 9e 22 f6 e2 e5 44 46 ab 30 28 17 03 03 03 47 63 b1 23 bd a1 c8 2a ... (872 B)
+  client| [   0.028 s]    recv 286 B: 17 03 03 01 19 cc 56 8e dd 30 a6 43 f3 64 b1 6d 71 e8 92 bd 9f 58 11 40 a0 e5 06 dd 12 6a 3b e8 42 68 c1 ce 79 6a 0c 56 ... (286 B)
+  client| [   0.028 s]    recv 58 B: 17 03 03 00 35 7d b4 9b ca 32 74 84 07 39 74 8c e7 bd bd 40 d4 94 6f 61 4e 99 28 4b 4d d1 79 a8 02 f9 3a 80 e9 05 48 9b ... (58 B)
+  client| [   0.028 s]    server Finished VERIFIED
+  client| [   0.069 s]    recv 247 B: 17 03 03 00 f2 20 14 4f 63 da 1e 98 51 93 23 d8 df 83 b1 29 bb 6f 89 9b d1 68 d6 b3 b0 d4 af b7 b4 78 ee 39 df 5a bd 16 ... (247 B)
+  client| [   0.069 s]    recv 24 B: 17 03 03 00 13 30 ec 5f 4f 9f 36 c4 14 40 04 79 f7 06 b6 15 08 1a 20 c5
+  client| [   0.069 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: short (repetition 1)
+  client| [   0.023 s]    client share SecP384r1MLKEM1024: 1664 B (correct 1665), defect short
+  client| RESULT SecP384r1MLKEM1024 short: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: short (repetition 2)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1664 B (correct 1665), defect short
+  client| RESULT SecP384r1MLKEM1024 short: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: extra_end (repetition 1)
+  client| [   0.026 s]    client share SecP384r1MLKEM1024: 1666 B (correct 1665), defect extra_end
+  client| RESULT SecP384r1MLKEM1024 extra_end: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: extra_end (repetition 2)
+  client| [   0.021 s]    client share SecP384r1MLKEM1024: 1666 B (correct 1665), defect extra_end
+  client| RESULT SecP384r1MLKEM1024 extra_end: the server closed without alert: FIN (the peer closed) (at 0.0 s)
+  server| SSL_accept error -173, Bad function argument
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: coef (repetition 1)
+  client| [   0.027 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect coef
+  client| [   0.029 s]    recv 1760 B: 16 03 03 06 db 02 00 06 d7 03 03 e1 f6 33 52 12 1d 25 ed cd e9 63 3f de c8 c8 e5 02 c4 b2 a5 33 46 1a c2 e3 4f 77 98 fd ... (1760 B)
+  client| [   0.030 s]    recv 872 B: 17 03 03 00 17 ff a6 0a 78 c3 b8 68 a6 27 8d 34 a5 47 44 23 c9 ed f8 3f ae e9 41 ad 17 03 03 03 47 6d 92 74 80 a0 8d 07 ... (872 B)
+  client| [   0.032 s]    recv 286 B: 17 03 03 01 19 04 27 53 21 8f 89 6d 97 ae 21 58 16 52 c9 19 d2 ef f2 65 67 0e d1 46 50 38 85 ce 66 a3 39 7a 2d f0 39 65 ... (286 B)
+  client| [   0.032 s]    recv 58 B: 17 03 03 00 35 40 26 46 15 2e 0f 2e a0 ab 54 35 9f 26 a6 16 e6 58 d4 37 a5 0e e1 20 b5 5f 04 a9 3d 01 bb a9 8c 8e 80 22 ... (58 B)
+  client| RESULT SecP384r1MLKEM1024 coef: ServerHello(SecP384r1MLKEM1024) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; no close 
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: coef (repetition 2)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect coef
+  client| [   0.022 s]    recv 1760 B: 16 03 03 06 db 02 00 06 d7 03 03 f4 b5 69 b6 06 3f bd b6 6a ce 0b 49 cb 52 67 68 e5 81 bc 95 62 6a a1 3e 1f 2c b4 b0 de ... (1760 B)
+  client| [   0.022 s]    recv 28 B: 17 03 03 00 17 cb 96 19 dc b6 be aa bb 7b d6 46 c8 5d b2 fc 21 ea 81 14 77 42 7e 63
+  client| [   0.023 s]    recv 844 B: 17 03 03 03 47 5d a1 8e 36 63 24 93 df a9 5f c3 91 be c2 d4 ff 09 97 ef 1b 85 09 b0 df 94 23 72 dc 31 da 20 82 aa 79 5e ... (844 B)
+  client| [   0.025 s]    recv 286 B: 17 03 03 01 19 12 15 c5 32 17 2a a0 fc 85 2b e6 1d 1a 31 46 99 68 30 0a d4 22 36 ed d0 d3 b2 fd 32 6d a4 dd ac b3 64 fd ... (286 B)
+  client| [   0.025 s]    recv 58 B: 17 03 03 00 35 99 14 2e 6b 1f a3 8e 54 d3 fe 0e 8e 40 07 33 9d 95 8e 18 48 44 ae af 09 0b 0a eb 8f a6 83 3a 9d 10 a4 e1 ... (58 B)
+  client| RESULT SecP384r1MLKEM1024 coef: ServerHello(SecP384r1MLKEM1024) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; no close 
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_off_curve
+  client| [   0.022 s]    recv 1760 B: 16 03 03 06 db 02 00 06 d7 03 03 cf d2 6d 39 a9 75 1e 50 67 c0 31 bc 01 fb ce b1 e0 de 6c 70 25 03 8d f3 74 eb 8a 85 3a ... (1760 B)
+  client| [   0.023 s]    recv 28 B: 17 03 03 00 17 1c 88 ac ff 9d 7e 45 1b 74 94 90 93 92 a3 34 11 ed 87 04 a0 6e aa 87
+  client| [   0.023 s]    recv 844 B: 17 03 03 03 47 53 f5 cf 7d 34 b2 60 46 66 dc 1b 88 a3 69 a9 b1 77 3a fd c0 dc 93 7b f0 5f d0 dd 39 7e 2d 4e 4a dd 84 97 ... (844 B)
+  client| [   0.025 s]    recv 286 B: 17 03 03 01 19 07 16 2e 07 f1 33 5b a4 29 18 ee 2b 85 7f 89 24 aa 3b b1 55 7f b4 17 03 53 b0 59 b4 ad c6 ef a3 b5 36 9e ... (286 B)
+  client| [   0.025 s]    recv 58 B: 17 03 03 00 35 e4 cc 6c bb 2d 08 2e 4f 42 03 67 3b 6c d2 0d 5d 47 b6 d3 dc 19 aa dc c4 b4 4d fc 1b 9c 50 22 5a 47 68 e4 ... (58 B)
+  client| RESULT SecP384r1MLKEM1024 ecdhe_off_curve: ServerHello(SecP384r1MLKEM1024) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.024 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_off_curve
+  client| [   0.028 s]    recv 1760 B: 16 03 03 06 db 02 00 06 d7 03 03 1a db 40 20 60 4c 84 76 bd d6 6e 29 2e 94 0c dd e8 d7 fc ed e5 68 c9 43 47 30 8e c4 d4 ... (1760 B)
+  client| [   0.028 s]    recv 872 B: 17 03 03 00 17 1a 9d 6c 3c 0d bc 7a 78 bf 13 b8 4c 36 77 07 cd 66 58 9a a2 7e 9a 4d 17 03 03 03 47 a2 af 27 c0 f3 39 c6 ... (872 B)
+  client| [   0.032 s]    recv 286 B: 17 03 03 01 19 09 99 dc 8c 76 43 23 cf cf 9f 9e 4c c8 26 80 7a 31 7c b2 0e 80 6a 69 5f f2 95 70 87 a7 13 ae dc 2d 85 a6 ... (286 B)
+  client| [   0.032 s]    recv 58 B: 17 03 03 00 35 49 bb 04 b7 e9 15 7c 5c 72 64 ce 40 ea 66 e3 17 54 e1 d0 20 01 b7 ff 63 64 c1 f4 ba ea 71 00 ff 2b 0f 7d ... (58 B)
+  client| RESULT SecP384r1MLKEM1024 ecdhe_off_curve: ServerHello(SecP384r1MLKEM1024) instead of aborting; then: record type 23 (23 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_06 (repetition 1)
+  client| [   0.020 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_06
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 855146 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: SecP384r1MLKEM1024, client share: ecdhe_06 (repetition 2)
+  client| [   0.023 s]    client share SecP384r1MLKEM1024: 1665 B (correct 1665), defect ecdhe_06
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT SecP384r1MLKEM1024 ecdhe_06: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 855176 sendto(4, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: x25519, client share: normal (repetition 1)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.020 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 d9 33 bc cd 00 eb bf 84 ea 56 00 51 76 1d 52 aa 4e 80 6c eb b5 84 1c ac 70 a9 e1 b8 76 ... (127 B)
+  client| [   0.020 s]    recv 910 B: 17 03 03 00 3d 4f a7 9d 70 ad 6b d9 6b ac dc eb b4 d4 f2 91 e0 9f 14 29 29 fb a6 4b 96 46 da 11 bb 40 f0 ba d6 0f 6f bd ... (910 B)
+  client| [   0.022 s]    recv 286 B: 17 03 03 01 19 59 e9 a8 b7 f2 76 4e e4 d8 25 e4 ce f1 6b cc 67 15 6f c9 a4 4d a6 bf 22 99 9c 8c 2c a7 5e ab a6 f6 21 14 ... (286 B)
+  client| [   0.022 s]    recv 58 B: 17 03 03 00 35 5f 83 9e b7 e8 4d 38 a1 8f bd 92 fd 20 2f db ef 36 37 a1 3f 0b dd e0 80 28 b7 85 3e 4c eb 0e 30 da d6 58 ... (58 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 247 B: 17 03 03 00 f2 ef ad bb 17 ce ce 0b 58 93 3c b3 0a 48 83 30 d9 c7 89 91 5e 9f a6 f1 17 be 37 05 80 e4 56 56 8b 48 0d 9f ... (247 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 be 13 99 8b fc c9 eb cf 84 0e 7f 83 d1 43 d7 3b 4e 5d 67
+  client| [   0.064 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: x25519, client share: normal (repetition 2)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.020 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 ea a1 1e 0d 98 47 15 4b ca ca 33 1d 98 1f 18 9b e4 10 ab 26 3f 70 69 32 05 c9 3b 9a 00 ... (127 B)
+  client| [   0.020 s]    recv 910 B: 17 03 03 00 3d 98 85 7f ec 63 3a 48 cf a8 24 e7 c3 13 bb 07 3b 47 21 e1 66 1c 90 5d 4a 6c b0 97 48 cf 08 cf 33 e7 b0 c4 ... (910 B)
+  client| [   0.022 s]    recv 286 B: 17 03 03 01 19 f8 75 98 aa 83 3d 13 a1 3d d6 b8 5f aa fb ef 63 7f 00 20 0d da 1e c5 7a d2 fb bc f0 c7 a1 5f c2 b0 7a 0c ... (286 B)
+  client| [   0.022 s]    recv 58 B: 17 03 03 00 35 49 f2 30 fe 50 37 3c 7e 61 23 94 07 ae 86 d9 20 52 9a 89 a4 5a 04 49 f8 4a fe af 88 f3 03 f3 12 a2 a0 ad ... (58 B)
+  client| [   0.022 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 247 B: 17 03 03 00 f2 36 59 51 f4 24 c0 f0 d0 02 d3 b8 57 35 69 6d 5f 0d cc 1c 32 70 4d 0f ec d1 a2 d5 a3 19 df f9 fa 65 0b 2b ... (247 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 bb 55 c7 a4 09 16 0a 30 18 e1 12 42 40 c5 ea 22 4d 22 18
+  client| [   0.064 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: x25519, client share: short (repetition 1)
+  client| [   0.019 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.020 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 fe a6 60 22 34 a2 cc 2a 59 4a 20 17 ca b2 f2 c5 b0 90 7f 55 b7 3e ef 57 b4 fd 4a 56 77 ... (127 B)
+  client| RESULT x25519 short: ServerHello(x25519) instead of aborting; then: server closed at 0.0 s (FIN (the peer closed))
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: x25519, client share: short (repetition 2)
+  client| [   0.023 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.024 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 01 0b c8 d5 dc e5 98 de ca 21 02 40 76 92 16 2a 61 5d f5 39 9e 16 de 79 88 bc 84 3d 0c ... (127 B)
+  client| RESULT x25519 short: ServerHello(x25519) instead of aborting; then: server closed at 0.0 s (FIN (the peer closed))
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: x25519, client share: extra_end (repetition 1)
+  client| [   0.019 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.020 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 c2 55 9d f3 32 3d c7 b5 bf 2d 13 e9 c4 59 79 dd f6 95 2d a7 87 b2 6e 61 a0 c5 b7 ad 63 ... (127 B)
+  client| RESULT x25519 extra_end: ServerHello(x25519) instead of aborting; then: server closed at 0.0 s (FIN (the peer closed))
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: x25519, client share: extra_end (repetition 2)
+  client| [   0.021 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.021 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 ed a5 b3 b8 e0 ec 05 1c c4 a8 1f 29 9b 48 b4 3d aa 89 74 12 d2 02 0e 62 7e 1d de db a8 ... (127 B)
+  client| RESULT x25519 extra_end: ServerHello(x25519) instead of aborting; then: server closed at 0.0 s (FIN (the peer closed))
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: x25519, client share: ecdhe_zero (repetition 1)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.020 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 7e 78 87 49 2b 6c 32 c8 d0 17 19 ad 61 32 60 7f 9d 57 5b ca d9 ed fa 1a bd b8 b4 59 e9 ... (127 B)
+  client| RESULT x25519 ecdhe_zero: ServerHello(x25519) instead of aborting; then: server closed at 0.0 s (FIN (the peer closed))
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: x25519, client share: ecdhe_zero (repetition 2)
+  client| [   0.020 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.020 s]    recv 127 B: 16 03 03 00 7a 02 00 00 76 03 03 e6 71 c3 d3 6e 76 02 1a 06 b1 67 bf 83 d7 3f 87 55 28 09 f3 24 d1 20 bf 62 d7 cd 8d f1 ... (127 B)
+  client| RESULT x25519 ecdhe_zero: ServerHello(x25519) instead of aborting; then: server closed at 0.0 s (FIN (the peer closed))
+  server| SSL_accept error -352, Bad ECC Peer Key
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: secp256r1, client share: normal (repetition 1)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.015 s]    recv 160 B: 16 03 03 00 9b 02 00 00 97 03 03 eb 4e d8 44 b2 14 0d e1 32 77 1d f8 9d 57 1b 58 a4 ed ac 52 8e d3 88 d3 24 06 6e f2 a0 ... (160 B)
+  client| [   0.016 s]    recv 66 B: 17 03 03 00 3d 43 d3 3c 29 f6 ec 63 28 7f 79 d5 34 5e b6 b4 0b 8b 53 48 1e dd 4f b2 27 b5 b2 a6 14 14 05 c3 9a c7 1f c7 ... (66 B)
+  client| [   0.016 s]    recv 844 B: 17 03 03 03 47 49 3a f6 5d ae 73 cc 1f 7a f7 05 07 61 94 73 eb 0a f3 f9 45 28 1f 63 34 58 b8 8f 54 49 e0 33 9d fe 36 20 ... (844 B)
+  client| [   0.018 s]    recv 286 B: 17 03 03 01 19 ba 60 5d 2d d0 ad c2 cd b8 3f c8 4d 3a 9b 17 a3 11 ab d7 5d d2 dd d6 1e 81 83 b3 d5 b9 04 51 3e 8c e6 9f ... (286 B)
+  client| [   0.018 s]    recv 58 B: 17 03 03 00 35 03 d6 0c 98 41 1e d4 78 e8 67 b3 a7 aa ec c7 2b c1 16 5e 12 cf ce b6 9e b5 b3 83 43 01 77 6d 10 c3 f0 9c ... (58 B)
+  client| [   0.018 s]    server Finished VERIFIED
+  client| [   0.060 s]    recv 247 B: 17 03 03 00 f2 22 9f e9 0d 6a 10 f5 b2 7b 45 d0 db 64 05 d4 3e 3a 7c 96 73 2d 6b a4 56 db 0a 66 03 7a 21 42 a3 04 c7 65 ... (247 B)
+  client| [   0.060 s]    recv 24 B: 17 03 03 00 13 c6 15 e3 33 74 56 65 08 48 a8 10 b0 d3 1e 99 26 ac 84 ee
+  client| [   0.060 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: secp256r1, client share: normal (repetition 2)
+  client| [   0.015 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.015 s]    recv 160 B: 16 03 03 00 9b 02 00 00 97 03 03 7e 3f e9 38 99 40 e2 1c 38 82 69 0b 92 24 f2 5c c4 7c d3 2a b1 d8 9e 75 71 38 d5 c6 1f ... (160 B)
+  client| [   0.016 s]    recv 66 B: 17 03 03 00 3d 76 9f 9a 14 95 4a f2 88 72 84 f8 d3 aa 51 82 10 e5 fe fa 38 ec d5 07 d3 00 3b 0b 40 4e df 29 55 fc fe 7b ... (66 B)
+  client| [   0.016 s]    recv 844 B: 17 03 03 03 47 eb 19 30 0d 4d f9 34 16 5e 5a 6d aa a8 3a 28 e4 0e d8 a1 77 50 8f 31 7a 08 07 59 40 d3 d4 48 60 0b 76 2f ... (844 B)
+  client| [   0.019 s]    recv 286 B: 17 03 03 01 19 49 41 e1 fa 98 5b 11 f5 fb b8 6b 9f 75 b3 8a ed 03 f0 3f c1 ef 4d 86 84 e2 d0 31 7a de e9 e6 1c 81 70 76 ... (286 B)
+  client| [   0.019 s]    recv 58 B: 17 03 03 00 35 30 bb 17 14 d4 e7 36 f0 a8 dc 74 61 55 4e 12 89 ae 17 90 79 c0 7e 3e e9 6d ac 3e d7 ae 56 dc a8 4c 54 04 ... (58 B)
+  client| [   0.019 s]    server Finished VERIFIED
+  client| [   0.060 s]    recv 247 B: 17 03 03 00 f2 2d 42 3a 13 31 10 00 da 5d 66 ab a2 76 68 b9 74 b1 b1 5a 9c 59 85 88 31 8c 49 8f bb d8 03 08 4e a9 fe fb ... (247 B)
+  client| [   0.060 s]    recv 24 B: 17 03 03 00 13 ea e7 ca 69 07 32 f6 76 4f 02 6c 5a 1b 89 e5 19 d6 e5 40
+  client| [   0.060 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\nContent-Length: 141'
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.015 s]    recv 160 B: 16 03 03 00 9b 02 00 00 97 03 03 62 aa d9 90 61 83 6a 23 06 64 46 d6 83 61 61 34 7e 33 5a c7 17 41 1b 5e ed e4 4e 6f b5 ... (160 B)
+  client| [   0.016 s]    recv 66 B: 17 03 03 00 3d c0 9f 01 ab ad 20 a9 1f 5a a0 ef 80 72 3a 5c 00 4e 4c 2a c4 51 ca 12 46 f0 60 9d 13 6b f9 a6 fc 04 11 71 ... (66 B)
+  client| [   0.016 s]    recv 844 B: 17 03 03 03 47 05 e5 39 8a a0 6f 3f b7 a4 bb 62 df 2e 01 61 2d ff 62 ea aa 1c aa 0b 72 21 28 93 a1 25 a9 8e 51 39 58 e7 ... (844 B)
+  client| [   0.018 s]    recv 286 B: 17 03 03 01 19 c1 0d 3d 94 92 ba 41 9d a8 9a 79 5e 10 80 5f d8 b5 80 ef ce 49 7d b2 07 62 2c 93 32 2b 54 d2 cd a2 6c a4 ... (286 B)
+  client| [   0.018 s]    recv 58 B: 17 03 03 00 35 13 a4 85 c6 2e 45 e1 53 73 4c ef 4c 56 26 dd bd 27 5e d7 7b e8 13 de 80 48 6e 25 2e 56 d2 a8 13 27 e4 39 ... (58 B)
+  client| RESULT secp256r1 ecdhe_off_curve: ServerHello(secp256r1) instead of aborting; then: record type 23 (61 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; no close from th
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed
+----- [server wolfssl-v5.8.0-stable] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.014 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.015 s]    recv 160 B: 16 03 03 00 9b 02 00 00 97 03 03 80 f7 db 45 38 fc 49 da 41 72 b0 e2 e9 22 f2 20 17 78 0f 57 49 e5 c9 06 eb c4 d4 75 8a ... (160 B)
+  client| [   0.016 s]    recv 66 B: 17 03 03 00 3d 5d 5f 4d f3 e6 19 88 fa a3 d8 24 7f eb da 40 3b 13 01 88 ff 9e bd b6 1f d2 3a 0f 42 b4 9e 02 81 a6 76 69 ... (66 B)
+  client| [   0.016 s]    recv 844 B: 17 03 03 03 47 33 74 d0 03 ac a5 8c 53 2d 1b 77 80 51 65 cf 31 7d f1 63 79 90 dd d9 1d 97 21 9a f5 54 f6 39 62 89 64 45 ... (844 B)
+  client| [   0.018 s]    recv 286 B: 17 03 03 01 19 bc df 12 94 73 31 9f 22 5f c8 83 96 b3 e8 03 c9 f9 97 fd 0b 59 08 b1 be b8 bd 38 f5 48 33 7b ff 23 3a 80 ... (286 B)
+  client| [   0.018 s]    recv 58 B: 17 03 03 00 35 f2 6f b6 00 34 ad 27 54 fa c8 14 42 1b 3b 26 a7 8c 8d 1a 18 35 10 87 2d 36 61 2b 58 fe fa 7d 4f 4b 0d a7 ... (58 B)
+  client| RESULT secp256r1 ecdhe_off_curve: ServerHello(secp256r1) instead of aborting; then: record type 23 (61 B) at 0.0 s; record type 23 (839 B) at 0.0 s; record type 23 (281 B) at 0.0 s; record type 23 (53 B) at 0.0 s; no close from th
+  server| SSL_accept error -308, error state on socket
+  server| wolfSSL error: SSL_accept failed

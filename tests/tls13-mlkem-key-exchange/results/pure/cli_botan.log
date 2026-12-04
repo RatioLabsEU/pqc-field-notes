@@ -1,0 +1,330 @@
+# 29-11-2026 18:37:00 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# Botan master 3ee5a99b7be8650c8d6fcb265ca83454edefa2a6 2026-11-29 10:28:37 -0500 (Botan 3.15.0 (unreleased, revision git:3ee5a99b7be8650c8d6fcb265ca83454edefa2a6)); configure.py --without-documentation --build-targets=static,cli --disable-shared-library
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# client side: requires illegal_parameter (02 2f) for a ciphertext whose length is not that of the group
+----- [client botan] tls13_peer server: MLKEM512, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.146 s]    server share: 768 B (correct: 768 B), defect normal; start 58e54818e7215ea5 ; end caf360249dff813a84cb8376af159cb21a95dd5c2133fda0c3383c4f73a3860fe040e41730bd64bf
+  tls13_peer server| [   0.675 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.700 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.700 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.700 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.700 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] MLKEM512 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using ML-KEM-512
+  client| Session ID 6B0C62BD9B4AAEC76A48CD838E44DBD52F413013B0F0E72B58395FC9672CA4B3
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: MLKEM512, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.137 s]    server share: 768 B (correct: 768 B), defect normal; start 0d9716416a5e8bc2 ; end b3317a5911d233063fa9bdcdd824b2bfbbc2f243728f0cf977e0a1a358bfa34ce1fcca6527449aa5
+  tls13_peer server| [   0.643 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.646 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.646 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.646 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.646 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] MLKEM512 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using ML-KEM-512
+  client| Session ID 6B0C62BEF60702CDA6CBDE0C518D3D82548FFDA3F3AE319CF407D8CAB29D2F11
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: MLKEM512, server share: ct_short (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.140 s]    server share: 767 B (correct: 768 B), defect ct_short; start 48e17c1a96d47210 ; end 5e0e70d480ed6d550b3684f54294742d67369319c2a76a7afb10ac7793dee0ed32e24ae3c85f2cc5
+  tls13_peer server| [   0.140 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM512 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210085 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM512, server share: ct_short (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.146 s]    server share: 767 B (correct: 768 B), defect ct_short; start 6cdf0c99f8b0f1c1 ; end 5259dc06ec76c8809ba2fb354ff0eb119010b3a8860b56e68bddbea8036fb7c6544afdca424e4c50
+  tls13_peer server| [   0.147 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM512 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210114 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM512, server share: ct_long (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.142 s]    server share: 769 B (correct: 768 B), defect ct_long; start 062c620ddc457670 ; end f17d7e8c457a9c684b1de317bbdaa4791f26c99b7da67c3ef2fba8decfea6606aa66c51ff1e0f900
+  tls13_peer server| [   0.142 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM512 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210143 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM512, server share: ct_long (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.147 s]    server share: 769 B (correct: 768 B), defect ct_long; start 81a2f1cb20e9fc0e ; end 9c4a1b2693221a624db3ebaf80b047c479c260d632070b226cf43ce678741c1fe5f62879d317cb00
+  tls13_peer server| [   0.148 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM512 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210171 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM512, server share: extra_end_random16 (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.145 s]    server share: 784 B (correct: 768 B), defect extra_end_random16; start 5f2614aa8dd9ef17 ; end 025e39e974a25b27e9bacebb72ca80196aca6e9ae4d79b50f6e0e4b5e0dffc603f325f4b388f86db
+  tls13_peer server| [   0.145 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM512 extra_end_random16: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210201 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM512, server share: extra_end_random16 (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.144 s]    server share: 784 B (correct: 768 B), defect extra_end_random16; start 80a3e495a9c08ff3 ; end f8a71ecd5602505c3ab3db473cb065829495aafd7fac7fdcfdbd81f637a08515154042fcc41bd97d
+  tls13_peer server| [   0.144 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM512 extra_end_random16: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210229 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.143 s]    server share: 1088 B (correct: 1088 B), defect normal; start 76535b1b6646294f ; end 665b421642e77b42e6357c8c92696b2f0ec5a6eda4b6074dc02ea418e85cf1d9bf13b2776bde850a
+  tls13_peer server| [   0.644 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.649 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.649 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.649 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.649 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using ML-KEM-768
+  client| Session ID 6B0C62C045CDBC18E23FD5B4F788EBC460037A47EFB23B64988D9EAB2DFB98B4
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.136 s]    server share: 1088 B (correct: 1088 B), defect normal; start c58375e55f75d89e ; end 6a2adc9c6c4a4033e820e1e8dc30af96a0235a48ec8d95021370cd54a7f2374c4923c96a5e104a3f
+  tls13_peer server| [   0.637 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.640 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.640 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.640 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.640 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using ML-KEM-768
+  client| Session ID 6B0C62C19A37D6CD2FE8D6B7D38DD5E1C27DAE24222B09C06A012BE367E0E235
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.143 s]    server share: 1087 B (correct: 1088 B), defect ct_short; start f5c04a9f8649e7de ; end f8a18299ea37d8fb93c96602e2d0538aee674b1fc2718e2d829503e2c8747ad45e95e74195bcc108
+  tls13_peer server| [   0.143 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210335 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.127 s]    server share: 1087 B (correct: 1088 B), defect ct_short; start 608866d8b4f4afe1 ; end cc99d93dcd4b785aa49702d9e351d9e51bea8f9730c78f573438bd96781d9fe8768b5c18cb6426ca
+  tls13_peer server| [   0.128 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210363 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.143 s]    server share: 1089 B (correct: 1088 B), defect ct_long; start d880b3c0457451a9 ; end 04e97e678143cfa3616a1e97d88f80fc3dbdc1b04961169dbc4bf96b2465406b9250eabc4e68fa00
+  tls13_peer server| [   0.144 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210392 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.141 s]    server share: 1089 B (correct: 1088 B), defect ct_long; start e72da7e03354ae44 ; end 2b90000891a06e0ece64150c1aa839014e63b123d9e4d1a98d2bfd727159bdf137efb57d3cea0800
+  tls13_peer server| [   0.142 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210421 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM768, server share: extra_end_random16 (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.143 s]    server share: 1104 B (correct: 1088 B), defect extra_end_random16; start 7f6e4381aeb2513d ; end 09d0207c96607f6d7e1a05b64bedbfa5dab696e73e01ae2278f3a6a9b59a5b183aeff58c74da8407
+  tls13_peer server| [   0.144 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM768 extra_end_random16: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210450 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM768, server share: extra_end_random16 (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.142 s]    server share: 1104 B (correct: 1088 B), defect extra_end_random16; start 04115753f83d299a ; end 8b4809c65a6abe6368385558df3b3b269573050d1e896986938335e9374ae7cf81f24e22aebe8a9a
+  tls13_peer server| [   0.147 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM768 extra_end_random16: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210478 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM1024, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.131 s]    server share: 1568 B (correct: 1568 B), defect normal; start 0faa7663a77e3739 ; end 50a5d0a075f511da4fd369594e6f9d774fabdd8707708856d17680f4316bbad1c4c4ec1f99ca486d
+  tls13_peer server| [   0.632 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.636 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.636 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.636 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.636 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using ML-KEM-1024
+  client| Session ID 6B0C62C4BB040E03A4E16DA7C5350517FE50860F18CC553D928F428DCD44E0D8
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: MLKEM1024, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.141 s]    server share: 1568 B (correct: 1568 B), defect normal; start c6f45c31fba4d352 ; end 0948d243cbb859d199fbff6887941cc544ca8720e91cea6fcda6b165a6c1833d9750e40453a6ca57
+  tls13_peer server| [   0.643 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.646 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.646 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.646 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.646 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using ML-KEM-1024
+  client| Session ID 6B0C62C4D4BA9BC5F2D283A9E26FDF5296F77E45D27F1C8C7A2B2C8989D96AEA
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: MLKEM1024, server share: ct_short (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.135 s]    server share: 1567 B (correct: 1568 B), defect ct_short; start ad7cc8a9199ace8d ; end eaa44b6b16d4ed4a3ad6762d53e5a7356cc2787dbff6012ebdae1d467b43ab0f4f6496ccb5921114
+  tls13_peer server| [   0.136 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210566 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM1024, server share: ct_short (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.140 s]    server share: 1567 B (correct: 1568 B), defect ct_short; start d167e73f35083860 ; end 42a2fe43c0be68e7a00b810c8907a6fb0ba7465613b7eda1abeac2d96d638b857e8bd0da5da0cd02
+  tls13_peer server| [   0.140 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210594 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM1024, server share: ct_long (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.128 s]    server share: 1569 B (correct: 1568 B), defect ct_long; start 943dadae0fcdff1c ; end 8bdd371ad9668f87225b45e23874dd525275d49d10908cd3527dd1afb66311707022eaada8cf2100
+  tls13_peer server| [   0.128 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210624 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM1024, server share: ct_long (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.143 s]    server share: 1569 B (correct: 1568 B), defect ct_long; start e16c6ec6e5df4538 ; end 950635d9bea292670b582b29d166ea9f41ebdcbd4777569d681d719b732664a15ea3395b04ab7c00
+  tls13_peer server| [   0.143 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210652 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM1024, server share: extra_end_random16 (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.128 s]    server share: 1584 B (correct: 1568 B), defect extra_end_random16; start 6f80f686416adde7 ; end 1e82867f943bc2e3b280384bc7ecf9cc8c073ccfea3ad4e8104f42f6e677e74142b0ecc7cae825e0
+  tls13_peer server| [   0.128 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM1024 extra_end_random16: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210681 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: MLKEM1024, server share: extra_end_random16 (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.133 s]    server share: 1584 B (correct: 1568 B), defect extra_end_random16; start 2c4f22cd0bbba09f ; end d72a2823c085c411779a61618d0b33b3230dffff5ae816145443f30affccbcb9575ec6143f3f6008
+  tls13_peer server| [   0.134 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] MLKEM1024 extra_end_random16: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210710 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid encapsulated key length
+----- [client botan] tls13_peer server: x25519, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.143 s]    server share: 32 B (correct: 32 B), defect normal; start 7b5fde3d30a03478 ; end 7b5fde3d30a034785b0ec6a3e5456bfa82548988471187ae2cbc01784cbf8907
+  tls13_peer server| [   0.644 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.648 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.648 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.648 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.648 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using x25519
+  client| Session ID 6B0C62C79AACF15FEB5C30FA31B923D09BFA7B76E33A367B222C45B79909F6ED
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: x25519, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.115 s]    server share: 32 B (correct: 32 B), defect normal; start fc5f999743e69a37 ; end fc5f999743e69a37748e8b08c2192c8973b7c0f01868400703e3e35de6379439
+  tls13_peer server| [   0.617 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.620 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.620 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.620 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.620 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using x25519
+  client| Session ID 6B0C62C8A5841432AC3D1FB7A9DA27BB52687CC398F4D98D8C851EE77A9F0868
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: x25519, server share: ecdhe_short (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.144 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start a122d644d386812d ; end a122d644d386812d2d23f75db3ffcad72164b009e4b7e49679d0906148065c
+  tls13_peer server| [   0.145 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210804 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid size 31 for X25519 public key
+----- [client botan] tls13_peer server: x25519, server share: ecdhe_short (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.142 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 824ddb7567154d90 ; end 824ddb7567154d903c18a6b3102d00df77cb9adbb628d913b7c3f301cb0228
+  tls13_peer server| [   0.143 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210833 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid size 31 for X25519 public key
+----- [client botan] tls13_peer server: x25519, server share: ecdhe_long (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.127 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 7f5cb19a559991ec ; end 7f5cb19a559991ec8ceb744cc2b8ed1d732ef0cc7c4dbb26d65e221161287a5e00
+  tls13_peer server| [   0.128 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210862 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid size 33 for X25519 public key
+----- [client botan] tls13_peer server: x25519, server share: ecdhe_long (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.127 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 846c9961b6a7c043 ; end 846c9961b6a7c04369f267b0c82ea143d48e208fd413f5cf00c5997667e7707500
+  tls13_peer server| [   0.128 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210890 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid size 33 for X25519 public key
+----- [client botan] tls13_peer server: secp256r1, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.139 s]    server share: 65 B (correct: 65 B), defect normal; start 04c35bddc109dea3 ; end 4c1c5223786d536fcced40c4e25477d87c3229f71ee44ceee7fdea898988efda7337c176ba2efb4a
+  tls13_peer server| [   0.648 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.649 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.649 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.649 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.649 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using secp256r1
+  client| Session ID 6B0C62CA414350278965CB8BA2F9348A5988335BE082D08898FCAF4E49CC6E21
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: secp256r1, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.135 s]    server share: 65 B (correct: 65 B), defect normal; start 042516f8d3c62536 ; end 2aff0a3890bda8c8dc7f678be633b534afa0a7ee5602046dd1963ff6eb92a7c6981020213d251f14
+  tls13_peer server| [   0.644 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.645 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.645 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.645 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.645 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| Key exchange using secp256r1
+  client| Session ID 6B0C62CBB3BB472CBB5208D06EB4AD545C90A139EEF977F8D63E5F6010C7A5D9
+  client| Handshake complete
+  client| EOF on stdin
+----- [client botan] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.140 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 043c132da2cda3a6 ; end fcdfb8376e7b28b7da5619f04caf2bbf77a059db8fdd4197276a5f5e7755947c2de88f608ca94dcb
+  tls13_peer server| [   0.140 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 210978 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid ECDH public key encoding
+----- [client botan] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.119 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 04ef0281d7e145f0 ; end 6235e958765c21b9871f60c3b4c6a08c401ac3076cb40df6f5dce14cee92f4a4521e83631b894c92
+  tls13_peer server| [   0.120 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 211024 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid ECDH public key encoding
+----- [client botan] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.116 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 049b70db19fe962c ; end 998c2ec6861b633458cbf904ff897c9a35c1f627e6ede6f54adfb193e56fef2482842804be6b8169
+  tls13_peer server| [   0.117 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 211053 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid ECDH public key encoding
+----- [client botan] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.140 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04058e655be5b773 ; end 0a1417ddbedaf220f4ce990b9f52a17c87aafbba471c3666c8bc2e9b9fdcf20c76e89f10265f981b
+  tls13_peer server| [   0.140 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 211081 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid ECDH public key encoding
+----- [client botan] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 1)
+  (the client exited with 2)
+  tls13_peer server| [   0.126 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 048624e1ba2b64b7 ; end 3d84159259c95ecc70e69b6f2fe6fe45a47e9d9e364f29c49ebe549d3d140a38554119b935e50200
+  tls13_peer server| [   0.126 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 211110 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid ECDH public key encoding
+----- [client botan] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 2)
+  (the client exited with 2)
+  tls13_peer server| [   0.142 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 04453ee95324659e ; end fb16f764665f1de295221fa43f7151172abda27f9c5c41a83a7e0312c534fda7e52fedc049756900
+  tls13_peer server| [   0.142 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 211139 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, MSG_NOSIGNAL, NULL, 0) = 7
+  client| Error: Invalid ECDH public key encoding

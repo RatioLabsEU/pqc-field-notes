@@ -1,0 +1,1472 @@
+# 29-11-2026 17:50:35 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# libssh 0.12.2 07430deb9b97b751ec5ea5a7fc307f40bf042e0a 2026-07-28 13:43:10 +0200; OpenSSL 3.5.8 (/opt/conda) 
+# test peer: python 3.14.2; asyncssh==2.24.1 cryptography==50.0.2 paramiko==5.1.0 ; liboqs 0.16.0 5a1a854b0dc9f2141bdc771c555ee60c37950183 2026-07-09 10:28:37 -0400
+# implementation: libssh-ossl · side under test: client · repetitions: 1
+----- [libssh-ossl, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 1)
+  client| [2026/11/29 16:50:35.492866, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:35.492911, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:35.492916, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:35.492930, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:35.492994, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:35.493001, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:35.493004, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:35.493017, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:35.493241, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:35.493246, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:35.493248, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:35.493251, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:35.494409, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:35.494434, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:35.494448, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:35.494551, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=11, comp=552, payload=552]
+  client| [2026/11/29 16:50:35.494554, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:35.494570, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:35.494577, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:35.494589, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:35.495055, 3] packet_send2:  packet: wrote [type=30, len=1228, padding_size=6, comp=1221, payload=1221]
+  client| [2026/11/29 16:50:35.538354, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:35.538608, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:35.538630, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:35.538633, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:35.538636, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:35.538638, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:35.538711, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:35.538714, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:35.538763, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:35.538781, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:35.538784, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:35.539174, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:35.539181, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:35.539185, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33562)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.034 s]   -> KEXINIT (532 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · 33 83 e5 6e 13 05 90 c8 6b 81 4f 23 dd 5e 04 36 ab eb 4b 2c 28 3c 44 b7 3d a0 ca f1 9c 8a 21 ed 70 94 cd dd 4a 9d 7f 1c
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.079 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh-ossl, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 1)
+  client| [2026/11/29 16:50:35.676619, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:35.676661, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:35.676667, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:35.676683, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:35.676754, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:35.676760, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:35.676764, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:35.676775, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:35.677014, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:35.677017, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:35.677019, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:35.677022, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:35.678100, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:35.678121, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:35.678143, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:35.678172, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=11, comp=552, payload=552]
+  client| [2026/11/29 16:50:35.678175, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:35.678184, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:35.678191, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:35.678202, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:35.678824, 3] packet_send2:  packet: wrote [type=30, len=1228, padding_size=6, comp=1221, payload=1221]
+  client| [2026/11/29 16:50:35.727251, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:35.727296, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Could not read Curve25519 pubkey from the server reply buffer, buffer too short»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 33576)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.032 s]   -> KEXINIT (532 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.080 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · 51 7e 06 da 07 c8 71 e8 4a b7 3a 8d 1c 83 e1 f1 af b0 35 7d 8e 95 46 2e bf fd 11 37 c1 de 89 a8 a4 08 cf 3b 2e 21 4d 67
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1266 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.084 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.003 s)
+----- [libssh-ossl, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 1)
+  client| [2026/11/29 16:50:35.867470, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:35.867513, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:35.867517, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:35.867532, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:35.867603, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:35.867610, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:35.867613, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:35.867624, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:35.867861, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:35.867864, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:35.867867, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:35.867869, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:35.868956, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:35.868980, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:35.868994, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:35.869022, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=11, comp=552, payload=552]
+  client| [2026/11/29 16:50:35.869026, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:35.869035, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:35.869041, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:35.869053, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:35.869551, 3] packet_send2:  packet: wrote [type=30, len=1228, padding_size=6, comp=1221, payload=1221]
+  client| [2026/11/29 16:50:35.912595, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:35.912641, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Unrecognized data in the server reply buffer»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 33580)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.037 s]   -> KEXINIT (532 B payload)
+  peer| [   0.039 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · 27 8f 58 1d 75 cc 60 00 23 da 74 3e d2 e9 0e af 11 3f dd b9 85 87 f0 4d 42 e8 ce 74 23 08 c0 55 d7 68 78 4e b3 93 63 7a
+  peer| [   0.082 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.082 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.082 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 1)
+  client| [2026/11/29 16:50:36.055929, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:36.055979, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:36.055983, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:36.055999, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:36.056073, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:36.056080, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:36.056083, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:36.056095, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:36.056397, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.056401, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:36.056404, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.056407, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.057519, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.057542, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:36.057560, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.057590, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=11, comp=552, payload=552]
+  client| [2026/11/29 16:50:36.057593, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:36.057604, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:36.057610, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:36.057622, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:36.058101, 3] packet_send2:  packet: wrote [type=30, len=1228, padding_size=6, comp=1221, payload=1221]
+  client| [2026/11/29 16:50:36.101309, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:36.101346, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Unrecognized data in the server reply buffer»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 33592)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.036 s]   -> KEXINIT (532 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · 91 5d 35 29 10 90 95 3f f3 c4 25 b8 4c ef 96 af 59 0d 0a 99 f1 dc 34 c1 6b e8 c2 f1 49 33 6c 98 ae 58 7c 56 b9 e1 0c 00
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 1)
+  client| [2026/11/29 16:50:36.236891, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:36.236931, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:36.236935, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:36.236948, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:36.237123, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:36.237135, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:36.237138, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:36.237148, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:36.237173, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.237176, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:36.237178, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.237181, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.238361, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.238384, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:36.238397, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.238413, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=11, comp=552, payload=552]
+  client| [2026/11/29 16:50:36.238416, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:36.238512, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:36.238518, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:36.238529, 3] ssh_kex_select_methods:  Negotiated mlkem768x25519-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:36.238977, 3] packet_send2:  packet: wrote [type=30, len=1228, padding_size=6, comp=1221, payload=1221]
+  client| [2026/11/29 16:50:36.282253, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:36.282473, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Curve25519 secret derivation failed»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 33602)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.033 s]   -> KEXINIT (532 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · ae 09 c7 12 9b ab 8a e8 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] mlkem768nistp256-sha256, test server defect: normal (repetition 1)
+  client| [2026/11/29 16:50:36.418478, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:36.418519, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:36.418523, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:36.418536, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:36.418593, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:36.418599, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:36.418602, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:36.418613, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:36.418845, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.418848, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:36.418850, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.418853, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.419909, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.419932, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:36.419945, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.419973, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=9, comp=554, payload=554]
+  client| [2026/11/29 16:50:36.419977, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:36.419986, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:36.419992, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:36.420003, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:36.420628, 3] packet_send2:  packet: wrote [type=30, len=1260, padding_size=5, comp=1254, payload=1254]
+  client| [2026/11/29 16:50:36.463358, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:36.463693, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:36.463710, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:36.463713, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:36.463716, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:36.463719, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:36.463787, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:36.463790, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:36.463832, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:36.463851, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:36.463854, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:36.465297, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:36.465314, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:36.465320, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect normal
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 33612)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.032 s]   -> KEXINIT (534 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768nistp256-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect normal · dc 90 65 4b 6c 51 c8 08 34 e9 e6 4f e4 de f6 6a 2f 8d d2 2e e8 72 ba 5b 80 bc f1 a9 d2 5b 83 ad 9b 85 57 9e e6 4e e8 76
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1300 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.078 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.078 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh-ossl, client under test] mlkem768nistp256-sha256, test server defect: pq_short (repetition 1)
+  client| [2026/11/29 16:50:36.605417, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:36.605464, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:36.605468, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:36.605480, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:36.605542, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:36.605549, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:36.605552, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:36.605563, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:36.605810, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.605813, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:36.605815, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.605818, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.606902, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.606925, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:36.606942, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.606971, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=9, comp=554, payload=554]
+  client| [2026/11/29 16:50:36.606975, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:36.606983, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:36.606990, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:36.607001, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:36.607624, 3] packet_send2:  packet: wrote [type=30, len=1260, padding_size=5, comp=1254, payload=1254]
+  client| [2026/11/29 16:50:36.650423, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:36.650619, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:36.650632, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«ECDH secret derivation failed»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_short
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 33614)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.036 s]   -> KEXINIT (534 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=mlkem768nistp256-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 1152 B (correct: 1153) · defect pq_short · 38 d9 de 19 bb d5 9f 30 97 6d 92 87 40 32 d7 0f 1a 91 23 c4 42 4f ce 64 09 c4 f8 df c7 06 1b 97 6b db aa 77 18 a4 76 5b
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1299 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.082 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] mlkem768nistp256-sha256, test server defect: pq_long (repetition 1)
+  client| [2026/11/29 16:50:36.788951, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:36.788991, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:36.788995, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:36.789009, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:36.789194, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:36.789201, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:36.789204, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:36.789315, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:36.789344, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.789346, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:36.789349, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.789351, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.790403, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.790425, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:36.790439, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.790455, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=9, comp=554, payload=554]
+  client| [2026/11/29 16:50:36.790458, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:36.790655, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:36.790661, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:36.790673, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:36.793253, 3] packet_send2:  packet: wrote [type=30, len=1260, padding_size=5, comp=1254, payload=1254]
+  client| [2026/11/29 16:50:36.794611, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:36.794817, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:36.794829, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«ECDH secret derivation failed»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_long
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 33630)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.033 s]   -> KEXINIT (534 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768nistp256-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.036 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect pq_long · e7 23 9c 51 d1 1b b0 e2 20 2a 65 31 b2 18 2f da 64 0d 87 84 19 c9 60 a2 d1 f6 88 d6 25 9c f0 04 98 de 6b 3c 61 f0 7e c8
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1301 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] mlkem768nistp256-sha256, test server defect: trailing (repetition 1)
+  client| [2026/11/29 16:50:36.931041, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:36.931083, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:36.931089, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:36.931103, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:36.931238, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:36.931248, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:36.931251, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:36.931262, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:36.931354, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.931357, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:36.931359, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.931362, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:36.932629, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.932651, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:36.932667, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:36.932768, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=9, comp=554, payload=554]
+  client| [2026/11/29 16:50:36.932771, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:36.932784, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:36.932790, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:36.932802, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:36.933335, 3] packet_send2:  packet: wrote [type=30, len=1260, padding_size=5, comp=1254, payload=1254]
+  client| [2026/11/29 16:50:36.976529, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:36.976731, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:36.976743, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«ECDH secret derivation failed»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect trailing
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 33632)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.032 s]   -> KEXINIT (534 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768nistp256-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.073 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect trailing · a8 fe 24 45 6b e4 9e 1c e2 24 80 bc 3f 28 c8 f7 e7 71 58 a1 f5 1e 15 f6 71 7e ff eb 3a ff ab 58 cf a6 c5 48 9c 87 a6 00
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1301 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] mlkem768nistp256-sha256, test server defect: cl_offcurve (repetition 1)
+  client| [2026/11/29 16:50:37.113960, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:37.114001, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:37.114005, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:37.114019, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:37.114079, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:37.114091, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:37.114095, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:37.114106, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:37.114417, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.114422, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:37.114425, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.114428, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.115548, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.115572, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:37.115587, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.115615, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=9, comp=554, payload=554]
+  client| [2026/11/29 16:50:37.115618, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:37.115627, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:37.115641, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:37.115654, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:37.116183, 3] packet_send2:  packet: wrote [type=30, len=1260, padding_size=5, comp=1254, payload=1254]
+  client| [2026/11/29 16:50:37.159364, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:37.159559, 1] evp_build_pkey:  Failed to import private key: error:0800006B:elliptic curve routines::point is not on curve
+  client| 
+  client| [2026/11/29 16:50:37.159571, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«ECDH secret derivation failed»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_offcurve
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33648)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.034 s]   -> KEXINIT (534 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768nistp256-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect cl_offcurve · 16 ba 88 16 b3 51 4b 6a 63 e0 11 aa fe 76 69 b8 16 14 91 d1 a7 da 80 59 1b 15 ca 5a 96 21 85 fb ed a5 30 c7 07 bb b0 f5
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1300 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] mlkem768nistp256-sha256, test server defect: cl_compressed (repetition 1)
+  client| [2026/11/29 16:50:37.299954, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:37.299996, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:37.300000, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:37.300014, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:37.300074, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:37.300081, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:37.300084, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:37.300094, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:37.301370, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.301378, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:37.301381, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.301384, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.302700, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.302725, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:37.302740, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.302847, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=9, comp=554, payload=554]
+  client| [2026/11/29 16:50:37.302850, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:37.302863, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:37.302869, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:37.302881, 3] ssh_kex_select_methods:  Negotiated mlkem768nistp256-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:37.303430, 3] packet_send2:  packet: wrote [type=30, len=1260, padding_size=5, comp=1254, payload=1254]
+  client| [2026/11/29 16:50:37.346346, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:37.346709, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:37.346725, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:37.346728, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:37.346731, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:37.346734, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:37.346800, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:37.346802, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:37.346841, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:37.346858, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:37.346861, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:37.347265, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:37.347274, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:37.347277, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_compressed
+  peer| [   0.038 s] connection 1 from ('127.0.0.1', 33662)
+  peer| [   0.039 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.040 s]   -> KEXINIT (534 B payload)
+  peer| [   0.040 s]   client KEXINIT: kex=mlkem768nistp256-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.080 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.083 s]   S_REPLY/Q_S sent: 1121 B (correct: 1153) · defect cl_compressed · ca 5e 34 3b c7 18 cd 03 7a f4 95 33 d1 ba 2e 5e e1 c3 52 35 71 ae 15 aa 42 89 5b 6e 0e 6a 43 3d 3f 55 ac 8d 1f 0e d6 1a
+  peer| [   0.083 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.083 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.085 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.085 s] RESULT: ACCEPTS_NEWKEYS (after 0.002 s)
+----- [libssh-ossl, client under test] mlkem1024nistp384-sha384, test server defect: normal (repetition 1)
+  client| [2026/11/29 16:50:37.485042, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:37.485084, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:37.485088, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:37.485101, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:37.485335, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:37.485344, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:37.485348, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:37.485357, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:37.485466, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.485469, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:37.485471, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.485473, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.486609, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.486631, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:37.486647, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.486663, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=8, comp=555, payload=555]
+  client| [2026/11/29 16:50:37.486666, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:37.486676, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:37.486682, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:37.486693, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:37.488501, 3] packet_send2:  packet: wrote [type=30, len=1676, padding_size=5, comp=1670, payload=1670]
+  client| [2026/11/29 16:50:37.492435, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:37.493972, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:37.494003, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:37.494007, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:37.494009, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:37.494012, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:37.494085, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:37.494088, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:37.494138, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:37.495269, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:37.495273, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:37.495695, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:37.495700, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:37.495711, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect normal
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 33668)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.034 s]   -> KEXINIT (535 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem1024nistp384-sha384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.041 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect normal · b1 ab e3 98 d3 ee c0 e6 67 26 ee 3b fa 36 b5 a8 f0 8f 0b 87 22 3e c7 da 03 54 e6 23 85 bb 85 5b f9 40 74 2c 0d 7f 4c f8
+  peer| [   0.043 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1812 B payload)
+  peer| [   0.043 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.043 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.043 s] RESULT: ACCEPTS_NEWKEYS (after 0.000 s)
+----- [libssh-ossl, client under test] mlkem1024nistp384-sha384, test server defect: pq_short (repetition 1)
+  client| [2026/11/29 16:50:37.632252, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:37.632291, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:37.632296, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:37.632308, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:37.632352, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:37.632358, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:37.632361, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:37.632371, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:37.632596, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.632599, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:37.632602, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.632604, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.633684, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.633706, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:37.633720, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.633747, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=8, comp=555, payload=555]
+  client| [2026/11/29 16:50:37.633750, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:37.633759, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:37.633766, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:37.633777, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:37.635801, 3] packet_send2:  packet: wrote [type=30, len=1676, padding_size=5, comp=1670, payload=1670]
+  client| [2026/11/29 16:50:37.678351, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:37.678586, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:37.678598, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«ECDH secret derivation failed»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_short
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33670)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.033 s]   -> KEXINIT (535 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem1024nistp384-sha384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1664 B (correct: 1665) · defect pq_short · 74 6f 60 16 14 0d 4c 33 c3 7f cf 5c 17 36 6e d2 9c 34 88 51 51 ea 82 23 cc ef e5 e9 af 89 08 c6 47 47 f8 75 00 7d 3b 51
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1811 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] mlkem1024nistp384-sha384, test server defect: pq_long (repetition 1)
+  client| [2026/11/29 16:50:37.819643, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:37.819684, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:37.819688, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:37.819702, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:37.819765, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:37.819772, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:37.819775, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:37.819786, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:37.820025, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.820028, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:37.820030, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.820033, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:37.821124, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.821147, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:37.821161, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:37.821189, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=8, comp=555, payload=555]
+  client| [2026/11/29 16:50:37.821193, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:37.821202, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:37.821209, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:37.821390, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:37.823292, 3] packet_send2:  packet: wrote [type=30, len=1676, padding_size=5, comp=1670, payload=1670]
+  client| [2026/11/29 16:50:37.865245, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:37.865482, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:37.865494, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«ECDH secret derivation failed»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_long
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 33684)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.034 s]   -> KEXINIT (535 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem1024nistp384-sha384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect pq_long · 70 ad 84 d3 f7 12 b4 03 58 60 93 be d3 c7 02 10 fc fa 08 47 c5 6f b8 2c 32 e1 62 0c 21 2e 5a 73 71 fc 06 f4 08 2f 61 c6
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1813 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] mlkem1024nistp384-sha384, test server defect: trailing (repetition 1)
+  client| [2026/11/29 16:50:38.002569, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:38.002610, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:38.002614, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:38.002628, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:38.002686, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:38.002692, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:38.002695, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:38.002707, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:38.002938, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.002941, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:38.002943, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.002946, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.004038, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.004061, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:38.004076, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.004106, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=8, comp=555, payload=555]
+  client| [2026/11/29 16:50:38.004110, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:38.004119, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:38.004126, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:38.004139, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:38.006125, 3] packet_send2:  packet: wrote [type=30, len=1676, padding_size=5, comp=1670, payload=1670]
+  client| [2026/11/29 16:50:38.048126, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:38.048376, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:38.048390, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«ECDH secret derivation failed»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect trailing
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 33694)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.035 s]   -> KEXINIT (535 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem1024nistp384-sha384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.080 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect trailing · f1 b4 b6 ab 93 89 10 e4 a4 bf d0 87 27 88 ee 35 fd 45 d6 48 e6 23 34 73 c3 38 48 43 aa c5 bd 4f bb e6 ec 28 86 bd 7a 00
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1813 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] mlkem1024nistp384-sha384, test server defect: cl_offcurve (repetition 1)
+  client| [2026/11/29 16:50:38.188076, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:38.188116, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:38.188122, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:38.188135, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:38.188357, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:38.188366, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:38.188369, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:38.188379, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:38.188405, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.188407, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:38.188410, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.188412, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.189546, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.189565, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:38.189581, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.189596, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=8, comp=555, payload=555]
+  client| [2026/11/29 16:50:38.189599, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:38.189691, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:38.189697, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:38.189709, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:38.191597, 3] packet_send2:  packet: wrote [type=30, len=1676, padding_size=5, comp=1670, payload=1670]
+  client| [2026/11/29 16:50:38.234234, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:38.234469, 1] evp_build_pkey:  Failed to import private key: error:0800006B:elliptic curve routines::point is not on curve
+  client| 
+  client| [2026/11/29 16:50:38.234481, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«ECDH secret derivation failed»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_offcurve
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33710)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.035 s]   -> KEXINIT (535 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem1024nistp384-sha384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect cl_offcurve · 11 a3 56 63 fe d4 ef f1 69 2c 9b bf 3f 5e a4 1c 0f ab a1 ec 92 55 0e c2 fd 9f c1 dc c1 d0 5b bd 01 e8 3d 5b d1 de 08 7e
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1812 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] mlkem1024nistp384-sha384, test server defect: cl_compressed (repetition 1)
+  client| [2026/11/29 16:50:38.373814, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:38.373858, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:38.373861, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:38.373876, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:38.373939, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:38.373945, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:38.373948, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:38.373959, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:38.374201, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.374204, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:38.374206, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.374209, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.375350, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.375371, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:38.375385, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.375413, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=8, comp=555, payload=555]
+  client| [2026/11/29 16:50:38.375416, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:38.375425, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:38.375431, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:38.375443, 3] ssh_kex_select_methods:  Negotiated mlkem1024nistp384-sha384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:38.377454, 3] packet_send2:  packet: wrote [type=30, len=1676, padding_size=5, comp=1670, payload=1670]
+  client| [2026/11/29 16:50:38.420500, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:38.423256, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:38.423300, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:38.423303, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:38.423306, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:38.423309, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:38.423388, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:38.423391, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:38.423442, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:38.423465, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:38.423468, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:38.423867, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:38.423872, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:38.423875, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_compressed
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33712)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.033 s]   -> KEXINIT (535 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem1024nistp384-sha384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1617 B (correct: 1665) · defect cl_compressed · 2f 37 16 a0 2d ba c6 9d 8c 0b 6a 59 7f 9e ba 37 bb 23 da f5 a0 c4 76 cd dd aa b8 85 38 93 a8 3b 4a 10 b4 1e 6c 01 ab 86
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1764 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.081 s] RESULT: ACCEPTS_NEWKEYS (after 0.002 s)
+----- [libssh-ossl, client under test] sntrup761x25519-sha512, test server defect: normal (repetition 1)
+  client| [2026/11/29 16:50:38.561446, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:38.561489, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:38.561493, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:38.561507, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:38.561569, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:38.561576, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:38.561579, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:38.561590, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:38.561863, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.561866, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:38.561869, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.561871, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.562933, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.562959, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:38.562972, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.563000, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=10, comp=553, payload=553]
+  client| [2026/11/29 16:50:38.563003, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:38.563013, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:38.563019, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:38.563032, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:38.578569, 3] packet_send2:  packet: wrote [type=30, len=1204, padding_size=8, comp=1195, payload=1195]
+  client| [2026/11/29 16:50:38.606672, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:38.623252, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:38.623294, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:38.623297, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:38.623300, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:38.623303, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:38.623389, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:38.623392, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:38.623435, 3] ssh_packet_client_sntrup761x25519_reply:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:38.623457, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:38.623460, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:38.623854, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:38.623861, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:38.623865, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect normal
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 33724)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.037 s]   -> KEXINIT (533 B payload)
+  peer| [   0.039 s]   client KEXINIT: kex=sntrup761x25519-sha512,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 1071 B (correct: 1071) · defect normal · 00 f3 f5 98 f3 ee 4a 30 22 45 f2 3a a7 7b eb 41 43 06 3c c3 cb 22 2c 7b ca a5 68 9f de 1a 8c eb 6f 78 db 94 94 7d b7 2c
+  peer| [   0.083 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1218 B payload)
+  peer| [   0.083 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.096 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.096 s] RESULT: ACCEPTS_NEWKEYS (after 0.013 s)
+----- [libssh-ossl, client under test] sntrup761x25519-sha512, test server defect: pq_short (repetition 1)
+  client| [2026/11/29 16:50:38.758308, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:38.758353, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:38.758368, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:38.758383, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:38.758447, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:38.758454, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:38.758457, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:38.758467, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:38.758772, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.758776, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:38.758779, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.758782, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.760062, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.760093, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:38.760107, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.760143, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=10, comp=553, payload=553]
+  client| [2026/11/29 16:50:38.760147, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:38.760156, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:38.760162, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:38.760174, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:38.775988, 3] packet_send2:  packet: wrote [type=30, len=1204, padding_size=8, comp=1195, payload=1195]
+  client| [2026/11/29 16:50:38.803665, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:38.803698, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Incorrect size for server sntrup761x25519 ciphertext+key: 1070»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect pq_short
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33738)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.033 s]   -> KEXINIT (533 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=sntrup761x25519-sha512,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 1070 B (correct: 1071) · defect pq_short · d2 e2 fd c1 19 c1 b0 85 e2 76 9f 14 49 52 85 f2 8e 33 a8 ef 9e fa a8 52 c0 a4 38 ba 46 8b b3 ba c2 5e 4b cc 66 ca 6c 6c
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1217 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] sntrup761x25519-sha512, test server defect: pq_long (repetition 1)
+  client| [2026/11/29 16:50:38.945022, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:38.945062, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:38.945066, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:38.945079, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:38.945270, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:38.945278, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:38.945282, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:38.945291, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:38.945316, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.945319, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:38.945321, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.945324, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:38.946468, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.946489, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:38.946506, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:38.946521, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=10, comp=553, payload=553]
+  client| [2026/11/29 16:50:38.946524, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:38.946619, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:38.946625, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:38.946636, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:38.961988, 3] packet_send2:  packet: wrote [type=30, len=1204, padding_size=8, comp=1195, payload=1195]
+  client| [2026/11/29 16:50:38.990601, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:38.990633, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Incorrect size for server sntrup761x25519 ciphertext+key: 1072»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect pq_long
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 33740)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.032 s]   -> KEXINIT (533 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=sntrup761x25519-sha512,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.073 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 1072 B (correct: 1071) · defect pq_long · 08 b6 02 f9 18 1c 7e 00 7f 00 b6 48 b1 d0 a7 4c 8d ce 59 5b 50 01 c7 dc 19 f6 f7 80 38 67 02 34 d3 b4 38 2b e8 6a 8e 02
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1219 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] sntrup761x25519-sha512, test server defect: trailing (repetition 1)
+  client| [2026/11/29 16:50:39.127880, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:39.127923, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:39.127928, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:39.127941, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:39.127996, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:39.128002, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:39.128005, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:39.128016, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:39.128244, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.128250, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:39.128252, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.128255, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.129399, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.129419, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:39.129433, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.129535, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=10, comp=553, payload=553]
+  client| [2026/11/29 16:50:39.129538, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:39.129550, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:39.129556, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:39.129568, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:39.145391, 3] packet_send2:  packet: wrote [type=30, len=1204, padding_size=8, comp=1195, payload=1195]
+  client| [2026/11/29 16:50:39.173605, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:39.173635, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Incorrect size for server sntrup761x25519 ciphertext+key: 1072»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect trailing
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 33744)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.037 s]   -> KEXINIT (533 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=sntrup761x25519-sha512,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 1072 B (correct: 1071) · defect trailing · bd 1e 8a 74 94 41 c0 4c c9 28 40 25 cc d9 62 f7 9d b5 cf 85 86 50 85 73 1d 5d fc fb 77 fb 0e 57 b1 22 6f eb 32 00 74 00
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1219 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.082 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] sntrup761x25519-sha512, test server defect: cl_zero (repetition 1)
+  client| [2026/11/29 16:50:39.311690, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:39.311755, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:39.311760, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:39.311772, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:39.311824, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:39.311831, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:39.311834, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:39.311844, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:39.312074, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.312076, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:39.312079, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.312081, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.313105, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.313126, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:39.313139, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.313165, 3] packet_send2:  packet: wrote [type=20, len=564, padding_size=10, comp=553, payload=553]
+  client| [2026/11/29 16:50:39.313168, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:39.313177, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:39.313182, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:39.313193, 3] ssh_kex_select_methods:  Negotiated sntrup761x25519-sha512,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:39.329047, 3] packet_send2:  packet: wrote [type=30, len=1204, padding_size=8, comp=1195, payload=1195]
+  client| [2026/11/29 16:50:39.356659, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:39.356786, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Cannot build k number»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · sntrup761x25519-sha512 · defect cl_zero
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 33752)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.038 s]   -> KEXINIT (533 B payload)
+  peer| [   0.039 s]   client KEXINIT: kex=sntrup761x25519-sha512,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 1190 B (expected 1190)
+  peer| [   0.082 s]   S_REPLY/Q_S sent: 1071 B (correct: 1071) · defect cl_zero · c2 d4 f6 54 91 e4 67 be 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.082 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1218 B payload)
+  peer| [   0.082 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.083 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] curve25519-sha256, test server defect: normal (repetition 1)
+  client| [2026/11/29 16:50:39.496573, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:39.496618, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:39.496622, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:39.496636, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:39.496704, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:39.496710, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:39.496714, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:39.496724, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:39.496977, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.496980, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:39.496983, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.496986, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.498085, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.498109, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:39.498122, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.498153, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=7, comp=548, payload=548]
+  client| [2026/11/29 16:50:39.498156, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:39.498166, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:39.498172, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:39.498186, 3] ssh_kex_select_methods:  Negotiated curve25519-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:39.498624, 3] packet_send2:  packet: wrote [type=30, len=44, padding_size=6, comp=37, payload=37]
+  client| [2026/11/29 16:50:39.541429, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:39.541581, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:39.541769, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:39.541773, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:39.541776, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:39.541779, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:39.541857, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:39.541860, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:39.541905, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:39.541925, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:39.541927, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:39.544351, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:39.544371, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:39.544377, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect normal
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 33766)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.035 s]   -> KEXINIT (528 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=curve25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · 1e 46 ea 0e 3c 29 2e c3 6c 15 28 d6 d3 dd 1f de 4b 94 6e 00 34 85 3b 9b f4 78 fc 42 8b 84 74 02
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.080 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh-ossl, client under test] curve25519-sha256, test server defect: cl_short (repetition 1)
+  client| [2026/11/29 16:50:39.683126, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:39.683172, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:39.683176, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:39.683190, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:39.683277, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:39.683285, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:39.683288, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:39.683299, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:39.683545, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.683548, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:39.683550, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.683553, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.684689, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.684713, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:39.684730, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.684759, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=7, comp=548, payload=548]
+  client| [2026/11/29 16:50:39.684763, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:39.684773, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:39.684780, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:39.684794, 3] ssh_kex_select_methods:  Negotiated curve25519-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:39.685079, 3] packet_send2:  packet: wrote [type=30, len=44, padding_size=6, comp=37, payload=37]
+  client| [2026/11/29 16:50:39.728235, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:39.728274, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Incorrect size for server Curve25519 public key: 31»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_short
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 33782)
+  peer| [   0.031 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.031 s]   -> KEXINIT (528 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=curve25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.073 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · 5a e9 b7 6f a9 5e 2f e9 5a 7b 08 af 56 7c c8 8e eb 2c 82 c6 e2 34 73 9e 25 f9 e2 32 ac 26 21
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (178 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.076 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] curve25519-sha256, test server defect: cl_long (repetition 1)
+  client| [2026/11/29 16:50:39.866941, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:39.866987, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:39.866992, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:39.867006, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:39.867194, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:39.867201, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:39.867205, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:39.867237, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:39.867265, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.867267, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:39.867270, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.867272, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:39.868341, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.868363, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:39.868380, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:39.868396, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=7, comp=548, payload=548]
+  client| [2026/11/29 16:50:39.868399, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:39.868591, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:39.868598, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:39.868610, 3] ssh_kex_select_methods:  Negotiated curve25519-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:39.870283, 3] packet_send2:  packet: wrote [type=30, len=44, padding_size=6, comp=37, payload=37]
+  client| [2026/11/29 16:50:39.871765, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:39.871801, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Incorrect size for server Curve25519 public key: 33»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_long
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 33794)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.034 s]   -> KEXINIT (528 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=curve25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.034 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · 6d 35 9d 1d f9 e8 6a 38 58 95 1e 67 b3 25 d9 1e df dc 8f 54 28 9c 01 a7 d4 fa 07 6a 71 11 01 0a 00
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] curve25519-sha256, test server defect: cl_zero (repetition 1)
+  client| [2026/11/29 16:50:40.014631, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:40.014674, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:40.014677, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:40.014690, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:40.014744, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:40.014750, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:40.014754, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:40.014764, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:40.014997, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.015000, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:40.015003, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.015006, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.016063, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.016087, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:40.016104, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.016133, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=7, comp=548, payload=548]
+  client| [2026/11/29 16:50:40.016136, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:40.016147, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:40.016153, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:40.016165, 3] ssh_kex_select_methods:  Negotiated curve25519-sha256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:40.016601, 3] packet_send2:  packet: wrote [type=30, len=44, padding_size=6, comp=37, payload=37]
+  client| [2026/11/29 16:50:40.059110, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:40.059256, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Cannot build k number»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_zero
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 33800)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.037 s]   -> KEXINIT (528 B payload)
+  peer| [   0.039 s]   client KEXINIT: kex=curve25519-sha256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.082 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.082 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.082 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 1)
+  client| [2026/11/29 16:50:40.200318, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:40.200358, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:40.200364, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:40.200378, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:40.200436, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:40.200442, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:40.200445, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:40.200455, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:40.200686, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.200689, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:40.200692, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.200694, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.201810, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.201833, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:40.201848, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.201878, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:40.201881, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:40.201889, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:40.201896, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:40.201907, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:40.202342, 3] packet_send2:  packet: wrote [type=30, len=76, padding_size=5, comp=70, payload=70]
+  client| [2026/11/29 16:50:40.242971, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:40.243189, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:40.243342, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:40.243347, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:40.243349, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:40.243352, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:40.243423, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:40.243426, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:40.243467, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:40.243485, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:40.243488, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:40.243866, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:40.243870, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:40.243874, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 33814)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.036 s]   -> KEXINIT (529 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · 7b db 97 7c bd 3d 7b 8f a9 0d f3 a3 ae 61 e4 b5 41 0b 24 71 67 28 8d cd fc 22 f6 01 4a 1b aa 45 c1 76 2c b0 07 4e 9d d4
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.080 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 1)
+  client| [2026/11/29 16:50:40.383043, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:40.383085, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:40.383089, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:40.383102, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:40.383161, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:40.383168, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:40.383171, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:40.383181, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:40.383442, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.383447, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:40.383449, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.383452, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.384552, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.384576, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:40.384590, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.384618, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:40.384621, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:40.384630, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:40.384636, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:40.384648, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:40.384958, 3] packet_send2:  packet: wrote [type=30, len=76, padding_size=5, comp=70, payload=70]
+  client| [2026/11/29 16:50:40.425978, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:40.426077, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:40.426090, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Cannot build k number»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33816)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.075 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · c2 ef 1d a4 1d 20 2a 28 94 a6 c3 0f f4 3c 20 b5 72 97 71 08 f9 08 a5 d5 77 16 5c 46 e8 4a ee 5d b8 b6 b7 ef 4f 63 ed 0d
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (211 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.076 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 1)
+  client| [2026/11/29 16:50:40.564680, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:40.564721, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:40.564725, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:40.564739, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:40.564808, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:40.564815, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:40.564818, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:40.564828, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:40.565082, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.565085, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:40.565087, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.565090, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.566254, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.566278, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:40.566292, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.566329, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:40.566332, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:40.566342, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:40.566349, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:40.566361, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:40.566690, 3] packet_send2:  packet: wrote [type=30, len=76, padding_size=5, comp=70, payload=70]
+  client| [2026/11/29 16:50:40.608019, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:40.608124, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:40.608136, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Cannot build k number»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 33822)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.037 s]   -> KEXINIT (529 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · f6 04 94 2d 69 4f 1a 93 79 85 40 a1 49 91 49 f5 fa 4d 22 d9 04 55 fc 1a ee 9a 34 42 90 36 c0 85 15 a4 3d 80 7e ad 91 00
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (213 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 1)
+  client| [2026/11/29 16:50:40.746012, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:40.746051, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:40.746055, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:40.746068, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:40.746278, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:40.746287, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:40.746290, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:40.746301, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:40.746328, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.746330, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:40.746333, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.746343, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.747474, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.747496, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:40.747510, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.747526, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:40.747529, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:40.747618, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:40.747625, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:40.747638, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:40.747947, 3] packet_send2:  packet: wrote [type=30, len=76, padding_size=5, comp=70, payload=70]
+  client| [2026/11/29 16:50:40.789261, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:40.789366, 1] evp_build_pkey:  Failed to import private key: error:0800006B:elliptic curve routines::point is not on curve
+  client| 
+  client| [2026/11/29 16:50:40.789378, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Cannot build k number»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33826)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · c6 3b 56 7b 29 99 8b bd 9e 03 7d 27 ea 71 6e ad c7 e5 7c cb f8 38 8a 17 2e cb f2 45 7e 2d 73 0c e4 1e 33 f8 bd 46 3f 96
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 1)
+  client| [2026/11/29 16:50:40.926154, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:40.926195, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:40.926199, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:40.926228, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:40.926291, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:40.926304, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:40.926307, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:40.926319, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:40.926570, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.926573, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:40.926576, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.926579, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:40.927679, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.927704, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:40.927718, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:40.927747, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:40.927750, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:40.927759, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:40.927766, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:40.927777, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp256,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:40.928086, 3] packet_send2:  packet: wrote [type=30, len=76, padding_size=5, comp=70, payload=70]
+  client| [2026/11/29 16:50:40.968971, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:40.970249, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:40.970404, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:40.970407, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:40.970410, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:40.970413, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:40.970487, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:40.970489, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:40.970532, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:40.970553, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:40.970556, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:40.970952, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:40.970957, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:40.970961, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 33840)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.037 s]   -> KEXINIT (529 B payload)
+  peer| [   0.039 s]   client KEXINIT: kex=ecdh-sha2-nistp256,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 03 7c 61 31 ad b2 80 10 5a cd 1e c6 5f 2b 23 c1 f2 26 99 95 f2 b4 7b 6b 29 78 87 69 4a a4 73 6c 53
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.080 s] RESULT: ACCEPTS_NEWKEYS (after 0.000 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp384, test server defect: normal (repetition 1)
+  client| [2026/11/29 16:50:41.108859, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:41.108901, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:41.108907, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:41.108920, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:41.108977, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:41.108983, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:41.108986, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:41.109000, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:41.109270, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.109275, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:41.109278, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.109280, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.110364, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.110384, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:41.110400, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.110498, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:41.110501, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:41.110510, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:41.110516, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:41.110529, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:41.112169, 3] packet_send2:  packet: wrote [type=30, len=108, padding_size=5, comp=102, payload=102]
+  client| [2026/11/29 16:50:41.152734, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:41.154173, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:41.154332, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:41.154337, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:41.154340, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:41.154342, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:41.154416, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:41.154419, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:41.154461, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:41.154480, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:41.154483, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:41.154882, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:41.154891, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:41.154894, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect normal
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 33842)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ecdh-sha2-nistp384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect normal · 8b b7 7d bd e1 13 47 f5 01 a1 18 05 58 7d 52 65 6c b3 2d 59 f4 2d 03 85 94 a9 8e 9d 38 2e eb 1c f4 ae 96 5a 28 87 9e 26
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (244 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.081 s] RESULT: ACCEPTS_NEWKEYS (after 0.003 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp384, test server defect: cl_short (repetition 1)
+  client| [2026/11/29 16:50:41.291941, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:41.291984, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:41.291988, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:41.292001, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:41.292059, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:41.292065, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:41.292068, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:41.292079, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:41.292443, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.292449, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:41.292451, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.292454, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.293585, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.293611, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:41.293625, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.293655, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:41.293658, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:41.293667, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:41.293673, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:41.293685, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:41.295383, 3] packet_send2:  packet: wrote [type=30, len=108, padding_size=5, comp=102, payload=102]
+  client| [2026/11/29 16:50:41.335675, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:41.335796, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:41.335808, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Cannot build k number»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_short
+  peer| [   0.038 s] connection 1 from ('127.0.0.1', 33858)
+  peer| [   0.038 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.038 s]   -> KEXINIT (529 B payload)
+  peer| [   0.040 s]   client KEXINIT: kex=ecdh-sha2-nistp384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.080 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 96 B (correct: 97) · defect cl_short · 46 c7 87 e4 39 1c 7c 4e 82 95 bf c3 41 bd a3 3b 9b 36 49 f2 b8 75 ee e4 3a 0f ca 1f ce 73 bb 1a d6 9e d9 ad 9d 25 15 9c
+  peer| [   0.082 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (243 B payload)
+  peer| [   0.082 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.083 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp384, test server defect: cl_long (repetition 1)
+  client| [2026/11/29 16:50:41.475134, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:41.475179, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:41.475184, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:41.475197, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:41.475273, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:41.475282, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:41.475285, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:41.475297, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:41.475545, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.475548, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:41.475551, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.475554, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.476697, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.476721, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:41.476738, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.476767, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:41.476770, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:41.476779, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:41.476786, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:41.476798, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:41.478569, 3] packet_send2:  packet: wrote [type=30, len=108, padding_size=5, comp=102, payload=102]
+  client| [2026/11/29 16:50:41.518687, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:41.518810, 1] evp_build_pkey:  Failed to import private key: error:08000066:elliptic curve routines::invalid encoding
+  client| 
+  client| [2026/11/29 16:50:41.518823, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Cannot build k number»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_long
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33874)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ecdh-sha2-nistp384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 98 B (correct: 97) · defect cl_long · c3 ea 0c 65 14 7b 3b 01 a6 79 28 16 d1 5c ac b1 d5 51 13 2e 8a f8 66 04 26 97 d2 d6 70 94 37 d3 cb 65 d7 5f 69 27 4d 00
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (245 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.000 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp384, test server defect: cl_offcurve (repetition 1)
+  client| [2026/11/29 16:50:41.656763, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:41.656803, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:41.656806, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:41.656820, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:41.656879, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:41.656885, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:41.656888, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:41.656898, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:41.657136, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.657139, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:41.657141, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.657144, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.658200, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.658276, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:41.658294, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.658322, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:41.658325, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:41.658334, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:41.658340, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:41.658352, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:41.660007, 3] packet_send2:  packet: wrote [type=30, len=108, padding_size=5, comp=102, payload=102]
+  client| [2026/11/29 16:50:41.700794, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:41.700912, 1] evp_build_pkey:  Failed to import private key: error:0800006B:elliptic curve routines::point is not on curve
+  client| 
+  client| [2026/11/29 16:50:41.700923, 3] ssh_connect:  current state : 9
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=-1 error=«Cannot build k number»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_offcurve
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 33890)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ecdh-sha2-nistp384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect cl_offcurve · de 8d 52 a4 24 57 31 49 23 ae 67 08 88 b3 fa c3 b1 4f c3 d2 9d 94 fa 80 36 fb 67 db bc 0b c4 db 00 a7 76 52 c5 90 4b 60
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (244 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.078 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.001 s)
+----- [libssh-ossl, client under test] ecdh-sha2-nistp384, test server defect: cl_compressed (repetition 1)
+  client| [2026/11/29 16:50:41.838867, 3] ssh_connect:  libssh 0.12.2 (c) 2003-2026 Aris Adamantiadis, Andreas Schneider and libssh contributors. Distributed under the LGPL, please refer to COPYING file for information about your rights, using threading threads_pthread
+  client| [2026/11/29 16:50:41.838907, 3] ssh_connect_host_nonblocking:  Resolve target hostname 127.0.0.1 port 6501 (any)
+  client| [2026/11/29 16:50:41.838911, 3] getai:  host 127.0.0.1 matches an IP address
+  client| [2026/11/29 16:50:41.838924, 3] ssh_connect_host_nonblocking:  Connecting to host 127.0.0.1 [127.0.0.1] port 6501
+  client| [2026/11/29 16:50:41.838987, 3] ssh_connect_host_nonblocking:  EINPROGRESS => Store for later.
+  client| [2026/11/29 16:50:41.838993, 3] ssh_connect:  Socket connecting, now waiting for the callbacks to work
+  client| [2026/11/29 16:50:41.838997, 3] ssh_connect:  Actual timeout : 15000
+  client| [2026/11/29 16:50:41.839007, 3] ssh_client_connection_callback:  session_state=2
+  client| [2026/11/29 16:50:41.839274, 3] callback_receive_banner:  Received banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.839279, 3] ssh_client_connection_callback:  session_state=3
+  client| [2026/11/29 16:50:41.839282, 3] ssh_client_connection_callback:  SSH server banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.839284, 3] ssh_analyze_banner:  Analyzing banner: SSH-2.0-HybridKexPeer_1.0
+  client| [2026/11/29 16:50:41.840389, 3] ssh_client_select_hostkeys:  Order of wanted host keys: "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.840411, 1] ssh_strict_fopen:  The file /dev/null is not a regular file: skipping
+  client| [2026/11/29 16:50:41.840425, 3] ssh_client_select_hostkeys:  No key found in known_hosts; changing host key method to "ssh-ed25519,ecdsa-sha2-nistp256"
+  client| [2026/11/29 16:50:41.840452, 3] packet_send2:  packet: wrote [type=20, len=556, padding_size=6, comp=549, payload=549]
+  client| [2026/11/29 16:50:41.840456, 3] ssh_send_kex:  SSH_MSG_KEXINIT sent
+  client| [2026/11/29 16:50:41.840594, 3] ssh_packet_process:  Dispatching handler for packet type 20
+  client| [2026/11/29 16:50:41.840601, 3] ssh_client_connection_callback:  session_state=5
+  client| [2026/11/29 16:50:41.840615, 3] ssh_kex_select_methods:  Negotiated ecdh-sha2-nistp384,ssh-ed25519,chacha20-poly1305@openssh.com,chacha20-poly1305@openssh.com,aead-poly1305,aead-poly1305,none,none,,
+  client| [2026/11/29 16:50:41.843801, 3] packet_send2:  packet: wrote [type=30, len=108, padding_size=5, comp=102, payload=102]
+  client| [2026/11/29 16:50:41.843812, 3] ssh_packet_process:  Dispatching handler for packet type 31
+  client| [2026/11/29 16:50:41.845268, 3] packet_send2:  packet: wrote [type=21, len=12, padding_size=10, comp=1, payload=1]
+  client| [2026/11/29 16:50:41.845420, 3] crypt_set_algorithms2:  Set output algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:41.845423, 3] crypt_set_algorithms2:  Set HMAC output algorithm to aead-poly1305
+  client| [2026/11/29 16:50:41.845425, 3] crypt_set_algorithms2:  Set input algorithm to chacha20-poly1305@openssh.com
+  client| [2026/11/29 16:50:41.845428, 3] crypt_set_algorithms2:  Set HMAC input algorithm to aead-poly1305
+  client| [2026/11/29 16:50:41.845505, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:41.845508, 3] ssh_init_rekey_state:  Set rekey after 134217728 blocks
+  client| [2026/11/29 16:50:41.845548, 3] ssh_packet_send_newkeys:  SSH_MSG_NEWKEYS sent
+  client| [2026/11/29 16:50:41.845580, 3] ssh_packet_process:  Dispatching handler for packet type 21
+  client| [2026/11/29 16:50:41.845583, 3] ssh_packet_newkeys:  Received SSH_MSG_NEWKEYS
+  client| [2026/11/29 16:50:41.846061, 3] ssh_packet_newkeys:  Signature verified and valid
+  client| [2026/11/29 16:50:41.846071, 3] ssh_client_connection_callback:  session_state=6
+  client| [2026/11/29 16:50:41.846074, 3] ssh_connect:  current state : 7
+  client| (exit code 0)
+  client| RESULT_LIBSSH client: ssh_connect=0 error=«»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_compressed
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 33898)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-libssh_0.12.2\r\n'
+  peer| [   0.031 s]   -> KEXINIT (529 B payload)
+  peer| [   0.031 s]   client KEXINIT: kex=ecdh-sha2-nistp384,ext-info-c,kex-strict-c-v00@openssh.com | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.034 s]   S_REPLY/Q_S sent: 49 B (correct: 97) · defect cl_compressed · b8 ce e0 5c 21 8d 37 94 a2 cb fb ec 75 4a cf 4a 21 b4 8f 4e fb b0 e0 8e 15 5b 2a 18 fb 8a fc df 83 c2 4e fd f6 fe 4d 6b
+  peer| [   0.035 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (196 B payload)
+  peer| [   0.035 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.037 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: ACCEPTS_NEWKEYS (after 0.002 s)
+# end 29-11-2026 17:50:41

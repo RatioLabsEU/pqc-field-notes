@@ -1,0 +1,232 @@
+# 29-11-2026 18:30:45 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# BoringSSL main a003590712db258f80de823b660ee788589c98cf 2026-11-26 06:24:08 -0800
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# client side: requires illegal_parameter (02 2f) for a ciphertext whose length is not that of the group
+----- [client boringssl] tls13_peer server: MLKEM1024, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.126 s]    server share: 1568 B (correct: 1568 B), defect normal; start 1c02d7a8b066f504 ; end c7356a575c044d880eed992bd3a6e27acae860d07ee45366f6cbd14ce3f462a312727f03bd05dfca
+  tls13_peer server| [   0.628 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.628 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.628 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.629 s]    end of reading: EOFError('FIN (the peer closed)')
+  tls13_peer server| [   0.629 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Encrypted ClientHello: no
+  client|   Cert subject: CN = localhost
+  client|   Cert issuer: CN = localhost
+  client| hello from tls13_peer (test server)
+----- [client boringssl] tls13_peer server: MLKEM1024, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.127 s]    server share: 1568 B (correct: 1568 B), defect normal; start 8f3ad3645f9064e0 ; end 06d47dc52201a6fb7be094a8b740e5cf1468b68910c29aa344a000ddd50fddeb20c373e169d68215
+  tls13_peer server| [   0.628 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.631 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.631 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.633 s]    end of reading: EOFError('FIN (the peer closed)')
+  tls13_peer server| [   0.633 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Encrypted ClientHello: no
+  client|   Cert subject: CN = localhost
+  client|   Cert issuer: CN = localhost
+  client| hello from tls13_peer (test server)
+----- [client boringssl] tls13_peer server: MLKEM1024, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.130 s]    server share: 1567 B (correct: 1568 B), defect ct_short; start 67b8a10156ab3332 ; end 7cb1c4646b53597490a87207fc7f50f1e311d30d6d76f022e89ae0a6f14af42e518a1df86e18dc9d
+  tls13_peer server| [   0.131 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199302 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 108644932438976:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:337:
+----- [client boringssl] tls13_peer server: MLKEM1024, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.131 s]    server share: 1567 B (correct: 1568 B), defect ct_short; start 68a835417ed1f0b9 ; end 6b8673e315ef2dabdd84c7018ca74c611d2eff1f5e5042dbe53441deb9b967d50712df192ac2966d
+  tls13_peer server| [   0.131 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199330 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 103411603229632:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:337:
+----- [client boringssl] tls13_peer server: MLKEM1024, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.142 s]    server share: 1569 B (correct: 1568 B), defect ct_long; start c0c93b510fa3a4a9 ; end 5243345db2d3456f50ee07a4db31721b214354e49aa82d9ed8819a1443cd45af904cfa3bab43b200
+  tls13_peer server| [   0.142 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199359 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 101030148832192:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:337:
+----- [client boringssl] tls13_peer server: MLKEM1024, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.105 s]    server share: 1569 B (correct: 1568 B), defect ct_long; start c08b5a3fb55243a0 ; end 71b8c0274c46f832b8f36a0438b7967d6c29b6f3a9d56fea3357bee3b7eb773d40bfc782f0b5fe00
+  tls13_peer server| [   0.105 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199388 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 94939853114304:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:337:
+----- [client boringssl] tls13_peer server: MLKEM1024, server share: extra_end_random16 (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.118 s]    server share: 1584 B (correct: 1568 B), defect extra_end_random16; start 9528aba9386f05b9 ; end af3353d1d27172b97376df195af7fc04e2bf7f2dd81bdf97b9e74478ec7a43350271d74c015daa3f
+  tls13_peer server| [   0.119 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] MLKEM1024 extra_end_random16: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199417 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 103996703099840:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:337:
+----- [client boringssl] tls13_peer server: MLKEM1024, server share: extra_end_random16 (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.129 s]    server share: 1584 B (correct: 1568 B), defect extra_end_random16; start 3b888316791d4db5 ; end a2aeba1d04e5b68b60e15f947c91598295ba140bc41c5d8792b625602eb1642187265c244172af53
+  tls13_peer server| [   0.131 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] MLKEM1024 extra_end_random16: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199445 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 110523350371264:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:337:
+----- [client boringssl] tls13_peer server: x25519, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.131 s]    server share: 32 B (correct: 32 B), defect normal; start 5e984a199f504ceb ; end 5e984a199f504ceb71b9871bcf9a08bb12bb4ce4aed5d4269a26653849c4362d
+  tls13_peer server| [   0.632 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.633 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.633 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.634 s]    end of reading: EOFError('FIN (the peer closed)')
+  tls13_peer server| [   0.634 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Encrypted ClientHello: no
+  client|   Cert subject: CN = localhost
+  client|   Cert issuer: CN = localhost
+  client| hello from tls13_peer (test server)
+----- [client boringssl] tls13_peer server: x25519, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.140 s]    server share: 32 B (correct: 32 B), defect normal; start 789f07388a1abf5c ; end 789f07388a1abf5cbd65fd110c9204afec414da0b0619c64851ee92de6817750
+  tls13_peer server| [   0.641 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.642 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.642 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.643 s]    end of reading: EOFError('FIN (the peer closed)')
+  tls13_peer server| [   0.643 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Encrypted ClientHello: no
+  client|   Cert subject: CN = localhost
+  client|   Cert issuer: CN = localhost
+  client| hello from tls13_peer (test server)
+----- [client boringssl] tls13_peer server: x25519, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.127 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start ae2794c9b3573943 ; end ae2794c9b35739432054e5b729c820c97d92f6345e191ed50741144c79dc6b
+  tls13_peer server| [   0.128 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199534 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 99089514523584:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [client boringssl] tls13_peer server: x25519, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.129 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 018c105d4253845c ; end 018c105d4253845ccecd7717af731c1a0ba7f5903bde4975e4353dc871fefb
+  tls13_peer server| [   0.129 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199562 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 111325092375488:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [client boringssl] tls13_peer server: x25519, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.116 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 6359a418b2233be8 ; end 6359a418b2233be81d9e4a9f7dba7372f4912776afb67e76a4fb410f292a3c2f00
+  tls13_peer server| [   0.116 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199591 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 99540167551936:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [client boringssl] tls13_peer server: x25519, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.125 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 595b57c255bdfeb6 ; end 595b57c255bdfeb6906677aa22f50e8ec8eb4231bcd287fce45cbb126fc93e5500
+  tls13_peer server| [   0.126 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199620 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: BAD_ECPOINT
+  client| 99303000116160:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [client boringssl] tls13_peer server: secp256r1, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.124 s]    server share: 65 B (correct: 65 B), defect normal; start 0419127499f49e35 ; end 36990655588e61d3cac32e915ffc2b58c3998e6ce4c5c56c94de53e2e06695507443a5ff1b5efa43
+  tls13_peer server| [   0.633 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.634 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.634 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.635 s]    end of reading: EOFError('FIN (the peer closed)')
+  tls13_peer server| [   0.635 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Encrypted ClientHello: no
+  client|   Cert subject: CN = localhost
+  client|   Cert issuer: CN = localhost
+  client| hello from tls13_peer (test server)
+----- [client boringssl] tls13_peer server: secp256r1, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.115 s]    server share: 65 B (correct: 65 B), defect normal; start 0468a135410a5a81 ; end 17ace35a9758b0caa276a00b51326c1379446dc9f6e716b299d468e0c16c5b6b2a2d79096394366f
+  tls13_peer server| [   0.623 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.653 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.653 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.654 s]    end of reading: EOFError('FIN (the peer closed)')
+  tls13_peer server| [   0.654 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Encrypted ClientHello: no
+  client|   Cert subject: CN = localhost
+  client|   Cert issuer: CN = localhost
+  client| hello from tls13_peer (test server)
+----- [client boringssl] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.119 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 044dd51a1efed524 ; end 716300fd4a7abca42a1448172bf20800936e89f5d60946b09003a2b2f0d5db77b29dad757dbd6647
+  tls13_peer server| [   0.119 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199724 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: POINT_IS_NOT_ON_CURVE
+  client| 104065950571456:error:0f000078:elliptic curve routines:OPENSSL_internal:POINT_IS_NOT_ON_CURVE:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/ec.cc.inc:571:
+  client| 104065950571456:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [client boringssl] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.119 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 041b5616546e7269 ; end 9a58f05173e2d8d9c8117c891569388679b51ee6deac7d31431c3a171577b98c57b57e4b3584d7e7
+  tls13_peer server| [   0.119 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199752 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: POINT_IS_NOT_ON_CURVE
+  client| 102716422388672:error:0f000078:elliptic curve routines:OPENSSL_internal:POINT_IS_NOT_ON_CURVE:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/ec.cc.inc:571:
+  client| 102716422388672:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [client boringssl] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.122 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04a1404767f675a3 ; end 2909a797c57dd52475014137fc5c5c89e4a4fa62e38c2fe1591c2633856ba759693f17af8863c37a
+  tls13_peer server| [   0.122 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199781 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: INVALID_ENCODING
+  client| 97529280863168:error:0f00006d:elliptic curve routines:OPENSSL_internal:INVALID_ENCODING:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/oct.cc.inc:74:
+  client| 97529280863168:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [client boringssl] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.119 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 047e9a71a2c740ac ; end b9134e38e7c0d5daa39f22ef92982b789db45b8391dbc42e989652ab1fbb8add1553a6f5e6b70930
+  tls13_peer server| [   0.119 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199809 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: INVALID_ENCODING
+  client| 97689980218304:error:0f00006d:elliptic curve routines:OPENSSL_internal:INVALID_ENCODING:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/oct.cc.inc:74:
+  client| 97689980218304:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [client boringssl] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.117 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 049464c06218dc42 ; end 72bcb80a7e2fa5630bbbe29f629477611a451ead99d40a13fd2c41252e74f9741dceee470d437200
+  tls13_peer server| [   0.117 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199839 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: INVALID_ENCODING
+  client| 94539834383296:error:0f00006d:elliptic curve routines:OPENSSL_internal:INVALID_ENCODING:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/oct.cc.inc:74:
+  client| 94539834383296:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [client boringssl] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.122 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 0403278a6e517a7e ; end 8236621dad3791600b488f4e090141c99ada30af91b5ae9764dda2425730c62c3af983c317e52800
+  tls13_peer server| [   0.122 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+  client strace| 199867 write(3, "\x14\x03\x03\x00\x01\x01\x15\x03\x03\x00\x02\x02\x50", 13) = 13
+  client| Connecting to 127.0.0.1:6101
+  client| Error while connecting: INVALID_ENCODING
+  client| 100859150556096:error:0f00006d:elliptic curve routines:OPENSSL_internal:INVALID_ENCODING:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/oct.cc.inc:74:
+  client| 100859150556096:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:

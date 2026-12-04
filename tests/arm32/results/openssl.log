@@ -1,0 +1,238 @@
+# Date: 29-11-2026 17:54 UTC
+# Machine: Linux x86_64, INTEL(R) XEON(R) PLATINUM 8573C, 2 cores
+# Emulator: qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18), user mode (package qemu-user 1:8.2.2+ds-0ubuntu1.18)
+# Cross compiler: arm-linux-gnueabihf-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 (package gcc-arm-linux-gnueabihf 4:13.2.0-7ubuntu1, libc6-dev-armhf-cross 2.39-0ubuntu8cross1)
+# Native compiler (x86_64 reference run): gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Library: OpenSSL (openssl/openssl) commit 354f1cf64842dc03f30a97a3a4fd8a7b48e40807, 2026-11-19 16:57:34 +0100, 4 2 0 dev 
+# Wycheproof: C2SP/wycheproof commit 65ca494727a52944c204441c860b039e6786b99b
+# Vectors: ML-KEM-512: mlkem_512_keygen_seed_test.json 100, mlkem_512_test.json 200, mlkem_512_encaps_test.json 261, mlkem_512_semi_expanded_decaps_test.json 9;ML-KEM-768: mlkem_768_keygen_seed_test.json 100, mlkem_768_test.json 201, mlkem_768_encaps_test.json 265, mlkem_768_semi_expanded_decaps_test.json 9;ML-KEM-1024: mlkem_1024_keygen_seed_test.json 100, mlkem_1024_test.json 202, mlkem_1024_encaps_test.json 269, mlkem_1024_semi_expanded_decaps_test.json 9;ML-DSA-44: mldsa_44_verify_test.json 180;ML-DSA-44: mldsa_44_sign_seed_test.json 86;ML-DSA-44: mldsa_44_sign_noseed_test.json 73;ML-DSA-65: mldsa_65_verify_test.json 210;ML-DSA-65: mldsa_65_sign_seed_test.json 105;ML-DSA-65: mldsa_65_sign_noseed_test.json 78;ML-DSA-87: mldsa_87_verify_test.json 241;ML-DSA-87: mldsa_87_sign_seed_test.json 96;ML-DSA-87: mldsa_87_sign_noseed_test.json 69;
+# Code: tests/arm32 (adapters; mlkem_full_harness.h for ML-KEM, mldsa_verify_harness.h for verification, sign_harness.h for signing)
+# Binaries linked with -static and run with qemu-arm -cpu <CPU>; the CPU of each variant is in its header.
+# Interface: EVP (EVP_PKEY-ML-KEM, EVP_KEM-ML-KEM, EVP_PKEY-ML-DSA, EVP_SIGNATURE-ML-DSA)
+
+== variant asm: Configure linux-armv4 --cross-compile-prefix=arm-linux-gnueabihf- no-shared no-tests no-docs  -march=armv7-a -mfpu=neon; run with qemu-arm -cpu cortex-a15
+   Keccak built: libcrypto-lib-keccak1600-armv4.o 
+   binary: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux)
+   KeccakF1600_int in the binary: 682 instructions, 0 with d/q registers
+   KeccakF1600_neon in the binary: 146 instructions, 138 with d/q registers
+   SHA3_absorb in the binary: 112 instructions, 0 with d/q registers
+   SHA3_absorb_neon in the binary: 150 instructions, 96 with d/q registers
+   run of ML-KEM-768 (1 vector of each file) under qemu -d in_asm:
+      SHA3_absorb                                       9 blocks executed (qemu -d in_asm)
+      SHA3_squeeze                                      8 blocks executed (qemu -d in_asm)
+      KeccakF1600_int                                   2 blocks executed (qemu -d in_asm)
+      KeccakF1600                                       2 blocks executed (qemu -d in_asm)
+      SHA3_absorb_neon                                  0 blocks executed (qemu -d in_asm)
+      KeccakF1600_neon                                  0 blocks executed (qemu -d in_asm)
+      ossl_ml_kem_decap                                15 blocks executed (qemu -d in_asm)
+      ossl_ml_kem_encap_seed                           17 blocks executed (qemu -d in_asm)
+      ossl_ml_kem_genkey                               60 blocks executed (qemu -d in_asm)
+      ossl_ml_kem_parse_public_key                     13 blocks executed (qemu -d in_asm)
+   Keccak/SHA-3 functions with the most executed blocks in those ML-KEM-768 vectors:
+      ossl_sha3_absorb                                             14 blocks executed (qemu -d in_asm)
+      SHA3_absorb                                                   9 blocks executed (qemu -d in_asm)
+      SHA3_squeeze                                                  8 blocks executed (qemu -d in_asm)
+      sha3_512_newctx                                               6 blocks executed (qemu -d in_asm)
+      sha3_256_newctx                                               6 blocks executed (qemu -d in_asm)
+      keccak_init_params                                            5 blocks executed (qemu -d in_asm)
+   run of ML-DSA-65 (2 valid signatures) under qemu -d in_asm:
+      SHA3_absorb                                       9 blocks executed (qemu -d in_asm)
+      SHA3_squeeze                                      9 blocks executed (qemu -d in_asm)
+      KeccakF1600_int                                   2 blocks executed (qemu -d in_asm)
+      KeccakF1600                                       2 blocks executed (qemu -d in_asm)
+      ossl_ml_dsa_poly_ntt                              2 blocks executed (qemu -d in_asm)
+      ossl_ml_dsa_poly_ntt_inverse                      2 blocks executed (qemu -d in_asm)
+      ossl_ml_dsa_verify                               95 blocks executed (qemu -d in_asm)
+-- OpenSSL 354f1cf64842 (asm)  ML-KEM-512
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40           40            0         0            0
+  encaps               261      133      133        0      128          128            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 133
+SUMMARY OpenSSL 354f1cf64842 (asm) ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (asm)  ML-KEM-768
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40           40            0         0            0
+  encaps               265      133      133        0      132          132            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 133
+SUMMARY OpenSSL 354f1cf64842 (asm) ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (asm)  ML-KEM-1024
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40           40            0         0            0
+  encaps               269      133      133        0      136          136            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 133
+SUMMARY OpenSSL 354f1cf64842 (asm) ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (asm)  ML-DSA-44 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       180       77       77        0      103        103           0         0            0
+SUMMARY OpenSSL 354f1cf64842 (asm) ML-DSA-44 verification: 180 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (asm)  ML-DSA-65 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       210       79       79        0      131        131           0         0            0
+SUMMARY OpenSSL 354f1cf64842 (asm) ML-DSA-65 verification: 210 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (asm)  ML-DSA-87 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       241       71       71        0      170        170           0         0            0
+SUMMARY OpenSSL 354f1cf64842 (asm) ML-DSA-87 verification: 241 vectors run, 0 without interface, DISCREPANCIES=0
+OpenSSL                          ML-DSA-44 seed      message vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_fromdata: error:1C800080:Provider routines::missing key
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+OpenSSL                          ML-DSA-44 expanded  message vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/68  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+OpenSSL                          ML-DSA-65 seed      message vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_fromdata: error:1C800080:Provider routines::missing key
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+OpenSSL                          ML-DSA-65 expanded  message vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/73  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+OpenSSL                          ML-DSA-87 seed      message vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_fromdata: error:1C800080:Provider routines::missing key
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+OpenSSL                          ML-DSA-87 expanded  message vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/64  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+   negative control ML-KEM-512 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 0 in the rest
+   negative control ML-KEM-768 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 0 in the rest
+   negative control ML-KEM-1024 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 0 in the rest
+   negative control ML-DSA-44 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-65 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-87 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-44 signing seed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-44 signing noseed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-65 signing seed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-65 signing noseed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-87 signing seed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-87 signing noseed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+
+== variant no-asm: Configure linux-armv4 --cross-compile-prefix=arm-linux-gnueabihf- no-shared no-tests no-docs no-asm -march=armv7-a -mfpu=neon; run with qemu-arm -cpu cortex-a15
+   Keccak built: libcrypto-lib-keccak1600.o 
+   binary: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux)
+   SHA3_absorb in the binary: 67 instructions, 0 with d/q registers
+   run of ML-KEM-768 (1 vector of each file) under qemu -d in_asm:
+      SHA3_absorb                                      12 blocks executed (qemu -d in_asm)
+      SHA3_squeeze                                     17 blocks executed (qemu -d in_asm)
+      KeccakF1600_int                                   0 blocks executed (qemu -d in_asm)
+      KeccakF1600                                       0 blocks executed (qemu -d in_asm)
+      SHA3_absorb_neon                                  0 blocks executed (qemu -d in_asm)
+      KeccakF1600_neon                                  0 blocks executed (qemu -d in_asm)
+      ossl_ml_kem_decap                                15 blocks executed (qemu -d in_asm)
+      ossl_ml_kem_encap_seed                           17 blocks executed (qemu -d in_asm)
+      ossl_ml_kem_genkey                               61 blocks executed (qemu -d in_asm)
+      ossl_ml_kem_parse_public_key                     13 blocks executed (qemu -d in_asm)
+   Keccak/SHA-3 functions with the most executed blocks in those ML-KEM-768 vectors:
+      SHA3_squeeze                                                 17 blocks executed (qemu -d in_asm)
+      ossl_sha3_absorb                                             14 blocks executed (qemu -d in_asm)
+      SHA3_absorb                                                  12 blocks executed (qemu -d in_asm)
+      sha3_512_newctx                                               6 blocks executed (qemu -d in_asm)
+      sha3_256_newctx                                               6 blocks executed (qemu -d in_asm)
+      keccak_init_params                                            5 blocks executed (qemu -d in_asm)
+   run of ML-DSA-65 (2 valid signatures) under qemu -d in_asm:
+      SHA3_absorb                                      12 blocks executed (qemu -d in_asm)
+      SHA3_squeeze                                     17 blocks executed (qemu -d in_asm)
+      KeccakF1600_int                                   0 blocks executed (qemu -d in_asm)
+      KeccakF1600                                       0 blocks executed (qemu -d in_asm)
+      ossl_ml_dsa_poly_ntt                              2 blocks executed (qemu -d in_asm)
+      ossl_ml_dsa_poly_ntt_inverse                      2 blocks executed (qemu -d in_asm)
+      ossl_ml_dsa_verify                               95 blocks executed (qemu -d in_asm)
+-- OpenSSL 354f1cf64842 (no-asm)  ML-KEM-512
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40           40            0         0            0
+  encaps               261      133      133        0      128          128            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 133
+SUMMARY OpenSSL 354f1cf64842 (no-asm) ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (no-asm)  ML-KEM-768
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40           40            0         0            0
+  encaps               265      133      133        0      132          132            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 133
+SUMMARY OpenSSL 354f1cf64842 (no-asm) ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (no-asm)  ML-KEM-1024
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40           40            0         0            0
+  encaps               269      133      133        0      136          136            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 133
+SUMMARY OpenSSL 354f1cf64842 (no-asm) ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (no-asm)  ML-DSA-44 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       180       77       77        0      103        103           0         0            0
+SUMMARY OpenSSL 354f1cf64842 (no-asm) ML-DSA-44 verification: 180 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (no-asm)  ML-DSA-65 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       210       79       79        0      131        131           0         0            0
+SUMMARY OpenSSL 354f1cf64842 (no-asm) ML-DSA-65 verification: 210 vectors run, 0 without interface, DISCREPANCIES=0
+-- OpenSSL 354f1cf64842 (no-asm)  ML-DSA-87 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       241       71       71        0      170        170           0         0            0
+SUMMARY OpenSSL 354f1cf64842 (no-asm) ML-DSA-87 verification: 241 vectors run, 0 without interface, DISCREPANCIES=0
+OpenSSL                          ML-DSA-44 seed      message vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_fromdata: error:1C800080:Provider routines::missing key
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+OpenSSL                          ML-DSA-44 expanded  message vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/68  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+OpenSSL                          ML-DSA-65 seed      message vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_fromdata: error:1C800080:Provider routines::missing key
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+OpenSSL                          ML-DSA-65 expanded  message vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/73  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+OpenSSL                          ML-DSA-87 seed      message vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_fromdata: error:1C800080:Provider routines::missing key
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+         1   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+OpenSSL                          ML-DSA-87 expanded  message vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/64  rejected by the adapter=0  no interface=0
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+         1   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+         1   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+   negative control ML-KEM-512 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 0 in the rest
+   negative control ML-KEM-768 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 0 in the rest
+   negative control ML-KEM-1024 (7 inverted vectors, one per file and result): 7 discrepancies in CONTROL vectors (7 expected), 0 in the rest
+   negative control ML-DSA-44 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-65 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-87 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-44 signing seed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-44 signing noseed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-65 signing seed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-65 signing noseed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-87 signing seed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0
+   negative control ML-DSA-87 signing noseed (2 inverted vectors): 2 discrepancies in CONTROL vectors, 0 in others; no interface: 0

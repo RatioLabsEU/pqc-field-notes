@@ -1,0 +1,32 @@
+#### 21-11-2026 12:44 UTC, x86_64, 2 cores, load: 7.03 7.32 6.42
+#### go version go1.27.3 linux/amd64
+   go.sum: github.com/cloudflare/circl v1.6.5 h1:O64F26HEqNhznd/hrC5KZXVKYuKM2rx4deZDTc4ihQA=
+   go.sum: github.com/emmansun/gmsm v0.45.4 h1:8JGSr/aos2cnU75keyXgKV9Vri633y0522jlvR4Qa78=
+   go.sum: github.com/trailofbits/go-slh-dsa v0.1.0 h1:2JVntrSjm8lYfwICtyC/eDZjmGUsZvx47qMvzDmVZH4=
+## go-cross · own  (21-11-2026 12:44 UTC)
+   (exit code 0, 43 s)
+go-slh-dsa · SLHSign(rand = nil): PANIC: runtime error: invalid memory address or nil pointer dereference
+own · empty message · SLH-DSA-SHA2-128f · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-128f · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-128s · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-128s · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-192f · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-192f · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-192s · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-192s · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-256f · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-256f · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-256s · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHA2-256s · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-128f · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-128f · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-128s · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-128s · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-192f · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-192f · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-192s · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-192s · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-256f · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-256f · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-256s · |ctx|=0: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})
+own · empty message · SLH-DSA-SHAKE-256s · |ctx|=8: CIRCL verifies true; gmsm verifies false (nil) / false ([]byte{})

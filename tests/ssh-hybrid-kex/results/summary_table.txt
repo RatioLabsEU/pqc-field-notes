@@ -1,0 +1,530 @@
+impl           side      method                     defect         repetition 1                             repetition 2                             reading
+asyncssh       client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       client    mlkem768x25519-sha256      pq_short       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem768x25519-sha256      pq_long        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem768x25519-sha256      trailing       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem768x25519-sha256      cl_zero        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       client    mlkem768nistp256-sha256    pq_short       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem768nistp256-sha256    pq_long        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem768nistp256-sha256    trailing       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem768nistp256-sha256    cl_offcurve    DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem768nistp256-sha256    cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+asyncssh       client    mlkem1024nistp384-sha384   normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       client    mlkem1024nistp384-sha384   pq_short       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem1024nistp384-sha384   pq_long        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem1024nistp384-sha384   trailing       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem1024nistp384-sha384   cl_offcurve    DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    mlkem1024nistp384-sha384   cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+asyncssh       client    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       client    sntrup761x25519-sha512     pq_short       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    sntrup761x25519-sha512     pq_long        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    sntrup761x25519-sha512     trailing       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    sntrup761x25519-sha512     cl_zero        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       client    curve25519-sha256          cl_short       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    curve25519-sha256          cl_long        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    curve25519-sha256          cl_zero        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       client    ecdh-sha2-nistp256         cl_short       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    ecdh-sha2-nistp256         cl_long        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    ecdh-sha2-nistp256         cl_offcurve    DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+asyncssh       client    ecdh-sha2-nistp384         normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       client    ecdh-sha2-nistp384         cl_short       DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    ecdh-sha2-nistp384         cl_long        DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    ecdh-sha2-nistp384         cl_offcurve    DISC 2 «Invalid ECDH server public key»  DISC 2 «Invalid ECDH server public key»  aborts; reason other than 3
+asyncssh       client    ecdh-sha2-nistp384         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+dropbear       client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+dropbear       client    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+dropbear       client    sntrup761x25519-sha512     pq_short       CLOSES(RST)                              CLOSES(FIN)                              aborts without DISCONNECT · DIFFERS BETWEEN REPETITIONS
+dropbear       client    sntrup761x25519-sha512     pq_long        CLOSES(RST)                              CLOSES(RST)                              aborts without DISCONNECT
+dropbear       client    sntrup761x25519-sha512     trailing       CLOSES(FIN)                              CLOSES(RST)                              aborts without DISCONNECT · DIFFERS BETWEEN REPETITIONS
+dropbear       client    sntrup761x25519-sha512     cl_zero        CLOSES(RST)                              CLOSES(RST)                              aborts without DISCONNECT
+dropbear       client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+dropbear       client    curve25519-sha256          cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    curve25519-sha256          cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    curve25519-sha256          cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+dropbear       client    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       client    ecdh-sha2-nistp256         cl_compressed  CLOSES(FIN)                              CLOSES(FIN)                              not fixed (compression: MAY)
+go             client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+go             client    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+go             client    curve25519-sha256          cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    curve25519-sha256          cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    curve25519-sha256          cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+go             client    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             client    ecdh-sha2-nistp256         cl_compressed  CLOSES(FIN)                              CLOSES(FIN)                              not fixed (compression: MAY)
+libssh-native  client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  client    mlkem768x25519-sha256      pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    mlkem768x25519-sha256      pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    mlkem768x25519-sha256      trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    mlkem768x25519-sha256      cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  client    mlkem768nistp256-sha256    pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    mlkem768nistp256-sha256    pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    mlkem768nistp256-sha256    trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    mlkem768nistp256-sha256    cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    mlkem768nistp256-sha256    cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-native  client    mlkem1024nistp384-sha384   normal         NOT_NEGOTIATED                           NOT_NEGOTIATED                           —
+libssh-native  client    mlkem1024nistp384-sha384   pq_short       NOT_NEGOTIATED                           NOT_NEGOTIATED                           —
+libssh-native  client    mlkem1024nistp384-sha384   pq_long        NOT_NEGOTIATED                           NOT_NEGOTIATED                           —
+libssh-native  client    mlkem1024nistp384-sha384   trailing       NOT_NEGOTIATED                           NOT_NEGOTIATED                           —
+libssh-native  client    mlkem1024nistp384-sha384   cl_offcurve    NOT_NEGOTIATED                           NOT_NEGOTIATED                           —
+libssh-native  client    mlkem1024nistp384-sha384   cl_compressed  NOT_NEGOTIATED                           NOT_NEGOTIATED                           —
+libssh-native  client    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  client    sntrup761x25519-sha512     pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    sntrup761x25519-sha512     pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    sntrup761x25519-sha512     trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    sntrup761x25519-sha512     cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  client    curve25519-sha256          cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    curve25519-sha256          cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    curve25519-sha256          cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  client    ecdh-sha2-nistp256         cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    ecdh-sha2-nistp256         cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    ecdh-sha2-nistp256         cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  client    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-ossl    client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    client    mlkem768x25519-sha256      pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem768x25519-sha256      pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem768x25519-sha256      trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem768x25519-sha256      cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    client    mlkem768nistp256-sha256    pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem768nistp256-sha256    pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem768nistp256-sha256    trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem768nistp256-sha256    cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem768nistp256-sha256    cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-ossl    client    mlkem1024nistp384-sha384   normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    client    mlkem1024nistp384-sha384   pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem1024nistp384-sha384   pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem1024nistp384-sha384   trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem1024nistp384-sha384   cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    mlkem1024nistp384-sha384   cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-ossl    client    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    client    sntrup761x25519-sha512     pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    sntrup761x25519-sha512     pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    sntrup761x25519-sha512     trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    sntrup761x25519-sha512     cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    client    curve25519-sha256          cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    curve25519-sha256          cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    curve25519-sha256          cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    client    ecdh-sha2-nistp256         cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    ecdh-sha2-nistp256         cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    ecdh-sha2-nistp256         cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-ossl    client    ecdh-sha2-nistp384         normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    client    ecdh-sha2-nistp384         cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    ecdh-sha2-nistp384         cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    ecdh-sha2-nistp384         cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    client    ecdh-sha2-nistp384         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh2        client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh2        client    mlkem768x25519-sha256      pq_short       DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem768x25519-sha256      pq_long        DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem768x25519-sha256      trailing       DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem768x25519-sha256      cl_zero        DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh2        client    mlkem768nistp256-sha256    pq_short       DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem768nistp256-sha256    pq_long        DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem768nistp256-sha256    trailing       DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem768nistp256-sha256    cl_offcurve    DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem768nistp256-sha256    cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh2        client    mlkem1024nistp384-sha384   normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh2        client    mlkem1024nistp384-sha384   pq_short       DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem1024nistp384-sha384   pq_long        DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem1024nistp384-sha384   trailing       DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem1024nistp384-sha384   cl_offcurve    DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    mlkem1024nistp384-sha384   cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh2        client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh2        client    curve25519-sha256          cl_short       DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    curve25519-sha256          cl_long        DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    curve25519-sha256          cl_zero        DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh2        client    ecdh-sha2-nistp256         cl_short       DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    ecdh-sha2-nistp256         cl_long        DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    ecdh-sha2-nistp256         cl_offcurve    DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh2        client    ecdh-sha2-nistp384         normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh2        client    ecdh-sha2-nistp384         cl_short       DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    ecdh-sha2-nistp384         cl_long        DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    ecdh-sha2-nistp384         cl_offcurve    DISC 11 «Normal Shutdown»                DISC 11 «Normal Shutdown»                aborts; reason other than 3
+libssh2        client    ecdh-sha2-nistp384         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+openssh        client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        client    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        client    mlkem768nistp256-sha256    pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    mlkem768nistp256-sha256    pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    mlkem768nistp256-sha256    trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    mlkem768nistp256-sha256    cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    mlkem768nistp256-sha256    cl_compressed  CLOSES(FIN)                              CLOSES(FIN)                              not fixed (compression: MAY)
+openssh        client    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        client    sntrup761x25519-sha512     pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    sntrup761x25519-sha512     pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    sntrup761x25519-sha512     trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    sntrup761x25519-sha512     cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        client    curve25519-sha256          cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    curve25519-sha256          cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    curve25519-sha256          cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        client    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        client    ecdh-sha2-nistp256         cl_compressed  CLOSES(FIN)                              CLOSES(FIN)                              not fixed (compression: MAY)
+otp            client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+otp            client    mlkem768x25519-sha256      pq_short       DISC 2 «Protocol error»                  DISC 2 «Protocol error»                  aborts; reason other than 3
+otp            client    mlkem768x25519-sha256      pq_long        DISC 2 «Protocol error»                  DISC 2 «Protocol error»                  aborts; reason other than 3
+otp            client    mlkem768x25519-sha256      trailing       DISC 2 «Protocol error»                  DISC 2 «Protocol error»                  aborts; reason other than 3
+otp            client    mlkem768x25519-sha256      cl_zero        DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+otp            client    curve25519-sha256          cl_short       DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            client    curve25519-sha256          cl_long        DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            client    curve25519-sha256          cl_zero        DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+otp            client    ecdh-sha2-nistp256         cl_short       DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            client    ecdh-sha2-nistp256         cl_long        DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            client    ecdh-sha2-nistp256         cl_offcurve    DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            client    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+paramiko       client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+paramiko       client    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    curve25519-sha256@libssh.org normal         ACCEPTS                                  ACCEPTS                                  control ok
+paramiko       client    curve25519-sha256@libssh.org cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    curve25519-sha256@libssh.org cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    curve25519-sha256@libssh.org cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+paramiko       client    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       client    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+russh          client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+russh          client    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+russh          client    curve25519-sha256          cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    curve25519-sha256          cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    curve25519-sha256          cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+russh          client    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          client    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+wolfssh        client    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        client    mlkem768x25519-sha256      pq_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem768x25519-sha256      pq_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem768x25519-sha256      trailing       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem768x25519-sha256      cl_zero        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        client    mlkem768nistp256-sha256    pq_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem768nistp256-sha256    pq_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem768nistp256-sha256    trailing       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem768nistp256-sha256    cl_offcurve    DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem768nistp256-sha256    cl_compressed  DISC 3 «»                                DISC 3 «»                                not fixed (compression: MAY)
+wolfssh        client    mlkem1024nistp384-sha384   normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        client    mlkem1024nistp384-sha384   pq_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem1024nistp384-sha384   pq_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem1024nistp384-sha384   trailing       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem1024nistp384-sha384   cl_offcurve    DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    mlkem1024nistp384-sha384   cl_compressed  DISC 3 «»                                DISC 3 «»                                not fixed (compression: MAY)
+wolfssh        client    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        client    curve25519-sha256          cl_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    curve25519-sha256          cl_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    curve25519-sha256          cl_zero        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        client    ecdh-sha2-nistp256         cl_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    ecdh-sha2-nistp256         cl_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    ecdh-sha2-nistp256         cl_offcurve    DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    ecdh-sha2-nistp256         cl_compressed  DISC 3 «»                                DISC 3 «»                                not fixed (compression: MAY)
+wolfssh        client    ecdh-sha2-nistp384         normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        client    ecdh-sha2-nistp384         cl_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    ecdh-sha2-nistp384         cl_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    ecdh-sha2-nistp384         cl_offcurve    DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        client    ecdh-sha2-nistp384         cl_compressed  DISC 3 «»                                DISC 3 «»                                not fixed (compression: MAY)
+asyncssh       server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       server    mlkem768x25519-sha256      pq_short       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem768x25519-sha256      pq_long        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem768x25519-sha256      trailing       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem768x25519-sha256      coef3329       DISC 2 «Invalid PQ client public key»    DISC 2 «Invalid PQ client public key»    aborts; reason other than 3
+asyncssh       server    mlkem768x25519-sha256      coef4095       DISC 2 «Invalid PQ client public key»    DISC 2 «Invalid PQ client public key»    aborts; reason other than 3
+asyncssh       server    mlkem768x25519-sha256      cl_zero        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       server    mlkem768nistp256-sha256    pq_short       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem768nistp256-sha256    pq_long        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem768nistp256-sha256    trailing       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem768nistp256-sha256    coef3329       DISC 2 «Invalid PQ client public key»    DISC 2 «Invalid PQ client public key»    aborts; reason other than 3
+asyncssh       server    mlkem768nistp256-sha256    coef4095       DISC 2 «Invalid PQ client public key»    DISC 2 «Invalid PQ client public key»    aborts; reason other than 3
+asyncssh       server    mlkem768nistp256-sha256    cl_offcurve    DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem768nistp256-sha256    cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+asyncssh       server    mlkem1024nistp384-sha384   normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       server    mlkem1024nistp384-sha384   pq_short       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem1024nistp384-sha384   pq_long        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem1024nistp384-sha384   trailing       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem1024nistp384-sha384   coef3329       DISC 2 «Invalid PQ client public key»    DISC 2 «Invalid PQ client public key»    aborts; reason other than 3
+asyncssh       server    mlkem1024nistp384-sha384   coef4095       DISC 2 «Invalid PQ client public key»    DISC 2 «Invalid PQ client public key»    aborts; reason other than 3
+asyncssh       server    mlkem1024nistp384-sha384   cl_offcurve    DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    mlkem1024nistp384-sha384   cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+asyncssh       server    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       server    sntrup761x25519-sha512     pq_short       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    sntrup761x25519-sha512     pq_long        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    sntrup761x25519-sha512     trailing       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    sntrup761x25519-sha512     cl_zero        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       server    curve25519-sha256          cl_short       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    curve25519-sha256          cl_long        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    curve25519-sha256          cl_zero        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       server    ecdh-sha2-nistp256         cl_short       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    ecdh-sha2-nistp256         cl_long        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    ecdh-sha2-nistp256         cl_offcurve    DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+asyncssh       server    ecdh-sha2-nistp384         normal         ACCEPTS                                  ACCEPTS                                  control ok
+asyncssh       server    ecdh-sha2-nistp384         cl_short       DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    ecdh-sha2-nistp384         cl_long        DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    ecdh-sha2-nistp384         cl_offcurve    DISC 2 «Invalid ECDH client public key»  DISC 2 «Invalid ECDH client public key»  aborts; reason other than 3
+asyncssh       server    ecdh-sha2-nistp384         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+dropbear       server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+dropbear       server    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    mlkem768x25519-sha256      coef3329       ACCEPTS(signature does not verify)       ACCEPTS(signature does not verify)       DOES NOT ABORT
+dropbear       server    mlkem768x25519-sha256      coef4095       ACCEPTS(signature does not verify)       ACCEPTS(signature does not verify)       DOES NOT ABORT
+dropbear       server    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+dropbear       server    sntrup761x25519-sha512     pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    sntrup761x25519-sha512     pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    sntrup761x25519-sha512     trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    sntrup761x25519-sha512     cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+dropbear       server    curve25519-sha256          cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    curve25519-sha256          cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    curve25519-sha256          cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+dropbear       server    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+dropbear       server    ecdh-sha2-nistp256         cl_compressed  CLOSES(FIN)                              CLOSES(FIN)                              not fixed (compression: MAY)
+go             server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+go             server    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    mlkem768x25519-sha256      coef3329       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    mlkem768x25519-sha256      coef4095       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+go             server    curve25519-sha256          cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    curve25519-sha256          cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    curve25519-sha256          cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+go             server    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+go             server    ecdh-sha2-nistp256         cl_compressed  CLOSES(FIN)                              CLOSES(FIN)                              not fixed (compression: MAY)
+libssh-native  server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  server    mlkem768x25519-sha256      pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768x25519-sha256      pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768x25519-sha256      trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768x25519-sha256      coef3329       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768x25519-sha256      coef4095       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768x25519-sha256      cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  server    mlkem768nistp256-sha256    pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768nistp256-sha256    pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768nistp256-sha256    trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768nistp256-sha256    coef3329       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768nistp256-sha256    coef4095       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768nistp256-sha256    cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    mlkem768nistp256-sha256    cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-native  server    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  server    sntrup761x25519-sha512     pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    sntrup761x25519-sha512     pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    sntrup761x25519-sha512     trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    sntrup761x25519-sha512     cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  server    curve25519-sha256          cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    curve25519-sha256          cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    curve25519-sha256          cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-native  server    ecdh-sha2-nistp256         cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    ecdh-sha2-nistp256         cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    ecdh-sha2-nistp256         cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-native  server    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-ossl    server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    server    mlkem768x25519-sha256      pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768x25519-sha256      pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768x25519-sha256      trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768x25519-sha256      coef3329       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768x25519-sha256      coef4095       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768x25519-sha256      cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    server    mlkem768nistp256-sha256    pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768nistp256-sha256    pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768nistp256-sha256    trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768nistp256-sha256    coef3329       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768nistp256-sha256    coef4095       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768nistp256-sha256    cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem768nistp256-sha256    cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-ossl    server    mlkem1024nistp384-sha384   normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    server    mlkem1024nistp384-sha384   pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem1024nistp384-sha384   pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem1024nistp384-sha384   trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem1024nistp384-sha384   coef3329       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem1024nistp384-sha384   coef4095       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem1024nistp384-sha384   cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    mlkem1024nistp384-sha384   cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-ossl    server    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    server    sntrup761x25519-sha512     pq_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    sntrup761x25519-sha512     pq_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    sntrup761x25519-sha512     trailing       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    sntrup761x25519-sha512     cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    server    curve25519-sha256          cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    curve25519-sha256          cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    curve25519-sha256          cl_zero        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    server    ecdh-sha2-nistp256         cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    ecdh-sha2-nistp256         cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    ecdh-sha2-nistp256         cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+libssh-ossl    server    ecdh-sha2-nistp384         normal         ACCEPTS                                  ACCEPTS                                  control ok
+libssh-ossl    server    ecdh-sha2-nistp384         cl_short       DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    ecdh-sha2-nistp384         cl_long        DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    ecdh-sha2-nistp384         cl_offcurve    DISC 11 «Bye Bye»                        DISC 11 «Bye Bye»                        aborts; reason other than 3
+libssh-ossl    server    ecdh-sha2-nistp384         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+openssh        server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        server    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768x25519-sha256      coef3329       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768x25519-sha256      coef4095       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        server    mlkem768nistp256-sha256    pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768nistp256-sha256    pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768nistp256-sha256    trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768nistp256-sha256    coef3329       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768nistp256-sha256    coef4095       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768nistp256-sha256    cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    mlkem768nistp256-sha256    cl_compressed  CLOSES(FIN)                              CLOSES(FIN)                              not fixed (compression: MAY)
+openssh        server    sntrup761x25519-sha512     normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        server    sntrup761x25519-sha512     pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    sntrup761x25519-sha512     pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    sntrup761x25519-sha512     trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    sntrup761x25519-sha512     cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        server    curve25519-sha256          cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    curve25519-sha256          cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    curve25519-sha256          cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+openssh        server    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+openssh        server    ecdh-sha2-nistp256         cl_compressed  CLOSES(FIN)                              CLOSES(FIN)                              not fixed (compression: MAY)
+otp            server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+otp            server    mlkem768x25519-sha256      pq_short       DISC 2 «Protocol error»                  DISC 2 «Protocol error»                  aborts; reason other than 3
+otp            server    mlkem768x25519-sha256      pq_long        DISC 2 «Protocol error»                  DISC 2 «Protocol error»                  aborts; reason other than 3
+otp            server    mlkem768x25519-sha256      trailing       DISC 2 «Protocol error»                  DISC 2 «Protocol error»                  aborts; reason other than 3
+otp            server    mlkem768x25519-sha256      coef3329       DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            server    mlkem768x25519-sha256      coef4095       DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            server    mlkem768x25519-sha256      cl_zero        DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            server    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+otp            server    curve25519-sha256          cl_short       DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            server    curve25519-sha256          cl_long        DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            server    curve25519-sha256          cl_zero        DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+otp            server    ecdh-sha2-nistp256         cl_short       DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            server    ecdh-sha2-nistp256         cl_long        DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            server    ecdh-sha2-nistp256         cl_offcurve    DISC 3 «Key exchange failed»             DISC 3 «Key exchange failed»             conforms
+otp            server    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+paramiko       server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+paramiko       server    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    mlkem768x25519-sha256      coef3329       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    mlkem768x25519-sha256      coef4095       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    curve25519-sha256@libssh.org normal         ACCEPTS                                  ACCEPTS                                  control ok
+paramiko       server    curve25519-sha256@libssh.org cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    curve25519-sha256@libssh.org cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    curve25519-sha256@libssh.org cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+paramiko       server    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+paramiko       server    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+russh          server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+russh          server    mlkem768x25519-sha256      pq_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    mlkem768x25519-sha256      pq_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    mlkem768x25519-sha256      trailing       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    mlkem768x25519-sha256      coef3329       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    mlkem768x25519-sha256      coef4095       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    mlkem768x25519-sha256      cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+russh          server    curve25519-sha256          cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    curve25519-sha256          cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    curve25519-sha256          cl_zero        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+russh          server    ecdh-sha2-nistp256         cl_short       CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    ecdh-sha2-nistp256         cl_long        CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    ecdh-sha2-nistp256         cl_offcurve    CLOSES(FIN)                              CLOSES(FIN)                              aborts without DISCONNECT
+russh          server    ecdh-sha2-nistp256         cl_compressed  ACCEPTS                                  ACCEPTS                                  not fixed (compression: MAY)
+wolfssh        server    mlkem768x25519-sha256      normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        server    mlkem768x25519-sha256      pq_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768x25519-sha256      pq_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768x25519-sha256      trailing       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768x25519-sha256      coef3329       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768x25519-sha256      coef4095       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768x25519-sha256      cl_zero        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768nistp256-sha256    normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        server    mlkem768nistp256-sha256    pq_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768nistp256-sha256    pq_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768nistp256-sha256    trailing       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768nistp256-sha256    coef3329       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768nistp256-sha256    coef4095       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768nistp256-sha256    cl_offcurve    DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem768nistp256-sha256    cl_compressed  DISC 3 «»                                DISC 3 «»                                not fixed (compression: MAY)
+wolfssh        server    mlkem1024nistp384-sha384   normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        server    mlkem1024nistp384-sha384   pq_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem1024nistp384-sha384   pq_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem1024nistp384-sha384   trailing       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem1024nistp384-sha384   coef3329       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem1024nistp384-sha384   coef4095       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem1024nistp384-sha384   cl_offcurve    DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    mlkem1024nistp384-sha384   cl_compressed  DISC 3 «»                                DISC 3 «»                                not fixed (compression: MAY)
+wolfssh        server    curve25519-sha256          normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        server    curve25519-sha256          cl_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    curve25519-sha256          cl_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    curve25519-sha256          cl_zero        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    ecdh-sha2-nistp256         normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        server    ecdh-sha2-nistp256         cl_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    ecdh-sha2-nistp256         cl_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    ecdh-sha2-nistp256         cl_offcurve    DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    ecdh-sha2-nistp256         cl_compressed  DISC 3 «»                                DISC 3 «»                                not fixed (compression: MAY)
+wolfssh        server    ecdh-sha2-nistp384         normal         ACCEPTS                                  ACCEPTS                                  control ok
+wolfssh        server    ecdh-sha2-nistp384         cl_short       DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    ecdh-sha2-nistp384         cl_long        DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    ecdh-sha2-nistp384         cl_offcurve    DISC 3 «»                                DISC 3 «»                                conforms
+wolfssh        server    ecdh-sha2-nistp384         cl_compressed  DISC 3 «»                                DISC 3 «»                                not fixed (compression: MAY)

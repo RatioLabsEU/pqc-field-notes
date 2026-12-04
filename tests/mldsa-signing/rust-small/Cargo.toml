@@ -1,0 +1,16 @@
+# Wycheproof ML-DSA signing vectors against Rust crates with their own ML-DSA, at the same versions as ../../rust-go
+# (the latest published on crates.io).
+#
+# Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0.
+[package]
+name = "sign-rust-small"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+cryptoxide = { version = "=0.6.7", default-features = false, features = ["mldsa"] }
+purecrypto = { version = "=0.10.6", default-features = false, features = ["std", "mldsa"] }
+# "internal" only makes the internal module visible (FIPS 204 functions with a chosen rnd, "FOR TESTING ONLY"); the
+# program uses the normal public interface (macula_mldsa::sign) and, separately and under another name, the internal one.
+macula-mldsa = { version = "=0.3.0", features = ["internal"] }

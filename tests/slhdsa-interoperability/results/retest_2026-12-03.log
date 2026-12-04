@@ -1,0 +1,232 @@
+== sources (03-12-2026 16:07 UTC)
+   libbitcoinpqc 3edeca1ec87678ad3a34ac34906017c3e6d096dd 2026-11-27 tags: 
+   PQMagic 48e86077c72d0e36a57f9578064f7471b64622ad 2026-12-01 tags: 
+   btx 074dac167c26c1e091198f691ed5727817dba88a 2026-11-15
+   sphincsplus bas/fips205 ef36d20ff3588324ad69f844507b8217f008f35a 2026-05-13
+== ACVP
+   975de31eb83d87039ec88934fdc47d8c312b892d 2026-08-12 (pinned 975de31eb83d87039ec88934fdc47d8c312b892d); latest on origin/master: c719d09ba78c58c8a2083f0967c23fafb2e088bc 2026-12-01
+== OpenSSL 354f1cf64842dc03f30a97a3a4fd8a7b48e40807 (our own build)
+   built in $WORK/slhdsa-interop/libs/openssl-src
+   354f1cf64842dc03f30a97a3a4fd8a7b48e40807 2026-11-19
+   sha256 libcrypto.a: 112b34843c6c8477
+== end of fetch step: 03-12-2026 16:10 UTC
+
+### build step
+== libbitcoinpqc 3edeca1ec87678ad3a34ac34906017c3e6d096dd 2026-11-27
+   $WORK/slhdsa-interop/build/libbitcoinpqc/lib/libbitcoinpqc.a; secp256k1: $WORK/slhdsa-interop/build/libbitcoinpqc/lib/libsecp256k1.a
+   its own tests (ctest):
+         Start 6: ml_dsa_44_e2e
+     6/7 Test #6: ml_dsa_44_e2e ....................   Passed    0.00 sec
+         Start 7: rng_isolation
+     7/7 Test #7: rng_isolation ....................   Passed    0.82 sec
+     
+     100% tests passed, 0 tests failed out of 7
+     
+     Total Test time (real) =   8.62 sec
+== CONTROL: libbitcoinpqc with fors.c patched to the FIPS 205 order
+   difference from the original:
+   line in sphincsplus bas/fips205 (reference): 59:            indices[i] ^= ((m[offset >> 3] >> (~offset & 0x7)) & 1u) << (SPX_FORS_HEIGHT-1-j);
+== PQMagic 48e86077c72d0e36a57f9578064f7471b64622ad 2026-12-01
+   $WORK/slhdsa-interop/build/pqmagic/libpqmagic_std.a
+   -- SLH-DSA (FIPS 205): ENABLED with mode slh-dsa-sha2-128f;slh-dsa-sha2-128s;slh-dsa-sha2-192f;slh-dsa-sha2-192s;slh-dsa-sha2-256f;slh-dsa-sha2-256s;slh-dsa-shake-128f;slh-dsa-shake-128s;slh-dsa-shake-192f;slh-dsa-shake-192s;slh-dsa-shake-256f;slh-dsa-shake-256s
+== btx 074dac167c26c1e091198f691ed5727817dba88a 2026-11-15, src/libbitcoinpqc
+   -- Configuring libbitcoinpqc with SPHINCS+ variant: ref
+   $WORK/slhdsa-interop/build/btx/lib/libbitcoinpqc.a
+== test programs
+   interop_bitcoinpqc
+   acvp_bitcoinpqc
+   interop_control
+   acvp_control
+   interop_pqmagic
+   acvp_pqmagic
+   interop_btx
+   acvp_btx
+   acvp_openssl
+== ACVP vectors (975de31eb83d87039ec88934fdc47d8c312b892d 2026-08-12)
+   SLH-DSA-SHA2-128f    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-128s    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-192f    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-192s    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-256f    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-256s    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-128f   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-128s   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-192f   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-192s   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-256f   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-256s   keyGen=10 sigGen=52 sigVer=42
+== end of build step: 03-12-2026 16:11 UTC
+
+# SLH-DSA interoperability. 03-12-2026 16:11 UTC, machine: Linux 6.8.0-1070-azure x86_64; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# CPU: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz; 2 cores
+# OpenSSL 354f1cf64842dc03f30a97a3a4fd8a7b48e40807 (built here: no-shared no-tests no-docs)
+# ACVP usnistgov/ACVP-Server 975de31eb83d87039ec88934fdc47d8c312b892d 2026-08-12, SLH-DSA-{keyGen,sigVer}-FIPS205/internalProjection.json
+# libbitcoinpqc 3edeca1ec87678ad3a34ac34906017c3e6d096dd 2026-11-27; PQMagic 48e86077c72d0e36a57f9578064f7471b64622ad 2026-12-01; btx 074dac167c26c1e091198f691ed5727817dba88a 2026-11-15
+# In ACVP: "direct" = internal sigVer with M' as given, and external pure only with an empty context; "emulated" = external pure
+# with M' = 00 ‖ |ctx| ‖ ctx ‖ M built by the program. sigGen is not run (none lets the caller fix opt_rand).
+
+########## libbitcoinpqc: interoperability with OpenSSL
+   # libbitcoinpqc against OpenSSL 4.2.0-dev
+   == SLH-DSA-SHA2-128s  (libbitcoinpqc; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -3
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   controls correct in 1 parameter set(s)
+
+########## PQMagic: interoperability with OpenSSL (12 parameter sets)
+   # PQMagic against OpenSSL 4.2.0-dev
+   == SLH-DSA-SHA2-128s  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHAKE-128s  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHA2-128f  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHAKE-128f  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHA2-192s  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHAKE-192s  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHA2-192f  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHAKE-192f  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHA2-256s  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHAKE-256s  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHA2-256f  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   == SLH-DSA-SHAKE-256f  (PQMagic; messages: empty, "abc", 200 bytes)
+      value returned by the library's verification: own signature = 0, signature with one byte changed = -1
+      C1  control: the library verifies its own signature                                3/3
+      C1n control: the library rejects its signature with one byte changed               3/3
+      C2  control: OpenSSL verifies its own signature (own key, pure, empty ctx)         3/3
+      C2k OpenSSL signs with the library's key and verifies itself                       3/3
+      I1  library signature -> OpenSSL pure, empty ctx: accepted                         3/3
+      I3  OpenSSL signature, pure, empty ctx -> library: accepted                        3/3
+      K1  same seed -> OpenSSL gives the same keys (pk and sk)                           3/3
+      I2  diagnostic: library signature -> OpenSSL internal (M' = M): accepted           0/3
+      I4  diagnostic: OpenSSL internal signature (M' = M) -> library: accepted           0/3
+      I5  diagnostic: OpenSSL pure signature -> library with M' = 00 00 || M: accepted   0/3
+   controls correct in 12 parameter set(s)
+
+# end: 03-12-2026 16:12 UTC

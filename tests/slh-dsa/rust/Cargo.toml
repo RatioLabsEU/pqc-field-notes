@@ -1,0 +1,33 @@
+# SLH-DSA (FIPS 205) in Rust: NIST ACVP vectors and our own edge cases against
+#   - RustCrypto slh-dsa 0.1.0 (latest stable release) and 0.2.0-rc.5 (latest published, a release candidate)
+#   - fips205 0.5.0 (integritychain)
+#   - purecrypto 0.10.6 (KarpelesLab), slhdsa module
+# The two slh-dsa versions live side by side under different names (slh01, slh02). Versions pinned with "=".
+#
+# Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0.
+[package]
+name = "slhdsa-rust"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+slh01 = { package = "slh-dsa", version = "=0.1.0" }
+slh02 = { package = "slh-dsa", version = "=0.2.0-rc.5" }
+fips205 = { version = "=0.5.0" }
+# purecrypto (KarpelesLab), a pure-Rust toolbox with its own SLH-DSA ("slhdsa" feature)
+purecrypto = { version = "=0.10.6", default-features = false, features = ["std", "slhdsa"] }
+# Only used to compute PH(M) for the pre-hash interface of fips205 (the library takes the digest and its OID).
+sha2 = "0.10"
+sha3 = "0.10"
+rand_core = { version = "0.6", features = ["std"] }
+hex = "0.4"
+# slh-dsa 0.1.0 asks for signature "^2.3.0-pre.4"; Cargo now picks 2.3.0-pre.7, which changed the signature of
+# try_sign_with_rng (rand_core 0.9), and slh-dsa 0.1.0 no longer builds (E0405/E0643). The version it was published
+# with (2.3.0-pre.4, 27-07-2024) is pinned here.
+signature = "=2.3.0-pre.4"
+
+[profile.release]
+opt-level = 3
+debug = false

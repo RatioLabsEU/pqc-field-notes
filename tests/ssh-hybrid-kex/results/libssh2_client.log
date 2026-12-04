@@ -1,0 +1,873 @@
+# 29-11-2026 17:50:23 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# libssh2 main branch master dd1546700d0ed8ff7138bc1ccc288286fb3ab2b4 2026-11-18 12:28:56 -0800; OpenSSL 3.5.8 (/opt/conda) 
+# test peer: python 3.14.2; asyncssh==2.24.1 cryptography==50.0.2 paramiko==5.1.0 ; liboqs 0.16.0 5a1a854b0dc9f2141bdc771c555ee60c37950183 2026-07-09 10:28:37 -0400
+# implementation: libssh2 · side under test: client · repetitions: 2
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.029 s] connection 1 from ('127.0.0.1', 37862)
+  peer| [   0.029 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.029 s]   -> KEXINIT (532 B payload)
+  peer| [   0.031 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.072 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.074 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · 4a 82 7d 05 9f e0 12 e9 cf 4e cf 0c 58 5b cf a2 5a 45 85 c4 ba 79 9e 4c d8 07 b1 01 91 9f b0 5c 3c 51 37 e5 5f 04 50 77
+  peer| [   0.075 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.075 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.076 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 7c 3a e6 eb 38 24 9e 72 32 a7
+  peer| [   0.076 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 37876)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.031 s]   -> KEXINIT (532 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.073 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.075 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · ab 3c 27 95 c7 ae 97 18 44 9d c9 bf ce 41 18 62 3b 19 60 36 67 93 a1 09 bb d5 bf 00 61 9e 85 dd fd 8b c7 53 ed 46 ac 6c
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1266 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.078 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 3a f8 1f da cb 9b 42
+  peer| [   0.078 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.003 s)
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 37880)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.035 s]   -> KEXINIT (532 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.080 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · 19 4b e1 4f b7 d0 66 00 c0 cc a1 dd 90 43 ab 1d 1e bc d7 8e 19 37 f7 9e e7 0b 2a 3a f8 c5 8a 3e 87 6d 3b 44 f0 d5 95 0b
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.082 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 76 69 dc 22 03 f0 75
+  peer| [   0.082 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 37884)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (532 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.077 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.082 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · ff 14 cc af b1 b9 69 ae 25 5c b3 ab 7c 78 4b 39 8a 5b a3 59 b1 0b 43 cd 95 a9 fd 26 62 94 a3 fe 1c fa ee 13 36 49 37 00
+  peer| [   0.083 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.083 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.083 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 63 97 5b d1 7c d7 04
+  peer| [   0.083 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 37896)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.030 s]   -> KEXINIT (532 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.072 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.075 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · 68 05 82 97 4d 9f 6b b7 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.075 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.075 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.076 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 01 ca 91 6e 02 0a ac
+  peer| [   0.076 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: normal (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect normal
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 37912)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (534 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.077 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect normal · 64 5a 38 45 8b 0e c4 bb 67 51 fe bf b3 b1 2d bc 2b c3 81 11 b3 56 66 f3 d5 8a fb 9f bd 6e 0a 3e df 9b c1 11 9e 98 59 b2
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1300 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 12 52 3f 4f 97 19 e0 11 bc 4b
+  peer| [   0.081 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: pq_short (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_short
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 37922)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (534 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.077 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.080 s]   S_REPLY/Q_S sent: 1152 B (correct: 1153) · defect pq_short · 19 5d c5 2c 28 92 f7 13 8b dc 40 69 c4 d5 0b c2 26 2e b5 2d 4e 44 32 e6 1f 8c 30 1d 9b 91 05 93 ec 90 64 38 22 23 87 5a
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1299 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 a1 f8 d1 38 63 dc 28
+  peer| [   0.081 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: pq_long (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_long
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 37926)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.032 s]   -> KEXINIT (534 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect pq_long · 1a c4 d8 66 d1 b7 51 19 4d 1e d7 ca 31 12 ec fe b3 16 ce 11 3b 81 4c 4f 9b 94 0e e7 a6 4e 48 13 dc a7 77 26 98 df 75 4a
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1301 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.078 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 1d df d8 35 b1 5d e6
+  peer| [   0.078 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: trailing (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect trailing
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 37940)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.035 s]   -> KEXINIT (534 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.077 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.080 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect trailing · 45 05 d7 e4 9f 0d 8d cb 1f 9f 66 ee 07 ca 20 34 54 0c 62 81 f5 27 ba d1 96 31 3a cb 78 8b d0 d5 1a 17 09 e5 b5 65 f3 00
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1301 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 dd ca fc 23 09 eb 05
+  peer| [   0.081 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: cl_offcurve (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_offcurve
+  peer| [   0.026 s] connection 1 from ('127.0.0.1', 37956)
+  peer| [   0.026 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.026 s]   -> KEXINIT (534 B payload)
+  peer| [   0.028 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.068 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.071 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect cl_offcurve · 58 5c 22 b3 8c bf 45 23 35 6b 73 ea 03 da 5f 0c c9 7d e2 e9 55 e6 84 6b 0d 08 bb 48 b3 99 4e 61 84 9e 6b 05 25 b6 ed c8
+  peer| [   0.071 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1300 B payload)
+  peer| [   0.071 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.072 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 8b e0 5d 70 c5 ff 86
+  peer| [   0.072 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: cl_compressed (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_compressed
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 37968)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.036 s]   -> KEXINIT (534 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.082 s]   S_REPLY/Q_S sent: 1121 B (correct: 1153) · defect cl_compressed · c3 45 36 6a d8 a4 e8 03 9a c0 0e 16 eb f6 68 82 39 e6 94 b2 6d c0 ef 52 6d b3 39 a2 86 a9 4b 81 23 82 5e cc 03 41 fa 9a
+  peer| [   0.082 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.082 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.083 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 44 f0 e7 18 cf 46 0c 0c 46 9e
+  peer| [   0.083 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: normal (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect normal
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 37970)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (535 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect normal · e9 18 95 ed 57 02 fc 94 ae 03 38 49 ae 53 c9 4e 44 dd d4 2f 8f 54 8e 1b bf f0 a5 fc d6 77 12 16 37 e2 a4 84 67 8f 5e 72
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1812 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.082 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 eb c7 9d 6b 71 d0 e2 9c ba 3e
+  peer| [   0.082 s] RESULT: ACCEPTS_NEWKEYS (after 0.002 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: pq_short (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_short
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 37980)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.035 s]   -> KEXINIT (535 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.040 s]   S_REPLY/Q_S sent: 1664 B (correct: 1665) · defect pq_short · 90 d8 b4 60 18 3e 89 9d 56 06 b4 da 92 43 aa ae b7 92 5d f6 57 a6 12 15 d0 81 7e 76 b7 f9 46 2d 85 b9 d2 0e ea 7b 68 4c
+  peer| [   0.041 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1811 B payload)
+  peer| [   0.041 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.041 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 a5 bf 0e 7d 96 f8 c4
+  peer| [   0.041 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: pq_long (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_long
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 37986)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.037 s]   -> KEXINIT (535 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.083 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect pq_long · 0b be a6 56 a8 00 2e b7 09 bc 6d f0 13 17 04 21 60 5e f5 33 c3 23 40 2d 42 46 ac 39 14 cb 3a 64 52 93 f3 52 76 4f 11 4e
+  peer| [   0.084 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1813 B payload)
+  peer| [   0.084 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.084 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 15 4c 60 6a 1c ee 2f
+  peer| [   0.084 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: trailing (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect trailing
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 37996)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (535 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.080 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect trailing · 85 27 36 b5 71 52 66 69 30 e6 d2 ca 55 2a 44 fb bb 7b d1 c0 f3 22 3c a9 43 dc f0 5e 8a 81 82 d0 89 2e db 06 65 19 3a 00
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1813 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 96 fa b1 b0 bc 51 e0
+  peer| [   0.081 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: cl_offcurve (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_offcurve
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 38002)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (535 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect cl_offcurve · 21 8f a1 ad f4 78 b0 b7 3f 95 b8 db 26 b9 29 f4 f6 ab a0 69 03 3c 36 e7 fe 6e 63 74 87 5c 1b 70 6a e0 69 0a 45 45 a2 41
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1812 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 c1 e6 b4 d5 9c 16 21
+  peer| [   0.080 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: cl_compressed (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_compressed
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 38016)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.036 s]   -> KEXINIT (535 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.038 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.041 s]   S_REPLY/Q_S sent: 1617 B (correct: 1665) · defect cl_compressed · 8e 80 26 cf ea a3 fe d0 56 f1 b1 fe a1 bc 47 e8 97 cf 1f a2 3b 56 c5 21 99 03 0d 98 21 2c f3 ff f2 1a a6 e6 f4 1f 51 4c
+  peer| [   0.044 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1764 B payload)
+  peer| [   0.044 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.044 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 cc e1 b1 dd cb c1 e7 51 b8 28
+  peer| [   0.044 s] RESULT: ACCEPTS_NEWKEYS (after 0.000 s)
+----- [libssh2, client under test] curve25519-sha256, test server defect: normal (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect normal
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 38028)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.036 s]   -> KEXINIT (528 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · 13 fd 16 97 3c e4 03 e4 c6 7a c5 84 29 ac 8c 3e 38 6b 46 4e 1a 72 fa c0 2b 34 e3 b9 e5 da 84 65
+  peer| [   0.082 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.082 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.082 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 92 95 29 0a ca f3 ce 70 d6 f5
+  peer| [   0.082 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] curve25519-sha256, test server defect: cl_short (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_short
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 38032)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (528 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · 79 57 a3 92 7c b2 d8 12 69 02 4a 04 20 09 71 e0 e3 06 bc a6 3d e4 78 1e fd 37 bf 39 70 59 c6
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (178 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 ce 10 2b 4b bc 6f 6c
+  peer| [   0.079 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] curve25519-sha256, test server defect: cl_long (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_long
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 38046)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.032 s]   -> KEXINIT (528 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · a5 a2 a9 fc 0e e6 93 e1 6e b0 70 4d 92 fa 14 d2 e6 5a a2 36 cf 05 70 45 af 82 83 e5 f6 76 2d 20 00
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.078 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 ce 31 c8 9c 32 cd 48
+  peer| [   0.078 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] curve25519-sha256, test server defect: cl_zero (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_zero
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 38048)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.038 s]   -> KEXINIT (528 B payload)
+  peer| [   0.040 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.080 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.082 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.083 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.083 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.083 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 97 0d 2a 21 14 36 6a
+  peer| [   0.083 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 38054)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.036 s]   -> KEXINIT (529 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · 1b 90 c8 cd 0b 0a 29 ec 80 31 c2 c3 82 36 7c d0 28 f0 80 ae 2b e6 1e 7d a7 10 86 7c ff 4d c4 f1 88 00 c7 9a 06 69 ad 42
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 55 be cf db 4c c2 be 2f cd 0c
+  peer| [   0.080 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.029 s] connection 1 from ('127.0.0.1', 38070)
+  peer| [   0.029 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.030 s]   -> KEXINIT (529 B payload)
+  peer| [   0.031 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.072 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.072 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · 1a 6f 0b 88 b6 ee 4b 36 2f 52 4c 10 1a ba 94 61 f7 44 a4 de b1 6b 26 82 ef 12 bb 6b 8e 7e 50 01 f6 ab dd da 7d bb 8b 68
+  peer| [   0.073 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (211 B payload)
+  peer| [   0.073 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.074 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 a6 a6 9a 56 89 80 b4
+  peer| [   0.074 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 38086)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · d5 e8 49 9e 08 91 74 6c af 3e ce be 65 3e 2a 96 c1 05 68 fb 1d cf b1 1c 97 92 3f fc 0e e8 ee ac ca 20 0e ae a7 40 2f 00
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (213 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 75 95 86 d0 3b 3b 8e
+  peer| [   0.077 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 38096)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · a6 48 2d 61 f6 35 48 86 f9 54 74 92 be 1b 06 e3 e8 b9 98 19 21 ce e2 45 89 ef c1 2e ee 16 9b a6 e4 71 b7 e7 b7 3e 06 9d
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 2d 98 cd 96 41 e2 7d
+  peer| [   0.077 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 38100)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 03 b4 d2 8b bf e0 28 cf 33 b2 db 7c fc 87 7f 73 21 bd 04 1f 0c 3e 10 1a c3 67 4d b5 72 87 f9 a2 17
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.083 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 6f a4 e9 12 0d 83 f3 fa 23 7d
+  peer| [   0.083 s] RESULT: ACCEPTS_NEWKEYS (after 0.004 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: normal (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect normal
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 38104)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.030 s]   -> KEXINIT (529 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.073 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.074 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect normal · 04 71 ba 7c cf f7 02 d9 90 4e 84 2c c3 9c 5a b6 79 3d b4 8d ab 11 55 32 00 7a 45 97 80 41 f7 61 80 8f 5d 8c 1d e6 01 dc
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (244 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.076 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 39 ae 6a 7a 3c d7 4e 3d 1a 0c
+  peer| [   0.076 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: cl_short (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_short
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 38108)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 96 B (correct: 97) · defect cl_short · d8 0a 8b 3f b5 39 5b f2 a8 ac 0a 5f 7b 02 99 f2 3c cc ac ad 17 bd 28 7d da 32 77 b7 de a8 4c 88 d7 f8 5c 36 31 58 6c d6
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (243 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 81 c7 9b 80 be da 22
+  peer| [   0.077 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: cl_long (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_long
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 38116)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 98 B (correct: 97) · defect cl_long · ec 26 16 7a 84 c2 63 6f 59 81 2d 5e 03 cd 40 bc d0 87 53 1f 37 fb 0c 63 74 30 9e 5c da 66 da 5b fb d2 27 7c 90 de ad 00
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (245 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 25 f0 8e ba ee 17 bd
+  peer| [   0.079 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: cl_offcurve (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_offcurve
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 38118)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect cl_offcurve · 9c 0f dc f0 f2 4f 5c 07 04 74 0b 79 f8 ee 78 75 d0 83 16 1e a2 bd 85 ba 65 f4 f1 87 41 24 45 83 9e b7 b7 4a 0d ba d7 1c
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (244 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.078 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 a4 ac aa bc b0 20 4e
+  peer| [   0.078 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: cl_compressed (repetition 1)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_compressed
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 38132)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.032 s]   -> KEXINIT (529 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 49 B (correct: 97) · defect cl_compressed · 98 cd 9b ff 4e 26 17 1f 2b 68 e4 9b 6c 17 0c 63 9d fb f6 70 3a d5 f0 f4 0e 2b 1b e9 50 b8 b1 ff 4e dc ad 2c 36 b0 30 2d
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (196 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.078 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 53 67 42 09 01 21 7e 22 9f 79
+  peer| [   0.078 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 38136)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.032 s]   -> KEXINIT (532 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · 2b db 97 54 38 2c 6a c9 65 be 04 85 7b e7 1d 86 1b ed a5 bf 7c ba 3b 30 b9 dc 0d 7e 0c 5c 84 82 e6 29 9e 1d 8f db b8 54
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 65 9d df dc d7 71 db c7 53 99
+  peer| [   0.079 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 38142)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.032 s]   -> KEXINIT (532 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · e6 2f 88 32 63 7d b0 9e 16 96 1a c1 5d 9c fe ba 59 9b 2a 2d b5 3a dd 1e ac f7 00 d3 db 64 9c b1 7a 84 72 c5 e2 99 5b 59
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1266 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 e6 cc 89 9c 60 69 88
+  peer| [   0.079 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 38154)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.032 s]   -> KEXINIT (532 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · 1b 2e 24 cc f2 d3 1f 00 ad 19 bb b4 09 df 28 d7 e3 88 ca be 8d 9d 88 f6 dd 25 99 71 b1 f3 63 f8 b0 2d 3d 6e c8 1f 4a 7b
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.078 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 50 15 01 02 54 d0 d3
+  peer| [   0.078 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 38160)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.036 s]   -> KEXINIT (532 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · 88 ba 3f 99 90 2c 4e 48 46 73 cc 7f ae 2b d8 ff c2 d3 0e 49 20 6b 3f b5 62 17 1b de e6 66 92 49 91 63 74 13 e8 4c 76 00
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.082 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 a9 e2 73 ee 0e 93 78
+  peer| [   0.082 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 38176)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.036 s]   -> KEXINIT (532 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768x25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · d7 e6 e0 e4 ca 0c e1 42 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.039 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1267 B payload)
+  peer| [   0.039 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 1d cf 4b 02 99 0b eb
+  peer| [   0.040 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: normal (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect normal
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 38186)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (534 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect normal · de 40 6a 7e 78 70 fe ef 39 b3 aa d0 ea 46 fb 52 cb 16 f0 40 0c ed ab 3b 7a 90 e1 f7 ea d1 d2 2c 7a a3 53 2f 6d 6e 49 8d
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1300 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 f7 9a d0 63 7e 72 10 97 5b 5a
+  peer| [   0.079 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: pq_short (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_short
+  peer| [   0.024 s] connection 1 from ('127.0.0.1', 38196)
+  peer| [   0.025 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.025 s]   -> KEXINIT (534 B payload)
+  peer| [   0.027 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.067 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.070 s]   S_REPLY/Q_S sent: 1152 B (correct: 1153) · defect pq_short · 38 1f 59 99 b5 fd 46 3d 78 8d 37 ae 2f b4 9f a4 52 ba 29 ce 29 a2 45 02 13 e5 6b 12 fe 6a cd cb 8a ce 24 07 11 be 86 49
+  peer| [   0.070 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1299 B payload)
+  peer| [   0.070 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.071 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 89 00 b3 80 84 14 55
+  peer| [   0.072 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: pq_long (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_long
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 38202)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (534 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect pq_long · 41 62 2f 16 04 6d 09 fd 74 03 fa 04 d2 e5 4e ca 4e ff 02 e7 39 0b b1 44 e3 e9 09 19 c4 84 a8 bf e6 a8 0b 89 19 8c c3 e2
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1301 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 18 80 54 77 34 cc 87
+  peer| [   0.080 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: trailing (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect trailing
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 38204)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.036 s]   -> KEXINIT (534 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect trailing · 1d cb e5 a5 72 56 5a f9 c4 36 01 eb f9 9f 91 d3 87 86 40 7d e5 1d e7 be 9d 16 e6 be 46 d9 a4 13 8b 12 27 a5 ca f6 13 00
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1301 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 4f 86 af ba ab 5e 19
+  peer| [   0.081 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: cl_offcurve (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_offcurve
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 38218)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.035 s]   -> KEXINIT (534 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.077 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.080 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect cl_offcurve · 72 ab d6 0c ec c5 6d d3 ef e4 bb 7e ce 38 ee b5 2b 33 68 ed d7 f1 f3 4c ed 44 80 a9 ff f2 d0 48 85 08 32 40 3c 28 da 70
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1300 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 23 dc 43 a3 75 9d f2
+  peer| [   0.081 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem768nistp256-sha256, test server defect: cl_compressed (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_compressed
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 38222)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.036 s]   -> KEXINIT (534 B payload)
+  peer| [   0.039 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem768nistp256-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.081 s]   S_REPLY/Q_S sent: 1121 B (correct: 1153) · defect cl_compressed · 3f 5c ca 55 d1 8a d3 03 58 53 11 ea f1 ec ea 59 30 08 a8 24 78 2f 0f be 95 c7 39 b1 5c bb 27 64 4b c8 3f d6 e1 ba 57 24
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1268 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.082 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 18 31 ac 1d 7d d7 67 08 15 80
+  peer| [   0.082 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: normal (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect normal
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 38238)
+  peer| [   0.031 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.031 s]   -> KEXINIT (535 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.073 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect normal · 1f bd 73 ee aa c3 25 3b 70 13 44 0f 08 59 07 13 94 bb 33 f6 92 37 a8 5e 1a 9b 22 e6 e1 5d 1c cb 9e b5 28 22 ce f2 51 8a
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1812 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 f0 79 a3 32 4d f2 a7 67 26 1b
+  peer| [   0.080 s] RESULT: ACCEPTS_NEWKEYS (after 0.002 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: pq_short (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_short
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 38242)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (535 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1664 B (correct: 1665) · defect pq_short · 89 76 fa c6 83 4b 3b 61 96 89 de d8 c7 ef 81 5e f6 99 3a 7e 24 ea f1 07 0c 50 64 6e da c9 b3 5f 91 21 7f a4 77 11 a1 60
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1811 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 c9 3d 5e 6b cf 85 81
+  peer| [   0.081 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: pq_long (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_long
+  peer| [   0.112 s] connection 1 from ('127.0.0.1', 38252)
+  peer| [   0.112 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.112 s]   -> KEXINIT (535 B payload)
+  peer| [   0.114 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.154 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.158 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect pq_long · 26 8e 68 52 92 06 f6 1e fd ec 88 1f 3a 97 74 d4 fd ae f0 a6 90 84 36 d3 5d c8 cb 35 fc ba 7d 10 1c 04 8b 35 b8 26 5a 2d
+  peer| [   0.158 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1813 B payload)
+  peer| [   0.158 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.159 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 90 3f 93 73 bc 5a 2a
+  peer| [   0.159 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: trailing (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect trailing
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 38256)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (535 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.074 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect trailing · c5 e6 b8 6b 86 ce 55 9a f8 56 93 bb 96 64 80 50 fe 7b 27 dd fc 04 b6 83 1f 1c 80 3c 98 b4 90 4f 1c cb 4e 60 76 12 67 00
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1813 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 e4 fb 10 00 71 70 13
+  peer| [   0.079 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: cl_offcurve (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_offcurve
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 38264)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.032 s]   -> KEXINIT (535 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect cl_offcurve · 2b 62 56 bc cb 50 80 26 78 b4 28 90 52 71 40 81 38 03 06 d8 6c 8c a3 19 65 88 48 29 55 2b 20 5a 21 c8 a2 34 3a db 0f 1d
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1812 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 4d 6d f6 da 9e 90 54
+  peer| [   0.080 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] mlkem1024nistp384-sha384, test server defect: cl_compressed (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_compressed
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 38278)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.036 s]   -> KEXINIT (535 B payload)
+  peer| [   0.039 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,mlkem1024nistp384-sha384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.079 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.082 s]   S_REPLY/Q_S sent: 1617 B (correct: 1665) · defect cl_compressed · 62 02 96 bf 2d 51 5f 1e 0e 1b c6 8c bd 25 35 ce 88 cd 52 8e ff d8 c3 b5 9d f7 b4 9d 0b ee c4 a7 19 a6 25 e8 9b 4d 27 90
+  peer| [   0.084 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1764 B payload)
+  peer| [   0.085 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.085 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 1e dd d3 d2 d9 49 01 51 04 f8
+  peer| [   0.085 s] RESULT: ACCEPTS_NEWKEYS (after 0.000 s)
+----- [libssh2, client under test] curve25519-sha256, test server defect: normal (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect normal
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33406)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (528 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · f0 ef 88 7d 9d 8d fd 1d d0 c0 49 5b d7 e1 41 a7 c2 51 9a 0b a0 61 ec 76 a1 3c a9 d8 96 27 e7 67
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 4d 0d 65 77 e0 b3 17 d2 d3 26
+  peer| [   0.079 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] curve25519-sha256, test server defect: cl_short (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_short
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33414)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (528 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · 9d d0 6c 5a 7f af f5 ac 3c 09 5d 25 97 f9 d7 bb 35 e5 48 77 93 79 6b d7 1d c0 2f 31 72 6d c2
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (178 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 83 0c 06 75 e6 c5 ef
+  peer| [   0.079 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] curve25519-sha256, test server defect: cl_long (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_long
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 33428)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.035 s]   -> KEXINIT (528 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.080 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · e9 64 6a cc 0e 2f 19 b5 b7 2e 08 0d 75 11 94 aa 19 13 e8 09 26 19 78 9b d4 54 66 03 80 26 26 6c 00
+  peer| [   0.081 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.081 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 d7 e3 67 a4 be 5f 5f
+  peer| [   0.081 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] curve25519-sha256, test server defect: cl_zero (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_zero
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33440)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (528 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,curve25519-sha256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.078 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (179 B payload)
+  peer| [   0.078 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 48 59 95 d4 30 43 14
+  peer| [   0.079 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33454)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · 4a fb 8c 0c fc 21 20 1e 34 bf d7 17 ba 32 39 b9 c0 c1 a3 a3 d9 16 78 c7 77 14 37 3c e9 a3 8f 26 c2 77 48 ce b7 84 91 e2
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 f6 72 e4 03 3f fb 8f 9c 64 73
+  peer| [   0.077 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 33466)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.078 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · f0 f8 57 8a 08 9d c8 ec dd 4b 75 80 ce a9 8d ea 97 25 df dd 82 a7 d4 e0 9e b8 ed de 72 11 57 44 53 32 c9 30 22 cd 3f 9f
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (211 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 d5 59 ba 1b 3b 0e 34
+  peer| [   0.079 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33474)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · 9b 6a 68 4b 09 45 8f e5 bf e6 d9 50 66 98 3b d9 6b 2b 37 db cc bc 1b 9e ef 0a 66 79 25 c0 a6 68 2f 57 3d 12 c8 9a 49 00
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (213 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 94 65 53 90 46 4b cb
+  peer| [   0.077 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33476)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.075 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · d7 23 ba fa 3e 30 ba b0 ea 86 f4 a4 ca 6a ae 76 c3 cf 70 43 80 13 08 f0 fa 38 1f 3c ab c2 2a 5c 26 3a 21 2e 7a fb 90 b9
+  peer| [   0.076 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (212 B payload)
+  peer| [   0.076 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 d4 18 1a f7 f0 ce a2
+  peer| [   0.077 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33490)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp256 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 02 d1 28 a7 7d f3 a8 d7 a8 64 18 7c e7 ed 89 35 3c a8 db b4 05 ed a1 67 fe ab 7f 2e 49 28 4d 27 f4
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (180 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 57 f5 40 ab 4e f5 26 af 4a fe
+  peer| [   0.077 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: normal (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect normal
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 33500)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.077 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect normal · 2a b3 89 af dd 2b a6 80 dd 51 d9 d8 00 2c f8 55 0a c5 b9 25 56 c3 c3 57 77 41 08 d6 66 35 70 c5 d4 95 6f c5 a1 e2 31 27
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (244 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.080 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 da 4e 47 4a 58 13 40 e9 29 86
+  peer| [   0.080 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: cl_short (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.022 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_short
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 33506)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.032 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.075 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.076 s]   S_REPLY/Q_S sent: 96 B (correct: 97) · defect cl_short · 2c 00 33 f6 1d fd 46 a4 9c e9 f4 db 6e 75 b6 2d 7c 40 c0 22 d4 0a d9 26 c0 ee 1b cf 7b 0f 1c be 53 46 b1 4e d8 d5 68 d1
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (243 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.077 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 a6 8d f1 2b 8d 1a e9
+  peer| [   0.077 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: cl_long (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_long
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 33518)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.077 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.078 s]   S_REPLY/Q_S sent: 98 B (correct: 97) · defect cl_long · c2 e1 8c 75 10 88 08 6c 6d 42 0b 79 54 d8 2a fa 51 33 32 25 ad 76 12 6a 25 1a 6f 4a e1 3e 8e dd 12 8f 28 9d f3 be d2 00
+  peer| [   0.079 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (245 B payload)
+  peer| [   0.079 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 e4 ec 05 bd 1f 40 6b
+  peer| [   0.079 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.000 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: cl_offcurve (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-8 error=«Unable to exchange encryption keys»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_offcurve
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 33532)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.076 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.077 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect cl_offcurve · 15 16 ab e4 00 b3 8e a4 16 b7 13 59 d6 12 53 6b f8 83 54 65 4c e1 46 07 7b 28 3e c0 2c 56 87 5c 3b 5b c7 74 d7 c3 19 6d
+  peer| [   0.077 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (244 B payload)
+  peer| [   0.077 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.079 s]   <- DISCONNECT; raw packet: 00 00 00 24 07 01 00 00 00 0b 00 00 00 0f 4e 6f 72 6d 61 6c 20 53 68 75 74 64 6f 77 6e 00 00 00 00 8e 1b 4e 3b a9 ca a7
+  peer| [   0.079 s] RESULT: DISCONNECT reason=11 (BY_APPLICATION) «Normal Shutdown» (after 0.002 s)
+----- [libssh2, client under test] ecdh-sha2-nistp384, test server defect: cl_compressed (repetition 2)
+  client| (exit code 0)
+  client| RESULT_LIBSSH2 client: libssh2_session_handshake=-43 error=«Failed to get response to ssh-userauth request»
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_compressed
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 33548)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-libssh2_1.11.2_DEV\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=ext-info-c,kex-strict-c-v00@openssh.com,ecdh-sha2-nistp384 | host keys=ssh-ed25519,ecdsa-sha2-nistp256
+  peer| [   0.077 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.079 s]   S_REPLY/Q_S sent: 49 B (correct: 97) · defect cl_compressed · e3 81 08 e8 bd ef e4 3e dc 70 bc ce 37 34 fd 36 56 c8 bd 7c 16 9b 55 9c 70 d6 a8 51 5b 8b ec 62 aa c7 24 51 b5 eb 61 f6
+  peer| [   0.080 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (196 B payload)
+  peer| [   0.080 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.081 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 0a b9 91 1c 5f 79 6a ef 9b e4
+  peer| [   0.081 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+# end 29-11-2026 17:50:35

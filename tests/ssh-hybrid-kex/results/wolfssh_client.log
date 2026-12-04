@@ -1,0 +1,873 @@
+# 29-11-2026 17:49:15 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# wolfSSH v1.6.0-stable 8221e4ee48c93da6cea3325a91de2ecc00ae5f56 2026-10-06 16:03:51 -0600; wolfSSL v5.9.4-stable 3c5eead44904df64e6a5a1f4ebdce377d35a849a 2026-09-25 15:14:07 -0500 
+# test peer: python 3.14.2; asyncssh==2.24.1 cryptography==50.0.2 paramiko==5.1.0 ; liboqs 0.16.0 5a1a854b0dc9f2141bdc771c555ee60c37950183 2026-07-09 10:28:37 -0400
+# implementation: wolfssh · side under test: client · repetitions: 2
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 41030)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.032 s]   -> KEXINIT (532 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.035 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · 2b a0 a6 30 c0 a9 6b 8b 2a ad 62 a3 3e 26 d4 4e 19 a8 29 bc a1 af da c1 30 36 2b 78 d5 b1 b6 92 78 41 e7 ee 1e 95 11 24
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1337 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.037 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 41046)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.032 s]   -> KEXINIT (532 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.035 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · 8d 7a e7 f3 d9 2e b4 ad 9e e4 c0 7f f8 0a 38 9e 2c 26 45 4a 31 a3 27 2d a8 ee f4 ff e8 0f 34 18 7a 9c 8d 70 7a 89 9c 47
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1336 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.036 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.036 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 41050)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.032 s]   -> KEXINIT (532 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.032 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.035 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · c2 97 9c f3 56 f7 8f 00 b1 bd 7f 69 b9 ba 75 5a fd 0e 8e 75 05 ea 9a 0a f0 a3 c2 0a 50 d1 4c 8b 4c 92 2e e5 5d b6 7b 63
+  peer| [   0.035 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1337 B payload)
+  peer| [   0.035 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.035 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.035 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41060)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (532 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.034 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.036 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · 25 fa 61 2b 09 4c 89 fe 97 7d 4c 3e ba 4c 21 db bf a0 56 46 3e 97 e7 ad 8f 42 a0 e4 e4 8d 45 71 41 6f 5b a2 73 04 0a 00
+  peer| [   0.037 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1337 B payload)
+  peer| [   0.037 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.037 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 41076)
+  peer| [   0.031 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.032 s]   -> KEXINIT (532 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.032 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.034 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · c0 bb a0 33 66 95 5f 80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.035 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1338 B payload)
+  peer| [   0.035 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.035 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.035 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: normal (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect normal
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 41082)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.036 s]   -> KEXINIT (534 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.040 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect normal · a6 d2 5a 55 0b b5 90 c0 13 58 ac 85 be f7 cc 34 d1 b6 f1 ad cb e6 0e be 9f a9 05 ec 5b 3f 72 43 7a a5 a1 36 47 4c a0 34
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1370 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.043 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.043 s] RESULT: ACCEPTS_NEWKEYS (after 0.002 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: pq_short (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_short
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 41096)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.032 s]   -> KEXINIT (534 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.036 s]   S_REPLY/Q_S sent: 1152 B (correct: 1153) · defect pq_short · f5 58 c8 a8 b4 05 dd d3 91 e3 a0 af e7 b9 31 41 1e 04 75 4c 50 74 84 da 64 f4 93 4b d4 e0 f4 a4 ed 45 53 ae e1 b8 61 ea
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1369 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.036 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.036 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: pq_long (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_long
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41098)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (534 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect pq_long · cc 74 8a 19 94 06 a9 a2 91 b9 79 6a a6 57 f8 e0 65 67 92 a2 b3 f2 1f b0 80 62 df 73 e4 97 19 61 14 f5 d0 37 4f 15 ea 71
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1371 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.038 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: trailing (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect trailing
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 41100)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.037 s]   -> KEXINIT (534 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.038 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.041 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect trailing · 00 c8 eb 0b b5 8f 7f 7d f8 d4 d5 fd 26 3a e8 48 dc 37 96 5f 19 fc d9 04 ff 58 a1 04 04 b0 13 31 03 66 93 a4 0d 46 6d 00
+  peer| [   0.042 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1371 B payload)
+  peer| [   0.042 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.042 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.042 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: cl_offcurve (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_offcurve
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 41114)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.036 s]   -> KEXINIT (534 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect cl_offcurve · 3c f9 48 56 f2 46 88 0f 3e c9 6e f4 b0 c3 74 bd a4 18 2e d2 cb 13 3c 0c e1 a9 76 25 6b b9 92 6d 88 fe f6 51 73 b2 aa 35
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1369 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: cl_compressed (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_compressed
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 41120)
+  peer| [   0.031 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.031 s]   -> KEXINIT (534 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.032 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.035 s]   S_REPLY/Q_S sent: 1121 B (correct: 1153) · defect cl_compressed · b7 0b 27 2f d9 ff 00 02 56 1d 29 8a 97 ea e5 35 f6 25 4c 03 51 af e6 ee 4c 07 e3 83 82 fa 76 40 5b 1c 8c 35 7f df 4e b4
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1337 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.036 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.036 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: normal (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect normal
+  peer| [   0.029 s] connection 1 from ('127.0.0.1', 41128)
+  peer| [   0.029 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.029 s]   -> KEXINIT (535 B payload)
+  peer| [   0.029 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.031 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.034 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect normal · de a9 d4 0f 13 e9 ad 67 2d 61 ad 23 23 84 34 55 02 c4 f8 0c d6 82 a0 81 4a 5b 84 5c 7c 9f 36 18 3d 30 0e d3 9b bb 54 c6
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1882 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.039 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.039 s] RESULT: ACCEPTS_NEWKEYS (after 0.003 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: pq_short (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_short
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 41136)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (535 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.038 s]   S_REPLY/Q_S sent: 1664 B (correct: 1665) · defect pq_short · 4c e3 9c 6b 13 02 c5 16 54 fe fa df c7 6a 2e 20 ba 06 81 cc c5 ee 9e d4 53 71 dd 59 c2 19 ef 0b 13 3f 5f e5 13 02 bb e4
+  peer| [   0.039 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1882 B payload)
+  peer| [   0.039 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.039 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.039 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: pq_long (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_long
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 41138)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (535 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect pq_long · 8a 6a a1 61 49 c3 b1 1e ef f9 99 0a ce bb c1 03 cc 62 12 2b a8 35 17 9b 17 61 78 c5 d9 a1 28 f0 ae 2a 39 e9 12 3e 2d 1b
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1883 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: trailing (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.020 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect trailing
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 41144)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.032 s]   -> KEXINIT (535 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.034 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.038 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect trailing · fb b6 a5 cd 26 f1 67 e1 0f 38 64 aa 50 a1 41 05 69 43 bf c8 b6 b4 ed de 8b 2d 07 f6 82 bc d9 c3 d6 88 e0 b4 48 9e 79 00
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1882 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.039 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: cl_offcurve (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_offcurve
+  peer| [   0.039 s] connection 1 from ('127.0.0.1', 41146)
+  peer| [   0.039 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.039 s]   -> KEXINIT (535 B payload)
+  peer| [   0.041 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.041 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.045 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect cl_offcurve · 3a 2e 18 bf 3f 6d f8 bd 37 cf 8f 23 3f d2 68 d2 99 6c d2 00 2b 3d 64 90 6c 45 4f ff 5e 7a e4 88 c8 94 f0 df 66 1c 77 d7
+  peer| [   0.045 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1882 B payload)
+  peer| [   0.046 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.046 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.046 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: cl_compressed (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_compressed
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41158)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (535 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 1617 B (correct: 1665) · defect cl_compressed · 78 bb 3c 98 96 26 f8 88 1c a8 cc 8d 00 2b 66 0a 97 94 2d da 9e a8 24 75 cd 7e 08 da 5f 89 3b 7f ad 2d 78 30 96 44 8b 76
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1834 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] curve25519-sha256, test server defect: normal (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect normal
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 41162)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (528 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · 29 77 26 57 47 d1 44 e1 99 f1 76 2b 97 c2 32 81 90 a1 ed b6 8a d1 6b b9 43 6f 8b 71 b4 df 29 1c
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (248 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.039 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [wolfssh, client under test] curve25519-sha256, test server defect: cl_short (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_short
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 41172)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.030 s]   -> KEXINIT (528 B payload)
+  peer| [   0.031 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.031 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.033 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · e1 22 49 5d a1 6c d6 98 77 96 6e 07 e0 cc 5d f9 f1 d3 74 08 1c fd 7d d3 de de e0 37 5c f0 51
+  peer| [   0.033 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (248 B payload)
+  peer| [   0.033 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.034 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.034 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] curve25519-sha256, test server defect: cl_long (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_long
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41186)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (528 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.036 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · e6 96 3e d5 90 94 5d dc 97 5c f5 5f 18 a7 91 4c e3 16 02 0b f3 c8 17 5f cc 94 11 15 bf 64 f2 50 00
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (250 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.036 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.036 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] curve25519-sha256, test server defect: cl_zero (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_zero
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 41192)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.037 s]   -> KEXINIT (528 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.040 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (250 B payload)
+  peer| [   0.041 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.041 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.041 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 41200)
+  peer| [   0.031 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.031 s]   -> KEXINIT (529 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.032 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.033 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · ff d6 43 08 0d 39 9e 1f fd ef 2e 52 34 a8 66 37 8e a2 74 f5 3a 95 e4 7a 48 1c ab a5 55 14 53 2a bc ab 38 58 6f 73 2c 3f
+  peer| [   0.035 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (282 B payload)
+  peer| [   0.035 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.039 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.039 s] RESULT: ACCEPTS_NEWKEYS (after 0.004 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 41216)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.038 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · 3d 0e e5 6a 10 8f 46 7a 0f 2b 1d 4d 92 24 0d 74 1e 7c 38 34 d7 2e 9b fb c6 1c e5 43 76 0a 96 76 a7 65 5f d2 9d 0a 2b 25
+  peer| [   0.044 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (280 B payload)
+  peer| [   0.044 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.044 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.044 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.020 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 41232)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.036 s]   -> KEXINIT (529 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.041 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.041 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · 93 b6 e6 e8 67 4f 27 f4 be 25 b6 2d ac 02 fe 3d 23 2b 56 8d c3 45 9f dc 03 b9 d4 e7 81 f6 1d 65 26 74 7b 4a a6 19 b4 00
+  peer| [   0.047 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (283 B payload)
+  peer| [   0.047 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.047 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.047 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.126 s] connection 1 from ('127.0.0.1', 41246)
+  peer| [   0.126 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.126 s]   -> KEXINIT (529 B payload)
+  peer| [   0.127 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.128 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.128 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · f9 b2 55 18 4e 59 d6 c4 c2 4e 14 0e cb 1e 50 22 63 49 8e 7d ee c8 09 21 fa 0a ac e7 88 19 06 f8 06 ae f2 ee db 5c 4a 7f
+  peer| [   0.131 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (281 B payload)
+  peer| [   0.131 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.131 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.131 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41260)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.035 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 03 a6 61 cf aa 0b 03 b8 3c 08 a1 c5 b3 29 69 85 34 dc 13 87 5a 4e bf 1d 4e 44 b7 ce 46 df 64 bf 22
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (250 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.038 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: normal (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect normal
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41274)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.036 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect normal · 66 ff e5 82 73 68 cd df 85 ac 15 17 62 05 8e b7 d7 fc a9 35 c1 79 da d5 5c 9a 6d 00 6d 67 3a bf 16 1e 18 19 5d 71 34 3b
+  peer| [   0.039 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (313 B payload)
+  peer| [   0.039 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.043 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.043 s] RESULT: ACCEPTS_NEWKEYS (after 0.004 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: cl_short (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_short
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 41290)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.038 s]   S_REPLY/Q_S sent: 96 B (correct: 97) · defect cl_short · 78 21 47 b1 67 b2 4d f1 c6 b2 b8 b8 a0 c8 c6 54 4a 76 4b a0 37 a6 49 b2 7a 1b 95 5d 1a 31 5f ed de 19 00 44 3d 7b 2f 02
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (312 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.041 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.041 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: cl_long (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_long
+  peer| [   0.038 s] connection 1 from ('127.0.0.1', 41300)
+  peer| [   0.038 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.038 s]   -> KEXINIT (529 B payload)
+  peer| [   0.040 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.040 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.041 s]   S_REPLY/Q_S sent: 98 B (correct: 97) · defect cl_long · f6 a4 b7 0e 76 5b 1a 71 1a 9a 84 5e 40 b4 85 4b 95 b9 8b 25 78 b4 ff 77 89 f9 3f de 23 7d ee 51 b9 9f 32 c5 39 02 9e 00
+  peer| [   0.044 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (315 B payload)
+  peer| [   0.044 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.044 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.044 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: cl_offcurve (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_offcurve
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 41310)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect cl_offcurve · db a8 b0 50 27 ad 32 cb 53 63 03 aa 6d 7a d2 57 b6 24 92 d0 2d 11 51 a5 46 5d ec ba d5 f2 6f 75 85 bc 02 0e ff f9 6b 7e
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (314 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: cl_compressed (repetition 1)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_compressed
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 41322)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.038 s]   S_REPLY/Q_S sent: 49 B (correct: 97) · defect cl_compressed · 6e da f7 e3 a0 4a c2 98 d1 ad 22 7f b5 e4 a3 50 7c b6 4f 83 ee fb ce 59 f8 49 88 32 2c 75 67 9c e9 0e 4c 1a d6 21 79 9a
+  peer| [   0.041 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (267 B payload)
+  peer| [   0.041 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.041 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.041 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: normal (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 41328)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (532 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect normal · cb e2 ec 43 60 d5 c2 ac a0 24 b2 aa 29 8c 81 9d 23 5f d7 90 2b e8 b1 f2 4f 00 58 f7 39 11 31 74 43 6b 47 d4 5b 82 98 50
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1337 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.039 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.039 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: pq_short (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 41338)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.031 s]   -> KEXINIT (532 B payload)
+  peer| [   0.031 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.031 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.033 s]   S_REPLY/Q_S sent: 1119 B (correct: 1120) · defect pq_short · 33 54 4b 02 86 69 13 eb bb 4a 29 0c 28 e2 c1 94 79 ca 05 56 0a ef 0b 78 8c 4b 1c 14 35 2a 77 ba a2 4c 45 8b 4c 69 64 54
+  peer| [   0.034 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1335 B payload)
+  peer| [   0.034 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.034 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.034 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: pq_long (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 41354)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.037 s]   -> KEXINIT (532 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.040 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect pq_long · f0 45 1a 9d 00 37 90 00 10 69 11 4f 1a 2c 3d e8 22 d2 5a d0 7c d9 cf e2 3e d7 6b 01 25 f9 3d c8 e1 bb 4f b3 ff ce 91 6f
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1337 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.041 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: trailing (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 41360)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.035 s]   -> KEXINIT (532 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 1121 B (correct: 1120) · defect trailing · 2f 65 a7 5f a3 5e 88 33 49 7d e9 d2 9a 3a 12 7e 5f b1 59 a2 6c c1 63 d4 27 0c d0 64 da da 5f fb 1a 42 c4 64 73 dd 4a 00
+  peer| [   0.039 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1339 B payload)
+  peer| [   0.039 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768x25519-sha256, test server defect: cl_zero (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 41364)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.035 s]   -> KEXINIT (532 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 1216 B (expected 1216)
+  peer| [   0.038 s]   S_REPLY/Q_S sent: 1120 B (correct: 1120) · defect cl_zero · 3d 41 c3 11 ab 64 13 e1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1336 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.038 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: normal (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect normal
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41374)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (534 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.034 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect normal · b5 3f 22 28 77 3a ea 3e 5c 72 7c 76 10 c6 0e ff 85 3f fe f1 e1 0d a7 3a e7 4d a8 4a 7e 7a d7 bd c2 e6 ae 53 7a 2c 59 26
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1371 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s] RESULT: ACCEPTS_NEWKEYS (after 0.002 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: pq_short (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_short
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41382)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (534 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 1152 B (correct: 1153) · defect pq_short · fa 70 bd f0 60 de 1a d6 d2 86 29 a5 da 4c 42 73 c3 3f 69 2a 65 05 da 79 35 47 73 3d 37 25 6b f3 a1 b4 79 b1 68 4f 9f 55
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1370 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.038 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: pq_long (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect pq_long
+  peer| [   0.029 s] connection 1 from ('127.0.0.1', 41386)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.030 s]   -> KEXINIT (534 B payload)
+  peer| [   0.030 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.031 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.034 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect pq_long · f2 f4 05 ee 9d 01 ae 78 40 f7 a0 71 e9 f0 26 a9 af 62 0f 29 6c 63 76 8a f4 14 7e da a2 78 77 7d 76 73 87 5d 6c bf 71 ff
+  peer| [   0.035 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1371 B payload)
+  peer| [   0.035 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.035 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.035 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: trailing (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect trailing
+  peer| [   0.027 s] connection 1 from ('127.0.0.1', 41402)
+  peer| [   0.027 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.027 s]   -> KEXINIT (534 B payload)
+  peer| [   0.027 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.028 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.031 s]   S_REPLY/Q_S sent: 1154 B (correct: 1153) · defect trailing · af e0 1e bd 0d 32 d6 32 aa db 48 ea 16 ec 67 ed d2 ac 41 0d ce e6 c1 a4 fc 27 bd a5 c2 90 44 d1 9d 59 2f aa 06 3a f3 00
+  peer| [   0.031 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1371 B payload)
+  peer| [   0.031 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.031 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.031 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: cl_offcurve (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_offcurve
+  peer| [   0.039 s] connection 1 from ('127.0.0.1', 41408)
+  peer| [   0.039 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.039 s]   -> KEXINIT (534 B payload)
+  peer| [   0.040 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.040 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.043 s]   S_REPLY/Q_S sent: 1153 B (correct: 1153) · defect cl_offcurve · de 24 59 61 32 b7 86 67 e9 d4 ff 05 c1 d3 ca 68 da ef 1e 8c 30 e1 1e d9 57 0c 2a dc 7e 9c 67 ab 8d 6b 8a 40 1f 5b 48 cd
+  peer| [   0.043 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1370 B payload)
+  peer| [   0.043 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.044 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.044 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem768nistp256-sha256, test server defect: cl_compressed (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem768nistp256-sha256 · defect cl_compressed
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41424)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (534 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.034 s]   <- message 30: C_INIT/Q_C of 1249 B (expected 1249)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 1121 B (correct: 1153) · defect cl_compressed · 90 bb 41 d7 ce 05 07 03 73 11 94 80 2e 28 ad 91 ac 1c 7c b5 59 e3 d0 f3 a2 da 4b 6d 9c 3a e5 9d 59 cd ce b9 ef 93 b9 d2
+  peer| [   0.037 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1339 B payload)
+  peer| [   0.037 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.037 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: normal (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect normal
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 41430)
+  peer| [   0.033 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.033 s]   -> KEXINIT (535 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect normal · 7e c0 dd 52 84 a7 80 7b 91 62 63 5c 09 ff ff 73 88 46 0e e9 85 72 67 bf 3e a3 7d 54 d9 7d 49 62 10 66 0a bd 88 63 43 e9
+  peer| [   0.041 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1881 B payload)
+  peer| [   0.041 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.044 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.044 s] RESULT: ACCEPTS_NEWKEYS (after 0.003 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: pq_short (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_short
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 41440)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (535 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 1664 B (correct: 1665) · defect pq_short · 57 e6 6c 79 46 07 55 73 28 e6 ff 8b 87 98 79 92 75 cb ca 9a ec d7 77 1e 20 ef 5a f6 e8 41 f1 85 35 37 28 c4 95 94 d7 b6
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1880 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: pq_long (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect pq_long
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 41456)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.037 s]   -> KEXINIT (535 B payload)
+  peer| [   0.038 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.039 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.042 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect pq_long · ac a7 ed bb 68 01 8e 3c 29 e2 f7 9e 4b 91 1b 4c 60 5d 0d 0c dc 09 a7 06 35 fb a3 3b 9a 8f 64 d2 03 02 78 5a 82 df 0e a0
+  peer| [   0.043 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1884 B payload)
+  peer| [   0.043 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.043 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.043 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: trailing (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect trailing
+  peer| [   0.037 s] connection 1 from ('127.0.0.1', 41462)
+  peer| [   0.037 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.037 s]   -> KEXINIT (535 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.039 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.043 s]   S_REPLY/Q_S sent: 1666 B (correct: 1665) · defect trailing · 78 76 89 73 3d ef 97 b0 f8 ea e6 cb 1f 03 a4 b2 f5 6c d4 e4 8f 23 d6 57 73 3d af da 91 22 e8 9e 53 b1 05 ff 3f 5e a6 00
+  peer| [   0.044 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1884 B payload)
+  peer| [   0.044 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.044 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.044 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: cl_offcurve (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_offcurve
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 41478)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.030 s]   -> KEXINIT (535 B payload)
+  peer| [   0.030 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.032 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.035 s]   S_REPLY/Q_S sent: 1665 B (correct: 1665) · defect cl_offcurve · 87 e0 58 fc 45 ac ee cf 5f c1 eb dd 10 9b 07 cd bc 98 61 c8 81 f2 e7 95 58 93 88 37 40 f1 2a 8a 98 05 b6 78 91 5e 2b 97
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1881 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.036 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.036 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] mlkem1024nistp384-sha384, test server defect: cl_compressed (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · mlkem1024nistp384-sha384 · defect cl_compressed
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 53112)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (535 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 1665 B (expected 1665)
+  peer| [   0.040 s]   S_REPLY/Q_S sent: 1617 B (correct: 1665) · defect cl_compressed · dc b3 c9 1c 5f 87 03 da 72 11 8a 3f 94 44 c7 25 97 5f 9a 6e 07 5e b1 61 bd 50 4f 10 b8 1a 18 4f 5a d3 69 63 7d f9 99 09
+  peer| [   0.041 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (1834 B payload)
+  peer| [   0.041 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.041 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.041 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] curve25519-sha256, test server defect: normal (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect normal
+  peer| [   0.031 s] connection 1 from ('127.0.0.1', 53114)
+  peer| [   0.031 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.031 s]   -> KEXINIT (528 B payload)
+  peer| [   0.031 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.031 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.034 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect normal · 39 9a dd 87 19 26 a6 1e 3f a8 ca 93 06 90 63 3e bc 06 63 c4 64 97 78 9a 7c 34 73 04 af 4e ae 30
+  peer| [   0.034 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (248 B payload)
+  peer| [   0.034 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.035 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.035 s] RESULT: ACCEPTS_NEWKEYS (after 0.001 s)
+----- [wolfssh, client under test] curve25519-sha256, test server defect: cl_short (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_short
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 53126)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.035 s]   -> KEXINIT (528 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 31 B (correct: 32) · defect cl_short · 90 a7 80 66 ca e2 14 9f 8f db aa de ce 0e 32 17 30 2a 4f a0 0c 2a 62 19 2c 48 69 27 09 d3 e3
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (247 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.038 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] curve25519-sha256, test server defect: cl_long (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_long
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 53140)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.036 s]   -> KEXINIT (528 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 33 B (correct: 32) · defect cl_long · d4 78 1a 8f 20 89 84 3c d4 8c d5 75 3a 17 01 f5 4c 33 47 68 a4 9f 7a c6 79 4e f7 56 ec d1 e8 19 00
+  peer| [   0.039 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (251 B payload)
+  peer| [   0.039 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.039 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.039 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] curve25519-sha256, test server defect: cl_zero (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · curve25519-sha256 · defect cl_zero
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 53150)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (528 B payload)
+  peer| [   0.034 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.034 s]   <- message 30: C_INIT/Q_C of 32 B (expected 32)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (249 B payload)
+  peer| [   0.037 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.037 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: normal (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 53162)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.035 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.036 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect normal · 85 d4 bf c2 fd 7d 55 68 3e 73 b3 8c b4 c7 60 9e 5b 03 4d 7d c6 88 a0 fb 79 da 98 2e a8 2c a1 b5 07 c6 fc d6 cc 5e 06 84
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (282 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.042 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.042 s] RESULT: ACCEPTS_NEWKEYS (after 0.003 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: cl_short (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.024 s] connection 1 from ('127.0.0.1', 53164)
+  peer| [   0.024 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.024 s]   -> KEXINIT (529 B payload)
+  peer| [   0.024 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.025 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.025 s]   S_REPLY/Q_S sent: 64 B (correct: 65) · defect cl_short · 63 2a 9d dd 75 bd c7 7b 1b 3c 15 7f 8a cc 21 74 12 d8 ce 43 78 53 65 b0 8c e8 ee 61 f6 2c 6e b6 e7 ba 4c 6c 21 3d f3 73
+  peer| [   0.028 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (281 B payload)
+  peer| [   0.028 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.028 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.028 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: cl_long (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.033 s] connection 1 from ('127.0.0.1', 53180)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.035 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.035 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.035 s]   S_REPLY/Q_S sent: 66 B (correct: 65) · defect cl_long · bc 4b 30 76 d9 e2 85 b5 54 6c b4 bc fb fd 35 5a 3b 9e af 0e 05 95 0e 36 e0 c4 a0 15 ab 31 31 4a c1 72 aa 8f 6d 65 cf 00
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (283 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.038 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: cl_offcurve (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 53184)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.032 s]   -> KEXINIT (529 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.034 s]   S_REPLY/Q_S sent: 65 B (correct: 65) · defect cl_offcurve · fe a7 81 87 30 f3 31 65 39 37 61 06 4a 97 c5 38 00 f4 b8 00 25 c6 4d d8 b8 37 00 a1 c8 75 f4 c8 6b 76 a3 5a b0 9c 8c 98
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (281 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.036 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp256, test server defect: cl_compressed (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.036 s] connection 1 from ('127.0.0.1', 53188)
+  peer| [   0.036 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.036 s]   -> KEXINIT (529 B payload)
+  peer| [   0.037 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.037 s]   <- message 30: C_INIT/Q_C of 65 B (expected 65)
+  peer| [   0.038 s]   S_REPLY/Q_S sent: 33 B (correct: 65) · defect cl_compressed · 02 29 66 49 d6 30 de 7d 6f ea 07 b9 45 53 f4 84 bb 8b 0b 09 f3 bd 92 5c 91 af 3d 04 f1 89 a3 6c 00
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (250 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: normal (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect normal
+  peer| [   0.035 s] connection 1 from ('127.0.0.1', 53202)
+  peer| [   0.035 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.036 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.038 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.039 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect normal · dc 2b 99 cc 58 3c c7 aa d5 46 7b 39 43 24 98 b2 ec 89 15 e5 a1 79 ce 08 f6 0e 6e 10 5b 7b 73 b9 b9 8f d4 57 f7 c4 4f 1c
+  peer| [   0.043 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (315 B payload)
+  peer| [   0.043 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.045 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.045 s] RESULT: ACCEPTS_NEWKEYS (after 0.002 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: cl_short (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_short
+  peer| [   0.032 s] connection 1 from ('127.0.0.1', 53218)
+  peer| [   0.032 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.032 s]   -> KEXINIT (529 B payload)
+  peer| [   0.033 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.034 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.035 s]   S_REPLY/Q_S sent: 96 B (correct: 97) · defect cl_short · c4 dc 8f 9b 17 ce 3c f9 1d 82 7d 8e cb 85 12 78 05 32 4f 9b 7f 3e 3f 59 18 8b 08 c5 d5 b9 4b e4 b0 e0 7c bf 2e a0 45 b3
+  peer| [   0.038 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (312 B payload)
+  peer| [   0.038 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.038 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.038 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: cl_long (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_long
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 53232)
+  peer| [   0.031 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.031 s]   -> KEXINIT (529 B payload)
+  peer| [   0.031 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.034 s]   S_REPLY/Q_S sent: 98 B (correct: 97) · defect cl_long · 4d 25 2a 88 10 02 d9 af 07 af fa eb 93 5b 08 8c e5 ba 15 dc 97 e8 16 62 46 fa f0 f0 1e aa e1 f2 66 81 95 06 a5 ca 68 00
+  peer| [   0.037 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (314 B payload)
+  peer| [   0.037 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.037 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.037 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: cl_offcurve (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.018 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_offcurve
+  peer| [   0.034 s] connection 1 from ('127.0.0.1', 53234)
+  peer| [   0.034 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.034 s]   -> KEXINIT (529 B payload)
+  peer| [   0.036 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.036 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.037 s]   S_REPLY/Q_S sent: 97 B (correct: 97) · defect cl_offcurve · db 85 9b e1 ab bd 66 94 a5 ae 12 d4 f7 f1 e4 ed 28 d4 ed a6 ad 7c 15 16 81 dc 87 99 3e ff d7 42 35 60 a0 14 e8 44 78 7f
+  peer| [   0.040 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (313 B payload)
+  peer| [   0.040 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.040 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.040 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+----- [wolfssh, client under test] ecdh-sha2-nistp384, test server defect: cl_compressed (repetition 2)
+  client| wolfSSH error: Couldn't connect SSH stream.
+  client| (exit code 1)
+  peer| [   0.017 s] READY test server on 127.0.0.1:6501 · ecdh-sha2-nistp384 · defect cl_compressed
+  peer| [   0.030 s] connection 1 from ('127.0.0.1', 53236)
+  peer| [   0.030 s]   <- line: b'SSH-2.0-wolfSSHv1.6.0\r\n'
+  peer| [   0.030 s]   -> KEXINIT (529 B payload)
+  peer| [   0.032 s]   client KEXINIT: kex=mlkem768x25519-sha256,mlkem1024nistp384-sha384,mlkem768nistp256-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group16-sha512,diffie-hellman-group-exchange-sha256,ext-info-c,kex-strict-c,kex-strict-c-v00@openssh.com | host keys=rsa-sha2-256,rsa-sha2-512,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521
+  peer| [   0.033 s]   <- message 30: C_INIT/Q_C of 97 B (expected 97)
+  peer| [   0.034 s]   S_REPLY/Q_S sent: 49 B (correct: 97) · defect cl_compressed · d9 72 f7 24 8f 38 a3 3a 71 f5 fe ff 72 92 c9 ce 1e 6c fe 63 44 2f 54 ef f9 10 67 c9 e8 0b 7b c1 69 13 45 3b 20 5f d5 0d
+  peer| [   0.036 s]   -> KEX_ECDH_REPLY/KEX_HYBRID_REPLY (267 B payload)
+  peer| [   0.036 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.036 s]   <- DISCONNECT; raw packet: 00 00 00 14 06 01 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.036 s] RESULT: DISCONNECT reason=3 (KEY_EXCHANGE_FAILED) «» (after 0.000 s)
+# end 29-11-2026 17:49:25

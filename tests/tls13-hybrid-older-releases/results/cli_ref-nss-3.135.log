@@ -1,0 +1,405 @@
+# 29-11-2026 21:12:58 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# NSS master 5eae8b16c663441a8a5f1d6a9aa103e931b1ec58 2026-11-25 18:35:48 +0000 (3.135); NSPR 4.41
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# client side: illegal_parameter (02 2f) required for a malformed server share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: normal (repetition 1)
+  (the client exited with 124)
+  tls13_peer server| [   0.058 s]    server share: 1120 B (correct: 1120 B), defect normal; start 873029dfbd3a4d10 ; end 1ab4ed61afeeff1656870f15a41617322459450b91421b61dee43c67794c03d9876a1ab75f26015f
+  tls13_peer server| [   0.559 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.573 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.573 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.577 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: normal (repetition 2)
+  (the client exited with 124)
+  tls13_peer server| [   0.055 s]    server share: 1120 B (correct: 1120 B), defect normal; start f021c6943dbaf7f6 ; end 37ac65aec5a0fe004b5c837455b6f70fbb13285515bbf6014ff4f556ff4a9955ee15c09cd8503d3a
+  tls13_peer server| [   0.556 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.564 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.564 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.568 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.053 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 59188fb7ae3b9fd4 ; end f769467bb7085d2a1da0c90ff427a2efb5f632a1b6adc840ade07a2ff62cbb5ac5fde2220ec72626
+  tls13_peer server| [   0.053 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 842613 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.063 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start e7c84cfaba9fa750 ; end fe662b6bb171276a866839ffb76ed48a7686c214abebbaa73f144856e6db3b45e89eb6e805b4072d
+  tls13_peer server| [   0.066 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 842644 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.063 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start 693257ad316d5ce3 ; end 76b4bc81da4bb3004acdf7f6fd3fd3cec2d4dcaf91db9a9b38725a0567a01c58c7cbe67d768d8516
+  tls13_peer server| [   0.064 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 842676 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.127 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start b27c62d1cb6148ce ; end 6d532154f777ef00821a17132e511c363edae1e373f7475edd063d93e22697dff468c72f4adda14e
+  tls13_peer server| [   0.128 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 842727 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.068 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start d7de93d7505b2cc3 ; end 77aa444f41e5b197e803e1c23d1e140aa8f0c4884658603d1e73639953149dcc5e4b92da59901200
+  tls13_peer server| [   0.068 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 842760 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.065 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 524e039a5a5824f2 ; end 168d255d7d47e89466eeda32d912e67ef320904b01cf8a5ef7517b3d77db7f5f9664d212881c2900
+  tls13_peer server| [   0.065 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 842791 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.054 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start bc1076d5dbbbf491 ; end f1156b32b7593efd0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.054 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 842823 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.056 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 6edba14d370bc841 ; end ec26173a9bb65db00000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.056 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 842854 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 1)
+  (the client exited with 124)
+  tls13_peer server| [   0.070 s]    server share: 1153 B (correct: 1153 B), defect normal; start 04ea2f2fe421107e ; end 13e5b6423ccb3fbe1e4fde184ce5374791ace7573b25350e9747538e052f4a0a4e355aee72385fb7
+  tls13_peer server| [   0.571 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.584 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.585 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.589 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 2)
+  (the client exited with 124)
+  tls13_peer server| [   0.054 s]    server share: 1153 B (correct: 1153 B), defect normal; start 0448e2ae6913478f ; end 4c03dcef625c326774a2095fd8376b02ea50bbc077f8319bc342997eac800107f2255362b844c18c
+  tls13_peer server| [   0.555 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.568 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.568 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.573 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.060 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 045114833e93d4ec ; end 30748dc34d2db9eebef0074a8f897f15aa697f00f302cd2e3fb52cf85f02389377044b4ff6b16fcd
+  tls13_peer server| [   0.061 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843092 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.059 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 0484d983d4ba34bb ; end d1ddeb7dfec7c734f98a3ba3b7a34ef821da8d54c78d86fff8e31e0a0ea2ea84d66213276ece3e8c
+  tls13_peer server| [   0.060 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843124 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.055 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 041a4fd1adae1be6 ; end 6edcdf9246c18b7d79217c76b176adf50f0131400e2150a3cb2e2bdc57e35f6c83a747ff97303000
+  tls13_peer server| [   0.056 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843156 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.050 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 0490fee768416127 ; end 1c0a9dece2eff7588e9d6bd9f2dab32fa0ed6ebc154742aa125f0aa2288faf10a49b90b40571dc00
+  tls13_peer server| [   0.051 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843187 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.059 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 040314fd95e8b187 ; end 0b4157e53c7ae15e193af76848088ac6c2325e41b3e26861dcffa8686e646de24578b49a49e0f500
+  tls13_peer server| [   0.061 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843219 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.045 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 04c13fb621b2a0d5 ; end 7a008915322addc30289e3274d4ee83bc19a77115b4b2e43743f5bbb7ed3147aa462e883adf62300
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843250 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.060 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 04481e41f61c5277 ; end c0e6fe700d53ec82927a33445dc1575b94ec3ba18d1d568e2925297a9e84a8fd1e998bc141c67cfe
+  tls13_peer server| [   0.061 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843282 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.062 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 0485aeb6546ba82d ; end 4248c95b2d156aaa6684f98337a4a7601232d4fca4110bef69a67299162fa39500321a5ca626c907
+  tls13_peer server| [   0.062 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843314 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.059 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 07da05d81a11af43 ; end d1530f7d49cc1b49e064cfefb8dc9982a23a5532ed475fe47fb6a54cf051199aa82979f423c45de4
+  tls13_peer server| [   0.059 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843346 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_UNSUPPORTED_EC_POINT_FORM: Unsupported elliptic curve point form.
+----- [client ref-nss-3.135] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.066 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 065c114e1f958443 ; end 1765662eb48680866243585589adc672075673582c3e669d15498da131d818114493169151dc49a0
+  tls13_peer server| [   0.066 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843377 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_UNSUPPORTED_EC_POINT_FORM: Unsupported elliptic curve point form.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 1)
+  (the client exited with 124)
+  tls13_peer server| [   0.047 s]    server share: 1665 B (correct: 1665 B), defect normal; start 04fbf000d605320b ; end 37cd6f75a56f9e457aeaf99a154890a19c331081a9eca9ab49e49615e6d010765e6e8ae71872bae7
+  tls13_peer server| [   0.548 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.561 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.561 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.565 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 2)
+  (the client exited with 124)
+  tls13_peer server| [   0.054 s]    server share: 1665 B (correct: 1665 B), defect normal; start 04f8f387b1d9cffa ; end e27d6109e32d203258b6d4df1e01639201dfd64e0a57dde761264a6f237b8b49e6490fc78d44d9f9
+  tls13_peer server| [   0.555 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.568 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.568 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.573 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.056 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 0492455df99b2b9c ; end 885a3fd90d34c479cb8bca3a2a4a8ecc0631ffb2b9cab1b59c6afbd13971fa2f72eb208d62aa0c83
+  tls13_peer server| [   0.057 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843615 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.050 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 04f5b67c199a54b8 ; end 86abdaef0a1431925b2f4a61d081eb8e5227a5ecf8cea29e90d394d8d1581ccc11f1c97b5d6b3386
+  tls13_peer server| [   0.051 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843646 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.053 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 0463030ab8a342e3 ; end 9e47c22385b71779a9bbf05bc35e985884dc54fc1511d32a129d6e6fda90d4b34518d090fc03d500
+  tls13_peer server| [   0.054 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843679 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.065 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 040b45b08cf23f36 ; end e66007cf9ad8d99441ced3f900ce1c0803616ce339860a1f2114b31ef767696e5b17c3aef1683100
+  tls13_peer server| [   0.066 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843710 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.056 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 0433e16c483c06d6 ; end 177d3e4b738433c2328c6f9663ac4ef0417aebadd32c4932deb7c9459366402e1a72b2ebcb8c9300
+  tls13_peer server| [   0.058 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843742 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.070 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 04da2f5cce55a6c5 ; end 1b036bb0d06fc05ea99c753180d6e4b39a38d8d024837dd9eb1685995045984a772202ea8fa4d400
+  tls13_peer server| [   0.071 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843773 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_RX_MALFORMED_HYBRID_KEY_SHARE: SSL received a malformed hybrid key share handshake extension.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.051 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 049a12f8c14a7f95 ; end add4a66aa4710f57faef1b998db7ae30df1c3ff841ac3145679ca8aa6cbd5e3bbcdf1cdc5b713a6a
+  tls13_peer server| [   0.051 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843805 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.065 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 044c5e9394e493b5 ; end 9a579a4aec349899036cd15aa6bb0067bae7388b391abd49dbb3c8328b1f40d9eb474958ff2d23f7
+  tls13_peer server| [   0.067 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843837 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.070 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 07c07877118b2df3 ; end d19d2ba0dcaea02ddbb743fa9d894eed8a0d7e2f8857ec87aa6b34c0f62d5593a9633c7c1cfc13d4
+  tls13_peer server| [   0.071 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843869 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_UNSUPPORTED_EC_POINT_FORM: Unsupported elliptic curve point form.
+----- [client ref-nss-3.135] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.068 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 0755d7c10847ae63 ; end a46e4d808a2f788a2613048b620cef7352e54ebc3ed6ae3f00645da78885846b9a969854fb782f66
+  tls13_peer server| [   0.069 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 843900 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_UNSUPPORTED_EC_POINT_FORM: Unsupported elliptic curve point form.
+----- [client ref-nss-3.135] tls13_peer server: x25519, server share: normal (repetition 1)
+  (the client exited with 124)
+  tls13_peer server| [   0.070 s]    server share: 32 B (correct: 32 B), defect normal; start b178aacb421227f6 ; end b178aacb421227f69bf55ee38247593cfaafa4d8f9c3b47584cb11c3596df92b
+  tls13_peer server| [   0.571 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.584 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.585 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.589 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: x25519, server share: normal (repetition 2)
+  (the client exited with 124)
+  tls13_peer server| [   0.054 s]    server share: 32 B (correct: 32 B), defect normal; start 8301c26226a09756 ; end 8301c26226a09756a7eade0071d533156cd9ca69b633391f127ffbdd232fae74
+  tls13_peer server| [   0.556 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.569 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.569 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.573 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: x25519, server share: ecdhe_short (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.063 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start e5066b6fb8fbfc83 ; end e5066b6fb8fbfc83097fb94a29a1a3ffe07539374fc352e9504ef9a02f9ab4
+  tls13_peer server| [   0.064 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844225 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: x25519, server share: ecdhe_short (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.063 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 2a25ef0afc579ff6 ; end 2a25ef0afc579ff69cd92a068f0cf4ed2dcbe86ab4f37c4c3f4385f4b9e665
+  tls13_peer server| [   0.064 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844256 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: x25519, server share: ecdhe_long (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.057 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 3333c14ecb2395d0 ; end 3333c14ecb2395d0f6db4281c81f0452a0d8407cb81a3ec5d438b299b2bfc51900
+  tls13_peer server| [   0.058 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844289 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_ARGS: security library: invalid arguments.
+----- [client ref-nss-3.135] tls13_peer server: x25519, server share: ecdhe_long (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.063 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start f422dfbebcf4a092 ; end f422dfbebcf4a09294b34088545b5afe30e1ad9c40ba4a87368b34769f27414d00
+  tls13_peer server| [   0.063 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844320 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_ARGS: security library: invalid arguments.
+----- [client ref-nss-3.135] tls13_peer server: x25519, server share: ecdhe_zero (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.056 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.057 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844352 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: x25519, server share: ecdhe_zero (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.057 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.058 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844383 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: secp256r1, server share: normal (repetition 1)
+  (the client exited with 124)
+  tls13_peer server| [   0.047 s]    server share: 65 B (correct: 65 B), defect normal; start 04af7ddb7dc57dce ; end 606c786a6b24b965f85f66a7cc73ca7b765cfd4380cee96e2a413f98ff012de86eae6162fcf0d07b
+  tls13_peer server| [   0.554 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.569 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.569 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.573 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: secp256r1, server share: normal (repetition 2)
+  (the client exited with 124)
+  tls13_peer server| [   0.058 s]    server share: 65 B (correct: 65 B), defect normal; start 04b681d8fa30836d ; end c4dff4f587bda60dc6a636ca3db0089937424b6f94d986eb6c04525f1b0435a5e9230eee44a1dabb
+  tls13_peer server| [   0.565 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.571 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.571 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   4.576 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| 0 cache hits; 0 cache misses, 0 cache not reusable
+  client| 0 stateless resumes
+  client| Received 0 Cert Status items (OCSP stapled data)
+  client| hello from tls13_peer (test server)
+----- [client ref-nss-3.135] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.057 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 042039374ed3d983 ; end 0f8281eceeb7753d44340d50d10594c78a64245919885f80496f09a4a6754ef20c92012377820d6d
+  tls13_peer server| [   0.058 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844619 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.054 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 0400144a50aedda0 ; end cc191ab6dd6bd0ff0e50e449c87de1bd2622b92a8b14bbe2b6152cce2c62ce0dd67d4096a97f3cc1
+  tls13_peer server| [   0.054 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844651 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.062 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04c0c2775c05cadb ; end 064428fabd52a5bd6810a818db7c0ccb0dba55d7396b77124e753c4813aca408aff3e8a76d424f78
+  tls13_peer server| [   0.062 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844683 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.142 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04c99dbbdd701d49 ; end b3df5382c9fb2aebbe292165cd457dbd38ec70bb69993f8c903f2f40e211b71216a487affa51cd5f
+  tls13_peer server| [   0.142 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844716 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 1)
+  (the client exited with 254)
+  tls13_peer server| [   0.060 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 0459d1f1802313f9 ; end 199434977f3aa52538248081eb5c649f856cfafdb56e342131403864b3e9d7051d01238271077700
+  tls13_peer server| [   0.061 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844748 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.
+----- [client ref-nss-3.135] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 2)
+  (the client exited with 254)
+  tls13_peer server| [   0.047 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 044f3a85e4a9c4ae ; end 97b111f0572af5374264e54247bb37b3386d36d870a4172bc8c589f929fccff5cefa2f62361d1300
+  tls13_peer server| [   0.047 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 844779 sendto(5, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_INVALID_KEY: The key does not support the requested operation.

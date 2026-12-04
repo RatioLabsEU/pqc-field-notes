@@ -1,0 +1,116 @@
+#### 21-11-2026 12:26 UTC, x86_64, 2 cores, load: 5.96 5.74 4.82
+#### go version go1.27.3 linux/amd64
+   go.sum: github.com/cloudflare/circl v1.6.5 h1:O64F26HEqNhznd/hrC5KZXVKYuKM2rx4deZDTc4ihQA=
+   go.sum: github.com/emmansun/gmsm v0.45.4 h1:8JGSr/aos2cnU75keyXgKV9Vri633y0522jlvR4Qa78=
+   go.sum: github.com/trailofbits/go-slh-dsa v0.1.0 h1:2JVntrSjm8lYfwICtyC/eDZjmGUsZvx47qMvzDmVZH4=
+## go-gmsm · verify  (21-11-2026 12:26 UTC)
+   (exit code 0, 0 s)
+gmsm v0.45.4 · sigVer · SLH-DSA-SHA2-128f: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.0 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHA2-128s: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.0 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHA2-192f: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.0 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHA2-192s: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.0 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHA2-256f: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.1 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHA2-256s: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.0 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHAKE-128f: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.1 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHAKE-128s: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.0 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHAKE-192f: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.1 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHAKE-192s: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.0 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHAKE-256f: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.1 s
+gmsm v0.45.4 · sigVer · SLH-DSA-SHAKE-256s: 42 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 28 | 0.1 s
+    168   no interface [gmsm v0.45.4 · sigVer] internal
+     16   no interface [gmsm v0.45.4 · sigVer] pre-hash SHAKE-128
+     16   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA3-384
+     16   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA2-224
+     15   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA3-256
+     14   no interface [gmsm v0.45.4 · sigVer] pre-hash SHAKE-256
+     14   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA2-512
+     13   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA3-512
+     13   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA3-224
+     13   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA2-512/256
+     13   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA2-512/224
+     13   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA2-256
+     12   no interface [gmsm v0.45.4 · sigVer] pre-hash SHA2-384
+## go-gmsm · keygen  (21-11-2026 12:26 UTC)
+   (exit code 0, 16 s)
+gmsm v0.45.4 · keyGen · SLH-DSA-SHA2-128f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHA2-128s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.8 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHA2-192f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHA2-192s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.4 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHA2-256f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHA2-256s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.8 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHAKE-128f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHAKE-128s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.8 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHAKE-192f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHAKE-192s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 5.3 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHAKE-256f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.3 s
+gmsm v0.45.4 · keyGen · SLH-DSA-SHAKE-256s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 3.9 s
+## go-gmsm · own  (21-11-2026 12:26 UTC)
+   (exit code 0, 65 s)
+gmsm v0.45.4 · own · SLH-DSA-SHA2-128f: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+gmsm v0.45.4 · own · SLH-DSA-SHA2-128s: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.6 s
+gmsm v0.45.4 · own · SLH-DSA-SHA2-192f: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.2 s
+gmsm v0.45.4 · own · SLH-DSA-SHA2-192s: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 3.3 s
+gmsm v0.45.4 · own · SLH-DSA-SHA2-256f: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.3 s
+gmsm v0.45.4 · own · SLH-DSA-SHA2-256s: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 4.8 s
+gmsm v0.45.4 · own · SLH-DSA-SHAKE-128f: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.7 s
+gmsm v0.45.4 · own · SLH-DSA-SHAKE-128s: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 11.4 s
+gmsm v0.45.4 · own · SLH-DSA-SHAKE-192f: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.7 s
+gmsm v0.45.4 · own · SLH-DSA-SHAKE-192s: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 21.1 s
+gmsm v0.45.4 · own · SLH-DSA-SHAKE-256f: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.8 s
+gmsm v0.45.4 · own · SLH-DSA-SHAKE-256s: 11 vectors | pass 9 | valid rejected 2 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 18.4 s
+     12   valid rejected [gmsm v0.45.4 · own]  own: sign an empty message — slhdsa: empty message
+     12   valid rejected [gmsm v0.45.4 · own]  own: sign an empty message with an empty context — slhdsa: empty message
+# fingerprints gmsm v0.45.4 SLH-DSA-SHA2-128f: P1=11818b41d463421d P5=343b8737c26c8979
+# fingerprints gmsm v0.45.4 SLH-DSA-SHA2-128s: P1=47b9b8ce755a65b1 P5=140d5c171ce98cb6
+# fingerprints gmsm v0.45.4 SLH-DSA-SHA2-192f: P1=02915e92cf7d2cd2 P5=3d84569e7a751694
+# fingerprints gmsm v0.45.4 SLH-DSA-SHA2-192s: P1=b218c7c244157613 P5=be3b9d94ad7f3d27
+# fingerprints gmsm v0.45.4 SLH-DSA-SHA2-256f: P1=c9f90e226cc34692 P5=49d6d0e4110d9da3
+# fingerprints gmsm v0.45.4 SLH-DSA-SHA2-256s: P1=e1b094ac0bc13577 P5=f6324e39f60da382
+# fingerprints gmsm v0.45.4 SLH-DSA-SHAKE-128f: P1=47ce361ba9ce233f P5=564e3d43736a05f4
+# fingerprints gmsm v0.45.4 SLH-DSA-SHAKE-128s: P1=9d94876b63eec846 P5=0e574c136560ca82
+# fingerprints gmsm v0.45.4 SLH-DSA-SHAKE-192f: P1=ba63b4b09d856e9a P5=23c06090c367e7f0
+# fingerprints gmsm v0.45.4 SLH-DSA-SHAKE-192s: P1=3c55da32a7e76619 P5=a8953df0611004dc
+# fingerprints gmsm v0.45.4 SLH-DSA-SHAKE-256f: P1=5d2a8e34db5d6c67 P5=bf81135e161fcc98
+# fingerprints gmsm v0.45.4 SLH-DSA-SHAKE-256s: P1=f9ea8fff21b69f85 P5=dbfdbc725da1c4a1
+## go-gmsm · sign-f  (21-11-2026 12:27 UTC)
+   (exit code 0, 28 s)
+gmsm v0.45.4 · sigGen · SLH-DSA-SHA2-128f: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 1.2 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHA2-192f: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 2.3 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHA2-256f: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 3.9 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHAKE-128f: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 3.4 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHAKE-192f: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 5.9 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHAKE-256f: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 11.0 s
+     84   no interface [gmsm v0.45.4 · sigGen] internal
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHAKE-256
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHAKE-128
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA3-512
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA3-384
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA3-256
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA3-224
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-512/256
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-512/224
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-512
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-384
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-256
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-224
+## go-gmsm · sign-s  (21-11-2026 12:28 UTC)
+   (exit code 0, 361 s)
+gmsm v0.45.4 · sigGen · SLH-DSA-SHA2-128s: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 22.2 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHA2-192s: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 48.5 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHA2-256s: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 51.3 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHAKE-128s: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 68.9 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHAKE-192s: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 106.6 s
+gmsm v0.45.4 · sigGen · SLH-DSA-SHAKE-256s: 52 vectors | pass 14 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 63.4 s
+     84   no interface [gmsm v0.45.4 · sigGen] internal
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHAKE-256
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHAKE-128
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA3-512
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA3-384
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA3-256
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA3-224
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-512/256
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-512/224
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-512
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-384
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-256
+     12   no interface [gmsm v0.45.4 · sigGen] pre-hash SHA2-224

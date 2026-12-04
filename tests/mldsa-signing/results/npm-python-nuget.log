@@ -1,0 +1,351 @@
+#### 21-11-2026 12:33 UTC, x86_64, 2 cores, CPU: avx2 avx512f 
+#### node v24.22.2, npm 11.19.1
+   npm @noble/ciphers 2.4.0 sha512-AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw==
+   npm @noble/curves 2.4.0 sha512-P4/62zrgfH33CneE3Dn4WhJVA22YUU0eR51wKIan4NVRvwsA0YnPTwWGpNbpuacSujmSFLvyzpyuR30+fbq2Ew==
+   npm @noble/hashes 2.4.0 sha512-X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA==
+   npm @noble/post-quantum 0.7.1 sha512-+P9981IiAnVh+rmcubozzVwrEy3XsN/tMhTnvsjV9VDaYpOnNCqWqKo2FLWxbu92YHfjGIlE5XnW175UK+ln+Q==
+   npm @theqrl/mldsa87 2.2.0 sha512-rujMGT6vdMTQbtVyMiOL1Q3e7VxLrNZqP/disR4m20+nen4e+bjR4wvt/av8M5e0qDNVjO7sjGctlzC81/qVgw==
+   npm noqtis 0.2.2 sha512-qWMv+YCXn91bCUYONXfeGeT8dzB6LZyvn5kl7OqcGUg1kXO4JVvx2JTx+6/amOFH0A8Tv9kqWdqXZQZD/0dd8g==
+## noble, mode msg
+   @noble/post-quantum 0.7.1
+noble ML-DSA-44 (msg)                    vectors=159 tested=159 pass=159 (identical signature 150, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 61, expanded+mu 7, seed 74, seed+mu 8]
+noble ML-DSA-65 (msg)                    vectors=183 tested=183 pass=183 (identical signature 174, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 63, expanded+mu 10, seed 84, seed+mu 17]
+noble ML-DSA-87 (msg)                    vectors=165 tested=165 pass=165 (identical signature 156, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 54, expanded+mu 10, seed 75, seed+mu 17]
+## noble, mode mu
+noble ML-DSA-44 (mu)                     vectors=159 tested=159 pass=159 (identical signature 150, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 68, seed+mu 82]
+noble ML-DSA-65 (mu)                     vectors=183 tested=183 pass=183 (identical signature 174, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 73, seed+mu 101]
+noble ML-DSA-87 (mu)                     vectors=165 tested=165 pass=165 (identical signature 156, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 64, seed+mu 92]
+## noqtis, mode msg
+   noqtis 0.2.2 (library 0.2.2)
+noqtis ML-DSA-44 (msg)                   vectors=159 tested=159 pass=159 (identical signature 150, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 61, expanded+mu 7, seed 74, seed+mu 8]
+noqtis ML-DSA-65 (msg)                   vectors=183 tested=183 pass=183 (identical signature 174, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 63, expanded+mu 10, seed 84, seed+mu 17]
+noqtis ML-DSA-87 (msg)                   vectors=165 tested=165 pass=165 (identical signature 156, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 54, expanded+mu 10, seed 75, seed+mu 17]
+## noqtis, mode mu
+noqtis ML-DSA-44 (mu)                    vectors=159 tested=159 pass=159 (identical signature 150, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 68, seed+mu 82]
+noqtis ML-DSA-65 (mu)                    vectors=183 tested=183 pass=183 (identical signature 174, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 73, seed+mu 101]
+noqtis ML-DSA-87 (mu)                    vectors=165 tested=165 pass=165 (identical signature 156, verified only 0, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 64, seed+mu 92]
+## theqrl, mode msg
+   @theqrl/mldsa87 2.2.0
+     10   no interface (@theqrl/mldsa87 does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (@theqrl/mldsa87 does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (@theqrl/mldsa87 does not sign with external μ)  [valid: ValidSignature,Internal]
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+theqrl ML-DSA-87 (msg)                   vectors=165 tested=138 pass=138 (identical signature 127, verified only 2, correct rejection 9)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 54, seed 75]
+#### 21-11-2026 12:37 UTC, x86_64, 2 cores, CPU: avx2 avx512f 
+#### dilithium-py 1.5.1 (wheel py3-none-any, Python 3.14.2, from PyPI); sha256 of dilithium_py/ml_dsa/ml_dsa.py: fc4ab124f10bece25c5a3edd5e6b7200d44913c5b44f7711350e6095cee078d8
+## dilithium, mode msg
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+dilithium ML-DSA-44 (msg)                vectors=159 tested=159 pass=157 (identical signature 148, verified only 2, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 63, expanded+mu 7, seed 74, seed+mu 8]
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+dilithium ML-DSA-65 (msg)                vectors=183 tested=183 pass=181 (identical signature 172, verified only 2, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 65, expanded+mu 10, seed 84, seed+mu 17]
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+dilithium ML-DSA-87 (msg)                vectors=165 tested=165 pass=163 (identical signature 154, verified only 2, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 56, expanded+mu 10, seed 75, seed+mu 17]
+## dilithium, mode mu
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+dilithium ML-DSA-44 (mu)                 vectors=159 tested=159 pass=157 (identical signature 148, verified only 2, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 70, seed+mu 82]
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+dilithium ML-DSA-65 (mu)                 vectors=183 tested=183 pass=181 (identical signature 172, verified only 2, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 75, seed+mu 101]
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+dilithium ML-DSA-87 (mu)                 vectors=165 tested=165 pass=163 (identical signature 154, verified only 2, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 66, seed+mu 92]
+#### pqcrypto 1.0.0 (wheel cp39-abi3-manylinux_2_34_x86_64, Python 3.14.2, from PyPI); sha256 of pqcrypto/pqcrypto.abi3.so: f8ac3c447fb2a21aa69e7045317e1ca751f6777c5cd127764398dfbad50547f8
+## pqcrypto, mode msg
+     10   no interface (pqcrypto does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (pqcrypto does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      3   no interface (pqcrypto does not import seeds (and this one gives no expanded key))  [invalid: IncorrectPrivateKeyLength]
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] non-empty context
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] empty provided context
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] baseline
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 9 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 8 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 7 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 6 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 5 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 4 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 39 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 34 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 32 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 31 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 30 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 3 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 29 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 28 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 27 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 26 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 25 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 24 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 23 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 22 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 21 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 20 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 2 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 19 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 18 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 17 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 16 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 15 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 14 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 13 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 12 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 11 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 10 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 1 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] sample_in_ball requires 61 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] sample_in_ball requires 1 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_ntt_poly (sample_uniform) requires 783 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_ntt_poly (sample_uniform) requires 5 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_bounded_poly (sample_uniform_eta) requires 2 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_bounded_poly (sample_uniform_eta) requires 149 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_s requires 16 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_s requires 1125 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_a requires 80 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_a requires 12330 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] z_max below the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] z_max above the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] r0_max below the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] r0_max above the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] power_2_round returns a remainder of 4096
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] power_2_round returns a remainder of -4095
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] low_bits called on the edge case
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] high_bits called on the edge case
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] h_ones below the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] h_ones above the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      2   valid rejected    [ValidSignature] longest context  
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] signing exercises all rejection paths
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] ct0_max below the limit
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] ct0_max above the limit
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] valid signature with maximum (ω) hints
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] valid signature where one polynomial has zero hints
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] signing lowBits boundary in decompose special case (skip r0 adjustment)
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] signing lowBits boundary in decompose special case (r0 adjustment flipped)
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] sampleNTT samples the value q-1 during matrix A expansion
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] sampleNTT samples the value 0 during matrix A expansion
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] sampleNTT encounters the value q (rejected) during matrix A expansion
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] decompose coefficient mod 2*gamma2 = gamma2+2 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] decompose coefficient mod 2*gamma2 = gamma2+1 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] decompose coefficient mod 2*gamma2 = gamma2 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] centered_mod output is 1 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] centered_mod output is 0 (coefficient is multiple of 2*gamma2) during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] centered_mod output is -1 during verification
+      1   valid rejected    [ValidSignature,BoundaryCondition] deterministic signature with ctx length exactly 255 bytes (upper boundary of FIPS 204 domain separator)  
+      1   no interface (pqcrypto does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+pqcrypto ML-DSA-44 (msg)                 vectors=159 tested=141 pass=136 (identical signature 0, verified only 132, correct rejection 4)   INVALID ACCEPTED=2   valid rejected=3   valid DIFFERENT=0   signature does not verify=0   no interface=18   no result=0   [via: expanded 62, expanded-derived 72]
+     10   no interface (pqcrypto does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (pqcrypto does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] signing exercises all rejection paths
+      7   no interface (pqcrypto does not sign with external μ)  [valid: ValidSignature,Internal]
+      3   no interface (pqcrypto does not import seeds (and this one gives no expanded key))  [invalid: IncorrectPrivateKeyLength]
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] non-empty context
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] empty provided context
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] baseline
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 9 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 8 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 7 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 6 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 5 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 44 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 43 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 4 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 39 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 37 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 34 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 33 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 32 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 31 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 30 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 3 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 29 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 28 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 27 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 26 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 25 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 24 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 23 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 22 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 21 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 20 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 2 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 19 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 18 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 17 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 16 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 15 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 14 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 13 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 12 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 11 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 10 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 1 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] sample_in_ball requires 76 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] sample_in_ball requires 1 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_ntt_poly (sample_uniform) requires 783 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_ntt_poly (sample_uniform) requires 5 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_bounded_poly (sample_uniform_eta) requires 3 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_bounded_poly (sample_uniform_eta) requires 277 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_s requires 2649 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_s requires 23 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_a requires 23103 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_a requires 150 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] z_max below the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] z_max above the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] r0_max below the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] r0_max above the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] power_2_round returns a remainder of 4096
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] power_2_round returns a remainder of -4095
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] low_bits called on the edge case
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] high_bits called on the edge case
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] h_ones below the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] h_ones above the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      2   valid rejected    [ValidSignature] longest context  
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] valid signature with maximum (ω) hints
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] valid signature where one polynomial has zero hints
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] signing lowBits boundary in decompose special case (skip r0 adjustment)
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] signing lowBits boundary in decompose special case (r0 adjustment flipped)
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] sampleNTT samples the value q-1 during matrix A expansion
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] sampleNTT samples the value 0 during matrix A expansion
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] sampleNTT encounters the value q (rejected) during matrix A expansion
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] decompose coefficient mod 2*gamma2 = gamma2+2 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] decompose coefficient mod 2*gamma2 = gamma2+1 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] decompose coefficient mod 2*gamma2 = gamma2 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] centered_mod output is 1 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] centered_mod output is 0 (coefficient is multiple of 2*gamma2) during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] centered_mod output is -1 during verification
+      1   valid rejected    [ValidSignature,BoundaryCondition] deterministic signature with ctx length exactly 255 bytes (upper boundary of FIPS 204 domain separator)  
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+pqcrypto ML-DSA-65 (msg)                 vectors=183 tested=153 pass=148 (identical signature 0, verified only 144, correct rejection 4)   INVALID ACCEPTED=2   valid rejected=3   valid DIFFERENT=0   signature does not verify=0   no interface=30   no result=0   [via: expanded 64, expanded-derived 82]
+     10   no interface (pqcrypto does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (pqcrypto does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] signing exercises all rejection paths
+      7   no interface (pqcrypto does not sign with external μ)  [valid: ValidSignature,Internal]
+      3   no interface (pqcrypto does not import seeds (and this one gives no expanded key))  [invalid: IncorrectPrivateKeyLength]
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] non-empty context
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] empty provided context
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature] baseline
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 9 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 8 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 7 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 6 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 5 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 4 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 31 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 3 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 29 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 27 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 26 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 25 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 24 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 23 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 22 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 21 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 20 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 2 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 19 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 18 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 17 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 16 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 15 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 14 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 13 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 12 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 11 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 10 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] signature that takes 1 iteration(s)
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] sample_in_ball requires 91 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] sample_in_ball requires 1 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_ntt_poly (sample_uniform) requires 783 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_ntt_poly (sample_uniform) requires 5 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_bounded_poly (sample_uniform_eta) requires 2 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] rej_bounded_poly (sample_uniform_eta) requires 149 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_s requires 30 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_s requires 2093 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_a requires 43101 SHAKE bytes
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,ManySteps] expand_a requires 280 SHAKE blocks
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] z_max below the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] z_max above the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] r0_max below the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] r0_max above the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] power_2_round returns a remainder of 4096
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] power_2_round returns a remainder of -4095
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] low_bits called on the edge case
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] high_bits called on the edge case
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] h_ones below the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [ValidSignature,BoundaryCondition] h_ones above the limit
+      2   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      2   valid rejected    [ValidSignature] longest context  
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] valid signature with maximum (ω) hints
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] valid signature where one polynomial has zero hints
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] signing lowBits boundary in decompose special case (skip r0 adjustment)
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] signing lowBits boundary in decompose special case (r0 adjustment flipped)
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] sampleNTT samples the value q-1 during matrix A expansion
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] sampleNTT samples the value 0 during matrix A expansion
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] sampleNTT encounters the value q (rejected) during matrix A expansion
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] decompose coefficient mod 2*gamma2 = gamma2+2 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] decompose coefficient mod 2*gamma2 = gamma2+1 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] decompose coefficient mod 2*gamma2 = gamma2 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] centered_mod output is 1 during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] centered_mod output is 0 (coefficient is multiple of 2*gamma2) during verification
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [BoundaryCondition] centered_mod output is -1 during verification
+      1   valid rejected    [ValidSignature,BoundaryCondition] deterministic signature with ctx length exactly 255 bytes (upper boundary of FIPS 204 domain separator)  
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+pqcrypto ML-DSA-87 (msg)                 vectors=165 tested=135 pass=130 (identical signature 0, verified only 126, correct rejection 4)   INVALID ACCEPTED=2   valid rejected=3   valid DIFFERENT=0   signature does not verify=0   no interface=30   no result=0   [via: expanded 55, expanded-derived 73]
+#### 21-11-2026 12:44 UTC, x86_64, 2 cores, CPU: avx2 avx512f 
+#### dotnet 10.0.403, runtime NETCore.App 10.0.14
+   nuget.org bouncycastle.cryptography/2.7.0 sha512(base64)=Lys+dJthpD8quONaAkRV9ke8DgET0CwBW91NeJjMVHZGvRRNO8DkdReYFfCBOCcvMpzJeC3DuLrpRuntYnq9Iw==
+## bc, mode msg
+   BouncyCastle.Cryptography 2.7.0+4007498b13
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      1   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+bc 2.7.0 ML-DSA-44 (msg)                 vectors=159 tested=144 pass=142 (identical signature 135, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=15   no result=0   [via: expanded 63, seed 74]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+bc 2.7.0 ML-DSA-65 (msg)                 vectors=183 tested=156 pass=154 (identical signature 147, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 65, seed 84]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+bc 2.7.0 ML-DSA-87 (msg)                 vectors=165 tested=138 pass=136 (identical signature 129, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 56, seed 75]
+   nuget.org bouncycastle.cryptography/2.8.0-beta.349 sha512(base64)=e4GiFj+uY7KTi/+Gt26V8nN4kEqV5okYEIWTkHOEen8yaMupB/nAql+uYZWTVcBifmLJE7ein9dLpEo2oKSNmQ==
+## bc, mode msg
+   BouncyCastle.Cryptography 2.8.0-beta.349+1356d3e307
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      1   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+bc 2.8.0-beta.349 ML-DSA-44 (msg)        vectors=159 tested=144 pass=142 (identical signature 135, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=15   no result=0   [via: expanded 63, seed 74]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+bc 2.8.0-beta.349 ML-DSA-65 (msg)        vectors=183 tested=156 pass=154 (identical signature 147, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 65, seed 84]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+bc 2.8.0-beta.349 ML-DSA-87 (msg)        vectors=165 tested=138 pass=136 (identical signature 129, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 56, seed 75]

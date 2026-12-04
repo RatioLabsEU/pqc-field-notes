@@ -1,6 +1,15 @@
 # SLH-DSA: libbitcoinpqc and PQMagic do not interoperate with FIPS 205 implementations
 
-**Status:** present in the code tested, the `main` branch of each library (neither has released versions). This is not a security weakness: it is a matter of interoperability and of labelling.
+**Status:** fixed in both libraries. The rest of this note describes the code tested on 21 November 2026, the `main` branch of each library at the commits given below (neither has released versions). This was not a security weakness: it was a matter of interoperability and of labelling.
+
+**Update, 3 December 2026.** Both projects have changed their code since this note was written, and we ran the interoperability test of this note again, on 3 December 2026, against the new code of each:
+
+- **libbitcoinpqc** moved to FIPS 205 on 27 November 2026 and added accept and reject vectors generated with another implementation to its test suite. At `3edeca1ec876`: its signatures verify with OpenSSL and OpenSSL's verify with it, 3 of 3 in each direction. We had first checked this on 27 November.
+- **PQMagic** added the FIPS 205 prefix and a context parameter to its public functions on 30 November 2026 (commit `9d04fd7`). At `48e86077c72d`, in each of the 12 parameter sets: 3 of 3 in each direction.
+
+In both, the three diagnostics that passed before (the same exchange without the prefix) now fail, as they should: the public functions add the prefix. Log: [`results/retest_2026-12-03.log`](../../tests/slhdsa-interoperability/results/retest_2026-12-03.log); the command is in the [README of the test](../../tests/slhdsa-interoperability/). The ACVP steps of that directory are written for the interface of the code tested on 21 November and were not run again.
+
+The other logs in this repository are those of the code tested on 21 November and are kept as they were.
 
 ## Summary
 

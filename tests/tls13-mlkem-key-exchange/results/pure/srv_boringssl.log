@@ -1,0 +1,234 @@
+# 29-11-2026 18:30:29 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# BoringSSL main a003590712db258f80de823b660ee788589c98cf 2026-11-26 06:24:08 -0800
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# server side: requires illegal_parameter (02 2f) for an ek of the wrong length or with a coefficient >= 3329
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: normal (repetition 1)
+  client| [   0.027 s]    client share MLKEM1024: 1568 B (correct 1568), defect normal
+  client| [   0.028 s]    recv 2819 B: 16 03 03 06 7a 02 00 06 76 03 03 94 d6 14 e9 dc 74 b1 b4 7f f5 57 88 d8 93 d7 de 6f 24 06 1f 25 d4 9b a4 72 95 e8 9d 10 ... (2819 B)
+  client| [   0.029 s]    server Finished VERIFIED
+  client| [   0.071 s]    recv 345 B: 17 03 03 01 54 3e 40 05 1c 9f 65 29 eb bf 60 b6 77 3d 42 ce f9 0b a4 0f 2b bd f5 ab 7a 22 a8 2f d6 68 a6 ca d9 ef c4 47 ... (345 B)
+  client| RESULT MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\n  Version: TLSv1.3\n  Resumed sessio'
+  server|   Secure renegotiation: yes
+  server|   Next protocol negotiated: 
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: normal (repetition 2)
+  client| [   0.025 s]    client share MLKEM1024: 1568 B (correct 1568), defect normal
+  client| [   0.028 s]    recv 2819 B: 16 03 03 06 7a 02 00 06 76 03 03 45 52 83 a9 c6 20 cf a6 14 34 2d 92 85 be 32 e9 3a 45 84 25 9e 50 ed 2a 3c f1 41 8e 9d ... (2819 B)
+  client| [   0.029 s]    server Finished VERIFIED
+  client| [   0.070 s]    recv 345 B: 17 03 03 01 54 74 5a 3c ea 16 18 13 fc 47 44 0c 56 29 83 fb 99 91 48 a7 b0 f7 be 52 bf 9b 41 22 68 c9 2f 1a a4 ae 90 9f ... (345 B)
+  client| RESULT MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\n  Version: TLSv1.3\n  Resumed sessio'
+  server|   Secure renegotiation: yes
+  server|   Next protocol negotiated: 
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: short (repetition 1)
+  client| [   0.030 s]    client share MLKEM1024: 1567 B (correct 1568), defect short
+  client| [   0.030 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.030 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198510 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 110402748520240:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: short (repetition 2)
+  client| [   0.026 s]    client share MLKEM1024: 1567 B (correct 1568), defect short
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198533 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 105012815476528:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: extra_end (repetition 1)
+  client| [   0.036 s]    client share MLKEM1024: 1569 B (correct 1568), defect extra_end
+  client| [   0.037 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.037 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198560 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 108248062781232:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: extra_end (repetition 2)
+  client| [   0.048 s]    client share MLKEM1024: 1569 B (correct 1568), defect extra_end
+  client| [   0.050 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.050 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198587 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 103139729999664:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: coef (repetition 1)
+  client| [   0.025 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198630 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 108017252607792:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: coef (repetition 2)
+  client| [   0.025 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198656 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 107893604615984:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: coef4095 (repetition 1)
+  client| [   0.028 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef4095
+  client| [   0.029 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.029 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198681 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 111063572866864:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: coef4095 (repetition 2)
+  client| [   0.029 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef4095
+  client| [   0.030 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.030 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198707 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 104774217045808:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: coef_last (repetition 1)
+  client| [   0.027 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef_last
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.028 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198734 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 108696381916976:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: MLKEM1024, client share: coef_last (repetition 2)
+  client| [   0.026 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef_last
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198759 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 97595948525360:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:309:
+----- [server boringssl] tls13_peer client: x25519, client share: normal (repetition 1)
+  client| [   0.030 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.034 s]    recv 1283 B: 16 03 03 00 7a 02 00 00 76 03 03 7f 67 84 3d 91 01 54 28 23 a6 d4 c0 47 49 70 b7 37 67 44 b4 f1 b4 93 d9 e2 38 a9 f2 f6 ... (1283 B)
+  client| [   0.034 s]    server Finished VERIFIED
+  client| [   0.076 s]    recv 342 B: 17 03 03 01 51 7b 2b 31 54 3e 9a 7c 5e 60 39 da 33 1f 7e 25 b6 49 67 a8 dd 32 a5 d6 d2 42 8f ba eb ae 49 35 d4 83 b2 7e ... (342 B)
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\n  Version: TLSv1.3\n  Resumed sessio'
+  server|   Secure renegotiation: yes
+  server|   Next protocol negotiated: 
+----- [server boringssl] tls13_peer client: x25519, client share: normal (repetition 2)
+  client| [   0.024 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.026 s]    recv 1283 B: 16 03 03 00 7a 02 00 00 76 03 03 b4 ae a2 f6 bf 26 4d 8e 05 45 1f 78 bc 30 2b e1 58 73 67 72 26 ce a7 ff 6d 03 75 0a d3 ... (1283 B)
+  client| [   0.027 s]    server Finished VERIFIED
+  client| [   0.068 s]    recv 342 B: 17 03 03 01 51 ba 06 49 35 78 2b ed d4 6a 50 2d 84 0c 1f ad 6e 49 27 ca ae ba 78 ad 9e a9 64 86 2a 2c e3 57 27 c6 83 f2 ... (342 B)
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\n  Version: TLSv1.3\n  Resumed sessio'
+  server|   Secure renegotiation: yes
+  server|   Next protocol negotiated: 
+----- [server boringssl] tls13_peer client: x25519, client share: short (repetition 1)
+  client| [   0.025 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198838 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 108331096196912:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [server boringssl] tls13_peer client: x25519, client share: short (repetition 2)
+  client| [   0.024 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198863 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 106149987071792:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [server boringssl] tls13_peer client: x25519, client share: extra_end (repetition 1)
+  client| [   0.024 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.028 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.029 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198889 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 99267658536752:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [server boringssl] tls13_peer client: x25519, client share: extra_end (repetition 2)
+  client| [   0.024 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198916 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 99394745964336:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [server boringssl] tls13_peer client: x25519, client share: ecdhe_zero (repetition 1)
+  client| [   0.024 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.026 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.026 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198940 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 104145408751408:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [server boringssl] tls13_peer client: x25519, client share: ecdhe_zero (repetition 2)
+  client| [   0.024 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 198967 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: BAD_ECPOINT
+  server| 96127378077488:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:171:
+----- [server boringssl] tls13_peer client: secp256r1, client share: normal (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.021 s]    recv 1316 B: 16 03 03 00 9b 02 00 00 97 03 03 b0 6d 34 ca 63 f5 9a c1 8c 8f da b0 93 99 cd 95 07 09 99 e0 e9 d3 b6 2a b8 8c 20 60 19 ... (1316 B)
+  client| [   0.021 s]    server Finished VERIFIED
+  client| [   0.063 s]    recv 341 B: 17 03 03 01 50 eb 71 97 89 8e ba 5c a5 06 b4 76 6f 0f 5c 79 4b f0 7b ed 14 e0 2b 6c 25 ee c2 96 96 12 69 74 20 4f f8 21 ... (341 B)
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\n  Version: TLSv1.3\n  Resumed sessio'
+  server|   Secure renegotiation: yes
+  server|   Next protocol negotiated: 
+----- [server boringssl] tls13_peer client: secp256r1, client share: normal (repetition 2)
+  client| [   0.020 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.022 s]    recv 1316 B: 16 03 03 00 9b 02 00 00 97 03 03 06 5b a3 73 cd 3e b7 15 c3 5d 5c 50 b1 bd a4 80 c8 c9 12 37 99 97 d1 a6 3a 48 75 17 6a ... (1316 B)
+  client| [   0.022 s]    server Finished VERIFIED
+  client| [   0.063 s]    recv 341 B: 17 03 03 01 50 6c e7 d5 f0 7f f8 f2 a1 06 68 37 b2 5d ed e7 dc 3a 48 d1 a6 fc b5 87 56 cb 9b cf c4 08 56 be 30 f3 62 14 ... (341 B)
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\n  Version: TLSv1.3\n  Resumed sessio'
+  server|   Secure renegotiation: yes
+  server|   Next protocol negotiated: 
+----- [server boringssl] tls13_peer client: secp256r1, client share: short (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 64 B (correct 65), defect short
+  client| [   0.019 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 199045 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: INVALID_ENCODING
+  server| 98985085409072:error:0f00006d:elliptic curve routines:OPENSSL_internal:INVALID_ENCODING:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/oct.cc.inc:74:
+  server| 98985085409072:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [server boringssl] tls13_peer client: secp256r1, client share: short (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 64 B (correct 65), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 199088 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: INVALID_ENCODING
+  server| 99077740173104:error:0f00006d:elliptic curve routines:OPENSSL_internal:INVALID_ENCODING:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/oct.cc.inc:74:
+  server| 99077740173104:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [server boringssl] tls13_peer client: secp256r1, client share: extra_end (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 66 B (correct 65), defect extra_end
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 199113 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: INVALID_ENCODING
+  server| 98502634719024:error:0f00006d:elliptic curve routines:OPENSSL_internal:INVALID_ENCODING:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/oct.cc.inc:74:
+  server| 98502634719024:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [server boringssl] tls13_peer client: secp256r1, client share: extra_end (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 66 B (correct 65), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 199136 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: INVALID_ENCODING
+  server| 100771381946160:error:0f00006d:elliptic curve routines:OPENSSL_internal:INVALID_ENCODING:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/oct.cc.inc:74:
+  server| 100771381946160:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [server boringssl] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 199164 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: POINT_IS_NOT_ON_CURVE
+  server| 110445912307504:error:0f000078:elliptic curve routines:OPENSSL_internal:POINT_IS_NOT_ON_CURVE:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/ec.cc.inc:571:
+  server| 110445912307504:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:
+----- [server boringssl] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.019 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 199189 write(4, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| Error while connecting: POINT_IS_NOT_ON_CURVE
+  server| 104165696427824:error:0f000078:elliptic curve routines:OPENSSL_internal:POINT_IS_NOT_ON_CURVE:/tmp/tls13-pure/src/boringssl/crypto/fipsmodule/ec/ec.cc.inc:571:
+  server| 104165696427824:error:1000006c:SSL routines:OPENSSL_internal:BAD_ECPOINT:/tmp/tls13-pure/src/boringssl/ssl/ssl_key_share.cc:95:

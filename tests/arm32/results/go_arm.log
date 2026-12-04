@@ -1,0 +1,86 @@
+# Date: 29-11-2026 18:04 UTC
+# Machine: Linux x86_64, INTEL(R) XEON(R) PLATINUM 8573C, 2 cores
+# Emulator: qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18), user mode (package qemu-user 1:8.2.2+ds-0ubuntu1.18)
+# Cross compiler: arm-linux-gnueabihf-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 (package gcc-arm-linux-gnueabihf 4:13.2.0-7ubuntu1, libc6-dev-armhf-cross 2.39-0ubuntu8cross1)
+# Native compiler (x86_64 reference run): gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Library: Go go1.27.3 (crypto/mlkem, crypto/mldsa) and CIRCL (cloudflare/circl) v1.6.6-0.20261116231535-31be93db4772
+# Wycheproof: C2SP/wycheproof commit 65ca494727a52944c204441c860b039e6786b99b
+# Vectors: ML-KEM-512: mlkem_512_keygen_seed_test.json 100, mlkem_512_test.json 200, mlkem_512_encaps_test.json 261, mlkem_512_semi_expanded_decaps_test.json 9;ML-KEM-768: mlkem_768_keygen_seed_test.json 100, mlkem_768_test.json 201, mlkem_768_encaps_test.json 265, mlkem_768_semi_expanded_decaps_test.json 9;ML-KEM-1024: mlkem_1024_keygen_seed_test.json 100, mlkem_1024_test.json 202, mlkem_1024_encaps_test.json 269, mlkem_1024_semi_expanded_decaps_test.json 9;ML-DSA-44: mldsa_44_verify_test.json 180;ML-DSA-44: mldsa_44_sign_seed_test.json 86;ML-DSA-44: mldsa_44_sign_noseed_test.json 73;ML-DSA-65: mldsa_65_verify_test.json 210;ML-DSA-65: mldsa_65_sign_seed_test.json 105;ML-DSA-65: mldsa_65_sign_noseed_test.json 78;ML-DSA-87: mldsa_87_verify_test.json 241;ML-DSA-87: mldsa_87_sign_seed_test.json 96;ML-DSA-87: mldsa_87_sign_noseed_test.json 69;
+# Code: tests/arm32 (adapters; mlkem_full_harness.h for ML-KEM, mldsa_verify_harness.h for verification, sign_harness.h for signing)
+# Binaries linked with -static and run with qemu-arm -cpu <CPU>; the CPU of each variant is in its header.
+# Programs: go-mldsa/main.go (ML-DSA verification) and go-mlkem/main.go (ML-KEM), the same as in tests/major-libraries
+# ML-KEM vectors that the Go program does not pass to the library and counts as rejected: seed not 64 bytes 60, m not 32 bytes 0
+
+== go-mldsa: GOOS=linux GOARCH=arm GOARM=7, require github.com/cloudflare/circl v1.6.6-0.20261116231535-31be93db4772; run with qemu-arm -cpu cortex-a15
+   binary: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV)
+Go go1.27.3 arm
+Go crypto/mldsa ML-DSA-44          vectors=180   INVALID ACCEPTED=0   valid rejected=0
+Go crypto/mldsa ML-DSA-65          vectors=210   INVALID ACCEPTED=0   valid rejected=0
+Go crypto/mldsa ML-DSA-87          vectors=241   INVALID ACCEPTED=0   valid rejected=0
+CIRCL ML-DSA-44                    vectors=180   INVALID ACCEPTED=0   valid rejected=0
+CIRCL ML-DSA-65                    vectors=210   INVALID ACCEPTED=0   valid rejected=0
+CIRCL ML-DSA-87                    vectors=241   INVALID ACCEPTED=0   valid rejected=0
+   negative control (same files with inverted results; ML-DSA: 2 per parameter set; ML-KEM: 2 per file read, seed, encaps and expanded dk):
+      Go go1.27.3 arm
+        INVALID ACCEPTED  tcId=1  CONTROL baseline ValidSignature
+        valid rejected    tcId=5  CONTROL context too long InvalidContext
+      Go crypto/mldsa ML-DSA-44          vectors=180   INVALID ACCEPTED=1   valid rejected=1
+        INVALID ACCEPTED  tcId=1  CONTROL baseline ValidSignature
+        valid rejected    tcId=5  CONTROL context too long InvalidContext
+      Go crypto/mldsa ML-DSA-65          vectors=210   INVALID ACCEPTED=1   valid rejected=1
+        INVALID ACCEPTED  tcId=1  CONTROL baseline ValidSignature
+        valid rejected    tcId=5  CONTROL context too long InvalidContext
+      Go crypto/mldsa ML-DSA-87          vectors=241   INVALID ACCEPTED=1   valid rejected=1
+        INVALID ACCEPTED  tcId=1  CONTROL baseline ValidSignature
+        valid rejected    tcId=5  CONTROL context too long InvalidContext
+      CIRCL ML-DSA-44                    vectors=180   INVALID ACCEPTED=1   valid rejected=1
+        INVALID ACCEPTED  tcId=1  CONTROL baseline ValidSignature
+        valid rejected    tcId=5  CONTROL context too long InvalidContext
+      CIRCL ML-DSA-65                    vectors=210   INVALID ACCEPTED=1   valid rejected=1
+        INVALID ACCEPTED  tcId=1  CONTROL baseline ValidSignature
+        valid rejected    tcId=5  CONTROL context too long InvalidContext
+      CIRCL ML-DSA-87                    vectors=241   INVALID ACCEPTED=1   valid rejected=1
+      -> 12 discrepancies in CONTROL vectors, 0 in the rest
+
+== go-mlkem: GOOS=linux GOARCH=arm GOARM=7, require github.com/cloudflare/circl v1.6.6-0.20261116231535-31be93db4772; run with qemu-arm -cpu cortex-a15
+   binary: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV)
+Go go1.27.3 arm
+Go crypto/mlkem ML-KEM-768     | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+Go crypto/mlkem ML-KEM-1024    | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+CIRCL ML-KEM-512               | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-768               | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-1024              | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+   negative control (same files with inverted results; ML-DSA: 2 per parameter set; ML-KEM: 2 per file read, seed, encaps and expanded dk):
+      Go go1.27.3 arm
+        INVALID ACCEPTED  [seed] tcId=1  CONTROL Strcmp
+        valid fails       [seed] tcId=102  CONTROL Private key too short
+        valid fails       [encaps] tcId=2  CONTROL ModulusOverflow
+        INVALID ACCEPTED  [encaps] tcId=14  CONTROL Test vector based on official round 3 seeds 0
+      Go crypto/mlkem ML-KEM-768     | seed: 201 vectors, INVALID ACCEPTED=1, valid fails=1 | encaps: 265 vectors, INVALID ACCEPTED=1, valid fails=1 | expanded dk: no interface
+        INVALID ACCEPTED  [seed] tcId=1  CONTROL Strcmp
+        valid fails       [seed] tcId=102  CONTROL Private key too short
+        valid fails       [encaps] tcId=2  CONTROL ModulusOverflow
+        INVALID ACCEPTED  [encaps] tcId=18  CONTROL Test vector based on official round 3 seeds 0
+      Go crypto/mlkem ML-KEM-1024    | seed: 202 vectors, INVALID ACCEPTED=1, valid fails=1 | encaps: 269 vectors, INVALID ACCEPTED=1, valid fails=1 | expanded dk: no interface
+        INVALID ACCEPTED  [seed] tcId=1  CONTROL Strcmp
+        valid fails       [seed] tcId=102  CONTROL Private key too short
+        valid fails       [encaps] tcId=2  CONTROL ModulusOverflow
+        INVALID ACCEPTED  [encaps] tcId=10  CONTROL Test vector based on official round 3 seeds 0
+        INVALID ACCEPTED  [expanded dk] tcId=1  CONTROL Valid decapsulation key and ciphertext
+        valid fails       [expanded dk] tcId=2  CONTROL Ciphertext too short (767 bytes instead of 768) IncorrectCiphertextLength
+      CIRCL ML-KEM-512               | seed: 200 vectors, INVALID ACCEPTED=1, valid fails=1 | encaps: 261 vectors, INVALID ACCEPTED=1, valid fails=1 | expanded dk: 9 vectors, INVALID ACCEPTED=1, valid fails=1
+        INVALID ACCEPTED  [seed] tcId=1  CONTROL Strcmp
+        valid fails       [seed] tcId=102  CONTROL Private key too short
+        valid fails       [encaps] tcId=2  CONTROL ModulusOverflow
+        INVALID ACCEPTED  [encaps] tcId=14  CONTROL Test vector based on official round 3 seeds 0
+        INVALID ACCEPTED  [expanded dk] tcId=1  CONTROL Valid decapsulation key and ciphertext
+        valid fails       [expanded dk] tcId=2  CONTROL Ciphertext too short (1087 bytes instead of 1088) IncorrectCiphertextLength
+      CIRCL ML-KEM-768               | seed: 201 vectors, INVALID ACCEPTED=1, valid fails=1 | encaps: 265 vectors, INVALID ACCEPTED=1, valid fails=1 | expanded dk: 9 vectors, INVALID ACCEPTED=1, valid fails=1
+        INVALID ACCEPTED  [seed] tcId=1  CONTROL Strcmp
+        valid fails       [seed] tcId=102  CONTROL Private key too short
+        valid fails       [encaps] tcId=2  CONTROL ModulusOverflow
+        INVALID ACCEPTED  [encaps] tcId=18  CONTROL Test vector based on official round 3 seeds 0
+        INVALID ACCEPTED  [expanded dk] tcId=1  CONTROL Valid decapsulation key and ciphertext
+        valid fails       [expanded dk] tcId=2  CONTROL Ciphertext too short (1567 bytes instead of 1568) IncorrectCiphertextLength
+      CIRCL ML-KEM-1024              | seed: 202 vectors, INVALID ACCEPTED=1, valid fails=1 | encaps: 269 vectors, INVALID ACCEPTED=1, valid fails=1 | expanded dk: 9 vectors, INVALID ACCEPTED=1, valid fails=1
+      -> 26 discrepancies in CONTROL vectors, 0 in the rest

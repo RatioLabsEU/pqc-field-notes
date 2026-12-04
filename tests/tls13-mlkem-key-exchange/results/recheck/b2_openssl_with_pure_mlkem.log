@@ -1,0 +1,1208 @@
+# 29-11-2026 18:56:11 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# OpenSSL master 2c112b259312115ff6a880cf6a3cf47acc7f8b8d 2026-11-26 15:30:03 +0100; OpenSSL 4.2.0-dev  (Library: OpenSSL 4.2.0-dev )
+# OpenSSL openssl-3.6.5 c8bd5a57108599ac650bbae77fcabe3109dab2e8 2026-09-29 13:57:30 +0000; OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)
+# OpenSSL openssl-3.5.9 45e844fa2a14ec92d146bd8f5778ac130b6625fb 2026-09-29 14:05:00 +0000; OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+# python: Python 3.14.2; cryptography==50.0.2
+----- [openssl-master] group MLKEM768, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM768
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.178 s]    server share: 1088 B (correct: 1088 B), defect normal; start e5f5c73e689a3b1e ; end eb61e52e640e67766ee82d6608a3ca6c3be7e1200de8849a9deee877d68c509a5caffc56ac4cbaf8
+  server| [   0.682 s] -> encrypted record (content type 22, 461 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.687 s] <- Finished (36 B)
+  server| [   0.687 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.687 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.687 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.687 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-master] group MLKEM768, server share: ct_short
+  openssl| 400712697A7A0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 345799 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.182 s]    server share: 1087 B (correct: 1088 B), defect ct_short; start 1725fc64bf1a08bf ; end 01a8cf795cb21574155b3fdff59ca8d7c04b4d92be54421b6907e3880757773793683f02de8112a0
+  server| [   0.182 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group MLKEM768, server share: ct_long
+  openssl| 40C7EC3F98720000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 345831 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.118 s]    server share: 1089 B (correct: 1088 B), defect ct_long; start 257420e2310de956 ; end 4f8bbd0e27c2a9d96df37aeea2da3048192a055abbc097a1ba20c2d45b077a2e33a3a4702e3f2d00
+  server| [   0.120 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group MLKEM1024, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM1024
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.174 s]    server share: 1568 B (correct: 1568 B), defect normal; start 018b3f3e41679725 ; end 9f7ff49f78b59de1e85a15aa43d4929d269ecff46790ec7daf900b07b4d4f9703052260dfd4b006a
+  server| [   0.678 s] -> encrypted record (content type 22, 461 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.681 s] <- Finished (36 B)
+  server| [   0.681 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.681 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.682 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.682 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-master] group MLKEM1024, server share: ct_short
+  openssl| 40B7DBBF25700000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 345938 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.131 s]    server share: 1567 B (correct: 1568 B), defect ct_short; start 3db15f5d193e123b ; end 972bbcae8c1c74664f25f59daf4fe168b3c70742bbb6fce798123afc1e4a1d728511dc9bc6d6eb79
+  server| [   0.133 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group MLKEM1024, server share: ct_long
+  openssl| 40F77A44C07E0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 345985 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.113 s]    server share: 1569 B (correct: 1568 B), defect ct_long; start 55689b1d0a4f78f5 ; end ffb733065aeb6f93b9b5fcbf93ab27814930ea9fe2a534fb8511b4c545f28d5b7c8df24b65715500
+  server| [   0.114 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group X25519MLKEM768, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.112 s]    server share: 1120 B (correct: 1120 B), defect normal; start cd8074a372701e32 ; end d30b231c304fcd45239cd9efd05a1178f7fe6d1942c02fbd69477d021cf1712a5ef112526e9e1a6a
+  server| [   0.614 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.617 s] <- Finished (36 B)
+  server| [   0.617 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.617 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.618 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.618 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-master] group X25519MLKEM768, server share: ct_short
+  openssl| 4067E73991710000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:325:wrong decapsulation input ciphertext size: 1119
+  openssl| 4067E73991710000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346139 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.128 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 0d4508642419f1fe ; end 5293606769e2d0c881b0a974dd80c6b068499bf26eed89ad36d58832866a0e056f9b440e004d5621
+  server| [   0.130 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group X25519MLKEM768, server share: ct_long
+  openssl| 40572FE681700000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:325:wrong decapsulation input ciphertext size: 1121
+  openssl| 40572FE681700000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346174 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.098 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start 5da5b3225a3eaaab ; end fded7c572f8d870072931645c5cbc1db4396571e3bbe7f9b6fe7902645f8fcad57990b4360e0f74c
+  server| [   0.102 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group X25519MLKEM768, server share: extra_end
+  openssl| 40975A3A8E760000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:325:wrong decapsulation input ciphertext size: 1121
+  openssl| 40975A3A8E760000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346218 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.140 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 445832dfddf955bb ; end dc703ae118956efc152b74eaa2c51f16bd60807e9e11f7d43f0d72ae5743e755a87d579214b72400
+  server| [   0.142 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group X25519MLKEM768, server share: ecdhe_zero
+  openssl| 4007A211CA740000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  openssl| 4007A211CA740000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346255 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.140 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start da16a6de5b4d77d2 ; end c3ee18ade5c886b50000000000000000000000000000000000000000000000000000000000000000
+  server| [   0.141 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group SecP256r1MLKEM768, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.121 s]    server share: 1153 B (correct: 1153 B), defect normal; start 04c7dc1056e8cfa3 ; end 054e9969280a4b70eee367cdad3a207512f177dba99574c63d1b4166759ae81bf976f16628016a4e
+  server| [   0.624 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.629 s] <- Finished (36 B)
+  server| [   0.629 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.629 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.630 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.630 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-master] group SecP256r1MLKEM768, server share: ct_short
+  openssl| 40E769403F770000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:325:wrong decapsulation input ciphertext size: 1152
+  openssl| 40E769403F770000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346350 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.147 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 040cf5c644d00969 ; end d4f3d1792f097ee9f7af36a2b5cc41019aadd4aee83e7d965ece5cc6e7424a71b5576525f33c2f21
+  server| [   0.147 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group SecP256r1MLKEM768, server share: ct_long
+  openssl| 40B793A78D700000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:325:wrong decapsulation input ciphertext size: 1154
+  openssl| 40B793A78D700000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346388 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.121 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04c4945fa6600605 ; end a26490a0c29099b6842b14931ee117838ba2ae2a50b51aef740e9d349becf923d1e4e914ccb5fb00
+  server| [   0.121 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group SecP256r1MLKEM768, server share: extra_end
+  openssl| 4097BB090F7B0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:325:wrong decapsulation input ciphertext size: 1154
+  openssl| 4097BB090F7B0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346425 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.124 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 04fae8c5a18d759d ; end c0f890f1855e5a6683d90b5b44aa4a5e430c89b135b8e8062f2b1894e44fe273bbd5dd6d16295f00
+  server| [   0.129 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group SecP256r1MLKEM768, server share: ecdhe_off_curve
+  openssl| 4017DDA05E7F0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:913:
+  openssl| 4017DDA05E7F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346478 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.124 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 0446c3026f218882 ; end 062cb9c7149f6f40360b07e39bb22c62810b6086c6c7d940de92a69c743258c76d5531e7cf7aef97
+  server| [   0.126 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group SecP384r1MLKEM1024, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| DONE
+  server| [   0.128 s]    server share: 1665 B (correct: 1665 B), defect normal; start 049642dae2c6dc19 ; end 4d85e5e317a3019d409d48672575f5d38a4352a18707479369b710ba9846cd5009cf8b71e9614e63
+  server| [   0.630 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.636 s] <- Finished (36 B)
+  server| [   0.636 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.636 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.636 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.636 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-master] group SecP384r1MLKEM1024, server share: ct_short
+  openssl| 40671911537F0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:325:wrong decapsulation input ciphertext size: 1664
+  openssl| 40671911537F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346578 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.140 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 04eee601a5175bfa ; end 6cfd02c9c66cc169daae42663642f2da16af519559ddd2fde96b467a3f9137a4d3c8489ac71ad57c
+  server| [   0.140 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group SecP384r1MLKEM1024, server share: ct_long
+  openssl| 40776D6521790000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:325:wrong decapsulation input ciphertext size: 1666
+  openssl| 40776D6521790000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346617 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.141 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 04399e562dc7e43b ; end 7521787781f590e31d17eabfadd9df3727677ac1b420cd8be2cdbf0b531891b41ffd02f2efd66000
+  server| [   0.144 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group SecP384r1MLKEM1024, server share: extra_end
+  openssl| 40D75F169C760000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:325:wrong decapsulation input ciphertext size: 1666
+  openssl| 40D75F169C760000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346647 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.129 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 049ff12f04ca4f57 ; end 29b07fee96ddbe6f82f8a547b068a402ac5fe763ba21c8a6ec5cc38200019924b4e87b91a2c08400
+  server| [   0.134 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group SecP384r1MLKEM1024, server share: ecdhe_off_curve
+  openssl| 4047B6071C780000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:913:
+  openssl| 4047B6071C780000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5592:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346718 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.166 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 04f1e92c7308852f ; end ec061a0643698c27467391f4f6cb6f6d2f868e885c2c098444b86dfcbce37f61b995263ef796e37f
+  server| [   0.167 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group x25519, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Peer Temp Key: X25519, 253 bits
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.130 s]    server share: 32 B (correct: 32 B), defect normal; start 001d74ff9ffd0c26 ; end 001d74ff9ffd0c266137e0f36e5db61a89ba5ebd837cd31776d4b5cea910515b
+  server| [   0.635 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.640 s] <- Finished (36 B)
+  server| [   0.640 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.640 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.641 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.641 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-master] group x25519, server share: ecdhe_zero
+  openssl| 40173F0C0E7C0000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  openssl| 40173F0C0E7C0000:error:0A00006C:SSL routines:ssl_derive:bad key share:ssl/s3_lib.c:5537:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: x25519
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346875 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.125 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  server| [   0.126 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group x25519, server share: ecdhe_short
+  openssl| 403703CDE37F0000:error:0A00006C:SSL routines:tls_parse_stoc_key_share:bad key share:ssl/statem/extensions_clnt.c:2471:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: x25519
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346901 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.145 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 4fa16a6dd30577e2 ; end 4fa16a6dd30577e2c1f79469175a17083bc6da0fc30c20ef20b3911c2676fe
+  server| [   0.145 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group x25519, server share: ecdhe_long
+  openssl| 40570B730C7F0000:error:0A00006C:SSL routines:tls_parse_stoc_key_share:bad key share:ssl/statem/extensions_clnt.c:2471:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: x25519
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 346959 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.066 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 20c7f28651162ab8 ; end 20c7f28651162ab829dfd01c9bef8c443009d6ab0d2d317a5ed2d5a15c67417700
+  server| [   0.067 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group secp256r1, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Peer Temp Key: ECDH, prime256v1, 256 bits
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.081 s]    server share: 65 B (correct: 65 B), defect normal; start 0499257167afa758 ; end 1ff107dfdac13d63fc3443561430017e999caf682b065c670180d6673c01d1247b67255edd98065d
+  server| [   0.598 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.603 s] <- Finished (36 B)
+  server| [   0.603 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.603 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.604 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.604 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-master] group secp256r1, server share: ecdhe_off_curve
+  openssl| 405729B6DB760000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:913:
+  openssl| 405729B6DB760000:error:0A00006C:SSL routines:tls_parse_stoc_key_share:bad key share:ssl/statem/extensions_clnt.c:2471:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp256r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 347064 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.101 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 04a3ebc928c6b24f ; end 92a1dad918c133b55f91e3babc3ad281fe7b4e2f8a6631292294c002602a07e4e25c06d6f419bd57
+  server| [   0.102 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group secp256r1, server share: ecdhe_short
+  openssl| 40B78C65AA750000:error:08000066:elliptic curve routines:ossl_ec_GFp_simple_oct2point:invalid encoding:crypto/ec/ecp_oct.c:315:
+  openssl| 40B78C65AA750000:error:0A00006C:SSL routines:tls_parse_stoc_key_share:bad key share:ssl/statem/extensions_clnt.c:2471:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp256r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 347107 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.044 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 0416d02faf97cb2a ; end 413d5f3d4ae5890cfcbf4ac4dadcd6b44de22c66097262b6294e1973f0cd4c1c398e9e3067999269
+  server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group secp256r1, server share: ecdhe_long
+  openssl| 40E7C47F26730000:error:08000066:elliptic curve routines:ossl_ec_GFp_simple_oct2point:invalid encoding:crypto/ec/ecp_oct.c:315:
+  openssl| 40E7C47F26730000:error:0A00006C:SSL routines:tls_parse_stoc_key_share:bad key share:ssl/statem/extensions_clnt.c:2471:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp256r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 347154 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.110 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 042bb4f5d0a263bf ; end 6d453de814b103bd104af4c97358fc280686e162d7ba85715f3b3baf435ebc1a416eaffd6dbd9900
+  server| [   0.111 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-master] group secp384r1, server share: ecdhe_off_curve
+  openssl| 40278D9B81750000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:913:
+  openssl| 40278D9B81750000:error:0A00006C:SSL routines:tls_parse_stoc_key_share:bad key share:ssl/statem/extensions_clnt.c:2471:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp384r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 347188 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.106 s]    server share: 97 B (correct: 97 B), defect ecdhe_off_curve; start 04a9949f4cff03b8 ; end 2a47b1cea926b93d386f3789fc795ec79cdf704d9a1b8602c719b22b83e804e91211fe940d26372b
+  server| [   0.107 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp384r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group MLKEM768, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM768
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| DONE
+  server| [   0.126 s]    server share: 1088 B (correct: 1088 B), defect normal; start bdfc6da3d68e6ba8 ; end 872d6de3a390289cb1c4f64900a666a5fb95269dce577f79533a92daf116cec86295e147c859303d
+  server| [   0.628 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.633 s] <- Finished (36 B)
+  server| [   0.633 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.633 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.633 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.633 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.6] group MLKEM768, server share: ct_short
+  openssl| 40C7E377447C0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40C7E377447C0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347319 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.125 s]    server share: 1087 B (correct: 1088 B), defect ct_short; start 2898788363489ddf ; end bacd65f772c24f6a37163873fc0de87d9745f7c4c59f5e35dcc671b1097c28d197fa97469077e2b4
+  server| [   0.125 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group MLKEM768, server share: ct_long
+  openssl| 40C7A5F035710000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40C7A5F035710000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347357 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.092 s]    server share: 1089 B (correct: 1088 B), defect ct_long; start 18061886b815d5a2 ; end 2374c8415d829b387b1049729f58d5e0ea7e7e26b0e01401b51b3c6733e18de0935cd2c06c1afd00
+  server| [   0.093 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group MLKEM1024, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM1024
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.141 s]    server share: 1568 B (correct: 1568 B), defect normal; start 59e002d1a71dde8d ; end 8ca6af9a8fb57dd695f1390d182385c7aa7998dad003e528a5441375e9d6550e8becd1eab523488b
+  server| [   0.646 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.652 s] <- Finished (36 B)
+  server| [   0.652 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.652 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.652 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.652 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.6] group MLKEM1024, server share: ct_short
+  openssl| 40D79E9468740000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40D79E9468740000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347494 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.173 s]    server share: 1567 B (correct: 1568 B), defect ct_short; start 5a5c4f27c3939299 ; end 2330d6593d6b627958ea2111acc9a1d68994f529fb62ea1256bb90e881a54e1969f989c1b20340f2
+  server| [   0.176 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group MLKEM1024, server share: ct_long
+  openssl| 4067BEB312780000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4067BEB312780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347545 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.144 s]    server share: 1569 B (correct: 1568 B), defect ct_long; start 00a0b5d4c1e41192 ; end 44fe8b1ff265a229f96a2ba9cca0c04ffd20614357812518ad2cd29a166b619d3bd83cfde8638400
+  server| [   0.145 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group X25519MLKEM768, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.069 s]    server share: 1120 B (correct: 1120 B), defect normal; start 5d950682007b4637 ; end d81321425edf0265be2d4aa7250b9f419c5f4bd031ae8b3cd2afd08c1612f98c45a389dc56564447
+  server| [   0.572 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.577 s] <- Finished (36 B)
+  server| [   0.577 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.577 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.578 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.578 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.6] group X25519MLKEM768, server share: ct_short
+  openssl| 4097D8ECE9780000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:322:wrong decapsulation input ciphertext size: 1119
+  openssl| 4097D8ECE9780000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4097D8ECE9780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347658 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.145 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 43e6e561da0b008e ; end 2824410bc085bbce5e6c9ae83a4e5602df054b6a79228a0e42ee9c7e000c693f631d272434335174
+  server| [   0.146 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group X25519MLKEM768, server share: ct_long
+  openssl| 40573F2548790000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:322:wrong decapsulation input ciphertext size: 1121
+  openssl| 40573F2548790000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40573F2548790000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347696 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.154 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start e982836c1c1eb8be ; end ee1ca800b9d82e007776a412402f5cdf6aa4483d6993b727888536a0e5909fe02b613c3374c4604c
+  server| [   0.155 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group X25519MLKEM768, server share: extra_end
+  openssl| 4037DEDE9F7F0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:322:wrong decapsulation input ciphertext size: 1121
+  openssl| 4037DEDE9F7F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4037DEDE9F7F0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347730 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.120 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 2e7b20b5fdc4966a ; end ca33366508b6c49cde3282389168fad92d20f1d4c810c365858f6daea43f6bdacd45e375246a2700
+  server| [   0.123 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group X25519MLKEM768, server share: ecdhe_zero
+  openssl| 40E76A3A94730000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  openssl| 40E76A3A94730000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40E76A3A94730000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347754 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.136 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 9847aff5082ae492 ; end 92fb0a2ed2d271970000000000000000000000000000000000000000000000000000000000000000
+  server| [   0.139 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group SecP256r1MLKEM768, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| DONE
+  server| [   0.111 s]    server share: 1153 B (correct: 1153 B), defect normal; start 0459939db197db2a ; end 28e7edc91be1484d18473e5bac28f4a7d0bea353a607c84dc698416450b4da38dd80bd2a866179a8
+  server| [   0.618 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.623 s] <- Finished (36 B)
+  server| [   0.623 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.623 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.623 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.623 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.6] group SecP256r1MLKEM768, server share: ct_short
+  openssl| 4087AE17FB790000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:322:wrong decapsulation input ciphertext size: 1152
+  openssl| 4087AE17FB790000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4087AE17FB790000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347862 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.119 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 0427ad6c57200758 ; end fd194beb595c0e9f939b156ea1ad50ecc6b3ed3ec5aa75f64356a86fcc69122b4452eff66f4c1cbf
+  server| [   0.120 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group SecP256r1MLKEM768, server share: ct_long
+  openssl| 4037546FBF7F0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:322:wrong decapsulation input ciphertext size: 1154
+  openssl| 4037546FBF7F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4037546FBF7F0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347907 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.127 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 0418ff5d8728bb7f ; end f7a372505b23b7fef9ffc5e5f45e63821773c90a160544797e8480abe2d4ac750225153fb5bd0b00
+  server| [   0.130 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group SecP256r1MLKEM768, server share: extra_end
+  openssl| 40F7EDECBA7A0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:322:wrong decapsulation input ciphertext size: 1154
+  openssl| 40F7EDECBA7A0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40F7EDECBA7A0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347959 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.191 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 049f2787eebbadda ; end f98a034b9fe2a2140409557edaf6aae789d2d98939f347b3975ae7843299817156f829fc8f239e00
+  server| [   0.192 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group SecP256r1MLKEM768, server share: ecdhe_off_curve
+  openssl| 4087A88A5C710000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+  openssl| 4087A88A5C710000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4087A88A5C710000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 347993 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.102 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 04ea707f2efb79f1 ; end e7332052881b855600b8f0979596c101331644de90a77a335bed3aaec47c86fe155b9115b05210ee
+  server| [   0.103 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group SecP384r1MLKEM1024, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| DONE
+  server| [   0.140 s]    server share: 1665 B (correct: 1665 B), defect normal; start 0492da17b7465fb1 ; end a429ab7a8fcb2843235a494c109b15273712ff72908b2846e9770b9757e0952f9a690b58fb0dae15
+  server| [   0.641 s] -> encrypted record (content type 22, 461 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.647 s] <- Finished (36 B)
+  server| [   0.647 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.648 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.649 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.649 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.6] group SecP384r1MLKEM1024, server share: ct_short
+  openssl| 40B756900F730000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:322:wrong decapsulation input ciphertext size: 1664
+  openssl| 40B756900F730000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40B756900F730000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348121 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.141 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 04dcbc0a8ff39194 ; end ecc0ce7c87781b57e27b62074637368f804cd5cc9929ef67ef62a5c7119a8a8b4af69ebaeddb0ba4
+  server| [   0.143 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group SecP384r1MLKEM1024, server share: ct_long
+  openssl| 4037B37E05750000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:322:wrong decapsulation input ciphertext size: 1666
+  openssl| 4037B37E05750000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4037B37E05750000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348147 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.138 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 04e45d94f88593b1 ; end d40e2fe7eb814dafafb6cc05d8abc7e1501a25ec5a0d28bf8684346ea2af6475975ed1c088ae8a00
+  server| [   0.141 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group SecP384r1MLKEM1024, server share: extra_end
+  openssl| 40B7F6C488780000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:322:wrong decapsulation input ciphertext size: 1666
+  openssl| 40B7F6C488780000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40B7F6C488780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348180 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.133 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 041304e9ff510e52 ; end fec01c8e4e12d0bcd06f1f716e997cea53208f9db54cb4c163d805df6636476e42e3b4b876b4a300
+  server| [   0.135 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group SecP384r1MLKEM1024, server share: ecdhe_off_curve
+  openssl| 405759BB547C0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+  openssl| 405759BB547C0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5561:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 405759BB547C0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348215 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.145 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 04d89e794ceac536 ; end e1fec3556e1485025a81bd38faf69c463c857262c13cd11865c655bf6c5c757fbb862498ea10585a
+  server| [   0.145 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group x25519, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Peer Temp Key: X25519, 253 bits
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| DONE
+  server| [   0.121 s]    server share: 32 B (correct: 32 B), defect normal; start dca8070543457a15 ; end dca8070543457a153a7816658c0e415e0dbdbff696210ccf4dba3f13e880a267
+  server| [   0.623 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.630 s] <- Finished (36 B)
+  server| [   0.630 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.630 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.630 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.630 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.6] group x25519, server share: ecdhe_zero
+  openssl| 40B7F28182770000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  openssl| 40B7F28182770000:error:0A00006C:SSL routines:ssl_derive:bad key share:ssl/s3_lib.c:5509:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: x25519
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40B7F28182770000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348312 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.105 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  server| [   0.105 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group x25519, server share: ecdhe_short
+  openssl| 40976A4854720000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2009:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: x25519
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40976A4854720000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348349 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.091 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 57bf63e00ab89ce8 ; end 57bf63e00ab89ce8ac80f3484785e41862e9f87ba14f2052291a2902c1bdc2
+  server| [   0.093 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group x25519, server share: ecdhe_long
+  openssl| 40F761B8237E0000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2009:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: x25519
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40F761B8237E0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348393 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.156 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start a369abbfdc4f0069 ; end a369abbfdc4f006961f1facebcda9ab4f71830c3927dea37fe966383c46e672100
+  server| [   0.158 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group secp256r1, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Peer Temp Key: ECDH, prime256v1, 256 bits
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.122 s]    server share: 65 B (correct: 65 B), defect normal; start 046dae299d54cfa7 ; end 89db15000e6e771f9f0954a2a76a9b8edec17248ee8e443ab3ef72cad42d7cba7844404caed7226c
+  server| [   0.642 s] -> encrypted record (content type 22, 461 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.646 s] <- Finished (36 B)
+  server| [   0.646 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.646 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.646 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.646 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.6] group secp256r1, server share: ecdhe_off_curve
+  openssl| 4077E8DD767C0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+  openssl| 4077E8DD767C0000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2009:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp256r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4077E8DD767C0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348505 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.105 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 04b179592bc6704b ; end 98c784d2f07747525d21b009a03d574ecbe580b390cc14e02a6b41209de9059f62a06c94f61e50e3
+  server| [   0.106 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group secp256r1, server share: ecdhe_short
+  openssl| 4067B0D92A790000:error:08000066:elliptic curve routines:ossl_ec_GFp_simple_oct2point:invalid encoding:crypto/ec/ecp_oct.c:315:
+  openssl| 4067B0D92A790000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2009:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp256r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4067B0D92A790000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348554 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.111 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04e06bf2ab89a434 ; end 266ab4bce4b68e417d877a0e665c02fc5624f26106d2cae859cf1046745625f91de50a8bc5535b59
+  server| [   0.112 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group secp256r1, server share: ecdhe_long
+  openssl| 4057906867750000:error:08000066:elliptic curve routines:ossl_ec_GFp_simple_oct2point:invalid encoding:crypto/ec/ecp_oct.c:315:
+  openssl| 4057906867750000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2009:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp256r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 4057906867750000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348583 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.112 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 0437a6fa8aaddabf ; end 37e45ef8fc1e962dc82f5a1ee7bf838c9e4c9c1aac46625be2cacc7e5c1493ab2eef1006a9ef5600
+  server| [   0.113 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.6] group secp384r1, server share: ecdhe_off_curve
+  openssl| 40A7F70D527C0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+  openssl| 40A7F70D527C0000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2009:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp384r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  openssl| 40A7F70D527C0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+  client strace| 348618 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.131 s]    server share: 97 B (correct: 97 B), defect ecdhe_off_curve; start 04bf6303f9725c07 ; end 51413f4dbb163224d08a41760453bc63c94fe3ed04d54f0a947959cbea8d8dfb9980bcf05cadfe52
+  server| [   0.131 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp384r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group MLKEM768, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM768
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| DONE
+  server| [   0.140 s]    server share: 1088 B (correct: 1088 B), defect normal; start b306e51fe27095d8 ; end b541ac0257e2efe0d00b2b0041f83b19af741494b6ab7f7291aac8bf5bcbd4432cc5dde0d838174a
+  server| [   0.643 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.649 s] <- Finished (36 B)
+  server| [   0.649 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.649 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.649 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.649 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.5] group MLKEM768, server share: ct_short
+  openssl| 40971C39067F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 348715 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.130 s]    server share: 1087 B (correct: 1088 B), defect ct_short; start f6c9bdf0dcca3cd5 ; end 809a8dffe6a664903d88e44c2f10ff4ec023c3478e99c81127906e8875a3bc3f291305449e913908
+  server| [   0.132 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group MLKEM768, server share: ct_long
+  openssl| 40A797F78E7B0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 348768 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.131 s]    server share: 1089 B (correct: 1088 B), defect ct_long; start be314b70c67ffa14 ; end 53ff149788d697502b2ec6dfe7bdf33cca0cbfa6089057892ae996bbce93e0349b19d9646a942800
+  server| [   0.131 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group MLKEM1024, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM1024
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.103 s]    server share: 1568 B (correct: 1568 B), defect normal; start 16758d6cd067df70 ; end 3d61e0cdc4452b64216cf2c56ab795190762f9bab2f902674944c32f5b8325fb4af95d8bbf876ff4
+  server| [   0.605 s] -> encrypted record (content type 22, 461 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.610 s] <- Finished (36 B)
+  server| [   0.610 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.610 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.612 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.612 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.5] group MLKEM1024, server share: ct_short
+  openssl| 40279DBD0F7C0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 348916 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.157 s]    server share: 1567 B (correct: 1568 B), defect ct_short; start 14a856ff9cb81d73 ; end f0d5d13fec66a06fc990862cd531799a7c19144cc3cbc39dfeca450633028acd8d36dfcfbc58f46c
+  server| [   0.160 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group MLKEM1024, server share: ct_long
+  openssl| 4087E1D8A2760000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 348970 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.140 s]    server share: 1569 B (correct: 1568 B), defect ct_long; start 3f60ae1e70886943 ; end 49391fe2d19f610b0596e942acd699ab7e742d340c1b2b8b564ab8e7ee4cbdc35b60cae238393700
+  server| [   0.142 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group X25519MLKEM768, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.132 s]    server share: 1120 B (correct: 1120 B), defect normal; start 18dedc7f27d0d6f2 ; end d469b1d9b6685e79838ad8065014d58f4b973308e1e7d08160208e5bf0ae19ea3d4ec72678525411
+  server| [   0.636 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.641 s] <- Finished (36 B)
+  server| [   0.641 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.641 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.642 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.642 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.5] group X25519MLKEM768, server share: ct_short
+  openssl| 40572B633C710000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1119
+  openssl| 40572B633C710000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349058 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.061 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start de31cb436e134acd ; end d5b1c24b91d1d353f749d2a6c7f6a0fea4692da633adec32491d2560a9610bd4aab7ab7c3829cc7a
+  server| [   0.063 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group X25519MLKEM768, server share: ct_long
+  openssl| 40075626A07F0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1121
+  openssl| 40075626A07F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349088 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.095 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start 7bb5ecb8be8c87df ; end c0405b86111a70001b4dfd7b506ff64df29363735e8a40973524ca6a5da05fa1da4590c204bbe567
+  server| [   0.095 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group X25519MLKEM768, server share: extra_end
+  openssl| 40D726390C7B0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1121
+  openssl| 40D726390C7B0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349117 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.126 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 42bb1b7c7fc22910 ; end cafb70db4498d3f90f92a605cbb04b6d912b9c35779cf8556004b280385d880acc2c5ff40e8a1300
+  server| [   0.127 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group X25519MLKEM768, server share: ecdhe_zero
+  openssl| 40679AFE277F0000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  openssl| 40679AFE277F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: X25519MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349161 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.130 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 835235c18376bc15 ; end 4bab51e9f148813e0000000000000000000000000000000000000000000000000000000000000000
+  server| [   0.131 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group SecP256r1MLKEM768, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| DONE
+  server| [   0.093 s]    server share: 1153 B (correct: 1153 B), defect normal; start 048fdbe01ee46ca4 ; end 5e53d353decabec19e59f47442c6f297ee0a49ffefa4d4fdc5812f15e17d1c911e6516dd79398b86
+  server| [   0.597 s] -> encrypted record (content type 22, 461 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.601 s] <- Finished (36 B)
+  server| [   0.601 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.601 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.601 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.601 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.5] group SecP256r1MLKEM768, server share: ct_short
+  openssl| 40071314127C0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1152
+  openssl| 40071314127C0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349274 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.127 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 046f8429e92bcb93 ; end d8b409c5f898f2a9b792fd2ecac9e665ed5b3ba48c598d35c3459242d7bb9cea396a903fc357f84b
+  server| [   0.128 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group SecP256r1MLKEM768, server share: ct_long
+  openssl| 4077B758A97F0000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1154
+  openssl| 4077B758A97F0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349327 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.136 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04683b728cfc4ea2 ; end 44b2faa29157734477e1a076c499720520a4aac07547655e48c473d29f9189bbc6a6f2af87227900
+  server| [   0.137 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group SecP256r1MLKEM768, server share: extra_end
+  openssl| 4007AF6D6F720000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1154
+  openssl| 4007AF6D6F720000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349375 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.107 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 04615e0b9af4b4c7 ; end 6c17cbf2e288fd476f7aaf123d4afb9c49312e51ea22223b1f8ed24c27ab5b6011934530a873fc00
+  server| [   0.108 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group SecP256r1MLKEM768, server share: ecdhe_off_curve
+  openssl| 40D7D223307D0000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+  openssl| 40D7D223307D0000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP256r1MLKEM768
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349433 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.126 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 040bd0ac4f559553 ; end d0d8e48920dcd5e00614b8cca0f703c409d733b087f201d1b6e90dc5523967d950d04020ce7d73cc
+  server| [   0.127 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group SecP384r1MLKEM1024, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| DONE
+  server| [   0.144 s]    server share: 1665 B (correct: 1665 B), defect normal; start 041973310423ca30 ; end 1c7c40b4702ba8dbdc2f0c7661d4639950b2733e742cf424ae4997bcd08469617220181482376c9b
+  server| [   0.650 s] -> encrypted record (content type 22, 461 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.655 s] <- Finished (36 B)
+  server| [   0.655 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.655 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.655 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.655 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.5] group SecP384r1MLKEM1024, server share: ct_short
+  openssl| 40875D5F8B790000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1664
+  openssl| 40875D5F8B790000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349569 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.118 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 04bcf235b8fa7825 ; end 56f62164cfb66a89d2d714c5f4746ebdebd46ea100a0749dae373a98fde6a0b97b2cf41a18912c68
+  server| [   0.118 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group SecP384r1MLKEM1024, server share: ct_long
+  openssl| 403757FE90750000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1666
+  openssl| 403757FE90750000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349604 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.151 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 04a59d1ae256036c ; end ba4278feec050386ed96cc86a603dba20d53d27c1d44b8969a778318149e675dcb15e3a2136f8400
+  server| [   0.153 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group SecP384r1MLKEM1024, server share: extra_end
+  openssl| 40B7C6CD3E790000:error:1C8000FB:Provider routines:mlx_kem_decapsulate:wrong ciphertext size:providers/implementations/kem/mlx_kem.c:305:wrong decapsulation input ciphertext size: 1666
+  openssl| 40B7C6CD3E790000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349632 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.129 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 045449394a605d70 ; end 8c9487992c742de58a7e325eb0f1a3f6a64f7b1f0fb57a55d430c6cd9c6db173bd75d769e53c9c00
+  server| [   0.129 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group SecP384r1MLKEM1024, server share: ecdhe_off_curve
+  openssl| 40873C7099780000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+  openssl| 40873C7099780000:error:0A0C0103:SSL routines:ssl_decapsulate:internal error:ssl/s3_lib.c:5491:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: SecP384r1MLKEM1024
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349679 write(3, "\x15\x03\x03\x00\x02\x02\x50", 7) = 7
+  server| [   0.119 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 04673ffa151061f2 ; end f24304c8b7aca35696fe8b1c1bb589700dfb14024553b8d2cd9e803c054026de418e4955ef8884e6
+  server| [   0.119 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 50 = level 2, internal_error
+  server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, internal_error (02 50) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group x25519, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Peer Temp Key: X25519, 253 bits
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.130 s]    server share: 32 B (correct: 32 B), defect normal; start eadcc52f65db72a6 ; end eadcc52f65db72a604638bbb9e32d301e008a200337b87da692bb6df9445e633
+  server| [   0.634 s] -> encrypted record (content type 22, 461 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.639 s] <- Finished (36 B)
+  server| [   0.639 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.639 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.640 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.640 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.5] group x25519, server share: ecdhe_zero
+  openssl| 40979AD568780000:error:1C8000A4:Provider routines:ossl_ecx_compute_key:failed during derivation:crypto/ec/ecx_key.c:146:
+  openssl| 40979AD568780000:error:0A00006C:SSL routines:ssl_derive:bad key share:ssl/s3_lib.c:5439:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: x25519
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349778 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.123 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  server| [   0.124 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group x25519, server share: ecdhe_short
+  openssl| 40D7DC59E9720000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2015:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: x25519
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349818 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.126 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start eced67926cbddb9f ; end eced67926cbddb9fa7ead38dd0982cc6cd0d8e2b3f43aaa3710e7b77289652
+  server| [   0.128 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group x25519, server share: ecdhe_long
+  openssl| 40F79252CF7F0000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2015:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: x25519
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 349856 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.120 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 5c8bf0eaab41aaab ; end 5c8bf0eaab41aaab9abc6514e524e6962823516d552089559b0fb1cbc00fbb4100
+  server| [   0.121 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group secp256r1, server share: normal
+  openssl| verify error:num=18:self-signed certificate
+  openssl| CONNECTED(00000003)
+  openssl| Peer Temp Key: ECDH, prime256v1, 256 bits
+  openssl| Verification error: self-signed certificate
+  openssl| New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 18 (self-signed certificate)
+  openssl| hello from tls13_recheck_peer (test server)
+  openssl| DONE
+  server| [   0.126 s]    server share: 65 B (correct: 65 B), defect normal; start 040e908b44929994 ; end ab6bc40a73054259eb7f175815ca0822e789d16fbddd95cbf6bde60390ea458baee0e706a274eb8a
+  server| [   0.638 s] -> encrypted record (content type 22, 461 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  server| [   0.641 s] <- Finished (36 B)
+  server| [   0.641 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  server| [   0.641 s] -> encrypted record (content type 23, 44 B) (application data)
+  server| [   0.642 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  server| [   0.642 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b''
+----- [openssl-3.5] group secp256r1, server share: ecdhe_off_curve
+  openssl| 40276B4EEF710000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+  openssl| 40276B4EEF710000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2015:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp256r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 350015 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.147 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 049d38d22158d372 ; end 74ec2ab0e742380f4dd8fb72011ab365ec28c5adf76ae1bc42fb9d9de9adc3d390e9d9f260044ed5
+  server| [   0.150 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group secp256r1, server share: ecdhe_short
+  openssl| 4037B30FE5790000:error:08000066:elliptic curve routines:ossl_ec_GFp_simple_oct2point:invalid encoding:crypto/ec/ecp_oct.c:315:
+  openssl| 4037B30FE5790000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2015:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp256r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 350042 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.129 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04cbab8580a37bad ; end e5a157da8fbbd34be50a8a37b8c793e92bbb1f13b0b749f6bebb9a40e8db164f9b152138040f9e3a
+  server| [   0.131 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group secp256r1, server share: ecdhe_long
+  openssl| 407704BB76700000:error:08000066:elliptic curve routines:ossl_ec_GFp_simple_oct2point:invalid encoding:crypto/ec/ecp_oct.c:315:
+  openssl| 407704BB76700000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2015:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp256r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 350079 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.113 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 0415d04b61944d07 ; end 4052293772cf4288a59c0240851f68ca4e9dc5893a2867ed4d4b69ff45cf89176a94b648fc9ed500
+  server| [   0.116 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+----- [openssl-3.5] group secp384r1, server share: ecdhe_off_curve
+  openssl| 406742808C700000:error:0800006B:elliptic curve routines:EC_POINT_set_affine_coordinates:point is not on curve:crypto/ec/ec_lib.c:879:
+  openssl| 406742808C700000:error:0A000132:SSL routines:tls_parse_stoc_key_share:bad ecpoint:ssl/statem/extensions_clnt.c:2015:
+  openssl| CONNECTED(00000003)
+  openssl| Negotiated TLS1.3 group: secp384r1
+  openssl| New, (NONE), Cipher is (NONE)
+  openssl| Protocol: TLSv1.3
+  openssl| Verify return code: 0 (ok)
+  client strace| 350117 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| [   0.122 s]    server share: 97 B (correct: 97 B), defect ecdhe_off_curve; start 0408c937019e3f14 ; end b176601e4bb88ad2b6c7a5f6807c9486f4c454b317c14c3d1965d1258ade4465ab42af3631af19e5
+  server| [   0.124 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  server| RESULT [1] secp384r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]

@@ -1,0 +1,289 @@
+# 29-11-2026 21:17:37 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# rustls with aws-lc-rs: aws-lc-rs v1.19.0;aws-lc-rs v1.19.0 (*);rustls v0.23.46; rustc 1.100.0 (0ef1bc386 2026-11-09)
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# client side: illegal_parameter (02 2f) required for a malformed server share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768 SecP256r1MLKEM768
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.075 s]    server share: 1120 B (correct: 1120 B), defect normal; start 40388140c331d546 ; end 3cb57382a8f52e85971a58aa2b5a5e872dcd67d49dee78fc4489d1f45a9406968068ff6d3a1b3f51
+  tls13_peer server| [   0.577 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.577 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.577 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.577 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| CLIENT: data sent (handshake complete)
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.075 s]    server share: 1120 B (correct: 1120 B), defect normal; start 093dc30a2373ea30 ; end 8a0d217b50608e6e17a0f8e1068c5594ec0fbd5ab510cc24f8b1730b2cd41b86d063c6e8bc36cb04
+  tls13_peer server| [   0.577 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.577 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.577 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.577 s]    end of reading: EOFError('FIN (the peer closed)')
+  tls13_peer server| [   0.577 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| CLIENT: data sent (handshake complete)
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.083 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start a33e2bea415b243d ; end aaa705ac0a7cd93f709bc3eb9bb2f8ea61287f9b124f27b7be982aabab1f43e8ffe4effeb2bf2518
+  tls13_peer server| [   0.083 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846291 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.072 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 7f89ca8907268bab ; end 30538028dc11751832e5b0723d63cbfe866f2ba0b0fdf5e0f2f6a350d613d3098b0eee986ae52309
+  tls13_peer server| [   0.072 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846321 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.068 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start b20cef6b2066a4cd ; end bf09bd0043c2a00022f789613938b969a15759facd3b23e1f864a74bbe23817ad279137492d8a224
+  tls13_peer server| [   0.069 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846351 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.072 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start 55e45dd3ce92b3d0 ; end ba12d74d9231f100afc2713b8ee7b544885e40254b5d23d848c41661484ee0676b5634841eb3442e
+  tls13_peer server| [   0.073 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846380 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.076 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 04ebcc8bf8ce1eca ; end 30e3fb0a212b210c9d951bbd8c176b5957afd9c71561bb7be9da8718189f84586ff5111850346200
+  tls13_peer server| [   0.076 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846410 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.075 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start fa27c2ec57133119 ; end de14d63e7a92b6de9f1eaf6de2c5e9e5599cd761378f4d69c5cf9dc9e145272c1c542adbbec13200
+  tls13_peer server| [   0.075 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846439 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.072 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start bf22c975c15d5f17 ; end c50d6620c4b3ae3f0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.072 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846470 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.071 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 065502a81110b976 ; end 13aa860cd6162ae10000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.072 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846499 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.078 s]    server share: 1153 B (correct: 1153 B), defect normal; start 042d2fe73725e9dc ; end b094d61fa8986bf84191fef04c873d548529194530e09809c1a4f250e5c32e72bb6f0d633de903cb
+  tls13_peer server| [   0.581 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.582 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.582 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.582 s]    end of reading: EOFError('FIN (the peer closed)')
+  tls13_peer server| [   0.582 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| CLIENT: data sent (handshake complete)
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.073 s]    server share: 1153 B (correct: 1153 B), defect normal; start 04ab847ed442cfc8 ; end 4d3c8df7bae8e9dbfd21330a7b125f525e2a833f40b4bdbae4726b9067310edb2eedb4cc0cff1873
+  tls13_peer server| [   0.575 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.576 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.576 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.577 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| CLIENT: data sent (handshake complete)
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.077 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 04bc0609c4fe053e ; end 5a5293641705ad89908f46846fc1b949dea9eb4b35b574217cb976b3645a11ce513577ad14370200
+  tls13_peer server| [   0.077 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846589 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.063 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 0455fd8d2932e377 ; end d1edff0ee6919a57a91f311ed3dfe5b4489d4d4a5197a779df18b4407ed471f9820bf4496c5f44e1
+  tls13_peer server| [   0.064 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846618 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.071 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04126d038a44b6dd ; end 37d553328b8b6210e56b8bc3c65b075fb3d3d9ab997c6f6cbb684307e9401ab5007652456a070100
+  tls13_peer server| [   0.071 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846649 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.068 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04bd80b863fa9b7f ; end dd54839b9702b56683015d5c0e9009660c85231f0d763b18df8f83cda9a56d97af71a6c3f0546100
+  tls13_peer server| [   0.068 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846678 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.077 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 048a9a9c0dd1164c ; end b5de2499fd9d8e92f4bc006325963c263fe8f8798efbe5efcadd38b5f6c382e302011ad25c33d300
+  tls13_peer server| [   0.077 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846708 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.079 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 041eef07776287d5 ; end f726c29f6a6f42cd2cc364438acfc4657c0f30d15309925f9669e7531ab59f15ac90d1b8d5740300
+  tls13_peer server| [   0.079 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846737 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.085 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 04120b9d41b6f0e6 ; end e0059650f01d1136dcb3030935985ebd9eee1a49cc9130bd6ce47503d8d2d0db8f45c955d5e9ac6e
+  tls13_peer server| [   0.085 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846767 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.072 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 040ccdc87af1f910 ; end b1fa787cebae829114d3ef0061d84751d3bc5112ff71b858ae19d9033822c7b19ba76e8efae7a0a1
+  tls13_peer server| [   0.072 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846797 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.079 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 06f67898d503179a ; end f2cbc314a287f7f34e964f37392e72f94ec2137edd1ef47735160f0ae763fc138b010b4fdaa302a1
+  tls13_peer server| [   0.079 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846827 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.067 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 07912ab80b03da91 ; end 13f4ffcf9df6c236f0175de95c9dc86b3f634fc6c28f5a748ecc1705a457036cc9d779cc84cb4e22
+  tls13_peer server| [   0.067 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846856 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: x25519, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.136 s]    server share: 32 B (correct: 32 B), defect normal; start fb7e070efc9fa003 ; end fb7e070efc9fa00387755a0425ade75b12e462b549f263b529a71051a0aaa602
+  tls13_peer server| [   0.638 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.638 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.638 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.639 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| CLIENT: data sent (handshake complete)
+----- [client ref-rustls-0.23.46] tls13_peer server: x25519, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.073 s]    server share: 32 B (correct: 32 B), defect normal; start af1faf8160e387bc ; end af1faf8160e387bc015188cea917ccc14ecb5b943eadff2c9f6cdec000695902
+  tls13_peer server| [   0.575 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.576 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.576 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.578 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| CLIENT: data sent (handshake complete)
+----- [client ref-rustls-0.23.46] tls13_peer server: x25519, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.067 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 20249f882165622f ; end 20249f882165622fa3f3598443450f9c579f3e0104157ea605e1f3e4fddd9b
+  tls13_peer server| [   0.069 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846967 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: x25519, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.070 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 39f09c00b05cf592 ; end 39f09c00b05cf5926039414e910cf3905bbe005a0a4833bb82476a225f9c22
+  tls13_peer server| [   0.071 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 846996 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: x25519, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.074 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start f2c9d9c407b4afa8 ; end f2c9d9c407b4afa8b2cf5355fef02eb19224d9a06b16767974e050989844d95100
+  tls13_peer server| [   0.074 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847026 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: x25519, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.071 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start b6277fec4c8c7eb8 ; end b6277fec4c8c7eb84dc8b84536ab1ac19cd3125202b05edd162da48c670eae1a00
+  tls13_peer server| [   0.071 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847055 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: x25519, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.078 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.079 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847085 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: x25519, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.079 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.079 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847115 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: secp256r1, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.076 s]    server share: 65 B (correct: 65 B), defect normal; start 04711c35733f4e55 ; end 3a6159331dfe73bef4dee48edaffeb2a36f8cd10069064fab44a775ef96e17b4ca16ead00e0fc7d0
+  tls13_peer server| [   0.584 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.584 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.584 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.584 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| CLIENT: data sent (handshake complete)
+----- [client ref-rustls-0.23.46] tls13_peer server: secp256r1, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.075 s]    server share: 65 B (correct: 65 B), defect normal; start 0410f0f3d3171b4e ; end 8acf758155b4d2644746916f6c0fb77fdad30be946746905dc9e8b713cf41eff2afac03ecffdd30c
+  tls13_peer server| [   0.585 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.586 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.586 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.586 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| CLIENT: data sent (handshake complete)
+----- [client ref-rustls-0.23.46] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.067 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 046bee18443354eb ; end fac5c0813f7fef1d7754ddbed43bc90f7d4de73250d029bc89dbd1f64d6872513b7a4a3efe63bb7b
+  tls13_peer server| [   0.068 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847205 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.061 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 0452af5ca8a65c9f ; end 31ec79b8bd177e0d8f7cdcf199e261c11507f6b137d1ad47b839b06b36e44cd4ac3a6ecd04389e99
+  tls13_peer server| [   0.063 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847234 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.058 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04ef49560889e83a ; end 3154d2a25e495263c0872e76644dacd3260fbef99ad73d6afad27bf62fc600330d6ec0f569f85cd7
+  tls13_peer server| [   0.059 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847265 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.073 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 0441793f8c14390a ; end 0e57b2d3ec434821029c6c72cf5693802f0e98fe784c13fa42be0f2c73e5e0a7747adbfb2dc32f2e
+  tls13_peer server| [   0.073 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847294 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.069 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 04939f16d96a07e2 ; end ede7c4249218ae916155686287d10b205247bf3bc9fac4fade90e4d115a3c7981074d25e9850ef00
+  tls13_peer server| [   0.070 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847324 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare
+----- [client ref-rustls-0.23.46] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.071 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 0481a0cde01f8374 ; end 35164c329305cca8a718b8cc6db2bb21fcd0b0c83d3f5d12d7a7ed332f228aac1462f9c8ac4da100
+  tls13_peer server| [   0.071 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 847353 writev(3, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  client| CLIENT: error: peer misbehaved: InvalidKeyShare

@@ -1,0 +1,493 @@
+# 29-11-2026 21:07:56 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# wolfSSL v5.8.0-stable b077c81eb635392e694ccedbab8b644297ec0285 2025-04-24 15:10:41 -0700 (5.8.0); configure --enable-tls13 --enable-curve25519 --enable-ecc --disable-shared --enable-static --enable-mlkem
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# client side: illegal_parameter (02 2f) required for a malformed server share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.035 s]    server share: 1120 B (correct: 1120 B), defect normal; start 32655ecf43010060 ; end 0465689b201b8859b4d3591093dbc205b83ff5f8aaeab32f70378277c530f668983920e8ce0b362d
+  tls13_peer server| [   0.537 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.538 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.538 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.538 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.538 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is X25519_ML_KEM_768
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.043 s]    server share: 1120 B (correct: 1120 B), defect normal; start 4b415251fb7d377f ; end d8fccef2b435f2195d56338c60860d31fc408b4c67a3d7fff8de26483c88b73a7d90e52c354f6d1c
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.545 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.545 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is X25519_ML_KEM_768
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: ERROR in the test server: ValueError('An ML-KEM-768 public key is 1184 bytes long')
+  client| wolfSSL_connect error -308, error state on socket
+  client| wolfSSL error: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519_ML_KEM_768
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.039 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 7ef8645b1ccb6dfe ; end c9a5a774cea4d0c8fee99f21a93c14544608e09209fc0e32342113da0aa90b0deafbc48ac32a015d
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822067 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822062 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822063 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.039 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start f7bce82288ac24d5 ; end d25a24a5d837b100fa5e9668d5b4a2efdf948f57971bda9e997fc602ab240aafe04635233154a342
+  tls13_peer server| [   0.039 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822097 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822092 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822093 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.046 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start 34195cca07c289f3 ; end 713d770adc722100927f24e74421ec7650a2c79640393bde417c55f7085caebfad95d7bbfdd9ef4a
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822126 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822121 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822122 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.039 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 8905b82a69b345ca ; end 619f84d3f0236a5b8ac1139b0f8401ca580ab0243c7ad5af00d8493c4a201f52197b43510a6b6b00
+  tls13_peer server| [   0.039 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822157 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822152 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822153 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.041 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 73ee4cf581ee8385 ; end 606dd076376f5f0cfbefb92509794eeef1c2408b4f7387b757d14fe421a243510f2028773beb6200
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822186 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822181 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822182 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: ERROR in the test server: ValueError('An ML-KEM-768 public key is 1184 bytes long')
+  client| wolfSSL_connect error -308, error state on socket
+  client| wolfSSL error: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: X25519_ML_KEM_768
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.045 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 1a5423e819f86f50 ; end 12d226899fc0efcb0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822246 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822241 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822242 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.042 s]    server share: 1153 B (correct: 1153 B), defect normal; start 04cabdaef8f121f0 ; end 0a4a5aa90d8533c12635a3cb340e4a378c06a40e454b51d2fa2d01513297a99dfdc5734e0692c32e
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.544 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.544 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is P256_ML_KEM_768
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.041 s]    server share: 1153 B (correct: 1153 B), defect normal; start 048b4d6585c21691 ; end 713eb028a6239ab9d50fcbe5308dac970751326d590e85050f8cfd00441374db354c525dc0ef5bf9
+  tls13_peer server| [   0.542 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.543 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.543 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is P256_ML_KEM_768
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.046 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 044b2940a047ce75 ; end cbdd7285c3b8c2c419232953881ef15658fca6f938a53052d1d7213be9a18b2a2703f76cc29c15ae
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822336 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822331 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822332 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.037 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 04a6bda5e6aa1f92 ; end 503a634b774e56bdc8193e37fd42b00b1a24ac2a35a29e9604d9ee42772e3701585baaecfc5020fd
+  tls13_peer server| [   0.037 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822365 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822360 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822361 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.040 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04e1f538b99d93f4 ; end 3ed1bdbdd3906aa985b9c60b3fa28d34c4767ce16c646673fba8f4b79d8c6ab8cf5a530ff2384900
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822396 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822391 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822392 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.042 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04c321518f6f5206 ; end eb416eb511c4d796a8c4c970bcd9e5ee1e45afec01d9494439a1fc3a4f9ff96d20b38948def63f00
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822425 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822420 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822421 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.044 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 0445d58a52e6c04c ; end e623eb966b9115558a018712ec25fc7b6a8f8e0d16dc38580c0dff3bcc3af7f000872f652072c700
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822455 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822450 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822451 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.038 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 0463d3a507af98c2 ; end 5643e180308b258ece9f3fdad345766c5bbbf373a9620f856509ecb86e610640bc174556c8510c00
+  tls13_peer server| [   0.038 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822485 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822480 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822481 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 048ce060e273a7ce ; end 7da7903421a2cf9601c7290fd047a1d3053ffd010b07c7641aa52e2481e3b21fa6ad6c517652902d
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client sent an encrypted record of 19 B that does NOT decrypt with our keys: 17 03 03 00 13 b2 29 a0 15 73 d6 c3 d1 8b 6c f0 58 37 e8 9f 1e ab dc d1: it derived a different secret from ours (it did not accept t
+  client| wolfSSL_connect error -180, AES-GCM Authentication check fail
+  client| wolfSSL error: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: P256_ML_KEM_768
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 048848009f1552cd ; end 3ff6cb41f3fa366fe2fec018a728010896b535f1830bb4714407723827d9e92dccf23fada23798e6
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client sent an encrypted record of 19 B that does NOT decrypt with our keys: 17 03 03 00 13 03 c1 a7 22 6b 77 40 57 64 8b ef 31 cb dd 95 d1 7d 07 b6: it derived a different secret from ours (it did not accept t
+  client| wolfSSL_connect error -180, AES-GCM Authentication check fail
+  client| wolfSSL error: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: P256_ML_KEM_768
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.043 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 076a854fc52ff712 ; end 4edd8579875f54b4d893de0a2691b05020658fc3436866a055b47eb1ac1e3a3ea1f4b39bc573fcc6
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822593 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822588 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822589 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.041 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 067bf2e0af281eff ; end d8a3db70eee55bd9bc6c14e1582be684bd9b427bcff8ae6a4cbf6d1c3a56ccd490b37889f7b90f15
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822623 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822618 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822619 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.043 s]    server share: 1665 B (correct: 1665 B), defect normal; start 0423748a923557cc ; end 68fcd9e8f0dcbb8a7881976f7bb78941182d022a31ee8f4318634022e309e3457c1ef19a66a2e894
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.545 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.545 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is P384_ML_KEM_1024
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.046 s]    server share: 1665 B (correct: 1665 B), defect normal; start 0440e97e49eefdc8 ; end 9034b50340d6155c2b56e689588f4fdebb7f22f42097c60e664cc4b52ece3219dda38cf395ce687a
+  tls13_peer server| [   0.548 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.549 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.549 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.549 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.549 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is P384_ML_KEM_1024
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.042 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 0458c2860f9c5486 ; end 68bc465367bd4d8c93541853f4de4df34a794870484a97a567736b1f176532c0d16be7d5b9f0a0b6
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822713 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822708 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822709 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.045 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 043065c0179ad7c5 ; end dac716970fa5bddb98dd73f26ff9581ce021e4f4925a1318684d79642a5e16c615f666188d24c494
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822743 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822738 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822739 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.037 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 041cbfdb9f7fbeeb ; end c0a76b6bc4e159857ccd757970bd08dfc942b208af66a8ca519fc09d1584ccad69379ee1c8e53300
+  tls13_peer server| [   0.037 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822773 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822768 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822769 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.041 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 0435ae447baff1d3 ; end fda0f94638a063518d1b8564825582f0d41fa2bf19e9c27df71f3b6581cb09582346dc56393d8b00
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822802 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822797 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822798 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.045 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 047b24274176b231 ; end 9ae1f064b79106ec150badaf2108b40ae2c8b50ba053f03e2239e65811bd11180d0af4f0b890d800
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822833 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822828 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822829 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.049 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 0425fd6d98780404 ; end efbf76fcd3012d610605f9f837ae686033f724801f45fbe6a57c9bc15f5fd1137f77ef00a18d3e00
+  tls13_peer server| [   0.050 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822862 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822857 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822858 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.039 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 04be4a7b90f40d7c ; end 2f0f47cc4c42d04ebf4d6d29abf940ceab2d3d93086a01c8353ef9c2c580ab907b55aa72d64ddfba
+  tls13_peer server| [   0.541 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client sent an encrypted record of 19 B that does NOT decrypt with our keys: 17 03 03 00 13 85 23 aa b4 13 73 6b 78 b8 76 1c 72 a7 6c 53 98 01 7b 9d: it derived a different secret from ours (it did not accept 
+  client| wolfSSL_connect error -180, AES-GCM Authentication check fail
+  client| wolfSSL error: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: P384_ML_KEM_1024
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.050 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 042a4ca3a9ea61a5 ; end fcb2914cd2d9acef77b60fa0676544ce0272062ffefb5fa65b495d62fd9ccf3ebb7e3de2fc451dc3
+  tls13_peer server| [   0.551 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client sent an encrypted record of 19 B that does NOT decrypt with our keys: 17 03 03 00 13 81 7c 71 bd c9 05 bf b9 30 7e 8f c4 6d f9 58 17 58 2d c3: it derived a different secret from ours (it did not accept 
+  client| wolfSSL_connect error -180, AES-GCM Authentication check fail
+  client| wolfSSL error: wolfSSL_connect failed
+  client| Using Post-Quantum KEM: P384_ML_KEM_1024
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 1)
+  (the client exited with 134)
+  tls13_peer server| [   0.038 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 07403d19bb91f5af ; end cce14c86f1ac9f8307c68c7fa4f557c7b313533b17573013a79d092bc61a7302a73148572f1d01cd
+  tls13_peer server| [   0.039 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822953 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822948 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822949 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 2)
+  (the client exited with 134)
+  tls13_peer server| [   0.044 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 0652c9dfd7f8ed31 ; end b8dcdcce5fb0c5dc1345d0440fdf4442a2c5ee94dba21c56c3e15e0eac38be44dc63c9d42fe4e5cc
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 822982 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| double free or corruption (!prev)
+  client| timeout: the monitored command dumped core
+  client| run.sh: line 201: 822977 Done                    printf 'GET / HTTP/1.0\r\n\r\n'
+  client|      822978 Aborted                 | timeout 25 strace -f -qq -e trace=write,writev,sendto,sendmsg -xx -s 32 -o "$st" "${CMD[@]}"
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: x25519, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.031 s]    server share: 32 B (correct: 32 B), defect normal; start 24087e7a878ed8cc ; end 24087e7a878ed8cc9e63d7ed635fd8bfe6e7062434351c527fda58c18ff36d1f
+  tls13_peer server| [   0.533 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.534 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.534 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.534 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.534 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is X25519
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: x25519, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.040 s]    server share: 32 B (correct: 32 B), defect normal; start 4e0edf47874550dc ; end 4e0edf47874550dcf5181264d56fa9c9f9f96f630944b178b00ded1d8c8af660
+  tls13_peer server| [   0.542 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.543 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.543 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is X25519
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: x25519, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.037 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start c030855738b660a3 ; end c030855738b660a3955e247baedf717b3130f1009cf87b14b41731cb81cfba
+  tls13_peer server| [   0.038 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823073 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: x25519, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start fca9a51e49dc5688 ; end fca9a51e49dc5688484bfffc6c7f4eb5958e2849322c8b34668570c9fd8560
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823102 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: x25519, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.037 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 0e504e10549cc8f5 ; end 0e504e10549cc8f5af6e7c2dec3b94571d82d826239898c7ef394f7c5f94456600
+  tls13_peer server| [   0.037 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823132 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: x25519, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 5777acde5ca3ddbd ; end 5777acde5ca3ddbd86e080e85a8c5ade124e905ab1ca3ae6ec77974f2eb12c0100
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823161 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: x25519, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823191 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: x25519, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823220 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: secp256r1, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.037 s]    server share: 65 B (correct: 65 B), defect normal; start 04d39935490043eb ; end 934d2b809d801f1cd92838ee6e7f0c079bff97520047dc09b91f95f0fd9023bb11c7a63159f14733
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.545 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.545 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.546 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is SECP256R1
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: secp256r1, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.040 s]    server share: 65 B (correct: 65 B), defect normal; start 04907f3f6fa5354c ; end 4408fb99762b39771cdaabda0e636d3eae4a49794ee9bcc8aa18c73488853079fa50d0e826f15c00
+  tls13_peer server| [   0.550 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.552 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.552 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.552 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'hello wolfssl!'
+  client| SSL version is TLSv1.3
+  client| SSL cipher suite is TLS_AES_128_GCM_SHA256
+  client| SSL curve name is SECP256R1
+  client| hello from tls13_peer (test server)
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.036 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 046ebabb3c503df9 ; end 1a03e5fd1729cf1b328a6945738df4df5f0082539b45e55044ba50667cf84b03b73ea42a115d1a24
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 22, 460 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client sent an encrypted record of 19 B that does NOT decrypt with our keys: 17 03 03 00 13 d7 a7 45 aa bd 16 b1 ed 73 0a c1 b5 e3 96 24 45 ea 89 29: it derived a different secret from ours (it did not accept the share
+  client| wolfSSL_connect error -180, AES-GCM Authentication check fail
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.033 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 041828bbe72936ce ; end 7af1221a35d43625fa9bf74989d194fb0347b3db6d1da48b8ed23ac8531be166602c43a284a8fc98
+  tls13_peer server| [   0.540 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client sent an encrypted record of 19 B that does NOT decrypt with our keys: 17 03 03 00 13 83 36 1f 6d 13 32 7d b8 7e ac 75 67 2d 2c 75 75 48 29 87: it derived a different secret from ours (it did not accept the share
+  client| wolfSSL_connect error -180, AES-GCM Authentication check fail
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 0406ccc47ad621cd ; end 66543fcd89dae2a9368ea081653aee87c9f006ab926d0a45cc998b47d152b076f17fb1aec0c29c02
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823394 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.031 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 04458bd61750d14e ; end c2fec8a6da81f3fc7e4cfe298151096eeb76158163f865d78cb0b75d37775dfabf1cee2684f51be1
+  tls13_peer server| [   0.031 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823423 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 04430a4a1dda196c ; end 5407f81ab722d444c8542c7d281ca5ef20fc02bd30ca8944751fc38b660b9bf9e33b17dc7da43900
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823454 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed
+----- [client wolfssl-v5.8.0-stable] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.037 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 048a1042cd50565e ; end 7351f6d63d3a33d09a954c6b168158566efb4ed02771f44b7c186f68268c58c2601f720847c23100
+  tls13_peer server| [   0.037 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 823483 sendto(3, "\x15\x03\x03\x00\x02\x02\x2f", 7, 0, NULL, 0) = 7
+  client| wolfSSL_connect error -352, Bad ECC Peer Key
+  client| wolfSSL error: wolfSSL_connect failed

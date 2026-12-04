@@ -1,0 +1,536 @@
+# 29-11-2026 20:52:15 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# GnuTLS 3.8.13 (tarball, sha256 ffed8ec1bf09c242...); leancrypto v1.6.0; nettle 3.10.1; configure --with-leancrypto --without-p11-kit --with-included-libtasn1 --with-included-unistring --disable-doc --disable-tests --disable-cxx --disable-guile --without-tpm --without-tpm2 --without-zstd --without-brotli --disable-nls
+gnutls-cli 3.8.13
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# client side: illegal_parameter (02 2f) required for a malformed server share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.044 s]    server share: 1120 B (correct: 1120 B), defect normal; start 8ccb21f6959a3353 ; end 48c6d54f297934a1626e8f5d958ea9704f828fd29662238c007125ff9b9e5dce323d35c0ede51c29
+  tls13_peer server| [   0.546 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.548 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.548 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.590 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.590 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.042 s]    server share: 1120 B (correct: 1120 B), defect normal; start 3c5f7c207db7ce1b ; end 1cd5b115cc7f0c7267e6ef2792c76235619b329cea11d749284af5c29f98d105737cb6a51b342d41
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.546 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.546 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.588 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.588 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] X25519MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 3cea4e672a057544 ; end a4affea3052173877a6144f6cafd6e7581deab0dfa7eae7366a6098a38c9d22a9ac3f3809e99c067
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805010 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 1119 B (correct: 1120 B), defect ct_short; start 83ef14754feccda0 ; end 67e295d94ba46e1a37ec75ccbb703a8c332be32b9a15677a34b1ecdd606a0e311986a9921f0cb91d
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805039 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start 171d8078a6c23178 ; end 7bb114e696a91600cfd147f041f06c40310ccac76b2b7eb9c916b05ebd2973b15de9845672ea0d6f
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805069 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.100 s]    server share: 1121 B (correct: 1120 B), defect ct_long; start 6867584043d20798 ; end ad19a84a5b600a005f8d4f59331d2e383aa170aa5b7cc4aeb1035d53621a0708fee06f972a6e7243
+  tls13_peer server| [   0.102 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805117 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start 79e6170dc00fa184 ; end 6e3959d4fa0523a21e237624c6b5234f13bb76094509d9b714a993dcb46e7842692cf16ef1c06900
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805147 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 1121 B (correct: 1120 B), defect extra_end; start a540e6f0bfee1269 ; end 70c253039e87baaadd01a4c7fc69a382613c0efe6847e46ee81c868634e7a552888d2b44fdec3f00
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805176 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 6267856869c3be7f ; end fd6eb804f135630f0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805207 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: X25519MLKEM768, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.046 s]    server share: 1120 B (correct: 1120 B), defect ecdhe_zero; start 75c07b610b75d4b4 ; end 331c0c8794c148b10000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] X25519MLKEM768 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805236 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.042 s]    server share: 1153 B (correct: 1153 B), defect normal; start 04110d35a4bf92f4 ; end c36ee5bab3c7749c4b6838557fb1b6ab8f46a39eb778cd2c210ab12438307462e7ab0f90f0047b1a
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.546 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.546 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.589 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.590 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.043 s]    server share: 1153 B (correct: 1153 B), defect normal; start 04b5ccb7ab057666 ; end 1459df01e77c3f8eeb42e11048b3db537fab6fb7c9f96a85a9dd242af6b8a6027ec4e3b9592a0621
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.547 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.547 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.588 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.588 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 04e088c448e7da9b ; end 86177a82af6b40c2a10c462a8c24b52e0ffe7ebc177e792230b204815a526aebac694624d90172e8
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805326 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.050 s]    server share: 1152 B (correct: 1153 B), defect ct_short; start 046759cb9c85190e ; end 36590df6887e8d69d69681fc621eac163c70e27222662515ecc577cbf64a13573a50dd4249f4ad29
+  tls13_peer server| [   0.050 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805355 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04873757f0ce48ad ; end 993509ffbc3f971eeba4ba21fc046adbd706f881f5735abc69cf4237c0b2e12467da3ba61d819200
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805386 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.039 s]    server share: 1154 B (correct: 1153 B), defect ct_long; start 04546fcff6b06d17 ; end dab5d08467555f2e24d5ffe6eb72efe0bfb0399389f7962e1db774c2f5796b4235fddc6d124f9a00
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805415 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 04f95167e0530abc ; end a37f708267bcd6872b60672d8561ca82094736a1792b86d32884dd3a5e5c98a38dd4facfe10a6b00
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805445 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 1154 B (correct: 1153 B), defect extra_end; start 04d4a508cbacad05 ; end 7ef057be00284d5395e0b73ca5e2347d706bdd4efdfef44ea800e7843c78ffe66781f1421b730b00
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805474 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.048 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 04e3e00cdb2b1eb4 ; end b1fc43835636e62bfd300e68d5c1586bd396b2a123a043d8dc45a48695d3e39a260a729fbfb2a506
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805504 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: The public key is invalid.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.046 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_off_curve; start 04a62d25bf6cb6e4 ; end aec52ee309f22a93b62495ac185d6abed942a016c67964db134225417a65144228d64b8a34c190d0
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805533 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: The public key is invalid.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.048 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 06d5970bc67596c5 ; end 1395183715ef8e1ad51743eb790bfc273c3bf501d309cd281a15765d684b34d8da43972c80336eb6
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805564 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP256r1MLKEM768, server share: ecdhe_06 (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 1153 B (correct: 1153 B), defect ecdhe_06; start 07416ba21dc1b319 ; end 2a2da04839e7d06f261371b36cd281489203e24065a08a05207fc1267de598805a3094fb2640b282
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP256r1MLKEM768 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805593 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.046 s]    server share: 1665 B (correct: 1665 B), defect normal; start 04373f58053ea999 ; end 2781d6a0ef0fab08f52100b94cb894dd5a902e9e6831ea5c70af092ec9e4a9b29f52ff820a71eed6
+  tls13_peer server| [   0.548 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.549 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.549 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.594 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.594 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.039 s]    server share: 1665 B (correct: 1665 B), defect normal; start 04395eebdbb38bc4 ; end f217ed3b60d46a49bc4ec3758a461dc995ec115e35aec7e05f66f2e028789dd38e12debe4c702741
+  tls13_peer server| [   0.541 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.543 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.584 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.584 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 04ea60c8197aaa14 ; end 3db1fe89329aba52ba8d8a1c688d3fd86b1aa58b3a83977c9fa696f304d6712489b1598b76d50db9
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805683 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: ct_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.050 s]    server share: 1664 B (correct: 1665 B), defect ct_short; start 04a24e4423c51d54 ; end 1eaf96bd2d221725c989bc3bb6beac686d5c8c32612d0164b2a7a43ea30404dc2fad42c9684cd872
+  tls13_peer server| [   0.051 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805712 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 04c31a3262ea3926 ; end 8f7e62479c0c2441c8abf2eecef2a4c5bf8a6bb39e1e610de64e35e966853a21c86fcd698b610500
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805743 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: ct_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.049 s]    server share: 1666 B (correct: 1665 B), defect ct_long; start 043e8ee9aebe0a23 ; end 43d3fe7b024720ee1acfd86207b86918c80bebb69e01c3a31a9dad9b20773f8356f2e8f78851c100
+  tls13_peer server| [   0.049 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ct_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805772 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 04c5dfbd00c4e622 ; end 916fd8bf947ce8c1e6e6240bcec3bfc24249618b36fdd431d10973f0c5d072614618fa1dd8645100
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805802 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: extra_end (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.053 s]    server share: 1666 B (correct: 1665 B), defect extra_end; start 0412643fc5437b35 ; end cc20453e4853ef184cb319304e576a1b889bbc19be242ff0189516f101c360f9843be037d730c400
+  tls13_peer server| [   0.055 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 extra_end: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805831 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.042 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 0413deae92b02cb5 ; end 577aa5193fba070e6ab6989af6de1bd2b1191f910c64c4d7b5b6576c5e2b05bddff366516dba6598
+  tls13_peer server| [   0.042 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805861 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: The public key is invalid.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_off_curve; start 04e8d430cca48160 ; end d46beb098a71170347901ed1c8ad320f2c35193da59001a703579fd9ce9a1008f986f1cd420fb042
+  tls13_peer server| [   0.040 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805890 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: The public key is invalid.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 0674daa6ad3d2f61 ; end 835b97bff85fb078b70919b274694356390e3327bc560d4403e9dfc8239f4b604d7f363ba3576ff3
+  tls13_peer server| [   0.044 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805921 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: SecP384r1MLKEM1024, server share: ecdhe_06 (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 1665 B (correct: 1665 B), defect ecdhe_06; start 07ed3e73430ef1e6 ; end 098f83483b27e6275ec2e6ab05763c324398cb9a64c3e811096dd3ad50e26d4d92b9814ce91e0fa5
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] SecP384r1MLKEM1024 ecdhe_06: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 805950 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: x25519, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.041 s]    server share: 32 B (correct: 32 B), defect normal; start 0d9a83937c72f014 ; end 0d9a83937c72f014999529c0bb856d6c526e3ac28b00ae0e5b28fbe036167c2a
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.544 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.544 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.585 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.585 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: x25519, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.045 s]    server share: 32 B (correct: 32 B), defect normal; start 42f5f8f75e29b1bd ; end 42f5f8f75e29b1bd1a6d089b85435c3fa7be962d3fc5b314dd8a609b60b98078
+  tls13_peer server| [   0.547 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.549 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.549 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.590 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.590 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] x25519 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: x25519, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start 721d2c76e68d057f ; end 721d2c76e68d057fbbf4aa3bfd13f393e412279b3b21b169ebb7419b397177
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806040 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: x25519, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.045 s]    server share: 31 B (correct: 32 B), defect ecdhe_short; start c09b9e5130115a80 ; end c09b9e5130115a805f3d561a5b072d80dfe30af75f551ade420cfbac3d931f
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806069 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: x25519, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.043 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start 51eb364b47e441c3 ; end 51eb364b47e441c3f057bcf7fa95b530a58c3b9a1890016af75b55730e008b7400
+  tls13_peer server| [   0.043 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806100 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: x25519, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.047 s]    server share: 33 B (correct: 32 B), defect ecdhe_long; start cd48e28564a61fdd ; end cd48e28564a61fdd4a5360cda35e38c20aa79c323ff2f3a4e427cff21fac766100
+  tls13_peer server| [   0.047 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806129 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: x25519, server share: ecdhe_zero (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.044 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.045 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806159 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: x25519, server share: ecdhe_zero (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.046 s]    server share: 32 B (correct: 32 B), defect ecdhe_zero; start 0000000000000000 ; end 0000000000000000000000000000000000000000000000000000000000000000
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] x25519 ecdhe_zero: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806188 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: secp256r1, server share: normal (repetition 1)
+  (the client exited with 0)
+  tls13_peer server| [   0.034 s]    server share: 65 B (correct: 65 B), defect normal; start 04505efac97fe187 ; end ce7f830779391bc9ddd232daea2d5f12537bc8d79e02ab8d53b871c0eeb87a81dafe95c45393f217
+  tls13_peer server| [   0.543 s] -> encrypted record (content type 22, 458 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.545 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.545 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.586 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.586 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: secp256r1, server share: normal (repetition 2)
+  (the client exited with 0)
+  tls13_peer server| [   0.122 s]    server share: 65 B (correct: 65 B), defect normal; start 04ef16b6d437f0c2 ; end 840e438c196a37fb64234396f9d4015f534079ad946733e4a7c842c14dd726d53cc154a218b7d95b
+  tls13_peer server| [   0.632 s] -> encrypted record (content type 22, 459 B) (EncryptedExtensions, Certificate, CertificateVerify, Finished)
+  tls13_peer server| [   0.634 s]    client Finished VERIFIED (the client verified ours and derived the same secret)
+  tls13_peer server| [   0.634 s] -> encrypted record (content type 23, 36 B) (application data)
+  tls13_peer server| [   0.675 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  tls13_peer server| [   0.676 s] -> encrypted record (content type 21, 2 B) (close_notify)
+  tls13_peer server| RESULT [1] secp256r1 normal: HANDSHAKE COMPLETE: client Finished verified, application data sent; received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| hello from tls13_peer (test server)
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls-3.8.13] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.046 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 0450faf2004e5257 ; end 265c1620f14533b4f0ee58ec4e144a8c932c9425d3ecc4d17e6f5875446ad7a8533536ccd0cfedfb
+  tls13_peer server| [   0.046 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806299 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: The public key is invalid.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: secp256r1, server share: ecdhe_off_curve (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.041 s]    server share: 65 B (correct: 65 B), defect ecdhe_off_curve; start 044e355d1f4ae0eb ; end fa41202db291f6007c4df49794e2cf2e4d1f16404b491f881db700050c1024ef051d5a8275885218
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_off_curve: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806328 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: The public key is invalid.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.048 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 042f7e2fab4c1a6f ; end 2e0cc9c710c990a9a402abbda0892e606ff5c2cda8995164f7b19c51925240f4b9505ab2fdf04bfc
+  tls13_peer server| [   0.048 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806358 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: secp256r1, server share: ecdhe_short (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.038 s]    server share: 64 B (correct: 65 B), defect ecdhe_short; start 047fb57c48cff603 ; end a224dc662314cb002e31407b62138d198c02ba8af5aff13b1bcfac704f46fd39a7c8868a2ee68258
+  tls13_peer server| [   0.039 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_short: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806387 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 1)
+  (the client exited with 1)
+  tls13_peer server| [   0.040 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 046da1b92058ed7d ; end 5d0ae985dd576951216c063eb6c0276b911b1733171650ccfba1bd9d05db284243cdd60e391aa700
+  tls13_peer server| [   0.041 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806417 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...
+----- [client gnutls-3.8.13] tls13_peer server: secp256r1, server share: ecdhe_long (repetition 2)
+  (the client exited with 1)
+  tls13_peer server| [   0.035 s]    server share: 66 B (correct: 65 B), defect ecdhe_long; start 046217c2993db53d ; end bb844c58a09b4ffb06e40ed4c587af300afdfb6bd97ac39c51b19302e11ac43460e2f00a4d609000
+  tls13_peer server| [   0.035 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_peer server| RESULT [1] secp256r1 ecdhe_long: the client ABORTED with alert: level 2, illegal_parameter (02 2f) [after the ServerHello, before the rest of the flight]
+  client strace| 806447 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], msg_iovlen=1, msg_controllen=0, msg_flags=0}, 0) = 7
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 0 CA certificate(s).
+  client| Resolving '127.0.0.1:7101'...
+  client| Connecting to '127.0.0.1:7101'...

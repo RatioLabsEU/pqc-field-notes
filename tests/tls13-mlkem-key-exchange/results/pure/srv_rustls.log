@@ -1,0 +1,289 @@
+# 29-11-2026 18:32:07 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# rustls with aws-lc-rs: aws-lc-rs v1.19.0;aws-lc-rs v1.19.0 (*);rustls v0.23.46; rustc 1.100.0 (0ef1bc386 2026-11-09)
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# server side: requires illegal_parameter (02 2f) for an ek of the wrong length or with a coefficient >= 3329
+----- [server rustls] tls13_peer client: MLKEM768, client share: normal (repetition 1)
+  client| [   0.028 s]    client share MLKEM768: 1184 B (correct 1184), defect normal
+  client| [   0.083 s]    recv 2343 B: 16 03 03 04 9a 02 00 04 96 03 03 bf f1 fb 70 4f ed c8 33 d2 15 09 17 6a 34 cc 83 6a 28 3f 61 40 d8 8d 87 93 77 7d 86 56 ... (2343 B)
+  client| [   0.084 s]    server Finished VERIFIED
+  client| [   0.084 s]    recv 98 B: 17 03 03 00 45 f5 0a 2b 7b af 58 b3 50 f8 19 cc 96 21 9b d3 c2 54 d4 d6 eb 35 03 d5 c1 ac ce 65 4e 0a 59 b1 da 62 7d ae ... (98 B)
+  client| [   0.084 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server rustls] tls13_peer client: MLKEM768, client share: normal (repetition 2)
+  client| [   0.026 s]    client share MLKEM768: 1184 B (correct 1184), defect normal
+  client| [   0.087 s]    recv 2343 B: 16 03 03 04 9a 02 00 04 96 03 03 d0 b4 e4 d0 b0 63 d2 56 c9 8a f9 eb c7 9e 40 6c 6b a5 b7 e3 d9 c6 2f c2 f7 59 84 1f db ... (2343 B)
+  client| [   0.087 s]    server Finished VERIFIED
+  client| [   0.087 s]    recv 74 B: 17 03 03 00 45 97 4f f2 2e 73 ff 81 a7 c0 8c 6c 12 24 cb a5 25 6f 98 49 e1 8e 82 2c 47 f0 59 ca 18 89 df 53 7d 1e c1 44 ... (74 B)
+  client| [   0.088 s]    recv 24 B: 17 03 03 00 13 19 c1 c8 21 48 8d 3f 15 ca 20 e1 31 74 d5 c1 b4 5b 0a 36
+  client| [   0.088 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server rustls] tls13_peer client: MLKEM768, client share: short (repetition 1)
+  client| [   0.026 s]    client share MLKEM768: 1183 B (correct 1184), defect short
+  client| [   0.083 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.083 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204242 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM768, client share: short (repetition 2)
+  client| [   0.026 s]    client share MLKEM768: 1183 B (correct 1184), defect short
+  client| [   0.092 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.093 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204269 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.026 s]    client share MLKEM768: 1185 B (correct 1184), defect extra_end
+  client| [   0.081 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.081 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204294 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.026 s]    client share MLKEM768: 1185 B (correct 1184), defect extra_end
+  client| [   0.113 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.113 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204321 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM768, client share: coef (repetition 1)
+  client| [   0.025 s]    client share MLKEM768: 1184 B (correct 1184), defect coef
+  client| [   0.083 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.083 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204346 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM768, client share: coef (repetition 2)
+  client| [   0.026 s]    client share MLKEM768: 1184 B (correct 1184), defect coef
+  client| [   0.081 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.081 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204373 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM768, client share: coef4095 (repetition 1)
+  client| [   0.025 s]    client share MLKEM768: 1184 B (correct 1184), defect coef4095
+  client| [   0.105 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.105 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204401 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM768, client share: coef4095 (repetition 2)
+  client| [   0.025 s]    client share MLKEM768: 1184 B (correct 1184), defect coef4095
+  client| [   0.091 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.091 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204427 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM768, client share: coef_last (repetition 1)
+  client| [   0.027 s]    client share MLKEM768: 1184 B (correct 1184), defect coef_last
+  client| [   0.095 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.095 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204455 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM768, client share: coef_last (repetition 2)
+  client| [   0.027 s]    client share MLKEM768: 1184 B (correct 1184), defect coef_last
+  client| [   0.081 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.081 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM768 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204482 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: normal (repetition 1)
+  client| [   0.029 s]    client share MLKEM1024: 1568 B (correct 1568), defect normal
+  client| [   0.096 s]    recv 2823 B: 16 03 03 06 7a 02 00 06 76 03 03 ee 15 e9 9b fd 96 36 92 56 3a fb e7 4b fc 4c 6a d6 73 92 c7 10 63 89 d7 31 e7 3c 00 92 ... (2823 B)
+  client| [   0.097 s]    server Finished VERIFIED
+  client| [   0.097 s]    recv 74 B: 17 03 03 00 45 73 86 06 2d ce be 78 5a 21 f7 59 b7 9c 62 44 c0 17 c6 1f b2 02 9e c1 8e 56 f7 85 82 f0 91 0d 1b 3f 14 a1 ... (74 B)
+  client| [   0.097 s]    recv 24 B: 17 03 03 00 13 a2 4e e2 02 f6 7b b7 e9 f4 c3 2d 46 af 3f 97 fd 06 cd 58
+  client| [   0.098 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server rustls] tls13_peer client: MLKEM1024, client share: normal (repetition 2)
+  client| [   0.043 s]    client share MLKEM1024: 1568 B (correct 1568), defect normal
+  client| [   0.099 s]    recv 2823 B: 16 03 03 06 7a 02 00 06 76 03 03 3b f4 7a fe 03 b3 85 d1 46 73 a6 c5 86 77 38 79 f6 07 94 39 2f 4c 56 e8 0f ed 9f 4c c9 ... (2823 B)
+  client| [   0.099 s]    server Finished VERIFIED
+  client| [   0.100 s]    recv 98 B: 17 03 03 00 45 2e 89 cf 33 27 b8 cd 9d 4c 03 0d f0 b5 d2 7d 35 a3 83 bf 5c db d8 fb 24 14 ad 42 d1 aa c0 6b 8f 79 3c 32 ... (98 B)
+  client| [   0.100 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT MLKEM1024 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server rustls] tls13_peer client: MLKEM1024, client share: short (repetition 1)
+  client| [   0.027 s]    client share MLKEM1024: 1567 B (correct 1568), defect short
+  client| [   0.091 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.091 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204580 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: short (repetition 2)
+  client| [   0.025 s]    client share MLKEM1024: 1567 B (correct 1568), defect short
+  client| [   0.080 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.080 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204606 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: extra_end (repetition 1)
+  client| [   0.027 s]    client share MLKEM1024: 1569 B (correct 1568), defect extra_end
+  client| [   0.081 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.081 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204634 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: extra_end (repetition 2)
+  client| [   0.028 s]    client share MLKEM1024: 1569 B (correct 1568), defect extra_end
+  client| [   0.083 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.083 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204661 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: coef (repetition 1)
+  client| [   0.025 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef
+  client| [   0.081 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.082 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204686 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: coef (repetition 2)
+  client| [   0.029 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef
+  client| [   0.095 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.095 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204713 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: coef4095 (repetition 1)
+  client| [   0.025 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef4095
+  client| [   0.091 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.091 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204740 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: coef4095 (repetition 2)
+  client| [   0.029 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef4095
+  client| [   0.098 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.098 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef4095: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204767 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: coef_last (repetition 1)
+  client| [   0.026 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef_last
+  client| [   0.081 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.081 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204795 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: MLKEM1024, client share: coef_last (repetition 2)
+  client| [   0.026 s]    client share MLKEM1024: 1568 B (correct 1568), defect coef_last
+  client| [   0.090 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.090 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT MLKEM1024 coef_last: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204819 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: x25519, client share: normal (repetition 1)
+  client| [   0.025 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.093 s]    recv 1287 B: 16 03 03 00 7a 02 00 00 76 03 03 29 24 d0 38 67 56 14 5f f0 17 82 e8 58 16 b1 86 ef e3 56 db 33 06 fd 6f 3b bc cf 2a bc ... (1287 B)
+  client| [   0.094 s]    server Finished VERIFIED
+  client| [   0.094 s]    recv 74 B: 17 03 03 00 45 fc f1 56 40 5a b1 f6 98 de 90 8b e4 14 e7 ea 2e 22 51 c2 0e 85 f6 48 b9 b0 f0 c0 7b e8 71 d4 c2 c4 0d 66 ... (74 B)
+  client| [   0.094 s]    recv 24 B: 17 03 03 00 13 f6 1a 08 79 d3 ec af c0 f3 4f 2c 07 a2 f1 91 0f c2 0d f2
+  client| [   0.094 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server rustls] tls13_peer client: x25519, client share: normal (repetition 2)
+  client| [   0.026 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.082 s]    recv 1287 B: 16 03 03 00 7a 02 00 00 76 03 03 a1 e5 32 47 c6 48 89 c5 e6 84 2f 7a 16 f6 08 fe 9d 1f de f4 4c 95 0f b2 d4 1c 3a 60 95 ... (1287 B)
+  client| [   0.082 s]    server Finished VERIFIED
+  client| [   0.083 s]    recv 74 B: 17 03 03 00 45 13 8e 54 0d f2 b5 87 31 d1 f1 39 b8 bc 99 4d 35 9d 42 4f e4 b2 e7 ee 75 3a 66 47 f4 a8 6f ab 21 9f a8 e0 ... (74 B)
+  client| [   0.083 s]    recv 24 B: 17 03 03 00 13 ad fd 95 73 11 34 64 3e 21 cc 80 1b 44 52 a8 d8 cd 12 d1
+  client| [   0.083 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server rustls] tls13_peer client: x25519, client share: short (repetition 1)
+  client| [   0.027 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.098 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.098 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204902 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: x25519, client share: short (repetition 2)
+  client| [   0.034 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.089 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.089 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204929 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: x25519, client share: extra_end (repetition 1)
+  client| [   0.028 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.093 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.093 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204957 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: x25519, client share: extra_end (repetition 2)
+  client| [   0.029 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.104 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.104 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 204989 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: x25519, client share: ecdhe_zero (repetition 1)
+  client| [   0.035 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.105 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.105 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 205033 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: x25519, client share: ecdhe_zero (repetition 2)
+  client| [   0.025 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.080 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.080 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 205060 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: secp256r1, client share: normal (repetition 1)
+  client| [   0.018 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.077 s]    recv 1320 B: 16 03 03 00 9b 02 00 00 97 03 03 5b 3a b8 46 92 eb 28 3e 0d f6 e9 7a d6 08 e3 bd 6a 67 da 54 59 d2 30 8e dd 33 c6 39 ab ... (1320 B)
+  client| [   0.078 s]    server Finished VERIFIED
+  client| [   0.078 s]    recv 74 B: 17 03 03 00 45 9b 91 72 81 7a 20 62 5c 48 a1 20 d3 59 bb c9 13 21 ce 96 ca b6 9c 92 ff 83 a5 88 e7 8f 72 34 db 3e fd 80 ... (74 B)
+  client| [   0.078 s]    recv 24 B: 17 03 03 00 13 d8 19 3d fc f4 4d bc d7 cc d2 6d bd 55 88 d5 e0 47 c6 0c
+  client| [   0.078 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server rustls] tls13_peer client: secp256r1, client share: normal (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.085 s]    recv 1320 B: 16 03 03 00 9b 02 00 00 97 03 03 77 fa 66 4c c8 50 58 cd 50 b8 59 00 db 42 6c 84 30 44 97 46 bd c3 7d b3 94 18 67 c6 cb ... (1320 B)
+  client| [   0.086 s]    server Finished VERIFIED
+  client| [   0.086 s]    recv 98 B: 17 03 03 00 45 d9 c1 6f 0f 60 07 04 5d 24 3b b9 db 6d 40 3e 20 d1 a0 f8 77 ef 9c e3 a9 f9 28 18 84 97 79 42 33 80 1b 1f ... (98 B)
+  client| [   0.086 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server rustls] tls13_peer client: secp256r1, client share: short (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 64 B (correct 65), defect short
+  client| [   0.087 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.087 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 205142 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: secp256r1, client share: short (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 64 B (correct 65), defect short
+  client| [   0.083 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.083 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 205166 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: secp256r1, client share: extra_end (repetition 1)
+  client| [   0.020 s]    client share secp256r1: 66 B (correct 65), defect extra_end
+  client| [   0.088 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.088 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 205194 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: secp256r1, client share: extra_end (repetition 2)
+  client| [   0.019 s]    client share secp256r1: 66 B (correct 65), defect extra_end
+  client| [   0.090 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.090 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 205220 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.019 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.086 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.086 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 205248 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare
+----- [server rustls] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.023 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.091 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.091 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 205275 writev(4, [{iov_base="\x15\x03\x03\x00\x02\x02\x2f", iov_len=7}], 1) = 7
+  server| handshake: peer misbehaved: InvalidKeyShare

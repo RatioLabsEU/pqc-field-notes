@@ -1,0 +1,88 @@
+#### ../major-libraries/run.sh, WORK=$WORK  21-11-2026 12:06 UTC
+Wycheproof 65ca494727a5: ML-DSA 180 / 210 / 241 vectors (44 / 65 / 87), ML-KEM 470 / 475 / 480 (512 / 768 / 1024)
+Machine: Linux 6.8.0-1070-azure x86_64; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; 2 cores
+CPU: INTEL(R) XEON(R) PLATINUM 8573C; avx avx2 avx512_bitalg avx512_vbmi2 avx512_vnni avx512_vpopcntdq avx512bw avx512cd avx512dq avx512f avx512ifma avx512vbmi avx512vl 
+Note: in ML-KEM, the "seed" lines whose seed is not 64 bytes long (20 per parameter set) are rejected by the
+harness itself without calling the library.
+
+########## OpenSSL
+== OpenSSL 354f1cf64842 (2026-11-19), default build (linux-x86_64, with assembly)
+OpenSSL                        ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+OpenSSL                        ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+OpenSSL                        ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+OpenSSL                            ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+
+########## wolfSSL
+== wolfSSL 511ea63482eb (2026-11-19), --enable-intelasm --enable-mldsa
+   options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_MLDSA WOLFSSL_X86_64_BUILD 
+wolfSSL (auto)                     ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (auto)                     ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (auto)                     ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx512)                ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx512)                ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx512)                ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx2)                  ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx2)                  ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx2)                  ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+== wolfSSL f10bbcc7a15e (2026-11-19), --enable-intelasm --enable-mlkem
+wolfSSL                        ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+wolfSSL                        ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+wolfSSL                        ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+
+########## BoringSSL
+== BoringSSL 12cb59022ae9 (2026-11-19), default build (with assembly)
+BoringSSL                      ML-KEM-512  | seed: 20 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: no interface | expanded dk: no interface
+BoringSSL                      ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                      ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                          ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+
+########## AWS-LC
+== AWS-LC 784feabf5fe3 (2026-11-18), default build (with assembly)
+AWS-LC                         ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                             ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+
+########## SymCrypt
+== SymCrypt 286762b7730e (2026-08-05), RelWithDebInfo, non-FIPS
+SymCrypt                       ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+SymCrypt                       ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+SymCrypt                       ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+SymCrypt                           ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+SymCrypt                           ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+SymCrypt                           ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+
+########## liboqs
+== liboqs 0.16.0 at 5a1a854b0dc9 (2026-07-09), build "dist"; optimized implementations compiled in: SIG_ml_dsa_44_x86_64 SIG_ml_dsa_65_x86_64 SIG_ml_dsa_87_x86_64 
+ML-DSA-44                  vectors=171 (valid 77, invalid 94, not applicable 9)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-65                  vectors=201 (valid 79, invalid 122, not applicable 9)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-87                  vectors=232 (valid 71, invalid 161, not applicable 9)   INVALID ACCEPTED=0   valid rejected=0
+== liboqs 0.16.0 at 5a1a854b0dc9 (2026-07-09), build "generic"; optimized implementations compiled in: none (portable C only)
+ML-DSA-44                  vectors=171 (valid 77, invalid 94, not applicable 9)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-65                  vectors=201 (valid 79, invalid 122, not applicable 9)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-87                  vectors=232 (valid 71, invalid 161, not applicable 9)   INVALID ACCEPTED=0   valid rejected=0
+== liboqs 0.16.0 at f822b059350a (2026-11-19), build "dist"; optimized implementations compiled in: KEM_ml_kem_512_x86_64 KEM_ml_kem_768_x86_64 KEM_ml_kem_1024_x86_64 
+liboqs 0.16.0                  ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+liboqs 0.16.0                  ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+liboqs 0.16.0                  ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+== liboqs 0.16.0 at f822b059350a (2026-11-19), build "generic"; optimized implementations compiled in: none (portable C only)
+liboqs 0.16.0                  ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+liboqs 0.16.0                  ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+liboqs 0.16.0                  ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+
+########## Botan
+== Botan 3a5a820fa54e (2026-11-19), minimized build (modules ml_dsa, dilithium, system_rng)
+Botan                              ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+Botan                              ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+Botan                              ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+#### ../major-libraries/run.sh finished 21-11-2026 12:26 UTC
+== leancrypto 1.9.1 (tag v1.9.1; sha256 of the tarball c3fe73e0e164d69e8c88c64b1649513f8e4f41c2f541614a9c4298f6368aa194)
+   build def: ok (-Ddefault_library=static -Dapps=disabled)
+   build c: ok (-Ddefault_library=static -Dapps=disabled -Ddisable-asm=true)
+#### build step finished 21-11-2026 12:32 UTC

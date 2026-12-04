@@ -1,0 +1,10 @@
+# NIST ACVP SLH-DSA (FIPS 205) vectors and our own edge cases against pqcrypto from pub.dev (pure Dart).
+# Version pinned so that the log says exactly what was tested.
+#
+# Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0.
+name: slhdsa_tests
+publish_to: none
+environment:
+  sdk: ^3.10.0
+dependencies:
+  pqcrypto: 0.4.4

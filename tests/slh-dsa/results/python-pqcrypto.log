@@ -1,0 +1,136 @@
+#### 21-11-2026 13:32 UTC, x86_64, 2 cores, load: 5.12 5.65 5.99
+#### Python 3.14.2, pip 25.3
+   Name: SLH-DSA
+   Version: 0.2.5
+     238b382326277a6b32d7__mypyc.cpython-314-x86_64-linux-gnu.so
+     slhdsa/lowlevel/_utils.cpython-314-x86_64-linux-gnu.so
+     slhdsa/lowlevel/addresses.cpython-314-x86_64-linux-gnu.so
+     slhdsa/lowlevel/fors.cpython-314-x86_64-linux-gnu.so
+     slhdsa/lowlevel/hypertree.cpython-314-x86_64-linux-gnu.so
+     slhdsa/lowlevel/parameters.cpython-314-x86_64-linux-gnu.so
+     slhdsa/lowlevel/slhdsa.cpython-314-x86_64-linux-gnu.so
+     slhdsa/lowlevel/wots.cpython-314-x86_64-linux-gnu.so
+     slhdsa/lowlevel/xmss.cpython-314-x86_64-linux-gnu.so
+   Name: pqcrypto
+   Version: 1.0.0
+     pqcrypto/pqcrypto.abi3.so
+   sha256 7068532dbc1225a9d668d59940bd96dc13f40175a757b2e31c69aa697781f4d0  pqcrypto-1.0.0-cp39-abi3-manylinux_2_34_x86_64.whl
+   sha256 9fdc0285c7ecd5a8bde5e4551818f793f82d9c4c06c816ec3cd5c86a6d4113c1  slh_dsa-0.2.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+## python-pqcrypto · verify  (21-11-2026 13:32 UTC)
+   (exit code 0, 1 s)
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHA2-128f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHA2-128s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHA2-192f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHA2-192s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHA2-256f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHA2-256s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHAKE-128f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHAKE-128s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHAKE-192f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.2 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHAKE-192s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHAKE-256f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.2 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigVer · SLH-DSA-SHAKE-256s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.1 s
+    168   no interface [pqcrypto (PyPI, backbone) 1.0.0 · sigVer] internal
+## python-pqcrypto · keygen  (21-11-2026 13:32 UTC)
+   (exit code 0, 0 s)
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHA2-128f: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHA2-128s: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHA2-192f: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHA2-192s: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHA2-256f: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHA2-256s: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHAKE-128f: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHAKE-128s: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHAKE-192f: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHAKE-192s: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHAKE-256f: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · keyGen · SLH-DSA-SHAKE-256s: 10 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 10 | 0.0 s
+    120   no interface [pqcrypto (PyPI, backbone) 1.0.0 · keyGen] keyGen from seeds
+## python-pqcrypto · own  (21-11-2026 13:32 UTC)
+   (exit code 0, 66 s)
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHA2-128f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHA2-128s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHA2-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.2 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHA2-192s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 5.8 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHA2-256f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.6 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHA2-256s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 6.4 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHAKE-128f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.5 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHAKE-128s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 11.1 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHAKE-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.2 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHAKE-192s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 18.9 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHAKE-256f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.9 s
+pqcrypto (PyPI, backbone) 1.0.0 · own · SLH-DSA-SHAKE-256s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 16.8 s
+     12   only verified [pqcrypto (PyPI, backbone) 1.0.0 · own]  own: sign with an empty context — library's own randomness: cannot be compared with the vector's
+     12   only verified [pqcrypto (PyPI, backbone) 1.0.0 · own]  own: sign with a 255-byte context — library's own randomness: cannot be compared with the vector's
+     12   only verified [pqcrypto (PyPI, backbone) 1.0.0 · own]  own: sign an empty message — library's own randomness: cannot be compared with the vector's
+     12   only verified [pqcrypto (PyPI, backbone) 1.0.0 · own]  own: sign an empty message with an empty context — library's own randomness: cannot be compared with the vector's
+## python-pqcrypto · sign-f  (21-11-2026 13:33 UTC)
+   (exit code 0, 38 s)
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHA2-128f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHA2-192f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 2.2 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHA2-256f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 4.9 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHAKE-128f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 5.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHAKE-192f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 8.0 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHAKE-256f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 17.1 s
+     84   no interface [pqcrypto (PyPI, backbone) 1.0.0 · sigGen] internal
+     42   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external pure — library's own randomness: cannot be compared with the vector's
+     42   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external pure — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHAKE-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHAKE-128 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA3-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA3-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA3-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA3-224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-512/256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-512/224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHAKE-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHAKE-128 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA3-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA3-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA3-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA3-224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-512/256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-512/224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-224 — library's own randomness: cannot be compared with the vector's
+## python-pqcrypto · sign-s  (21-11-2026 13:34 UTC)
+   (exit code 0, 513 s)
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHA2-128s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 21.4 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHA2-192s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 56.3 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHA2-256s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 55.7 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHAKE-128s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 114.7 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHAKE-192s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 156.5 s
+pqcrypto (PyPI, backbone) 1.0.0 · sigGen · SLH-DSA-SHAKE-256s: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 107.7 s
+     84   no interface [pqcrypto (PyPI, backbone) 1.0.0 · sigGen] internal
+     42   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external pure — library's own randomness: cannot be compared with the vector's
+     42   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external pure — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHAKE-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHAKE-128 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA3-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA3-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA3-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA3-224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-512/256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-512/224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen randomized external preHash SHA2-224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHAKE-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHAKE-128 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA3-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA3-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA3-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA3-224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-512/256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-512/224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [pqcrypto (PyPI, backbone) 1.0.0 · sigGen]  sigGen deterministic external preHash SHA2-224 — library's own randomness: cannot be compared with the vector's

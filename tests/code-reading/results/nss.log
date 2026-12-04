@@ -1,0 +1,112 @@
+# Date: 29-11-2026 18:31 UTC
+# Machine: Linux x86_64, INTEL(R) XEON(R) PLATINUM 8573C, 2 cores
+# Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Library: NSS (nss-dev/nss, mirror of hg.mozilla.org) commit 0f58147eac44b4c24ee56d2a1fca7108f10b3afa, 2026-11-18 12:46:25 -0800, NSS_VERSION "3.135" _NSS_CUSTOMIZED " Beta"
+#   make all BUILD_OPT=1 USE_64=1 NSS_DISABLE_GTESTS=1 with the system NSPR (libnspr4-dev 2:4.35-1.1build1; NSS releases use 4.41)
+#   ML-KEM in freebl: lib/freebl/kyber.c (portable code)
+# Wycheproof: C2SP/wycheproof commit 65ca494727a52944c204441c860b039e6786b99b
+# Vectors: ML-KEM-512: mlkem_512_keygen_seed_test.json 100, mlkem_512_test.json 200, mlkem_512_encaps_test.json 261, mlkem_512_semi_expanded_decaps_test.json 9 ML-KEM-768: mlkem_768_keygen_seed_test.json 100, mlkem_768_test.json 201, mlkem_768_encaps_test.json 265, mlkem_768_semi_expanded_decaps_test.json 9 ML-KEM-1024: mlkem_1024_keygen_seed_test.json 100, mlkem_1024_test.json 202, mlkem_1024_encaps_test.json 269, mlkem_1024_semi_expanded_decaps_test.json 9 
+
+== NSS through PK11 (public interface): PK11_ImportDERPrivateKeyInfoAndReturnKey, PK11_Encapsulate, PK11_Decapsulate
+  loaded: /tmp/code-reading/nss-src/nss/lib/freebl/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/Linux_SINGLE_SHLIB/libfreeblpriv3.so
+  loaded: /tmp/code-reading/nss-src/nss/lib/softoken/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/libsoftokn3.so
+  loaded: /tmp/code-reading/nss-src/nss/lib/nss/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/libnss3.so
+-- NSS 3.135 Beta PK11 0f58147eac44  ML-KEM-512
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40           40            0         0            0
+  encaps               261      133      133        0      128          128            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 0
+  NSS rejections (vector type K/D/E/X | stage | error code):
+       20  D | import PKCS#8 (seed) | -8190 SEC_ERROR_BAD_DATA
+       20  D | PK11_Decapsulate | 0 (no code)
+      128  E | PK11_Encapsulate (ek already imported) | -8187 SEC_ERROR_INVALID_ARGS
+        2  X | PK11_Decapsulate | 0 (no code)
+        4  X | PK11_Decapsulate | -8187 SEC_ERROR_INVALID_ARGS
+SUMMARY NSS 3.135 Beta PK11 0f58147eac44 ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=0
+  loaded: /tmp/code-reading/nss-src/nss/lib/freebl/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/Linux_SINGLE_SHLIB/libfreeblpriv3.so
+  loaded: /tmp/code-reading/nss-src/nss/lib/softoken/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/libsoftokn3.so
+  loaded: /tmp/code-reading/nss-src/nss/lib/nss/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/libnss3.so
+-- NSS 3.135 Beta PK11 0f58147eac44  ML-KEM-768
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40           40            0         0            0
+  encaps               265      133      133        0      132          132            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 0
+  NSS rejections (vector type K/D/E/X | stage | error code):
+       20  D | import PKCS#8 (seed) | -8190 SEC_ERROR_BAD_DATA
+       20  D | PK11_Decapsulate | 0 (no code)
+      132  E | PK11_Encapsulate (ek already imported) | -8187 SEC_ERROR_INVALID_ARGS
+        2  X | PK11_Decapsulate | 0 (no code)
+        4  X | PK11_Decapsulate | -8187 SEC_ERROR_INVALID_ARGS
+SUMMARY NSS 3.135 Beta PK11 0f58147eac44 ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=0
+  loaded: /tmp/code-reading/nss-src/nss/lib/freebl/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/Linux_SINGLE_SHLIB/libfreeblpriv3.so
+  loaded: /tmp/code-reading/nss-src/nss/lib/softoken/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/libsoftokn3.so
+  loaded: /tmp/code-reading/nss-src/nss/lib/nss/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/libnss3.so
+-- NSS 3.135 Beta PK11 0f58147eac44  ML-KEM-1024
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40           40            0         0            0
+  encaps               269      133      133        0      136          136            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 0
+  NSS rejections (vector type K/D/E/X | stage | error code):
+       20  D | import PKCS#8 (seed) | -8190 SEC_ERROR_BAD_DATA
+       20  D | PK11_Decapsulate | 0 (no code)
+      136  E | PK11_Encapsulate (ek already imported) | -8187 SEC_ERROR_INVALID_ARGS
+        2  X | PK11_Decapsulate | 0 (no code)
+        4  X | PK11_Decapsulate | -8187 SEC_ERROR_INVALID_ARGS
+SUMMARY NSS 3.135 Beta PK11 0f58147eac44 ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-KEM-512 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-768 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-1024 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+
+== NSS through freebl (INTERNAL interface, blapi.h): Kyber_NewKey, Kyber_Encapsulate (_test_mode parameter sets), Kyber_Decapsulate
+   Kyber_ functions in libfreebl.a: 3
+-- NSS freebl 0f58147eac44  ML-KEM-512
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40           40            0         0            0
+  encaps               261      133      133        0      128          128            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 133
+  freebl rejections (vector type K/D/E/X | function | error code):
+       20  D | Kyber_NewKey | -8187 SEC_ERROR_INVALID_ARGS
+       20  D | Kyber_Decapsulate | -8187 SEC_ERROR_INVALID_ARGS
+      128  E | Kyber_Encapsulate (_test_mode) | -8187 SEC_ERROR_INVALID_ARGS
+        6  X | Kyber_Decapsulate | -8187 SEC_ERROR_INVALID_ARGS
+  loaded: /tmp/code-reading/nss-src/nss/lib/freebl/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/Linux_SINGLE_SHLIB/libfreeblpriv3.so
+SUMMARY NSS freebl 0f58147eac44 ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=0
+-- NSS freebl 0f58147eac44  ML-KEM-768
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40           40            0         0            0
+  encaps               265      133      133        0      132          132            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 133
+  freebl rejections (vector type K/D/E/X | function | error code):
+       20  D | Kyber_NewKey | -8187 SEC_ERROR_INVALID_ARGS
+       20  D | Kyber_Decapsulate | -8187 SEC_ERROR_INVALID_ARGS
+      132  E | Kyber_Encapsulate (_test_mode) | -8187 SEC_ERROR_INVALID_ARGS
+        6  X | Kyber_Decapsulate | -8187 SEC_ERROR_INVALID_ARGS
+  loaded: /tmp/code-reading/nss-src/nss/lib/freebl/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/Linux_SINGLE_SHLIB/libfreeblpriv3.so
+SUMMARY NSS freebl 0f58147eac44 ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=0
+-- NSS freebl 0f58147eac44  ML-KEM-1024
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40           40            0         0            0
+  encaps               269      133      133        0      136          136            0         0            0
+  expanded dk            9        3        3        0        6            6            0         0            0
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 133
+  freebl rejections (vector type K/D/E/X | function | error code):
+       20  D | Kyber_NewKey | -8187 SEC_ERROR_INVALID_ARGS
+       20  D | Kyber_Decapsulate | -8187 SEC_ERROR_INVALID_ARGS
+      136  E | Kyber_Encapsulate (_test_mode) | -8187 SEC_ERROR_INVALID_ARGS
+        6  X | Kyber_Decapsulate | -8187 SEC_ERROR_INVALID_ARGS
+  loaded: /tmp/code-reading/nss-src/nss/lib/freebl/Linux6.8_x86_64_cc_glibc_PTH_64_OPT.OBJ/Linux_SINGLE_SHLIB/libfreeblpriv3.so
+SUMMARY NSS freebl 0f58147eac44 ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-KEM-512 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-768 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-1024 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors

@@ -1,0 +1,99 @@
+#### 21-11-2026 13:38 UTC, x86_64, 2 cores, load: 6.74 6.06 6.04
+#### Swift version 6.4.2 (swift-6.4.2-RELEASE)
+   signature of swift-6.4.2-RELEASE-ubuntu24.04.tar.gz: gpg: Good signature from "Swift 6.x Release Signing Key <address removed>" [unknown]
+   BigInt: 1.24.0 7c7b1be2f6714ce03833879b0aab4b20293c0207, changes: ?? Sources/BigInt/SecRandomLinux.swift 
+   SwiftSPHINCS: 3.5.0 a58e1ef8715ac13793e172cefd294244715c16fb, changes: ?? Sources/SwiftSPHINCS/SecRandomLinux.swift 
+   Package.resolved: asn1 2.7.0 e38d1b8b43d8b53ffadde9836f34289176bb7a0c
+   Package.resolved: digest 1.13.0 95ba89b494aaff5f3cd2933c03b9a890323dbf2c
+   Package.resolved: swiftsphincs 3.5.0 a58e1ef8715ac13793e172cefd294244715c16fb
+## swift-sphincs · verify  (21-11-2026 13:55 UTC)
+   (exit code 0, 20 s)
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-128f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.0 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-128s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.5 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-192f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.3 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-192s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.5 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-256f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.5 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-256s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.0 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-128f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.8 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-128s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 0.7 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-192f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 3.3 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-192s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 1.1 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-256f: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 4.7 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-256s: 42 vectors | pass 28 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 2.2 s
+    168   no interface [SwiftSPHINCS 3.5.0 · sigVer] internal (not public)
+## swift-sphincs · keygen  (21-11-2026 13:55 UTC)
+   (exit code 0, 372 s)
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHA2-128f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.3 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHA2-128s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 25.9 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHA2-192f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.5 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHA2-192s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 36.2 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHA2-256f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.3 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHA2-256s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 22.9 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHAKE-128f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.6 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHAKE-128s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 85.1 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHAKE-192f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.6 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHAKE-192s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 116.6 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHAKE-256f: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 4.8 s
+SwiftSPHINCS 3.5.0 · keyGen · SLH-DSA-SHAKE-256s: 10 vectors | pass 10 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 75.6 s
+## swift-sphincs · own  (21-11-2026 14:01 UTC)
+   (exit code 0, 750 s)
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHA2-128f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.1 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHA2-128s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 47.0 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHA2-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 3.5 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHA2-192s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 83.0 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHA2-256f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 7.6 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHA2-256s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 69.6 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHAKE-128f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 7.3 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHAKE-128s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 155.5 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHAKE-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 11.7 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHAKE-192s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 203.8 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHAKE-256f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 15.5 s
+SwiftSPHINCS 3.5.0 · own · SLH-DSA-SHAKE-256s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 143.6 s
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHA2-128f: P1=11818b41d463421d P4=8044ebc320b6aedd P5=343b8737c26c8979 P6=5e99b5e70462b82e
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHA2-128s: P1=47b9b8ce755a65b1 P4=de0bceedf0940191 P5=140d5c171ce98cb6 P6=d0f0c814deed01e3
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHA2-192f: P1=02915e92cf7d2cd2 P4=d68565291643a99c P5=3d84569e7a751694 P6=4a3836c152840ddc
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHA2-192s: P1=b218c7c244157613 P4=b4234ab4b94c879c P5=be3b9d94ad7f3d27 P6=24f8ab1b47d4a2fd
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHA2-256f: P1=c9f90e226cc34692 P4=b89a22544d5c6e20 P5=49d6d0e4110d9da3 P6=fefd1152cd5c0814
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHA2-256s: P1=e1b094ac0bc13577 P4=ad64ee91601f97ff P5=f6324e39f60da382 P6=8c1a9716064c15f5
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHAKE-128f: P1=47ce361ba9ce233f P4=27aabe3c8acbabd9 P5=564e3d43736a05f4 P6=4824306d2e285ab7
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHAKE-128s: P1=9d94876b63eec846 P4=93eb2708d5e854bc P5=0e574c136560ca82 P6=299c0bb74243beca
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHAKE-192f: P1=ba63b4b09d856e9a P4=a92fd0a10700b82c P5=23c06090c367e7f0 P6=28bd8a998e126b94
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHAKE-192s: P1=3c55da32a7e76619 P4=9355e5ef0792d1be P5=a8953df0611004dc P6=3c037d8db85cab67
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHAKE-256f: P1=5d2a8e34db5d6c67 P4=8c7fa5a289ddbd54 P5=bf81135e161fcc98 P6=75b15f2ebe33e8a3
+# fingerprints SwiftSPHINCS 3.5.0 SLH-DSA-SHAKE-256s: P1=f9ea8fff21b69f85 P4=81bfe892da3e618b P5=dbfdbc725da1c4a1 P6=3798142e7e6bf74f
+## swift-sphincs · sign-f  (21-11-2026 14:14 UTC)
+   (exit code 0, 242 s)
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHA2-128f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 13.0 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHA2-192f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 15.7 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHA2-256f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 27.5 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHAKE-128f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 32.0 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHAKE-192f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 50.8 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHAKE-256f: 52 vectors | pass 38 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 14 | 103.3 s
+     84   no interface [SwiftSPHINCS 3.5.0 · sigGen] internal (not public)
+     42   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external pure — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHAKE-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHAKE-128 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA3-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA3-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA3-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA3-224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA2-512/256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA2-512/224 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA2-512 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA2-384 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA2-256 — library's own randomness: cannot be compared with the vector's
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA2-224 — library's own randomness: cannot be compared with the vector's
+## swift-sphincs · sign-s-sample  (21-11-2026 14:18 UTC)
+   (exit code 0, 379 s)
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHA2-128s: 6 vectors | pass 4 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 2 | 19.1 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHA2-192s: 6 vectors | pass 4 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 2 | 32.4 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHA2-256s: 6 vectors | pass 4 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 2 | 27.8 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHAKE-128s: 6 vectors | pass 4 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 2 | 73.0 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHAKE-192s: 6 vectors | pass 4 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 2 | 123.2 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHAKE-256s: 6 vectors | pass 4 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 2 | 104.2 s
+     12   no interface [SwiftSPHINCS 3.5.0 · sigGen] internal (not public)
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external pure — library's own randomness: cannot be compared with the vector's
+      3   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA2-512 — library's own randomness: cannot be compared with the vector's
+      1   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA3-512 — library's own randomness: cannot be compared with the vector's
+      1   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA2-512/224 — library's own randomness: cannot be compared with the vector's
+      1   only verified [SwiftSPHINCS 3.5.0 · sigGen]  sigGen randomized external preHash SHA2-384 — library's own randomness: cannot be compared with the vector's

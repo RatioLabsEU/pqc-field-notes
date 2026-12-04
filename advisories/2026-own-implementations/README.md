@@ -66,6 +66,8 @@ Commit `10d33c6`. `ml_kem_768_encap`, `ml_kem_768_decap` and the 1024 variants r
 
 Everything else in `gmsm` is conformant, with assembly and with the pure Go build, on amd64, arm64, riscv64, ppc64le (POWER9 and later), loong64 and s390x.
 
+**Update, 4 December 2026.** The maintainer closed both issues with v0.45.5. We ran the amd64 test again with v0.45.5 on 4 December, with assembly and with the pure Go build: no valid vector is rejected (it was three per parameter set). We did not repeat the PowerPC case. The logs in `results/` are those of v0.45.4.
+
 ### 5. `pqcrypto` 1.0.0 (PyPI): reported by someone else
 
 ML-DSA rejects valid signatures whose context is 254 or 255 bytes long. This was reported on 27 October 2026 in [backbone-hq/pqcrypto-rust#1](https://github.com/backbone-hq/pqcrypto-rust/issues/1), before we ran our tests. We mention it only because it appears in our results; the finding is not ours.

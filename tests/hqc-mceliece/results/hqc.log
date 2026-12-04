@@ -1,0 +1,106 @@
+# HQC and Classic McEliece · HQC · reference variant against AVX2
+date: 29-11-2026 16:19 UTC
+machine: Linux 6.8.0-1070-azure x86_64 · INTEL(R) XEON(R) PLATINUM 8573C · 2 cores · 7 GB
+CPU extensions present: avx avx2 bmi1 pclmulqdq popcnt avx512f 
+compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 · cmake version 3.28.3 · GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
+liboqs: main branch 3ad27a398f00c7066585aca4c5d2f210991f119b (24-11-2026)
+PQClean: main branch 0586a824fc0d49df0b6b6e9179d8d15d06d0974f (04-08-2026)
+liboqs ref:  cmake -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic -DOQS_USE_OPENSSL=OFF -DOQS_ENABLE_KEM_CLASSIC_MCELIECE=ON (HQC and McEliece only)
+liboqs avx2: cmake -DOQS_DIST_BUILD=ON -DOQS_USE_OPENSSL=OFF -DOQS_ENABLE_KEM_CLASSIC_MCELIECE=ON (chooses AVX2 at run time)
+differential seed: 20261125 · HQC iterations: 1000 · McEliece iterations: 40
+
+## Parameter sets
+liboqs (main branch): HQC-1, HQC-3, HQC-5 (version v5.1.0); variants ref and x86_64 (AVX, AVX2, BMI1, PCLMULQDQ).
+PQClean: hqc-128, hqc-192, hqc-256, clean variant only (version: hqc-submission_2023-04-30 via https://github.com/SWilson4/package-pqclean/tree/9b509aa7/hqc): no AVX2 to compare.
+
+## (a) KAT
+KAT liboqs HQC-1                      build=ref  vectors=1   MATCHES
+KAT liboqs HQC-1                      build=ref  vectors=100 MATCHES
+KAT liboqs HQC-1                      build=avx2 vectors=1   MATCHES
+KAT liboqs HQC-1                      build=avx2 vectors=100 MATCHES
+KAT liboqs HQC-3                      build=ref  vectors=1   MATCHES
+KAT liboqs HQC-3                      build=ref  vectors=100 MATCHES
+KAT liboqs HQC-3                      build=avx2 vectors=1   MATCHES
+KAT liboqs HQC-3                      build=avx2 vectors=100 MATCHES
+KAT liboqs HQC-5                      build=ref  vectors=1   MATCHES
+KAT liboqs HQC-5                      build=ref  vectors=100 MATCHES
+KAT liboqs HQC-5                      build=avx2 vectors=1   MATCHES
+KAT liboqs HQC-5                      build=avx2 vectors=100 MATCHES
+KAT PQClean hqc-128    impl=clean vectors=1   MATCHES
+KAT PQClean hqc-192    impl=clean vectors=1   MATCHES
+KAT PQClean hqc-256    impl=clean vectors=1   MATCHES
+
+## Check that the AVX2 variant is the one that runs
+Instructions with %ymm registers: liboqs ref (REF_ prefixed) = 0; liboqs avx2 (dist) = 76894
+gdb on hqcmce_liboqs --iter-hqc 1 (breakpoints that count calls; REF_ = ref build, no prefix = avx2 build):
+   PQCHQC_HQC1_AVX256_hqc_kem_keygen_oqs                      calls=1
+   PQCHQC_HQC1_C_hqc_kem_keygen_oqs                           calls=0
+   REF_PQCHQC_HQC1_C_hqc_kem_keygen_oqs                       calls=1
+   REF_PQCHQC_HQC1_AVX256_hqc_kem_keygen_oqs                  NOT IN THE BINARY
+   PQCHQC_HQC1_AVX256_hqc_kem_encaps_oqs                      calls=7
+   PQCHQC_HQC1_C_hqc_kem_encaps_oqs                           calls=0
+   REF_PQCHQC_HQC1_C_hqc_kem_encaps_oqs                       calls=7
+   REF_PQCHQC_HQC1_AVX256_hqc_kem_encaps_oqs                  NOT IN THE BINARY
+   PQCHQC_HQC1_AVX256_hqc_kem_decaps_oqs                      calls=18
+   PQCHQC_HQC1_C_hqc_kem_decaps_oqs                           calls=0
+   REF_PQCHQC_HQC1_C_hqc_kem_decaps_oqs                       calls=18
+   REF_PQCHQC_HQC1_AVX256_hqc_kem_decaps_oqs                  NOT IN THE BINARY
+   PQCHQC_HQC3_AVX256_hqc_kem_keygen_oqs                      calls=1
+   PQCHQC_HQC3_C_hqc_kem_keygen_oqs                           calls=0
+   REF_PQCHQC_HQC3_C_hqc_kem_keygen_oqs                       calls=1
+   REF_PQCHQC_HQC3_AVX256_hqc_kem_keygen_oqs                  NOT IN THE BINARY
+   PQCHQC_HQC3_AVX256_hqc_kem_encaps_oqs                      calls=9
+   PQCHQC_HQC3_C_hqc_kem_encaps_oqs                           calls=0
+   REF_PQCHQC_HQC3_C_hqc_kem_encaps_oqs                       calls=9
+   REF_PQCHQC_HQC3_AVX256_hqc_kem_encaps_oqs                  NOT IN THE BINARY
+   PQCHQC_HQC3_AVX256_hqc_kem_decaps_oqs                      calls=20
+   PQCHQC_HQC3_C_hqc_kem_decaps_oqs                           calls=0
+   REF_PQCHQC_HQC3_C_hqc_kem_decaps_oqs                       calls=20
+   REF_PQCHQC_HQC3_AVX256_hqc_kem_decaps_oqs                  NOT IN THE BINARY
+   PQCHQC_HQC5_AVX256_hqc_kem_keygen_oqs                      calls=1
+   PQCHQC_HQC5_C_hqc_kem_keygen_oqs                           calls=0
+   REF_PQCHQC_HQC5_C_hqc_kem_keygen_oqs                       calls=1
+   REF_PQCHQC_HQC5_AVX256_hqc_kem_keygen_oqs                  NOT IN THE BINARY
+   PQCHQC_HQC5_AVX256_hqc_kem_encaps_oqs                      calls=7
+   PQCHQC_HQC5_C_hqc_kem_encaps_oqs                           calls=0
+   REF_PQCHQC_HQC5_C_hqc_kem_encaps_oqs                       calls=7
+   REF_PQCHQC_HQC5_AVX256_hqc_kem_encaps_oqs                  NOT IN THE BINARY
+   PQCHQC_HQC5_AVX256_hqc_kem_decaps_oqs                      calls=18
+   PQCHQC_HQC5_C_hqc_kem_decaps_oqs                           calls=0
+   REF_PQCHQC_HQC5_C_hqc_kem_decaps_oqs                       calls=18
+   REF_PQCHQC_HQC5_AVX256_hqc_kem_decaps_oqs                  NOT IN THE BINARY
+gdb on the official KAT of the avx2 build (build-avx2/tests/kat_kem HQC-1 / HQC-5):
+   PQCHQC_HQC1_AVX256_hqc_kem_keygen_oqs                      calls=1
+   PQCHQC_HQC1_C_hqc_kem_keygen_oqs                           calls=0
+   PQCHQC_HQC1_AVX256_hqc_kem_encaps_oqs                      calls=1
+   PQCHQC_HQC1_C_hqc_kem_encaps_oqs                           calls=0
+   PQCHQC_HQC1_AVX256_hqc_kem_decaps_oqs                      calls=1
+   PQCHQC_HQC1_C_hqc_kem_decaps_oqs                           calls=0
+   PQCHQC_HQC5_AVX256_hqc_kem_keygen_oqs                      calls=1
+   PQCHQC_HQC5_C_hqc_kem_keygen_oqs                           calls=0
+   PQCHQC_HQC5_AVX256_hqc_kem_encaps_oqs                      calls=1
+   PQCHQC_HQC5_C_hqc_kem_encaps_oqs                           calls=0
+   PQCHQC_HQC5_AVX256_hqc_kem_decaps_oqs                      calls=1
+   PQCHQC_HQC5_C_hqc_kem_decaps_oqs                           calls=0
+
+## (b) differential, (c) cross, (d) modified ciphertext and extra test with a modified public key
+A = reference/clean, B = AVX2. Generator: ChaCha20 keyed with seed||iteration||phase||"veta5-hqcmce" (harness.c).
+To reproduce one iteration: hqcmce_liboqs|hqcmce_pqclean --seed S --from ITERATION --iter-hqc 1 --iter-mce 1 --only SCHEME
+SCHEME origin=liboqs scheme=HQC-1 version=v5.1.0 pk=2241 sk=32 ct=4433 ss=32
+SUMMARY origin=liboqs scheme=HQC-1 A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=1000 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=2000 cross_diff=0 | ct_modified=16000 modified_diff=0 modified_accepted=0 | pk_modified=6000 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 218.9 s
+SCHEME origin=liboqs scheme=HQC-3 version=v5.1.0 pk=4514 sk=32 ct=8978 ss=32
+SUMMARY origin=liboqs scheme=HQC-3 A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=1000 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=2000 cross_diff=0 | ct_modified=18000 modified_diff=0 modified_accepted=0 | pk_modified=8000 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 1041.2 s
+SCHEME origin=liboqs scheme=HQC-5 version=v5.1.0 pk=7237 sk=32 ct=14421 ss=32
+SUMMARY origin=liboqs scheme=HQC-5 A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=1000 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=2000 cross_diff=0 | ct_modified=16000 modified_diff=0 modified_accepted=0 | pk_modified=6000 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 1350.5 s
+
+Time of the differential phase (both families at once, 1 processes): 4362 s
+DISCREPANCY lines: 0 · FAILURE: 0 · ACCEPTED: 0
+end: 29-11-2026 17:39 UTC
+
+## Spot check of padding bits (check_padding.c; seed 20261125, iteration 0)
+HQC-1 ct u.padding.b7 (byte 2208 bit 7): ref return=0 ss=e61079352289e025... | avx2 return=0 ss=e61079352289e025... | equal=1 | equal_to_original=0 | all_0xff=0
+HQC-1 pk s.padding.b7 (byte 2240 bit 7): ref return=0 ss=e960436ca8751642... | avx2 return=0 ss=e960436ca8751642... | ct_equal=1 ss_equal=1 | ct_equal_to_unmodified=0 | ct_and_ss_zero=0
+HQC-3 ct u.padding.b7 (byte 4481 bit 7): ref return=0 ss=2130cc156b971151... | avx2 return=0 ss=2130cc156b971151... | equal=1 | equal_to_original=0 | all_0xff=0
+HQC-3 pk s.padding.b7 (byte 4513 bit 7): ref return=0 ss=0f5d0dc1b06b0e75... | avx2 return=0 ss=0f5d0dc1b06b0e75... | ct_equal=1 ss_equal=1 | ct_equal_to_unmodified=0 | ct_and_ss_zero=0
+HQC-5 ct u.padding.b7 (byte 7204 bit 7): ref return=0 ss=2b6bab36b4c7ad27... | avx2 return=0 ss=2b6bab36b4c7ad27... | equal=1 | equal_to_original=0 | all_0xff=0
+HQC-5 pk s.padding.b7 (byte 7236 bit 7): ref return=0 ss=26fa46d7eeaa0dbc... | avx2 return=0 ss=26fa46d7eeaa0dbc... | ct_equal=1 ss_equal=1 | ct_equal_to_unmodified=0 | ct_and_ss_zero=0

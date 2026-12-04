@@ -1,0 +1,33 @@
+== OpenSSL
+   copied from $WORK/major-libraries/openssl (354f1cf64842dc03f30a97a3a4fd8a7b48e40807, clean tree, options no-shared no-tests no-docs)
+   sha256 libcrypto.a: 45b8c0d6ae9f6d02
+== BoringSSL
+   copied from $WORK/major-libraries/boringssl (12cb59022ae9cc34561113903cdee28ff3bdce17, clean tree, Release)
+   sha256 libcrypto.a: 032f3084c1074744
+== wolfSSL
+   511ea63 2026-11-19; options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_SLHDSA WOLFSSL_SHAKE128 WOLFSSL_SHAKE256 WOLFSSL_SLHDSA_SHA2 
+== liboqs 0.16.0
+   156 SLH-DSA algorithms in OQS_MINIMAL_BUILD
+   5a1a854 2026-07-09; #define OQS_VERSION_TEXT "0.16.0"; 156 SLH-DSA algorithms enabled
+== Botan
+   3a5a820 2026-11-19; BOTAN_HAS_SLH_DSA_WITH_SHA2 BOTAN_HAS_SLH_DSA_WITH_SHAKE 
+== leancrypto 1.9.1
+   sha256 of the v1.9.1 tarball: c3fe73e0e164d69e8c88c64b1649513f8e4f41c2f541614a9c4298f6368aa194
+   $WORK/slh-dsa/c/libs/leancrypto/lib/x86_64-linux-gnu/libleancrypto.a
+== sphincsplus bas/fips205
+   ef36d20ff3588324ad69f844507b8217f008f35a 2026-05-13 (pinned: ef36d20ff3588324ad69f844507b8217f008f35a)
+== build step finished: 21-11-2026 12:44 UTC
+== OpenSSL
+   sha256 libcrypto.a: 45b8c0d6ae9f6d02
+== wolfSSL
+   511ea63 2026-11-19; options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_SLHDSA WOLFSSL_SHAKE128 WOLFSSL_SHAKE256 WOLFSSL_SLHDSA_SHA2 
+== liboqs 0.16.0
+   5a1a854 2026-07-09; #define OQS_VERSION_TEXT "0.16.0"; 156 SLH-DSA algorithms enabled
+== Botan
+   3a5a820 2026-11-19; BOTAN_HAS_SLH_DSA_WITH_SHA2 BOTAN_HAS_SLH_DSA_WITH_SHAKE 
+== leancrypto 1.9.1
+   sha256 of the v1.9.1 tarball: c3fe73e0e164d69e8c88c64b1649513f8e4f41c2f541614a9c4298f6368aa194
+   $WORK/slh-dsa/c/libs/leancrypto/lib/x86_64-linux-gnu/libleancrypto.a
+== sphincsplus bas/fips205
+   ef36d20ff3588324ad69f844507b8217f008f35a 2026-05-13 (pinned: ef36d20ff3588324ad69f844507b8217f008f35a)
+== build step finished: 21-11-2026 13:01 UTC

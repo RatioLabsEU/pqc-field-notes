@@ -1,0 +1,528 @@
+# Building what is missing; the output goes to $WORK/mldsa-signing/c/build.log
+# ML-DSA signing, C and C++ libraries. Log written on 21-11-2026 12:32 UTC.
+# Wycheproof 65ca494727a5, testvectors_v1/mldsa_NN_sign_{seed,noseed}_test.json
+# Machine: Linux 6.8.0-1070-azure x86_64; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; 2 cores
+# CPU: INTEL(R) XEON(R) PLATINUM 8573C; avx2 avx512f 
+#   mldsa_44_sign_seed_test.json: 86 vectors (sha256 of the JSON cc12df1c6c7dd559...)
+#   mldsa_44_sign_noseed_test.json: 73 vectors (sha256 of the JSON 82191a3caf22c00a...)
+#   mldsa_65_sign_seed_test.json: 105 vectors (sha256 of the JSON e26b2bb9ab8d45ed...)
+#   mldsa_65_sign_noseed_test.json: 78 vectors (sha256 of the JSON a83aa58a50bad259...)
+#   mldsa_87_sign_seed_test.json: 96 vectors (sha256 of the JSON 6e801c2916fee64e...)
+#   mldsa_87_sign_noseed_test.json: 69 vectors (sha256 of the JSON 911e90bfc5a40e1e...)
+
+########## wolfSSL 511ea63482eb (2026-11-19), --enable-intelasm --enable-mldsa (build from ../major-libraries/run.sh)
+#### mode auto
+wolfSSL (auto)                   ML-DSA-44 seed      message vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=4  no interface=0
+wolfSSL (auto)                   ML-DSA-44 expanded  message vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (auto)                   ML-DSA-65 seed      message vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=4  no interface=0
+wolfSSL (auto)                   ML-DSA-65 expanded  message vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (auto)                   ML-DSA-87 seed      message vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=4  no interface=0
+wolfSSL (auto)                   ML-DSA-87 expanded  message vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+      3   rejected by the adapter [seed] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too short | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too long | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | empty private seed | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [expanded] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | wc_MlDsaKey_ImportPrivRaw -173
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | wc_MlDsaKey_ImportPrivRaw -173
+wolfSSL (auto)                   ML-DSA-44 seed      mu      vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=4  no interface=0
+wolfSSL (auto)                   ML-DSA-44 expanded  mu      vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (auto)                   ML-DSA-65 seed      mu      vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=4  no interface=0
+wolfSSL (auto)                   ML-DSA-65 expanded  mu      vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (auto)                   ML-DSA-87 seed      mu      vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=4  no interface=0
+wolfSSL (auto)                   ML-DSA-87 expanded  mu      vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+      3   rejected by the adapter [seed] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too short | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too long | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | empty private seed | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [expanded] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | wc_MlDsaKey_ImportPrivRaw -173
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | wc_MlDsaKey_ImportPrivRaw -173
+#### mode no-avx512
+wolfSSL (no-avx512)              ML-DSA-44 seed      message vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx512)              ML-DSA-44 expanded  message vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (no-avx512)              ML-DSA-65 seed      message vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx512)              ML-DSA-65 expanded  message vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (no-avx512)              ML-DSA-87 seed      message vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx512)              ML-DSA-87 expanded  message vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+      3   rejected by the adapter [seed] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too short | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too long | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | empty private seed | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [expanded] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | wc_MlDsaKey_ImportPrivRaw -173
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | wc_MlDsaKey_ImportPrivRaw -173
+wolfSSL (no-avx512)              ML-DSA-44 seed      mu      vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx512)              ML-DSA-44 expanded  mu      vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (no-avx512)              ML-DSA-65 seed      mu      vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx512)              ML-DSA-65 expanded  mu      vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (no-avx512)              ML-DSA-87 seed      mu      vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx512)              ML-DSA-87 expanded  mu      vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+      3   rejected by the adapter [seed] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too short | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too long | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | empty private seed | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [expanded] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | wc_MlDsaKey_ImportPrivRaw -173
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | wc_MlDsaKey_ImportPrivRaw -173
+#### mode no-avx2
+wolfSSL (no-avx2)                ML-DSA-44 seed      message vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx2)                ML-DSA-44 expanded  message vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (no-avx2)                ML-DSA-65 seed      message vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx2)                ML-DSA-65 expanded  message vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (no-avx2)                ML-DSA-87 seed      message vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx2)                ML-DSA-87 expanded  message vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+      3   rejected by the adapter [seed] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too short | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too long | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | empty private seed | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [expanded] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | wc_MlDsaKey_ImportPrivRaw -173
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | wc_MlDsaKey_ImportPrivRaw -173
+wolfSSL (no-avx2)                ML-DSA-44 seed      mu      vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx2)                ML-DSA-44 expanded  mu      vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (no-avx2)                ML-DSA-65 seed      mu      vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx2)                ML-DSA-65 expanded  mu      vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+wolfSSL (no-avx2)                ML-DSA-87 seed      mu      vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=4  no interface=0
+wolfSSL (no-avx2)                ML-DSA-87 expanded  mu      vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=1  no interface=0
+      3   rejected by the adapter [seed] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too short | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | private seed one byte too long | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [seed] IncorrectPrivateKeyLength | empty private seed | wc_MlDsaKey_MakeKeyFromSeed takes no seed length
+      3   rejected by the adapter [expanded] InvalidContext | context too long | the context length is passed in one byte (ctxLen)
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | wc_MlDsaKey_ImportPrivRaw -134
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | wc_MlDsaKey_ImportPrivRaw -173
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | wc_MlDsaKey_ImportPrivRaw -173
+-> cross-verification with OpenSSL, ML-DSA-44: 300 signatures; valid vectors: 300 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 348 signatures; valid vectors: 348 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 312 signatures; valid vectors: 312 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-44: 300 signatures; valid vectors: 300 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 348 signatures; valid vectors: 348 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 312 signatures; valid vectors: 312 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-44: 300 signatures; valid vectors: 300 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 348 signatures; valid vectors: 348 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 312 signatures; valid vectors: 312 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+
+########## OpenSSL 354f1cf64842 (2026-11-19), default build (with assembly)
+OpenSSL                          ML-DSA-44 seed      message vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-44 expanded  message vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/68  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-65 seed      message vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-65 expanded  message vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/73  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-87 seed      message vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-87 expanded  message vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/64  rejected by the adapter=0  no interface=0
+      3   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_fromdata: error:1C800080:Provider routines::missing key
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+      3   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+OpenSSL                          ML-DSA-44 seed      mu      vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-44 expanded  mu      vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/68  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-65 seed      mu      vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-65 expanded  mu      vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/73  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-87 seed      mu      vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+OpenSSL                          ML-DSA-87 expanded  mu      vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/64  rejected by the adapter=0  no interface=0
+      3   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_fromdata: error:1C80009A:Provider routines::invalid seed length
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_fromdata: error:1C800080:Provider routines::missing key
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_fromdata: (returns an error without leaving anything on the error stack)
+      3   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_sign_message_init: error:07800074:common libcrypto routines::too small buffer
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_fromdata: error:1C800069:Provider routines::invalid key length
+-> cross-verification with OpenSSL, ML-DSA-44: 300 signatures; valid vectors: 300 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 348 signatures; valid vectors: 348 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 312 signatures; valid vectors: 312 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+
+########## BoringSSL 12cb59022ae9 (2026-11-19), default build (with assembly)
+BoringSSL                        ML-DSA-44 seed      message vectors=85 (valid 81, invalid 4)  match=0  random=81  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/81  rejected by the adapter=0  no interface=1
+BoringSSL                        ML-DSA-44 expanded  message vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=73
+BoringSSL                        ML-DSA-65 seed      message vectors=104 (valid 100, invalid 4)  match=0  random=100  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/100  rejected by the adapter=0  no interface=1
+BoringSSL                        ML-DSA-65 expanded  message vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=78
+BoringSSL                        ML-DSA-87 seed      message vectors=95 (valid 91, invalid 4)  match=0  random=91  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/91  rejected by the adapter=0  no interface=1
+BoringSSL                        ML-DSA-87 expanded  message vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=69
+    131   no interface         [expanded] ValidSignature,ManySteps | no interface to import the expanded private key
+     32   no interface         [expanded] ValidSignature,BoundaryCondition | no interface to import the expanded private key
+     15   no interface         [expanded] BoundaryCondition,ValidSignature,Internal | no interface to import the expanded private key
+     12   no interface         [expanded] ValidSignature | no interface to import the expanded private key
+     12   no interface         [expanded] ManySteps,ValidSignature,Internal | no interface to import the expanded private key
+      6   no interface         [expanded] InvalidPrivateKey | no interface to import the expanded private key
+      6   no interface         [expanded] IncorrectPrivateKeyLength | no interface to import the expanded private key
+      3   no interface         [seed] Randomized,ValidSignature | no public way to set rnd (signs with its own randomness)
+      3   no interface         [expanded] Randomized,ValidSignature | no interface to import the expanded private key
+      3   no interface         [expanded] InvalidContext | no interface to import the expanded private key
+      1   invalid rejected     [seed] InvalidContext | context too long | MLDSA87_sign returns 0
+      1   invalid rejected     [seed] InvalidContext | context too long | MLDSA65_sign returns 0
+      1   invalid rejected     [seed] InvalidContext | context too long | MLDSA44_sign returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | MLDSA87_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | MLDSA65_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | MLDSA44_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | MLDSA87_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | MLDSA65_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | MLDSA44_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | MLDSA87_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | MLDSA65_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | MLDSA44_private_key_from_seed returns 0
+BoringSSL                        ML-DSA-44 seed      mu      vectors=85 (valid 81, invalid 4)  match=0  random=81  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/81  rejected by the adapter=0  no interface=1
+BoringSSL                        ML-DSA-44 expanded  mu      vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=73
+BoringSSL                        ML-DSA-65 seed      mu      vectors=104 (valid 100, invalid 4)  match=0  random=100  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/100  rejected by the adapter=0  no interface=1
+BoringSSL                        ML-DSA-65 expanded  mu      vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=78
+BoringSSL                        ML-DSA-87 seed      mu      vectors=95 (valid 91, invalid 4)  match=0  random=91  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/91  rejected by the adapter=0  no interface=1
+BoringSSL                        ML-DSA-87 expanded  mu      vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=69
+    131   no interface         [expanded] ValidSignature,ManySteps | no interface to import the expanded private key
+     32   no interface         [expanded] ValidSignature,BoundaryCondition | no interface to import the expanded private key
+     15   no interface         [expanded] BoundaryCondition,ValidSignature,Internal | no interface to import the expanded private key
+     12   no interface         [expanded] ValidSignature | no interface to import the expanded private key
+     12   no interface         [expanded] ManySteps,ValidSignature,Internal | no interface to import the expanded private key
+      6   no interface         [expanded] InvalidPrivateKey | no interface to import the expanded private key
+      6   no interface         [expanded] IncorrectPrivateKeyLength | no interface to import the expanded private key
+      3   no interface         [seed] Randomized,ValidSignature | no public way to set rnd (signs with its own randomness)
+      3   no interface         [expanded] Randomized,ValidSignature | no interface to import the expanded private key
+      3   no interface         [expanded] InvalidContext | no interface to import the expanded private key
+      1   invalid rejected     [seed] InvalidContext | context too long | MLDSA87_sign returns 0
+      1   invalid rejected     [seed] InvalidContext | context too long | MLDSA65_sign returns 0
+      1   invalid rejected     [seed] InvalidContext | context too long | MLDSA44_sign returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | MLDSA87_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | MLDSA65_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | MLDSA44_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | MLDSA87_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | MLDSA65_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | MLDSA44_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | MLDSA87_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | MLDSA65_private_key_from_seed returns 0
+      1   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | MLDSA44_private_key_from_seed returns 0
+-> cross-verification with OpenSSL, ML-DSA-44: 162 signatures; valid vectors: 162 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 200 signatures; valid vectors: 200 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 182 signatures; valid vectors: 182 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+
+########## AWS-LC 784feabf5fe3 (2026-11-18), default build (with assembly)
+AWS-LC                           ML-DSA-44 seed      message vectors=85 (valid 81, invalid 4)  match=0  random=81  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/81  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-44 expanded  message vectors=72 (valid 67, invalid 5)  match=0  random=67  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/67  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-65 seed      message vectors=104 (valid 100, invalid 4)  match=0  random=100  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/100  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-65 expanded  message vectors=77 (valid 72, invalid 5)  match=0  random=72  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/72  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-87 seed      message vectors=95 (valid 91, invalid 4)  match=0  random=91  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/91  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-87 expanded  message vectors=68 (valid 63, invalid 5)  match=0  random=63  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/63  rejected by the adapter=0  no interface=1
+      3   no interface         [seed] Randomized,ValidSignature | no public way to set rnd (signs with its own randomness)
+      3   no interface         [expanded] Randomized,ValidSignature | no public way to set rnd (signs with its own randomness)
+      3   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_CTX_set1_signature_context_string: error:06000085:public key routines:OPENSSL_internal:INVALID_PARAMETERS
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_pqdsa_new_raw_private_key: error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_pqdsa_new_raw_private_key: error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR
+      3   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_CTX_set1_signature_context_string: error:06000085:public key routines:OPENSSL_internal:INVALID_PARAMETERS
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+AWS-LC                           ML-DSA-44 seed      mu      vectors=85 (valid 81, invalid 4)  match=0  random=81  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/81  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-44 expanded  mu      vectors=72 (valid 67, invalid 5)  match=0  random=67  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/67  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-65 seed      mu      vectors=104 (valid 100, invalid 4)  match=0  random=100  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/100  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-65 expanded  mu      vectors=77 (valid 72, invalid 5)  match=0  random=72  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/72  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-87 seed      mu      vectors=95 (valid 91, invalid 4)  match=0  random=91  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/91  rejected by the adapter=0  no interface=1
+AWS-LC                           ML-DSA-87 expanded  mu      vectors=68 (valid 63, invalid 5)  match=0  random=63  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/63  rejected by the adapter=0  no interface=1
+      3   no interface         [seed] Randomized,ValidSignature | no public way to set rnd (signs with its own randomness)
+      3   no interface         [expanded] Randomized,ValidSignature | no public way to set rnd (signs with its own randomness)
+      3   invalid rejected     [seed] InvalidContext | context too long | EVP_PKEY_CTX_set1_signature_context_string: error:06000085:public key routines:OPENSSL_internal:INVALID_PARAMETERS
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | EVP_PKEY_pqdsa_new_raw_private_key: error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | EVP_PKEY_pqdsa_new_raw_private_key: error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR
+      3   invalid rejected     [expanded] InvalidContext | context too long | EVP_PKEY_CTX_set1_signature_context_string: error:06000085:public key routines:OPENSSL_internal:INVALID_PARAMETERS
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | EVP_PKEY_pqdsa_new_raw_private_key: error:06000089:public key routines:OPENSSL_internal:INVALID_BUFFER_SIZE
+-> cross-verification with OpenSSL, ML-DSA-44: 296 signatures; valid vectors: 296 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 344 signatures; valid vectors: 344 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 308 signatures; valid vectors: 308 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+
+########## SymCrypt 286762b7730e (2026-08-05), RelWithDebInfo, non-FIPS (build from ../major-libraries/run.sh)
+SymCrypt                         ML-DSA-44 seed      message vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-44 expanded  message vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/68  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-65 seed      message vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-65 expanded  message vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/73  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-87 seed      message vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-87 expanded  message vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/64  rejected by the adapter=0  no interface=0
+      3   invalid rejected     [seed] InvalidContext | context too long | SymCryptMlDsaSign error 32782
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | SymCryptMlDsakeySetValue error 32769
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | SymCryptMlDsakeySetValue error 32769
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | SymCryptMlDsakeySetValue error 32769
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | SymCryptMlDsakeySetValue error 32780
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | SymCryptMlDsakeySetValue error 32780
+      3   invalid rejected     [expanded] InvalidContext | context too long | SymCryptMlDsaSign error 32782
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | SymCryptMlDsakeySetValue error 32769
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | SymCryptMlDsakeySetValue error 32769
+SymCrypt                         ML-DSA-44 seed      mu      vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-44 expanded  mu      vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/68  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-65 seed      mu      vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-65 expanded  mu      vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/73  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-87 seed      mu      vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+SymCrypt                         ML-DSA-87 expanded  mu      vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/64  rejected by the adapter=0  no interface=0
+      3   invalid rejected     [seed] InvalidContext | context too long | SymCryptMlDsaSign error 32782
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | SymCryptMlDsakeySetValue error 32769
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | SymCryptMlDsakeySetValue error 32769
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | SymCryptMlDsakeySetValue error 32769
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | SymCryptMlDsakeySetValue error 32780
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | SymCryptMlDsakeySetValue error 32780
+      3   invalid rejected     [expanded] InvalidContext | context too long | SymCryptMlDsaSign error 32782
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | SymCryptMlDsakeySetValue error 32769
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | SymCryptMlDsakeySetValue error 32769
+-> cross-verification with OpenSSL, ML-DSA-44: 300 signatures; valid vectors: 300 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 348 signatures; valid vectors: 348 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 312 signatures; valid vectors: 312 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+
+########## liboqs 0.16.0 at 5a1a854b0dc9 (2026-07-09), build "dist" from ../major-libraries/run.sh; optimized: ml_dsa_44_x86_64 ml_dsa_65_x86_64 ml_dsa_87_x86_64 
+liboqs 0.16.0 dist               ML-DSA-44 seed      message vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=86
+liboqs 0.16.0 dist               ML-DSA-44 expanded  message vectors=66 (valid 61, invalid 5)  match=61  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=2  no interface=7
+liboqs 0.16.0 dist               ML-DSA-65 seed      message vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=105
+liboqs 0.16.0 dist               ML-DSA-65 expanded  message vectors=68 (valid 63, invalid 5)  match=63  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=2  no interface=10
+liboqs 0.16.0 dist               ML-DSA-87 seed      message vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=96
+liboqs 0.16.0 dist               ML-DSA-87 expanded  message vectors=59 (valid 54, invalid 5)  match=54  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=2  no interface=10
+    131   no interface         [seed] ValidSignature,ManySteps | no key generation from a given seed
+     39   no interface         [seed] BoundaryCondition | no key generation from a given seed
+     33   no interface         [seed] ValidSignature,BoundaryCondition | no key generation from a given seed
+     27   no interface         [seed] ValidSignature | no key generation from a given seed
+     15   no interface         [seed] ValidSignature,Internal | no key generation from a given seed
+     15   no interface         [seed] BoundaryCondition,ValidSignature,Internal | no key generation from a given seed
+     15   no interface         [expanded] BoundaryCondition,ValidSignature,Internal | no external-mu signing
+     12   no interface         [seed] ManySteps,ValidSignature,Internal | no key generation from a given seed
+     12   no interface         [expanded] ManySteps,ValidSignature,Internal | no external-mu signing
+      9   no interface         [seed] IncorrectPrivateKeyLength | no key generation from a given seed
+      3   no interface         [seed] Randomized,ValidSignature | no key generation from a given seed
+      3   no interface         [seed] InvalidContext | no key generation from a given seed
+      3   invalid rejected     [expanded] InvalidContext | context too long | OQS_SIG_sign_with_ctx_str returns -1
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | short private key | the key is a fixed 4896-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | short private key | the key is a fixed 4032-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | short private key | the key is a fixed 2560-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | long private key | the key is a fixed 4896-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | long private key | the key is a fixed 4032-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | long private key | the key is a fixed 2560-byte string; the interface takes no other length
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+-> cross-verification with OpenSSL, ML-DSA-44: 63 signatures; valid vectors: 61 verify, 0 do not; invalid vectors: 2 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 65 signatures; valid vectors: 63 verify, 0 do not; invalid vectors: 2 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 56 signatures; valid vectors: 54 verify, 0 do not; invalid vectors: 2 verify, 0 do not
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 dist deterministic ML-DSA-87 InvalidPrivateKey private key with s2 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 dist deterministic ML-DSA-87 InvalidPrivateKey private key with s1 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 dist deterministic ML-DSA-65 InvalidPrivateKey private key with s2 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 dist deterministic ML-DSA-65 InvalidPrivateKey private key with s1 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 dist deterministic ML-DSA-44 InvalidPrivateKey private key with s2 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 dist deterministic ML-DSA-44 InvalidPrivateKey private key with s1 vector out of range
+########## liboqs 0.16.0 at 5a1a854b0dc9 (2026-07-09), build "generic" from ../major-libraries/run.sh; optimized: 
+liboqs 0.16.0 generic            ML-DSA-44 seed      message vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=86
+liboqs 0.16.0 generic            ML-DSA-44 expanded  message vectors=66 (valid 61, invalid 5)  match=61  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=2  no interface=7
+liboqs 0.16.0 generic            ML-DSA-65 seed      message vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=105
+liboqs 0.16.0 generic            ML-DSA-65 expanded  message vectors=68 (valid 63, invalid 5)  match=63  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=2  no interface=10
+liboqs 0.16.0 generic            ML-DSA-87 seed      message vectors=0 (valid 0, invalid 0)  match=0  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=96
+liboqs 0.16.0 generic            ML-DSA-87 expanded  message vectors=59 (valid 54, invalid 5)  match=54  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=2  no interface=10
+    131   no interface         [seed] ValidSignature,ManySteps | no key generation from a given seed
+     39   no interface         [seed] BoundaryCondition | no key generation from a given seed
+     33   no interface         [seed] ValidSignature,BoundaryCondition | no key generation from a given seed
+     27   no interface         [seed] ValidSignature | no key generation from a given seed
+     15   no interface         [seed] ValidSignature,Internal | no key generation from a given seed
+     15   no interface         [seed] BoundaryCondition,ValidSignature,Internal | no key generation from a given seed
+     15   no interface         [expanded] BoundaryCondition,ValidSignature,Internal | no external-mu signing
+     12   no interface         [seed] ManySteps,ValidSignature,Internal | no key generation from a given seed
+     12   no interface         [expanded] ManySteps,ValidSignature,Internal | no external-mu signing
+      9   no interface         [seed] IncorrectPrivateKeyLength | no key generation from a given seed
+      3   no interface         [seed] Randomized,ValidSignature | no key generation from a given seed
+      3   no interface         [seed] InvalidContext | no key generation from a given seed
+      3   invalid rejected     [expanded] InvalidContext | context too long | OQS_SIG_sign_with_ctx_str returns -1
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | short private key | the key is a fixed 4896-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | short private key | the key is a fixed 4032-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | short private key | the key is a fixed 2560-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | long private key | the key is a fixed 4896-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | long private key | the key is a fixed 4032-byte string; the interface takes no other length
+      1   rejected by the adapter [expanded] IncorrectPrivateKeyLength | long private key | the key is a fixed 2560-byte string; the interface takes no other length
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+-> cross-verification with OpenSSL, ML-DSA-44: 63 signatures; valid vectors: 61 verify, 0 do not; invalid vectors: 2 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 65 signatures; valid vectors: 63 verify, 0 do not; invalid vectors: 2 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 56 signatures; valid vectors: 54 verify, 0 do not; invalid vectors: 2 verify, 0 do not
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 generic deterministic ML-DSA-87 InvalidPrivateKey private key with s2 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 generic deterministic ML-DSA-87 InvalidPrivateKey private key with s1 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 generic deterministic ML-DSA-65 InvalidPrivateKey private key with s2 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 generic deterministic ML-DSA-65 InvalidPrivateKey private key with s1 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 generic deterministic ML-DSA-44 InvalidPrivateKey private key with s2 vector out of range
+      1   signature of an invalid vector that DOES verify [expanded] liboqs 0.16.0 generic deterministic ML-DSA-44 InvalidPrivateKey private key with s1 vector out of range
+
+########## Botan 3a5a820fa54e (2026-11-19), minimized build from ../major-libraries/run.sh (modules ml_dsa, dilithium, system_rng)
+Botan                            ML-DSA-44 seed      message vectors=78 (valid 74, invalid 4)  match=74  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/74  rejected by the adapter=0  no interface=8
+Botan                            ML-DSA-44 expanded  message vectors=66 (valid 61, invalid 5)  match=61  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/61  rejected by the adapter=0  no interface=7
+Botan                            ML-DSA-65 seed      message vectors=88 (valid 84, invalid 4)  match=84  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/84  rejected by the adapter=0  no interface=17
+Botan                            ML-DSA-65 expanded  message vectors=68 (valid 63, invalid 5)  match=63  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/63  rejected by the adapter=0  no interface=10
+Botan                            ML-DSA-87 seed      message vectors=79 (valid 75, invalid 4)  match=75  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/75  rejected by the adapter=0  no interface=17
+Botan                            ML-DSA-87 expanded  message vectors=59 (valid 54, invalid 5)  match=54  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/54  rejected by the adapter=0  no interface=10
+     15   no interface         [seed] ValidSignature,Internal | no external-mu signing
+     15   no interface         [seed] BoundaryCondition,ValidSignature,Internal | no external-mu signing
+     15   no interface         [expanded] BoundaryCondition,ValidSignature,Internal | no external-mu signing
+     12   no interface         [seed] ManySteps,ValidSignature,Internal | no external-mu signing
+     12   no interface         [expanded] ManySteps,ValidSignature,Internal | no external-mu signing
+      3   invalid rejected     [seed] InvalidContext | context too long | exception: ML-DSA context must not exceed 255 bytes in validate_dilithium_options:src/lib/pubkey/dilithium/dilithium_common/dilithium.cpp
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | exception: BER: Detected EOC marker in DER structure
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | exception: BER: Detected EOC marker in DER structure
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | exception: BER: Tag mismatch when decoding object got EOF expected SEQUENCE/CONSTRUCTED
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s2 vector out of range | exception: Decoded polynomial coefficients out of range
+      3   invalid rejected     [expanded] InvalidPrivateKey | private key with s1 vector out of range | exception: Decoded polynomial coefficients out of range
+      3   invalid rejected     [expanded] InvalidContext | context too long | exception: ML-DSA context must not exceed 255 bytes in validate_dilithium_options:src/lib/pubkey/dilithium/dilithium_common/dilithium.cpp
+      2   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | exception: BER: Length field is too large
+      2   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | exception: BER: Length field is too large
+      1   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | exception: BER: Tag mismatch when decoding object got 21/CLASS(224) expected SEQUENCE/CONSTRUCTED
+      1   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | exception: BER: Tag mismatch when decoding object got 21/CLASS(224) expected SEQUENCE/CONSTRUCTED
+-> cross-verification with OpenSSL, ML-DSA-44: 135 signatures; valid vectors: 135 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 147 signatures; valid vectors: 147 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 129 signatures; valid vectors: 129 verify, 0 do not; invalid vectors: 0 verify, 0 do not
+
+########## leancrypto 1.9.1, build "def" (default, AVX2 chosen at run time)
+leancrypto 1.9.1 def             ML-DSA-44 seed      message vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-44 expanded  message vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-65 seed      message vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-65 expanded  message vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-87 seed      message vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-87 expanded  message vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+      3   invalid rejected     [seed] InvalidContext | context too long | lc_dilithium_sign_ctx -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [expanded] InvalidContext | context too long | lc_dilithium_sign_ctx -22
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | lc_dilithium_sk_load -22
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | lc_dilithium_sk_load -22
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+      (6 "Error -NN at ..." lines from the library removed; by source file:)
+              4 Error -22 at ml-dsa/src/avx2/dilithium_signature_siggen_avx2.c
+              2 Error -22 at ml-dsa/src/dilithium_signature_siggen_impl.h
+leancrypto 1.9.1 def             ML-DSA-44 seed      mu      vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-44 expanded  mu      vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-65 seed      mu      vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-65 expanded  mu      vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-87 seed      mu      vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 def             ML-DSA-87 expanded  mu      vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+      3   invalid rejected     [seed] InvalidContext | context too long | lc_dilithium_sign_ctx -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [expanded] InvalidContext | context too long | lc_dilithium_sign_ctx -22
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | lc_dilithium_sk_load -22
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | lc_dilithium_sk_load -22
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+      (6 "Error -NN at ..." lines from the library removed; by source file:)
+              4 Error -22 at ml-dsa/src/avx2/dilithium_signature_siggen_avx2.c
+              2 Error -22 at ml-dsa/src/dilithium_signature_siggen_impl.h
+-> cross-verification with OpenSSL, ML-DSA-44: 304 signatures; valid vectors: 300 verify, 0 do not; invalid vectors: 4 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 352 signatures; valid vectors: 348 verify, 0 do not; invalid vectors: 4 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 316 signatures; valid vectors: 312 verify, 0 do not; invalid vectors: 4 verify, 0 do not
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 def deterministic ML-DSA-87 InvalidPrivateKey private key with s2 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 def deterministic ML-DSA-87 InvalidPrivateKey private key with s1 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 def deterministic ML-DSA-65 InvalidPrivateKey private key with s2 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 def deterministic ML-DSA-65 InvalidPrivateKey private key with s1 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 def deterministic ML-DSA-44 InvalidPrivateKey private key with s2 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 def deterministic ML-DSA-44 InvalidPrivateKey private key with s1 vector out of range
+########## leancrypto 1.9.1, build "c" (-Ddisable-asm=true, C only)
+leancrypto 1.9.1 c               ML-DSA-44 seed      message vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-44 expanded  message vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-65 seed      message vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-65 expanded  message vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-87 seed      message vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-87 expanded  message vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+      3   invalid rejected     [seed] InvalidContext | context too long | lc_dilithium_sign_ctx -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [expanded] InvalidContext | context too long | lc_dilithium_sign_ctx -22
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | lc_dilithium_sk_load -22
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | lc_dilithium_sk_load -22
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+      (6 "Error -NN at ..." lines from the library removed; by source file:)
+              6 Error -22 at ml-dsa/src/dilithium_signature_siggen_impl.h
+leancrypto 1.9.1 c               ML-DSA-44 seed      mu      vectors=86 (valid 82, invalid 4)  match=82  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/82  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-44 expanded  mu      vectors=73 (valid 68, invalid 5)  match=68  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-65 seed      mu      vectors=105 (valid 101, invalid 4)  match=101  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/101  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-65 expanded  mu      vectors=78 (valid 73, invalid 5)  match=73  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-87 seed      mu      vectors=96 (valid 92, invalid 4)  match=92  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/92  rejected by the adapter=0  no interface=0
+leancrypto 1.9.1 c               ML-DSA-87 expanded  mu      vectors=69 (valid 64, invalid 5)  match=64  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=0
+      3   invalid rejected     [seed] InvalidContext | context too long | lc_dilithium_sign_ctx -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too short | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | private seed one byte too long | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [seed] IncorrectPrivateKeyLength | empty private seed | lc_dilithium_keypair_from_seed -22
+      3   invalid rejected     [expanded] InvalidContext | context too long | lc_dilithium_sign_ctx -22
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | short private key | lc_dilithium_sk_load -22
+      3   invalid rejected     [expanded] IncorrectPrivateKeyLength | long private key | lc_dilithium_sk_load -22
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+      1   INVALID ACCEPTED     [expanded] InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+      (6 "Error -NN at ..." lines from the library removed; by source file:)
+              6 Error -22 at ml-dsa/src/dilithium_signature_siggen_impl.h
+-> cross-verification with OpenSSL, ML-DSA-44: 304 signatures; valid vectors: 300 verify, 0 do not; invalid vectors: 4 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-65: 352 signatures; valid vectors: 348 verify, 0 do not; invalid vectors: 4 verify, 0 do not
+-> cross-verification with OpenSSL, ML-DSA-87: 316 signatures; valid vectors: 312 verify, 0 do not; invalid vectors: 4 verify, 0 do not
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 c deterministic ML-DSA-87 InvalidPrivateKey private key with s2 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 c deterministic ML-DSA-87 InvalidPrivateKey private key with s1 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 c deterministic ML-DSA-65 InvalidPrivateKey private key with s2 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 c deterministic ML-DSA-65 InvalidPrivateKey private key with s1 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 c deterministic ML-DSA-44 InvalidPrivateKey private key with s2 vector out of range
+      2   signature of an invalid vector that DOES verify [expanded] leancrypto 1.9.1 c deterministic ML-DSA-44 InvalidPrivateKey private key with s1 vector out of range
+
+########## Signatures made with the InvalidPrivateKey keys: sha256 (16 hex digits) of each library's signature
+ML-DSA-44 tcId=52 edd88f5b92952c6f leancrypto_c
+ML-DSA-44 tcId=52 edd88f5b92952c6f leancrypto_def
+ML-DSA-44 tcId=52 edd88f5b92952c6f liboqs_dist
+ML-DSA-44 tcId=52 edd88f5b92952c6f liboqs_generic
+ML-DSA-44 tcId=53 bf6a14244beff470 leancrypto_c
+ML-DSA-44 tcId=53 bf6a14244beff470 leancrypto_def
+ML-DSA-44 tcId=53 bf6a14244beff470 liboqs_dist
+ML-DSA-44 tcId=53 bf6a14244beff470 liboqs_generic
+ML-DSA-65 tcId=56 51fdd58bf6ea9301 leancrypto_c
+ML-DSA-65 tcId=56 51fdd58bf6ea9301 leancrypto_def
+ML-DSA-65 tcId=56 51fdd58bf6ea9301 liboqs_dist
+ML-DSA-65 tcId=56 51fdd58bf6ea9301 liboqs_generic
+ML-DSA-65 tcId=57 d0e0e096a151b827 leancrypto_c
+ML-DSA-65 tcId=57 d0e0e096a151b827 leancrypto_def
+ML-DSA-65 tcId=57 d0e0e096a151b827 liboqs_dist
+ML-DSA-65 tcId=57 d0e0e096a151b827 liboqs_generic
+ML-DSA-87 tcId=47 d540174b3b03833a leancrypto_c
+ML-DSA-87 tcId=47 d540174b3b03833a leancrypto_def
+ML-DSA-87 tcId=47 d540174b3b03833a liboqs_dist
+ML-DSA-87 tcId=47 d540174b3b03833a liboqs_generic
+ML-DSA-87 tcId=48 5c297f397dace413 leancrypto_c
+ML-DSA-87 tcId=48 5c297f397dace413 leancrypto_def
+ML-DSA-87 tcId=48 5c297f397dace413 liboqs_dist
+ML-DSA-87 tcId=48 5c297f397dace413 liboqs_generic

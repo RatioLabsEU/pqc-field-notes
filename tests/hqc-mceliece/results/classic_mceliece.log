@@ -1,0 +1,364 @@
+# HQC and Classic McEliece · Classic McEliece · reference variant against AVX2
+date: 29-11-2026 16:20 UTC
+machine: Linux 6.8.0-1070-azure x86_64 · INTEL(R) XEON(R) PLATINUM 8573C · 2 cores · 7 GB
+CPU extensions present: avx avx2 bmi1 pclmulqdq popcnt avx512f 
+compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 · cmake version 3.28.3 · GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
+liboqs: main branch 3ad27a398f00c7066585aca4c5d2f210991f119b (24-11-2026)
+PQClean: main branch 0586a824fc0d49df0b6b6e9179d8d15d06d0974f (04-08-2026)
+liboqs ref:  cmake -DOQS_DIST_BUILD=OFF -DOQS_OPT_TARGET=generic -DOQS_USE_OPENSSL=OFF -DOQS_ENABLE_KEM_CLASSIC_MCELIECE=ON (HQC and McEliece only)
+liboqs avx2: cmake -DOQS_DIST_BUILD=ON -DOQS_USE_OPENSSL=OFF -DOQS_ENABLE_KEM_CLASSIC_MCELIECE=ON (chooses AVX2 at run time)
+differential seed: 20261125 · HQC iterations: 1000 · McEliece iterations: 40
+
+## Parameter sets
+liboqs (main branch, SUPERCOP-20221025): Classic-McEliece-{348864,348864f,460896,460896f,6688128,6688128f,6960119,6960119f,8192128,8192128f}; variants clean and avx2.
+PQClean: mceliece{348864,348864f,460896,460896f,6688128,6688128f,6960119,6960119f,8192128,8192128f}; variants clean and avx2 (version: SUPERCOP-20221025).
+liboqs code against PQClean (diff -r of each variant): 7 differing lines per variant (memset -> OQS_MEM_cleanse in controlbits.c and one include)
+
+## (a) KAT
+KAT liboqs Classic-McEliece-348864    build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-348864    build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-348864    build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-348864    build=avx2 vectors=10  MATCHES
+KAT liboqs Classic-McEliece-348864f   build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-348864f   build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-348864f   build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-348864f   build=avx2 vectors=10  MATCHES
+KAT liboqs Classic-McEliece-460896    build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-460896    build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-460896    build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-460896    build=avx2 vectors=10  MATCHES
+KAT liboqs Classic-McEliece-460896f   build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-460896f   build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-460896f   build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-460896f   build=avx2 vectors=10  MATCHES
+KAT liboqs Classic-McEliece-6688128   build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-6688128   build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-6688128   build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-6688128   build=avx2 vectors=10  MATCHES
+KAT liboqs Classic-McEliece-6688128f  build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-6688128f  build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-6688128f  build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-6688128f  build=avx2 vectors=10  MATCHES
+KAT liboqs Classic-McEliece-6960119   build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-6960119   build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-6960119   build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-6960119   build=avx2 vectors=10  MATCHES
+KAT liboqs Classic-McEliece-6960119f  build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-6960119f  build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-6960119f  build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-6960119f  build=avx2 vectors=10  MATCHES
+KAT liboqs Classic-McEliece-8192128   build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-8192128   build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-8192128   build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-8192128   build=avx2 vectors=10  MATCHES
+KAT liboqs Classic-McEliece-8192128f  build=ref  vectors=1   MATCHES
+KAT liboqs Classic-McEliece-8192128f  build=ref  vectors=10  MATCHES
+KAT liboqs Classic-McEliece-8192128f  build=avx2 vectors=1   MATCHES
+KAT liboqs Classic-McEliece-8192128f  build=avx2 vectors=10  MATCHES
+KAT PQClean mceliece348864    impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece348864    impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece348864    impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece348864    impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece348864f   impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece348864f   impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece348864f   impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece348864f   impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece460896    impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece460896    impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece460896    impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece460896    impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece460896f   impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece460896f   impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece460896f   impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece460896f   impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece6688128   impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece6688128   impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece6688128   impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece6688128   impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece6688128f  impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece6688128f  impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece6688128f  impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece6688128f  impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece6960119   impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece6960119   impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece6960119   impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece6960119   impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece6960119f  impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece6960119f  impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece6960119f  impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece6960119f  impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece8192128   impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece8192128   impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece8192128   impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece8192128   impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece8192128f  impl=clean vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece8192128f  impl=clean vectors=10  (liboqs kats.json)     MATCHES
+KAT PQClean mceliece8192128f  impl=avx2  vectors=1   (META.yml)              MATCHES
+KAT PQClean mceliece8192128f  impl=avx2  vectors=10  (liboqs kats.json)     MATCHES
+
+## Check that the AVX2 variant is the one that runs
+Instructions with %ymm registers: liboqs ref (REF_ prefixed) = 0; liboqs avx2 (dist) = 76894
+PQClean mceliece348864: %ymm in libclean = 0, in libavx2 = 12791
+PQClean mceliece348864f: %ymm in libclean = 0, in libavx2 = 12600
+PQClean mceliece460896: %ymm in libclean = 0, in libavx2 = 11689
+PQClean mceliece460896f: %ymm in libclean = 0, in libavx2 = 11614
+PQClean mceliece6688128: %ymm in libclean = 0, in libavx2 = 12012
+PQClean mceliece6688128f: %ymm in libclean = 0, in libavx2 = 12021
+PQClean mceliece6960119: %ymm in libclean = 0, in libavx2 = 13907
+PQClean mceliece6960119f: %ymm in libclean = 0, in libavx2 = 13810
+PQClean mceliece8192128: %ymm in libclean = 0, in libavx2 = 14982
+PQClean mceliece8192128f: %ymm in libclean = 0, in libavx2 = 14765
+gdb on hqcmce_liboqs --iter-mce 1 (REF_ = ref build, no prefix = avx2 build):
+   PQCLEAN_MCELIECE348864_AVX2_crypto_kem_keypair             calls=1
+   PQCLEAN_MCELIECE348864_CLEAN_crypto_kem_keypair            calls=0
+   REF_PQCLEAN_MCELIECE348864_CLEAN_crypto_kem_keypair        calls=1
+   REF_PQCLEAN_MCELIECE348864_AVX2_crypto_kem_keypair         NOT IN THE BINARY
+   PQCLEAN_MCELIECE348864_AVX2_crypto_kem_enc                 calls=4
+   PQCLEAN_MCELIECE348864_CLEAN_crypto_kem_enc                calls=0
+   REF_PQCLEAN_MCELIECE348864_CLEAN_crypto_kem_enc            calls=4
+   REF_PQCLEAN_MCELIECE348864_AVX2_crypto_kem_enc             NOT IN THE BINARY
+   PQCLEAN_MCELIECE348864_AVX2_crypto_kem_dec                 calls=9
+   PQCLEAN_MCELIECE348864_CLEAN_crypto_kem_dec                calls=0
+   REF_PQCLEAN_MCELIECE348864_CLEAN_crypto_kem_dec            calls=9
+   REF_PQCLEAN_MCELIECE348864_AVX2_crypto_kem_dec             NOT IN THE BINARY
+   PQCLEAN_MCELIECE348864F_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE348864F_CLEAN_crypto_kem_keypair           calls=0
+   REF_PQCLEAN_MCELIECE348864F_CLEAN_crypto_kem_keypair       calls=1
+   REF_PQCLEAN_MCELIECE348864F_AVX2_crypto_kem_keypair        NOT IN THE BINARY
+   PQCLEAN_MCELIECE348864F_AVX2_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE348864F_CLEAN_crypto_kem_enc               calls=0
+   REF_PQCLEAN_MCELIECE348864F_CLEAN_crypto_kem_enc           calls=4
+   REF_PQCLEAN_MCELIECE348864F_AVX2_crypto_kem_enc            NOT IN THE BINARY
+   PQCLEAN_MCELIECE348864F_AVX2_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE348864F_CLEAN_crypto_kem_dec               calls=0
+   REF_PQCLEAN_MCELIECE348864F_CLEAN_crypto_kem_dec           calls=9
+   REF_PQCLEAN_MCELIECE348864F_AVX2_crypto_kem_dec            NOT IN THE BINARY
+   PQCLEAN_MCELIECE460896_AVX2_crypto_kem_keypair             calls=1
+   PQCLEAN_MCELIECE460896_CLEAN_crypto_kem_keypair            calls=0
+   REF_PQCLEAN_MCELIECE460896_CLEAN_crypto_kem_keypair        calls=1
+   REF_PQCLEAN_MCELIECE460896_AVX2_crypto_kem_keypair         NOT IN THE BINARY
+   PQCLEAN_MCELIECE460896_AVX2_crypto_kem_enc                 calls=4
+   PQCLEAN_MCELIECE460896_CLEAN_crypto_kem_enc                calls=0
+   REF_PQCLEAN_MCELIECE460896_CLEAN_crypto_kem_enc            calls=4
+   REF_PQCLEAN_MCELIECE460896_AVX2_crypto_kem_enc             NOT IN THE BINARY
+   PQCLEAN_MCELIECE460896_AVX2_crypto_kem_dec                 calls=9
+   PQCLEAN_MCELIECE460896_CLEAN_crypto_kem_dec                calls=0
+   REF_PQCLEAN_MCELIECE460896_CLEAN_crypto_kem_dec            calls=9
+   REF_PQCLEAN_MCELIECE460896_AVX2_crypto_kem_dec             NOT IN THE BINARY
+   PQCLEAN_MCELIECE460896F_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE460896F_CLEAN_crypto_kem_keypair           calls=0
+   REF_PQCLEAN_MCELIECE460896F_CLEAN_crypto_kem_keypair       calls=1
+   REF_PQCLEAN_MCELIECE460896F_AVX2_crypto_kem_keypair        NOT IN THE BINARY
+   PQCLEAN_MCELIECE460896F_AVX2_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE460896F_CLEAN_crypto_kem_enc               calls=0
+   REF_PQCLEAN_MCELIECE460896F_CLEAN_crypto_kem_enc           calls=4
+   REF_PQCLEAN_MCELIECE460896F_AVX2_crypto_kem_enc            NOT IN THE BINARY
+   PQCLEAN_MCELIECE460896F_AVX2_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE460896F_CLEAN_crypto_kem_dec               calls=0
+   REF_PQCLEAN_MCELIECE460896F_CLEAN_crypto_kem_dec           calls=9
+   REF_PQCLEAN_MCELIECE460896F_AVX2_crypto_kem_dec            NOT IN THE BINARY
+   PQCLEAN_MCELIECE6688128_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE6688128_CLEAN_crypto_kem_keypair           calls=0
+   REF_PQCLEAN_MCELIECE6688128_CLEAN_crypto_kem_keypair       calls=1
+   REF_PQCLEAN_MCELIECE6688128_AVX2_crypto_kem_keypair        NOT IN THE BINARY
+   PQCLEAN_MCELIECE6688128_AVX2_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE6688128_CLEAN_crypto_kem_enc               calls=0
+   REF_PQCLEAN_MCELIECE6688128_CLEAN_crypto_kem_enc           calls=4
+   REF_PQCLEAN_MCELIECE6688128_AVX2_crypto_kem_enc            NOT IN THE BINARY
+   PQCLEAN_MCELIECE6688128_AVX2_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE6688128_CLEAN_crypto_kem_dec               calls=0
+   REF_PQCLEAN_MCELIECE6688128_CLEAN_crypto_kem_dec           calls=9
+   REF_PQCLEAN_MCELIECE6688128_AVX2_crypto_kem_dec            NOT IN THE BINARY
+   PQCLEAN_MCELIECE6688128F_AVX2_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE6688128F_CLEAN_crypto_kem_keypair          calls=0
+   REF_PQCLEAN_MCELIECE6688128F_CLEAN_crypto_kem_keypair      calls=1
+   REF_PQCLEAN_MCELIECE6688128F_AVX2_crypto_kem_keypair       NOT IN THE BINARY
+   PQCLEAN_MCELIECE6688128F_AVX2_crypto_kem_enc               calls=4
+   PQCLEAN_MCELIECE6688128F_CLEAN_crypto_kem_enc              calls=0
+   REF_PQCLEAN_MCELIECE6688128F_CLEAN_crypto_kem_enc          calls=4
+   REF_PQCLEAN_MCELIECE6688128F_AVX2_crypto_kem_enc           NOT IN THE BINARY
+   PQCLEAN_MCELIECE6688128F_AVX2_crypto_kem_dec               calls=9
+   PQCLEAN_MCELIECE6688128F_CLEAN_crypto_kem_dec              calls=0
+   REF_PQCLEAN_MCELIECE6688128F_CLEAN_crypto_kem_dec          calls=9
+   REF_PQCLEAN_MCELIECE6688128F_AVX2_crypto_kem_dec           NOT IN THE BINARY
+   PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_keypair           calls=0
+   REF_PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_keypair       calls=1
+   REF_PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_keypair        NOT IN THE BINARY
+   PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_enc                calls=6
+   PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_enc               calls=0
+   REF_PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_enc           calls=6
+   REF_PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_enc            NOT IN THE BINARY
+   PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_dec                calls=15
+   PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_dec               calls=0
+   REF_PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_dec           calls=15
+   REF_PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_dec            NOT IN THE BINARY
+   PQCLEAN_MCELIECE6960119F_AVX2_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE6960119F_CLEAN_crypto_kem_keypair          calls=0
+   REF_PQCLEAN_MCELIECE6960119F_CLEAN_crypto_kem_keypair      calls=1
+   REF_PQCLEAN_MCELIECE6960119F_AVX2_crypto_kem_keypair       NOT IN THE BINARY
+   PQCLEAN_MCELIECE6960119F_AVX2_crypto_kem_enc               calls=6
+   PQCLEAN_MCELIECE6960119F_CLEAN_crypto_kem_enc              calls=0
+   REF_PQCLEAN_MCELIECE6960119F_CLEAN_crypto_kem_enc          calls=6
+   REF_PQCLEAN_MCELIECE6960119F_AVX2_crypto_kem_enc           NOT IN THE BINARY
+   PQCLEAN_MCELIECE6960119F_AVX2_crypto_kem_dec               calls=15
+   PQCLEAN_MCELIECE6960119F_CLEAN_crypto_kem_dec              calls=0
+   REF_PQCLEAN_MCELIECE6960119F_CLEAN_crypto_kem_dec          calls=15
+   REF_PQCLEAN_MCELIECE6960119F_AVX2_crypto_kem_dec           NOT IN THE BINARY
+   PQCLEAN_MCELIECE8192128_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE8192128_CLEAN_crypto_kem_keypair           calls=0
+   REF_PQCLEAN_MCELIECE8192128_CLEAN_crypto_kem_keypair       calls=1
+   REF_PQCLEAN_MCELIECE8192128_AVX2_crypto_kem_keypair        NOT IN THE BINARY
+   PQCLEAN_MCELIECE8192128_AVX2_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE8192128_CLEAN_crypto_kem_enc               calls=0
+   REF_PQCLEAN_MCELIECE8192128_CLEAN_crypto_kem_enc           calls=4
+   REF_PQCLEAN_MCELIECE8192128_AVX2_crypto_kem_enc            NOT IN THE BINARY
+   PQCLEAN_MCELIECE8192128_AVX2_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE8192128_CLEAN_crypto_kem_dec               calls=0
+   REF_PQCLEAN_MCELIECE8192128_CLEAN_crypto_kem_dec           calls=9
+   REF_PQCLEAN_MCELIECE8192128_AVX2_crypto_kem_dec            NOT IN THE BINARY
+   PQCLEAN_MCELIECE8192128F_AVX2_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE8192128F_CLEAN_crypto_kem_keypair          calls=0
+   REF_PQCLEAN_MCELIECE8192128F_CLEAN_crypto_kem_keypair      calls=1
+   REF_PQCLEAN_MCELIECE8192128F_AVX2_crypto_kem_keypair       NOT IN THE BINARY
+   PQCLEAN_MCELIECE8192128F_AVX2_crypto_kem_enc               calls=4
+   PQCLEAN_MCELIECE8192128F_CLEAN_crypto_kem_enc              calls=0
+   REF_PQCLEAN_MCELIECE8192128F_CLEAN_crypto_kem_enc          calls=4
+   REF_PQCLEAN_MCELIECE8192128F_AVX2_crypto_kem_enc           NOT IN THE BINARY
+   PQCLEAN_MCELIECE8192128F_AVX2_crypto_kem_dec               calls=9
+   PQCLEAN_MCELIECE8192128F_CLEAN_crypto_kem_dec              calls=0
+   REF_PQCLEAN_MCELIECE8192128F_CLEAN_crypto_kem_dec          calls=9
+   REF_PQCLEAN_MCELIECE8192128F_AVX2_crypto_kem_dec           NOT IN THE BINARY
+gdb on the official KAT of the avx2 build (build-avx2/tests/kat_kem Classic-McEliece-6960119):
+   PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_keypair           calls=0
+   PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_enc                calls=1
+   PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_enc               calls=0
+   PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_dec                calls=1
+   PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_dec               calls=0
+gdb on hqcmce_pqclean --iter-mce 1:
+   PQCLEAN_MCELIECE348864_AVX2_crypto_kem_keypair             calls=1
+   PQCLEAN_MCELIECE348864_CLEAN_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE348864_AVX2_crypto_kem_enc                 calls=4
+   PQCLEAN_MCELIECE348864_CLEAN_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE348864_AVX2_crypto_kem_dec                 calls=9
+   PQCLEAN_MCELIECE348864_CLEAN_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE348864F_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE348864F_CLEAN_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE348864F_AVX2_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE348864F_CLEAN_crypto_kem_enc               calls=4
+   PQCLEAN_MCELIECE348864F_AVX2_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE348864F_CLEAN_crypto_kem_dec               calls=9
+   PQCLEAN_MCELIECE460896_AVX2_crypto_kem_keypair             calls=1
+   PQCLEAN_MCELIECE460896_CLEAN_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE460896_AVX2_crypto_kem_enc                 calls=4
+   PQCLEAN_MCELIECE460896_CLEAN_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE460896_AVX2_crypto_kem_dec                 calls=9
+   PQCLEAN_MCELIECE460896_CLEAN_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE460896F_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE460896F_CLEAN_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE460896F_AVX2_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE460896F_CLEAN_crypto_kem_enc               calls=4
+   PQCLEAN_MCELIECE460896F_AVX2_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE460896F_CLEAN_crypto_kem_dec               calls=9
+   PQCLEAN_MCELIECE6688128_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE6688128_CLEAN_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE6688128_AVX2_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE6688128_CLEAN_crypto_kem_enc               calls=4
+   PQCLEAN_MCELIECE6688128_AVX2_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE6688128_CLEAN_crypto_kem_dec               calls=9
+   PQCLEAN_MCELIECE6688128F_AVX2_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE6688128F_CLEAN_crypto_kem_keypair          calls=1
+   PQCLEAN_MCELIECE6688128F_AVX2_crypto_kem_enc               calls=4
+   PQCLEAN_MCELIECE6688128F_CLEAN_crypto_kem_enc              calls=4
+   PQCLEAN_MCELIECE6688128F_AVX2_crypto_kem_dec               calls=9
+   PQCLEAN_MCELIECE6688128F_CLEAN_crypto_kem_dec              calls=9
+   PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_enc                calls=6
+   PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_enc               calls=6
+   PQCLEAN_MCELIECE6960119_AVX2_crypto_kem_dec                calls=15
+   PQCLEAN_MCELIECE6960119_CLEAN_crypto_kem_dec               calls=15
+   PQCLEAN_MCELIECE6960119F_AVX2_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE6960119F_CLEAN_crypto_kem_keypair          calls=1
+   PQCLEAN_MCELIECE6960119F_AVX2_crypto_kem_enc               calls=6
+   PQCLEAN_MCELIECE6960119F_CLEAN_crypto_kem_enc              calls=6
+   PQCLEAN_MCELIECE6960119F_AVX2_crypto_kem_dec               calls=15
+   PQCLEAN_MCELIECE6960119F_CLEAN_crypto_kem_dec              calls=15
+   PQCLEAN_MCELIECE8192128_AVX2_crypto_kem_keypair            calls=1
+   PQCLEAN_MCELIECE8192128_CLEAN_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE8192128_AVX2_crypto_kem_enc                calls=4
+   PQCLEAN_MCELIECE8192128_CLEAN_crypto_kem_enc               calls=4
+   PQCLEAN_MCELIECE8192128_AVX2_crypto_kem_dec                calls=9
+   PQCLEAN_MCELIECE8192128_CLEAN_crypto_kem_dec               calls=9
+   PQCLEAN_MCELIECE8192128F_AVX2_crypto_kem_keypair           calls=1
+   PQCLEAN_MCELIECE8192128F_CLEAN_crypto_kem_keypair          calls=1
+   PQCLEAN_MCELIECE8192128F_AVX2_crypto_kem_enc               calls=4
+   PQCLEAN_MCELIECE8192128F_CLEAN_crypto_kem_enc              calls=4
+   PQCLEAN_MCELIECE8192128F_AVX2_crypto_kem_dec               calls=9
+   PQCLEAN_MCELIECE8192128F_CLEAN_crypto_kem_dec              calls=9
+Symbols of the PQClean KAT binaries (nm): nistkat_*_avx2 link only _AVX2_ and nistkat_*_clean only _CLEAN_:
+   mceliece348864 avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+   mceliece348864f avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+   mceliece460896 avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+   mceliece460896f avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+   mceliece6688128 avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+   mceliece6688128f avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+   mceliece6960119 avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+   mceliece6960119f avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+   mceliece8192128 avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+   mceliece8192128f avx2: _AVX2_=3 _CLEAN_=0 · clean: _AVX2_=0 _CLEAN_=3
+
+## (b) differential, (c) cross, (d) modified ciphertext and extra test with a modified public key
+A = reference/clean, B = AVX2. Generator: ChaCha20 keyed with seed||iteration||phase||"veta5-hqcmce" (harness.c).
+To reproduce one iteration: hqcmce_liboqs|hqcmce_pqclean --seed S --from ITERATION --iter-hqc 1 --iter-mce 1 --only SCHEME
+SCHEME origin=liboqs scheme=Classic-McEliece-348864 version=SUPERCOP-20221025 pk=261120 sk=6492 ct=96 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-348864 A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 17.6 s
+SCHEME origin=liboqs scheme=Classic-McEliece-348864f version=SUPERCOP-20221025 pk=261120 sk=6492 ct=96 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-348864f A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 13.8 s
+SCHEME origin=liboqs scheme=Classic-McEliece-460896 version=SUPERCOP-20221025 pk=524160 sk=13608 ct=156 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-460896 A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 74.9 s
+SCHEME origin=liboqs scheme=Classic-McEliece-460896f version=SUPERCOP-20221025 pk=524160 sk=13608 ct=156 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-460896f A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 36.2 s
+SCHEME origin=liboqs scheme=Classic-McEliece-6688128 version=SUPERCOP-20221025 pk=1044992 sk=13932 ct=208 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-6688128 A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 153.1 s
+SCHEME origin=liboqs scheme=Classic-McEliece-6688128f version=SUPERCOP-20221025 pk=1044992 sk=13932 ct=208 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-6688128f A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 59.2 s
+SCHEME origin=liboqs scheme=Classic-McEliece-6960119 version=SUPERCOP-20221025 pk=1047319 sk=13948 ct=194 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-6960119 A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=520 modified_diff=0 modified_accepted=0 | pk_modified=200 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 182.4 s
+SCHEME origin=liboqs scheme=Classic-McEliece-6960119f version=SUPERCOP-20221025 pk=1047319 sk=13948 ct=194 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-6960119f A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=520 modified_diff=0 modified_accepted=0 | pk_modified=200 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 78.6 s
+SCHEME origin=liboqs scheme=Classic-McEliece-8192128 version=SUPERCOP-20221025 pk=1357824 sk=14120 ct=208 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-8192128 A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 162.6 s
+SCHEME origin=liboqs scheme=Classic-McEliece-8192128f version=SUPERCOP-20221025 pk=1357824 sk=14120 ct=208 ss=32
+SUMMARY origin=liboqs scheme=Classic-McEliece-8192128f A=ref(build generic) B=avx2(build dist, run-time dispatch) seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 112.0 s
+SCHEME origin=PQClean scheme=mceliece348864 pk=261120 sk=6492 ct=96 ss=32
+SUMMARY origin=PQClean scheme=mceliece348864 A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 16.9 s
+SCHEME origin=PQClean scheme=mceliece348864f pk=261120 sk=6492 ct=96 ss=32
+SUMMARY origin=PQClean scheme=mceliece348864f A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 13.5 s
+SCHEME origin=PQClean scheme=mceliece460896 pk=524160 sk=13608 ct=156 ss=32
+SUMMARY origin=PQClean scheme=mceliece460896 A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 75.0 s
+SCHEME origin=PQClean scheme=mceliece460896f pk=524160 sk=13608 ct=156 ss=32
+SUMMARY origin=PQClean scheme=mceliece460896f A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 35.2 s
+SCHEME origin=PQClean scheme=mceliece6688128 pk=1044992 sk=13932 ct=208 ss=32
+SUMMARY origin=PQClean scheme=mceliece6688128 A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 138.4 s
+SCHEME origin=PQClean scheme=mceliece6688128f pk=1044992 sk=13932 ct=208 ss=32
+SUMMARY origin=PQClean scheme=mceliece6688128f A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 59.8 s
+SCHEME origin=PQClean scheme=mceliece6960119 pk=1047319 sk=13948 ct=194 ss=32
+SUMMARY origin=PQClean scheme=mceliece6960119 A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=520 modified_diff=0 modified_accepted=0 | pk_modified=200 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 169.4 s
+SCHEME origin=PQClean scheme=mceliece6960119f pk=1047319 sk=13948 ct=194 ss=32
+SUMMARY origin=PQClean scheme=mceliece6960119f A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=520 modified_diff=0 modified_accepted=0 | pk_modified=200 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 78.0 s
+SCHEME origin=PQClean scheme=mceliece8192128 pk=1357824 sk=14120 ct=208 ss=32
+SUMMARY origin=PQClean scheme=mceliece8192128 A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 179.1 s
+SCHEME origin=PQClean scheme=mceliece8192128f pk=1357824 sk=14120 ct=208 ss=32
+SUMMARY origin=PQClean scheme=mceliece8192128f A=clean B=avx2 seed=20261125 from=0 iterations=40 | keypair_diff=0 encaps_diff=0 rand_diff=0 decaps_failures=0 decaps_diff=0 | cross=80 cross_diff=0 | ct_modified=280 modified_diff=0 modified_accepted=0 | pk_modified=120 pk_modified_diff=0 | return_codes_differ=0 | DISCREPANCIES_TOTAL=0 | 95.5 s
+
+Time of the differential phase (both families at once, 1 processes): 4362 s
+DISCREPANCY lines: 0 · FAILURE: 0 · ACCEPTED: 0
+end: 29-11-2026 17:39 UTC
+
+## Spot check of padding bits (check_padding.c; seed 20261125, iteration 0)
+Classic-McEliece-6960119 ct padding.b7 (byte 193 bit 7): ref return=-1 ss=ffffffffffffffff... | avx2 return=-1 ss=ffffffffffffffff... | equal=1 | equal_to_original=0 | all_0xff=1
+Classic-McEliece-6960119 pk row0.padding.b5 (byte 676 bit 5): ref return=-1 ss=0000000000000000... | avx2 return=-1 ss=0000000000000000... | ct_equal=1 ss_equal=1 | ct_equal_to_unmodified=0 | ct_and_ss_zero=1
+Classic-McEliece-6960119f ct padding.b3 (byte 193 bit 3): ref return=-1 ss=ffffffffffffffff... | avx2 return=-1 ss=ffffffffffffffff... | equal=1 | equal_to_original=0 | all_0xff=1
+Classic-McEliece-6960119f pk row0.padding.b5 (byte 676 bit 5): ref return=-1 ss=0000000000000000... | avx2 return=-1 ss=0000000000000000... | ct_equal=1 ss_equal=1 | ct_equal_to_unmodified=0 | ct_and_ss_zero=1

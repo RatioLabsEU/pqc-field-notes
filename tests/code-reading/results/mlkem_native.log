@@ -1,0 +1,92 @@
+# Date: 29-11-2026 18:05 UTC
+# Machine: Linux x86_64, INTEL(R) XEON(R) PLATINUM 8573C, 2 cores
+# Compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Library: mlkem-native (pq-code-package/mlkem-native) commit ba17fd668ccc825e7ea36fea5b71b7a24819f6fd, 2026-11-19 13:26:59 +0000
+# Wycheproof: C2SP/wycheproof commit 65ca494727a52944c204441c860b039e6786b99b
+# Vectors: ML-KEM-512: mlkem_512_keygen_seed_test.json 100, mlkem_512_test.json 200, mlkem_512_encaps_test.json 261, mlkem_512_semi_expanded_decaps_test.json 9 ML-KEM-768: mlkem_768_keygen_seed_test.json 100, mlkem_768_test.json 201, mlkem_768_encaps_test.json 265, mlkem_768_semi_expanded_decaps_test.json 9 ML-KEM-1024: mlkem_1024_keygen_seed_test.json 100, mlkem_1024_test.json 202, mlkem_1024_encaps_test.json 269, mlkem_1024_semi_expanded_decaps_test.json 9 
+# Interface: mlkem/mlkem_native.h (keypair_derand, enc_derand, dec, check_pk, check_sk), three single-level builds
+
+== variant c: gcc -O2 -std=c99
+   symbols of the native x86_64 back end in the objects: 0
+-- mlkem-native ba17fd668ccc (c)  ML-KEM-512
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40            0           40         0            0
+  encaps               261      133      133        0      128          108           20         0            0
+  expanded dk            9        3        3        0        6            2            4         0            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 133
+  check_pk: 241 calls, 108 rejections, 0 times different from enc_derand | check_sk: 5 calls, 2 rejections, 0 times different from dec
+SUMMARY mlkem-native ba17fd668ccc (c) ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=0
+-- mlkem-native ba17fd668ccc (c)  ML-KEM-768
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40            0           40         0            0
+  encaps               265      133      133        0      132          112           20         0            0
+  expanded dk            9        3        3        0        6            2            4         0            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 133
+  check_pk: 245 calls, 112 rejections, 0 times different from enc_derand | check_sk: 5 calls, 2 rejections, 0 times different from dec
+SUMMARY mlkem-native ba17fd668ccc (c) ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=0
+-- mlkem-native ba17fd668ccc (c)  ML-KEM-1024
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40            0           40         0            0
+  encaps               269      133      133        0      136          116           20         0            0
+  expanded dk            9        3        3        0        6            2            4         0            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 133
+  check_pk: 249 calls, 116 rejections, 0 times different from enc_derand | check_sk: 5 calls, 2 rejections, 0 times different from dec
+SUMMARY mlkem-native ba17fd668ccc (c) ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-KEM-512 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-768 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-1024 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+
+== variant native: gcc -O2 -std=c99 -mavx2 -mbmi2 -DMLK_CONFIG_USE_NATIVE_BACKEND_ARITH -DMLK_CONFIG_USE_NATIVE_BACKEND_FIPS202
+   symbols of the native x86_64 back end in the objects: 93
+   gdb check (breakpoint at PQCP_MLKEM_NATIVE_MLKEM768_ntt_avx2_asm, 3 vectors of 768): 1 breakpoint hit(s)
+-- mlkem-native ba17fd668ccc (native)  ML-KEM-512
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          200      160      160        0       40            0           40         0            0
+  encaps               261      133      133        0      128          108           20         0            0
+  expanded dk            9        3        3        0        6            2            4         0            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 160; encaps ciphertext and secret 133
+  check_pk: 241 calls, 108 rejections, 0 times different from enc_derand | check_sk: 5 calls, 2 rejections, 0 times different from dec
+SUMMARY mlkem-native ba17fd668ccc (native) ML-KEM-512: 570 vectors run, 0 without interface, DISCREPANCIES=0
+-- mlkem-native ba17fd668ccc (native)  ML-KEM-768
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          201      161      161        0       40            0           40         0            0
+  encaps               265      133      133        0      132          112           20         0            0
+  expanded dk            9        3        3        0        6            2            4         0            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 161; encaps ciphertext and secret 133
+  check_pk: 245 calls, 112 rejections, 0 times different from enc_derand | check_sk: 5 calls, 2 rejections, 0 times different from dec
+SUMMARY mlkem-native ba17fd668ccc (native) ML-KEM-768: 575 vectors run, 0 without interface, DISCREPANCIES=0
+-- mlkem-native ba17fd668ccc (native)  ML-KEM-1024
+  file             vectors    valid       ok     fail  invalid      rej.lib    rej.adapt  ACCEPTED no_interface
+  keygen               100      100      100        0        0            0            0         0            0
+  seed+decaps          202      162      162        0       40            0           40         0            0
+  encaps               269      133      133        0      136          116           20         0            0
+  expanded dk            9        3        3        0        6            2            4         0            0
+  [seed+decaps] invalid vectors the adapter did not pass to the library, tcId: 102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141
+  [encaps] invalid vectors the adapter did not pass to the library, tcId: 218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237
+  [expanded dk] invalid vectors the adapter did not pass to the library, tcId: 2,3,4,5
+  compared: keygen ek 100 and dk 100; seed+decaps ek 162; encaps ciphertext and secret 133
+  check_pk: 249 calls, 116 rejections, 0 times different from enc_derand | check_sk: 5 calls, 2 rejections, 0 times different from dec
+SUMMARY mlkem-native ba17fd668ccc (native) ML-KEM-1024: 580 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-KEM-512 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-768 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors
+   negative control ML-KEM-1024 (7 vectors with the result inverted; 7 discrepancies expected): 7 discrepancies, 7 of them in CONTROL vectors

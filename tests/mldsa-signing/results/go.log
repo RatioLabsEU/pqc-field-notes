@@ -1,0 +1,99 @@
+#### 21-11-2026 12:07 UTC, x86_64, 2 cores, CPU: avx2 avx512f 
+#### Wycheproof 65ca494727a5 (2026-11-11); dilithium-py 1.5.1 as reference
+ML-DSA-44: 25 seed groups with derived expanded key (pk checked)
+   ML-DSA-44: 159 vectors (86 with seed, 73 with expanded key); sha256 of the JSON files: 1c769a333a714e78
+ML-DSA-65: 39 seed groups with derived expanded key (pk checked)
+   ML-DSA-65: 183 vectors (105 with seed, 78 with expanded key); sha256 of the JSON files: d03c02fb73d98b31
+ML-DSA-87: 39 seed groups with derived expanded key (pk checked)
+   ML-DSA-87: 165 vectors (96 with seed, 69 with expanded key); sha256 of the JSON files: a664669785310b38
+#### go version go1.27.3 linux/amd64; CIRCL v1.6.6-0.20261116231535-31be93db4772
+   go.sum: github.com/cloudflare/circl v1.6.6-0.20261116231535-31be93db4772 h1:lMhcP27wu03y+0+43oHRcetvUU9UfJdJ5OT2GuqZ12w=
+   go.sum: github.com/cloudflare/circl v1.6.6-0.20261116231535-31be93db4772/go.mod h1:h5LNyxAc5nTue9DS5jT+48en2PSDYt3zdGnz5OstK6c=
+## std, mode msg
+     44   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,ManySteps]
+     12   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,BoundaryCondition]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ManySteps,ValidSignature,Internal]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidPrivateKey]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: IncorrectPrivateKeyLength]
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [valid: Randomized,ValidSignature]
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidContext]
+Go std ML-DSA-44 (msg)                   vectors=159 tested=86 pass=86 (identical signature 81, verified only 1, correct rejection 4)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=73   no result=0   [via: mu 8, seed 78]
+     48   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,ManySteps]
+     10   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,BoundaryCondition]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ManySteps,ValidSignature,Internal]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidPrivateKey]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: IncorrectPrivateKeyLength]
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [valid: Randomized,ValidSignature]
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidContext]
+Go std ML-DSA-65 (msg)                   vectors=183 tested=105 pass=105 (identical signature 100, verified only 1, correct rejection 4)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=78   no result=0   [via: mu 17, seed 88]
+     39   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,ManySteps]
+     10   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,BoundaryCondition]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ManySteps,ValidSignature,Internal]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidPrivateKey]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: IncorrectPrivateKeyLength]
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [valid: Randomized,ValidSignature]
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidContext]
+Go std ML-DSA-87 (msg)                   vectors=165 tested=96 pass=96 (identical signature 91, verified only 1, correct rejection 4)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=69   no result=0   [via: mu 17, seed 79]
+## std, mode mu
+     44   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,ManySteps]
+     12   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,BoundaryCondition]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ManySteps,ValidSignature,Internal]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidPrivateKey]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: IncorrectPrivateKeyLength]
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [valid: Randomized,ValidSignature]
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidContext]
+Go std ML-DSA-44 (mu)                    vectors=159 tested=86 pass=86 (identical signature 81, verified only 1, correct rejection 4)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=73   no result=0   [via: mu 82, seed 4]
+     48   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,ManySteps]
+     10   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,BoundaryCondition]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ManySteps,ValidSignature,Internal]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidPrivateKey]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: IncorrectPrivateKeyLength]
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [valid: Randomized,ValidSignature]
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidContext]
+Go std ML-DSA-65 (mu)                    vectors=183 tested=105 pass=105 (identical signature 100, verified only 1, correct rejection 4)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=78   no result=0   [via: mu 101, seed 4]
+     39   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,ManySteps]
+     10   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature,BoundaryCondition]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ManySteps,ValidSignature,Internal]
+      5   no interface (crypto/mldsa only imports the private key from the seed)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (crypto/mldsa only imports the private key from the seed)  [valid: ValidSignature]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidPrivateKey]
+      2   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: IncorrectPrivateKeyLength]
+      1   verified only (signed with the library's own randomness; verifies with the vector's pk)    [Randomized,ValidSignature] randomized valid signature
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [valid: Randomized,ValidSignature]
+      1   no interface (crypto/mldsa only imports the private key from the seed)  [invalid: InvalidContext]
+Go std ML-DSA-87 (mu)                    vectors=165 tested=96 pass=96 (identical signature 91, verified only 1, correct rejection 4)   INVALID ACCEPTED=0   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=69   no result=0   [via: mu 92, seed 4]
+## circl, mode msg
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Go circl ML-DSA-44 (msg)                 vectors=159 tested=159 pass=157 (identical signature 150, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 65, expanded+mu 7, expanded+mu-computed 1, seed 77, seed+mu 8, seed+mu-computed 1]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Go circl ML-DSA-65 (msg)                 vectors=183 tested=183 pass=181 (identical signature 174, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 67, expanded+mu 10, expanded+mu-computed 1, seed 87, seed+mu 17, seed+mu-computed 1]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Go circl ML-DSA-87 (msg)                 vectors=165 tested=165 pass=163 (identical signature 156, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 58, expanded+mu 10, expanded+mu-computed 1, seed 78, seed+mu 17, seed+mu-computed 1]
+## circl, mode mu
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Go circl ML-DSA-44 (mu)                  vectors=159 tested=159 pass=157 (identical signature 150, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 3, expanded+mu 70, seed 4, seed+mu 82]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Go circl ML-DSA-65 (mu)                  vectors=183 tested=183 pass=181 (identical signature 174, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 3, expanded+mu 75, seed 4, seed+mu 101]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+Go circl ML-DSA-87 (mu)                  vectors=165 tested=165 pass=163 (identical signature 156, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 3, expanded+mu 66, seed 4, seed+mu 92]

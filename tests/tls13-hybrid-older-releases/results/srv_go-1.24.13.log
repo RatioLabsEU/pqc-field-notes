@@ -1,0 +1,165 @@
+# 29-11-2026 20:49:11 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# Go go1.24.13 linux/amd64 (official binary go1.24.13.linux-amd64.tar.gz, sha256 1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730); go.mod: go 1.24.13
+# tls13_peer.py sha256 ab9a2d9b9dc74252...; python 3.14.2; cryptography==50.0.2 kyber-py==1.2.0 
+# server side: illegal_parameter (02 2f) required for a malformed client share (RFC 10024 §4.2 and §4.3)
+# hybrid groups tested: X25519MLKEM768
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: normal (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.022 s]    recv 2437 B: 16 03 03 04 ba 02 00 04 b6 03 03 ad 0a 33 f5 48 2b 3a 29 0f 98 44 d9 c9 42 06 fd 85 a5 a7 2c 98 2a 00 82 50 5a 18 90 5a ... (2437 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.064 s]    recv 74 B: 17 03 03 00 45 78 df d0 e0 12 b7 77 ba ef 2d c1 fb 24 f3 3f 77 39 8e e8 cc fb bb e2 de 5b b1 6f 37 99 8a 9c 06 27 a5 3d ... (74 B)
+  client| [   0.064 s]    recv 24 B: 17 03 03 00 13 9f ae 2c c9 d8 c1 88 68 3f dc 04 bf 7c 8e e5 a3 63 86 d3
+  client| [   0.064 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: normal (repetition 2)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect normal
+  client| [   0.022 s]    recv 2437 B: 16 03 03 04 ba 02 00 04 b6 03 03 db 73 9c 20 d0 92 02 84 68 18 cb 38 11 e8 3d de a9 81 e4 db c6 16 53 cb 53 c8 98 c0 49 ... (2437 B)
+  client| [   0.023 s]    server Finished VERIFIED
+  client| [   0.063 s]    recv 74 B: 17 03 03 00 45 4e a9 39 4f 9f 66 03 d0 4f a7 eb a3 11 1d 71 19 26 43 7e f6 9b c4 81 6d c2 09 2a 66 ba ae 27 e2 a3 60 b1 ... (74 B)
+  client| [   0.063 s]    recv 24 B: 17 03 03 00 13 25 09 02 bc f0 7b e2 2c 31 21 2f c6 fa d0 e8 57 06 49 94
+  client| [   0.063 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT X25519MLKEM768 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: short (repetition 1)
+  client| [   0.022 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| [   0.023 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.023 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789181 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:13 handshake: tls: invalid X25519MLKEM768 client key share
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: short (repetition 2)
+  client| [   0.019 s]    client share X25519MLKEM768: 1215 B (correct 1216), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789220 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:13 handshake: tls: invalid X25519MLKEM768 client key share
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789262 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:14 handshake: tls: invalid X25519MLKEM768 client key share
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: extra_end (repetition 2)
+  client| [   0.025 s]    client share X25519MLKEM768: 1217 B (correct 1216), defect extra_end
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789302 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:15 handshake: tls: invalid X25519MLKEM768 client key share
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: coef (repetition 1)
+  client| [   0.019 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789361 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:15 handshake: tls: invalid X25519MLKEM768 client key share
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: coef (repetition 2)
+  client| [   0.024 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect coef
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 coef: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789405 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:16 handshake: tls: invalid X25519MLKEM768 client key share
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 1)
+  client| [   0.020 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.021 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.021 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789442 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:16 handshake: tls: invalid client key share
+----- [server go-1.24.13] tls13_peer client: X25519MLKEM768, client share: ecdhe_zero (repetition 2)
+  client| [   0.026 s]    client share X25519MLKEM768: 1216 B (correct 1216), defect ecdhe_zero
+  client| [   0.027 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.027 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT X25519MLKEM768 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789482 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:17 handshake: tls: invalid client key share
+----- [server go-1.24.13] tls13_peer client: x25519, client share: normal (repetition 1)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.021 s]    recv 1349 B: 16 03 03 00 7a 02 00 00 76 03 03 91 ea 8c 51 6f 6e 61 9b 1a 6b ec 99 46 3f 0a 94 b9 53 e8 35 a8 3e 49 e6 75 57 e4 78 3a ... (1349 B)
+  client| [   0.022 s]    server Finished VERIFIED
+  client| [   0.063 s]    recv 74 B: 17 03 03 00 45 75 98 9e 0c e4 86 3b b1 2c f2 ce 8c 37 64 84 b9 49 43 12 16 a5 a4 ec 4f 09 b2 f0 19 0d 3f a4 d1 a2 5b e3 ... (74 B)
+  client| [   0.063 s]    recv 24 B: 17 03 03 00 13 90 e5 2d d8 9c 25 0e c7 65 d8 5c b1 54 e8 aa d1 12 f5 b8
+  client| [   0.063 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server go-1.24.13] tls13_peer client: x25519, client share: normal (repetition 2)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect normal
+  client| [   0.021 s]    recv 1349 B: 16 03 03 00 7a 02 00 00 76 03 03 82 16 4f 57 e6 06 0f 0e 08 37 3f 98 ff c1 37 7f 08 05 49 e1 97 49 09 79 9b 2d f8 e0 0f ... (1349 B)
+  client| [   0.022 s]    server Finished VERIFIED
+  client| [   0.063 s]    recv 74 B: 17 03 03 00 45 e1 b3 08 aa b6 04 16 3e 5d 9b f0 8d be 39 8e d7 e8 70 08 f8 c4 72 eb 65 95 26 8d 1e a5 93 bd 2b a0 38 72 ... (74 B)
+  client| [   0.063 s]    recv 24 B: 17 03 03 00 13 97 d9 09 c5 02 2b c9 e7 9a 40 47 97 95 88 29 09 b3 2d 36
+  client| [   0.063 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT x25519 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server go-1.24.13] tls13_peer client: x25519, client share: short (repetition 1)
+  client| [   0.019 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789605 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:19 handshake: tls: invalid client key share
+----- [server go-1.24.13] tls13_peer client: x25519, client share: short (repetition 2)
+  client| [   0.024 s]    client share x25519: 31 B (correct 32), defect short
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 short: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789645 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:19 handshake: tls: invalid client key share
+----- [server go-1.24.13] tls13_peer client: x25519, client share: extra_end (repetition 1)
+  client| [   0.019 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789686 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:20 handshake: tls: invalid client key share
+----- [server go-1.24.13] tls13_peer client: x25519, client share: extra_end (repetition 2)
+  client| [   0.021 s]    client share x25519: 33 B (correct 32), defect extra_end
+  client| [   0.022 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.022 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 extra_end: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789726 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:20 handshake: tls: invalid client key share
+----- [server go-1.24.13] tls13_peer client: x25519, client share: ecdhe_zero (repetition 1)
+  client| [   0.019 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.020 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.020 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789767 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:21 handshake: tls: invalid client key share
+----- [server go-1.24.13] tls13_peer client: x25519, client share: ecdhe_zero (repetition 2)
+  client| [   0.024 s]    client share x25519: 32 B (correct 32), defect ecdhe_zero
+  client| [   0.025 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.025 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT x25519 ecdhe_zero: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789807 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:21 handshake: tls: invalid client key share
+----- [server go-1.24.13] tls13_peer client: secp256r1, client share: normal (repetition 1)
+  client| [   0.015 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.017 s]    recv 1382 B: 16 03 03 00 9b 02 00 00 97 03 03 88 e1 5c f6 9b 8c 13 b9 63 02 e3 62 8e aa e1 ad e6 cc c3 84 61 a6 f2 ac 99 d8 b4 c1 39 ... (1382 B)
+  client| [   0.017 s]    server Finished VERIFIED
+  client| [   0.058 s]    recv 74 B: 17 03 03 00 45 0d 6b 66 dd 70 d4 d8 39 ee 35 c4 15 d7 c8 72 07 5c fa 94 83 c3 7f b7 9f b8 12 58 c6 cb a0 97 a7 80 ef 89 ... (74 B)
+  client| [   0.058 s]    recv 24 B: 17 03 03 00 13 d6 aa 8b b2 c1 79 1f dc 23 17 1d 95 04 2f 67 04 a9 fe 61
+  client| [   0.058 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server go-1.24.13] tls13_peer client: secp256r1, client share: normal (repetition 2)
+  client| [   0.015 s]    client share secp256r1: 65 B (correct 65), defect normal
+  client| [   0.017 s]    recv 1382 B: 16 03 03 00 9b 02 00 00 97 03 03 ad 4f 0a 8d e7 21 0d c6 70 64 1a 55 cf e1 2b 3c 61 49 3a 8d 56 80 b0 65 d1 f7 67 83 74 ... (1382 B)
+  client| [   0.017 s]    server Finished VERIFIED
+  client| [   0.058 s]    recv 74 B: 17 03 03 00 45 fd 10 95 70 43 9f ac f1 55 ec 6a f9 24 69 01 f4 48 9c c1 c1 8b 3b d1 ec 5b d5 06 05 09 41 8d b8 50 2a c7 ... (74 B)
+  client| [   0.058 s]    recv 24 B: 17 03 03 00 13 06 95 09 df c1 c5 74 00 14 12 48 05 f8 e6 a9 f8 d6 25 1d
+  client| [   0.059 s] <- ENCRYPTED ALERT (decrypted): 01 00 = level 1, close_notify
+  client| RESULT secp256r1 normal: HANDSHAKE COMPLETE (server Finished verified, our Finished accepted); data received: b'HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n\r\nhello\r\n'
+----- [server go-1.24.13] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 1)
+  client| [   0.015 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.015 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.015 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789930 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:23 handshake: tls: invalid client key share
+----- [server go-1.24.13] tls13_peer client: secp256r1, client share: ecdhe_off_curve (repetition 2)
+  client| [   0.017 s]    client share secp256r1: 65 B (correct 65), defect ecdhe_off_curve
+  client| [   0.018 s]    recv 7 B: 15 03 03 00 02 02 2f
+  client| [   0.018 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  client| RESULT secp256r1 ecdhe_off_curve: the server aborted with an alert in plaintext: level 2, illegal_parameter (02 2f)
+  server strace| 789969 write(6, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  server| 2026/11/29 19:49:24 handshake: tls: invalid client key share

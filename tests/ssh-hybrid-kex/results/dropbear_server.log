@@ -1,0 +1,579 @@
+# 29-11-2026 17:44:47 CET · Linux 6.8.0-1070-azure x86_64 · network interfaces: lo 
+# Dropbear DROPBEAR_2026.94 28216cd9af822732a1549b78621c2ea9a76a0fe5 2026-07-23 21:32:58 +0800 
+# test peer: python 3.14.2; asyncssh==2.24.1 cryptography==50.0.2 paramiko==5.1.0 ; liboqs 0.16.0 5a1a854b0dc9f2141bdc771c555ee60c37950183 2026-07-09 10:28:37 -0400
+# implementation: dropbear · side under test: server · repetitions: 2
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: normal (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (578 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.025 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect normal · 83 8f f3 d5 b9 b0 48 7d bb 0c e2 90 73 5b 05 b3 47 c7 3b 86 c7 2a c9 bd b1 0e b7 f1 c2 a4 6f 4e a2 4e 73 75 45 bb cd 43
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.068 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 fc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 04 60 46 de af 26 44 5c 41 b0 6d e6 d4 c7 9e 2b 17 36 61 da ff 80 ea e4 51 19 d6 19 f4 c1 9b b1 b7 47 a9 25 87 66 7c 7e 17 c7 38 ec 47 3c d3 e2 87 a4 c3 a8 b2 4b 71 2a ef 31 68 8d f1 a6 08 9b e9 97 62 3f bf 57 a1 c7 54 eb 1a ae 71 62 0d 14 ca 45 73 70 3e 74 5e 3f 0d 8c d2 b7 cb de 25 ff 78 ... (1280 B)
+  peer| [   0.068 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1120 B (expected 1120), signature 83 B, 0 B left over
+  peer| [   0.069 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.069 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 d6 52 88 da 21 bb a5 01 61 e9
+  peer| [   0.069 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.069 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| [114069] Nov 29 16:44:47 Not backgrounding
+  server| [114076] Nov 29 16:44:47 Child connection from 127.0.0.1:42328
+  server| [114076] Nov 29 16:44:47 Exit before auth from <127.0.0.1:42328>: Exited normally
+  server| [114069] Nov 29 16:44:50 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: pq_short (repetition 1)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (578 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.026 s]   C_INIT/Q_C sent: 1215 B (correct: 1216) · defect pq_short · a0 db 03 49 ec 25 5b 79 41 eb f7 c2 43 d0 62 3f a0 4a bb fd 8e 20 78 df a1 a5 1c 03 5b 76 72 c1 1e c9 21 d7 1d 90 8b 3e
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1220 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| [114117] Nov 29 16:44:50 Not backgrounding
+  server| [114124] Nov 29 16:44:50 Child connection from 127.0.0.1:42330
+  server| [114124] Nov 29 16:44:50 Exit before auth from <127.0.0.1:42330>: Bad buf_getptr
+  server| [114117] Nov 29 16:44:53 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: pq_long (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (578 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.026 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect pq_long · 98 8f 13 db c4 94 1b 00 f5 95 61 9b a2 5c dd 29 4f ee 81 f1 2e ed fa 77 21 4b 08 22 8a c4 23 ab 1a 15 05 84 b0 1a f1 54
+  peer| [   0.027 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| [114183] Nov 29 16:44:53 Not backgrounding
+  server| [114190] Nov 29 16:44:53 Child connection from 127.0.0.1:40048
+  server| [114190] Nov 29 16:44:53 Exit before auth from <127.0.0.1:40048>: Bad sntrup
+  server| [114183] Nov 29 16:44:56 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: trailing (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (578 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.025 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect trailing · 14 72 57 ed 6b 1c bf 88 4a 58 80 ec f5 2a 6a 4f 23 9f fe b8 a3 59 73 c7 d6 e7 57 44 83 b6 68 73 07 b0 03 99 e5 f4 23 00
+  peer| [   0.025 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.063 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| [114231] Nov 29 16:44:56 Not backgrounding
+  server| [114238] Nov 29 16:44:56 Child connection from 127.0.0.1:40058
+  server| [114238] Nov 29 16:44:56 Exit before auth from <127.0.0.1:40058>: Bad sntrup
+  server| [114231] Nov 29 16:44:59 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: coef3329 (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef3329
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (578 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.027 s]   coefficient 0 of the ML-KEM key: 1374 -> 3329 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.027 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef3329 · 3c 97 97 4c f6 6f 1e 5a 27 52 89 97 ca 4d d2 ce 86 0a cc 30 8b c4 4b bb 89 1b f6 27 00 e9 68 5a 16 1d 6a e9 20 81 eb 47
+  peer| [   0.027 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.068 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 fc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 04 60 8f cd dc a8 2e 46 ff 7f 98 fc 30 4b 01 0c 5f e1 1a 36 c9 db 7f 03 0a 22 91 cb 40 c8 c7 fd ab fb ef 16 19 7b b5 95 f9 c6 12 25 63 3c 4f 1f db 8c 2e 57 22 56 27 21 d1 87 7e 6f 7c 88 50 dc 00 f5 5e 17 04 6a 40 1f f4 df 51 98 5f 1e 73 4e 88 59 13 80 6e ce 16 62 f3 e0 fd ea 73 7e bc ca 9a ... (1280 B)
+  peer| [   0.068 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1120 B (expected 1120), signature 83 B, 0 B left over
+  peer| [   0.068 s]   signature ssh-ed25519 over our H (C_INIT as sent): does not verify
+  peer| [   0.069 s]   signature ssh-ed25519 over our H (C_INIT without the defect): does not verify
+  peer| [   0.069 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 60 98 e1 49 f0 b3 c0 49 2b 43
+  peer| [   0.069 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.069 s] RESULT: SENDS_REPLY and NEWKEYS (the signature does not verify with our H (the server derived another secret))
+  server| [114279] Nov 29 16:44:59 Not backgrounding
+  server| [114287] Nov 29 16:45:00 Child connection from 127.0.0.1:40060
+  server| [114287] Nov 29 16:45:00 Exit before auth from <127.0.0.1:40060>: Exited normally
+  server| [114279] Nov 29 16:45:03 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: coef4095 (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef4095
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (578 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.025 s]   coefficient 0 of the ML-KEM key: 151 -> 4095 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.025 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef4095 · 4f 12 6f a8 0b b8 be 63 64 30 e4 ae 37 f2 04 5a d5 a8 83 05 4d f7 ba a3 63 41 e2 0e 80 7d d4 2f ca 0f 5d eb 6a 68 aa 12
+  peer| [   0.025 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.067 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 fc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 04 60 f4 11 ca b9 d0 55 6f 81 98 94 99 dd fc 6f 8c 0d 33 95 f0 88 62 e8 4a 0a fc a4 6d 90 12 22 2f ac 2b 2b c5 c5 2c 60 18 c1 46 35 22 ee 2c e9 3f 8e 4c 4a 17 6e fa 20 04 8b 16 e1 2a a5 3c 5f c7 e3 c2 f4 f9 fb 21 79 f9 af b5 45 65 5f 0b c7 b4 50 de ba 11 87 f2 f9 0c c0 9e 06 23 a9 38 99 f0 ... (1280 B)
+  peer| [   0.067 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1120 B (expected 1120), signature 83 B, 0 B left over
+  peer| [   0.067 s]   signature ssh-ed25519 over our H (C_INIT as sent): does not verify
+  peer| [   0.068 s]   signature ssh-ed25519 over our H (C_INIT without the defect): does not verify
+  peer| [   0.068 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 3d d6 c2 69 ad c4 a5 d8 7b 35
+  peer| [   0.068 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.068 s] RESULT: SENDS_REPLY and NEWKEYS (the signature does not verify with our H (the server derived another secret))
+  server| [114346] Nov 29 16:45:03 Not backgrounding
+  server| [114353] Nov 29 16:45:03 Child connection from 127.0.0.1:40052
+  server| [114353] Nov 29 16:45:03 Exit before auth from <127.0.0.1:40052>: Exited normally
+  server| [114346] Nov 29 16:45:06 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: cl_zero (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.020 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.020 s]   -> KEXINIT (578 B payload)
+  peer| [   0.020 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.024 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect cl_zero · a9 33 46 38 ea ec 12 dc 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.024 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.039 s)
+  server| [114394] Nov 29 16:45:06 Not backgrounding
+  server| [114401] Nov 29 16:45:06 Child connection from 127.0.0.1:40068
+  server| [114401] Nov 29 16:45:06 Exit before auth from <127.0.0.1:40068>: Bad curve25519
+  server| [114394] Nov 29 16:45:09 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: normal (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect normal
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (579 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.032 s]   C_INIT/Q_C sent: 1190 B (correct: 1190) · defect normal · 41 1f 25 4b 95 8d d7 03 01 5b d7 e3 00 08 a3 15 09 0d fd 6b d5 24 27 6b 85 d7 78 6b e4 fe 3e cb 43 9e b8 d7 02 b6 60 5e
+  peer| [   0.032 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1195 B payload)
+  peer| [   0.072 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 cc 09 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 04 2f 0e db 13 9b fe 59 e9 cc e5 a3 77 03 b9 bb d1 b3 8b bc f6 b8 3c ef ae af e1 d5 c5 c4 5f 39 31 63 76 c7 5a 02 02 79 6f 17 21 54 f5 b9 7e 5e 8f ba 01 4b f4 c6 4e 62 c0 ab 6a 16 38 59 75 43 8e 56 4a 6b 84 3a 62 43 9c 99 0a 64 c5 4a 3a b4 67 85 9f 4a b4 f4 74 e8 24 3a 13 8f d2 43 96 97 c5 ... (1232 B)
+  peer| [   0.072 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1071 B (expected 1071), signature 83 B, 0 B left over
+  peer| [   0.074 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.074 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 ca 6b 33 a1 19 71 dd 1d bb d0
+  peer| [   0.074 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.074 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| [114443] Nov 29 16:45:09 Not backgrounding
+  server| [114450] Nov 29 16:45:09 Child connection from 127.0.0.1:40082
+  server| [114450] Nov 29 16:45:09 Exit before auth from <127.0.0.1:40082>: Exited normally
+  server| [114443] Nov 29 16:45:12 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: pq_short (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect pq_short
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (579 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.033 s]   C_INIT/Q_C sent: 1189 B (correct: 1190) · defect pq_short · a9 42 77 19 aa a1 e5 a9 15 ce 3d 04 87 03 ab 5b ff 3b 9d 53 fe 2d 90 bb b7 8e 9f 95 ff ac 87 0a 59 84 a1 d0 7c ee e6 49
+  peer| [   0.033 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1194 B payload)
+  peer| [   0.063 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.030 s)
+  server| [114515] Nov 29 16:45:12 Not backgrounding
+  server| [114522] Nov 29 16:45:12 Child connection from 127.0.0.1:33394
+  server| [114522] Nov 29 16:45:13 Exit before auth from <127.0.0.1:33394>: Bad buf_getptr
+  server| [114515] Nov 29 16:45:16 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: pq_long (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect pq_long
+  peer| [   0.020 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.020 s]   -> KEXINIT (579 B payload)
+  peer| [   0.020 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.031 s]   C_INIT/Q_C sent: 1191 B (correct: 1190) · defect pq_long · c3 52 ea 9a 3b ea 00 00 bf 7a a4 df 1a bd f7 7b fb 67 46 8e 28 ab 5b e0 73 6d 0d 61 43 ee 08 54 66 85 b7 c0 19 7e ff 38
+  peer| [   0.031 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1196 B payload)
+  peer| [   0.062 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.030 s)
+  server| [114564] Nov 29 16:45:16 Not backgrounding
+  server| [114571] Nov 29 16:45:16 Child connection from 127.0.0.1:33408
+  server| [114571] Nov 29 16:45:16 Exit before auth from <127.0.0.1:33408>: Bad sntrup
+  server| [114564] Nov 29 16:45:19 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: trailing (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect trailing
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (579 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.032 s]   C_INIT/Q_C sent: 1191 B (correct: 1190) · defect trailing · 0e 22 7b 45 de 21 06 7b c6 76 52 ef fa 55 0b db f8 4d df 87 a5 28 1b f0 36 03 bb e1 62 d4 ca a8 8b 1e a0 7c 5c b7 66 00
+  peer| [   0.032 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1196 B payload)
+  peer| [   0.063 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.031 s)
+  server| [114614] Nov 29 16:45:19 Not backgrounding
+  server| [114621] Nov 29 16:45:19 Child connection from 127.0.0.1:33420
+  server| [114621] Nov 29 16:45:19 Exit before auth from <127.0.0.1:33420>: Bad sntrup
+  server| [114614] Nov 29 16:45:22 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: cl_zero (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect cl_zero
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (579 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.032 s]   C_INIT/Q_C sent: 1190 B (correct: 1190) · defect cl_zero · 57 0c fd 4d 89 60 a9 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.032 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1195 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.034 s)
+  server| [114680] Nov 29 16:45:22 Not backgrounding
+  server| [114687] Nov 29 16:45:22 Child connection from 127.0.0.1:33434
+  server| [114687] Nov 29 16:45:22 Exit before auth from <127.0.0.1:33434>: Bad curve25519
+  server| [114680] Nov 29 16:45:25 Early exit: Terminated by signal
+----- [dropbear, server under test] curve25519-sha256, test client defect: normal (repetition 1)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect normal
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (574 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.026 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect normal · 10 e6 5b 78 1d 94 e2 40 3a 28 e2 3c 36 d1 83 4b 01 a2 93 bc 10 b9 66 3d c3 0d 3f e2 b2 e4 4a 7a
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.073 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 bc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 00 20 8d 6a cd 7f 00 53 81 34 b5 cb 25 22 65 1f 0c 8e 82 e0 02 b9 ad 47 0d 6f 88 b2 02 63 b0 95 a8 6b 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 10 58 0d c4 80 0d a1 29 f9 ba 7f 85 84 9a 06 e7 aa b6 9b ef 45 63 4d e3 4c b4 16 d8 81 b6 eb 8e bb 8e 10 82 de 27 5b 79 ... (192 B)
+  peer| [   0.073 s]   REPLY: K_S 51 B, S_REPLY/Q_S 32 B (expected 32), signature 83 B, 0 B left over
+  peer| [   0.073 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.073 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 5d a8 c0 de 35 95 78 d0 24 30
+  peer| [   0.073 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.073 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| [114729] Nov 29 16:45:25 Not backgrounding
+  server| [114736] Nov 29 16:45:25 Child connection from 127.0.0.1:45648
+  server| [114736] Nov 29 16:45:25 Exit before auth from <127.0.0.1:45648>: Exited normally
+  server| [114729] Nov 29 16:45:29 Early exit: Terminated by signal
+----- [dropbear, server under test] curve25519-sha256, test client defect: cl_short (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_short
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (574 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.025 s]   C_INIT/Q_C sent: 31 B (correct: 32) · defect cl_short · 36 99 0c 6d c2 83 ad c1 51 51 77 5e ca 4f 0b 50 f5 dd c6 c4 09 25 1c 67 1e 96 9a d1 67 bb 84
+  peer| [   0.025 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (36 B payload)
+  peer| [   0.063 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| [114777] Nov 29 16:45:29 Not backgrounding
+  server| [114785] Nov 29 16:45:29 Child connection from 127.0.0.1:45658
+  server| [114785] Nov 29 16:45:29 Exit before auth from <127.0.0.1:45658>: Bad curve25519
+  server| [114777] Nov 29 16:45:32 Early exit: Terminated by signal
+----- [dropbear, server under test] curve25519-sha256, test client defect: cl_long (repetition 1)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_long
+  peer| [   0.027 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.027 s]   -> KEXINIT (574 B payload)
+  peer| [   0.027 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.034 s]   C_INIT/Q_C sent: 33 B (correct: 32) · defect cl_long · c6 5c 8f 92 dc 49 73 52 eb d0 b0 5e d1 20 d4 5d a1 dd 8d 5c c1 a7 6a b9 67 51 3a 16 f8 97 08 10 00
+  peer| [   0.036 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.076 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.040 s)
+  server| [114826] Nov 29 16:45:32 Not backgrounding
+  server| [114839] Nov 29 16:45:32 Child connection from 127.0.0.1:45666
+  server| [114839] Nov 29 16:45:32 Exit before auth from <127.0.0.1:45666>: Bad curve25519
+  server| [114826] Nov 29 16:45:35 Early exit: Terminated by signal
+----- [dropbear, server under test] curve25519-sha256, test client defect: cl_zero (repetition 1)
+  peer| [   0.024 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_zero
+  peer| [   0.027 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.027 s]   -> KEXINIT (574 B payload)
+  peer| [   0.027 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.031 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.031 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.073 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.042 s)
+  server| [114963] Nov 29 16:45:35 Not backgrounding
+  server| [114972] Nov 29 16:45:35 Child connection from 127.0.0.1:43268
+  server| [114972] Nov 29 16:45:35 Exit before auth from <127.0.0.1:43268>: Bad curve25519
+  server| [114963] Nov 29 16:45:38 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: normal (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (575 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect normal · 61 11 e3 33 8a 1b b7 8c ea a1 4b 57 29 18 d4 ea db 02 c1 78 40 d0 7b d5 79 fb 94 5a 19 72 a3 58 43 4f c8 20 98 40 60 e4
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.069 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 dc 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 00 41 04 fa 62 7f 86 ca 20 e5 f3 92 9c b3 da 6e 75 1d eb 0d 14 ba 5c 0c 63 bb 8d a9 0c da 5b 68 0b 08 be 7f 11 c9 48 ed e2 49 87 30 b4 1c 94 39 18 85 91 65 7b 3c 79 d8 48 2e 1d 3f 77 2c 96 80 bf 46 f1 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 e6 8f b0 62 c1 54 b2 ... (224 B)
+  peer| [   0.069 s]   REPLY: K_S 51 B, S_REPLY/Q_S 65 B (expected 65), signature 83 B, 0 B left over
+  peer| [   0.070 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.070 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 6e 98 98 31 39 1a 47 f2 c2 f5
+  peer| [   0.070 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.070 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| [115027] Nov 29 16:45:38 Not backgrounding
+  server| [115034] Nov 29 16:45:38 Child connection from 127.0.0.1:43272
+  server| [115034] Nov 29 16:45:38 Exit before auth from <127.0.0.1:43272>: Exited normally
+  server| [115027] Nov 29 16:45:41 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: cl_short (repetition 1)
+  peer| [   0.020 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.025 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.025 s]   -> KEXINIT (575 B payload)
+  peer| [   0.025 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.026 s]   C_INIT/Q_C sent: 64 B (correct: 65) · defect cl_short · 19 47 8b 78 c6 6e 50 0c ae 51 af 24 55 6a b5 67 a8 9b 47 c0 16 9e ee c3 94 f0 ae 93 75 c1 c6 0e ff 5a 31 de 00 55 be 30
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (69 B payload)
+  peer| [   0.068 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.042 s)
+  server| [115075] Nov 29 16:45:42 Not backgrounding
+  server| [115083] Nov 29 16:45:42 Child connection from 127.0.0.1:43282
+  server| [115083] Nov 29 16:45:42 Exit before auth from <127.0.0.1:43282>: ECC error
+  server| [115075] Nov 29 16:45:45 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: cl_long (repetition 1)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (575 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 66 B (correct: 65) · defect cl_long · 5e 8f b6 7d 0e d2 0f f2 06 44 e8 a9 31 89 9d 37 5d 2c 96 41 40 ea 5b 0c 95 0f c3 ac be 46 8b 8b 93 e9 92 a3 26 d1 d1 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (71 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.042 s)
+  server| [115141] Nov 29 16:45:45 Not backgrounding
+  server| [115148] Nov 29 16:45:45 Child connection from 127.0.0.1:44314
+  server| [115148] Nov 29 16:45:45 Exit before auth from <127.0.0.1:44314>: ECC error
+  server| [115141] Nov 29 16:45:48 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: cl_offcurve (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (575 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect cl_offcurve · a6 2a 52 36 c0 d8 e0 bb ad 11 70 9d eb a1 c5 a5 ef 46 76 7f c1 a4 38 e8 40 90 fe 3e 1e dc ab c5 68 dc f4 92 37 80 00 73
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.043 s)
+  server| [115189] Nov 29 16:45:48 Not backgrounding
+  server| [115196] Nov 29 16:45:48 Child connection from 127.0.0.1:44322
+  server| [115196] Nov 29 16:45:48 Exit before auth from <127.0.0.1:44322>: ECC error
+  server| [115189] Nov 29 16:45:51 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: cl_compressed (repetition 1)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (575 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 33 B (correct: 65) · defect cl_compressed · 03 87 a7 70 20 75 2d 3f 84 60 4f 84 ac cb f0 3f de ed a6 c8 fc 93 e6 e2 38 25 e8 22 33 52 48 e8 cb
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.043 s)
+  server| [115237] Nov 29 16:45:51 Not backgrounding
+  server| [115244] Nov 29 16:45:51 Child connection from 127.0.0.1:44330
+  server| [115244] Nov 29 16:45:51 Dropbear doesn't support ECC point compression
+  server| [115244] Nov 29 16:45:51 Exit before auth from <127.0.0.1:44330>: ECC error
+  server| [115237] Nov 29 16:45:54 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: normal (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect normal
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (578 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.026 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect normal · 29 84 1c 5b 0d 11 b8 4c c0 e1 50 a5 57 87 48 77 72 42 d0 44 0f 05 11 7b 9e cb 59 2e 2c 01 b5 cc b8 e5 d6 63 5a ec 82 5f
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.067 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 fc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 04 60 e9 fe 4c 7c 0b 1b 13 56 36 37 b1 fa 5e 7c ec 7c 5d 10 2e 3c b8 b6 64 0c e9 25 a7 32 ac 6f 0a 51 d0 e1 c3 1b 78 69 05 d1 68 38 23 8c 54 4f 41 79 18 df a2 41 e5 c7 f3 a0 97 11 90 e2 98 be d3 db f5 34 f8 98 4d c4 f1 2d c7 01 98 15 e8 38 56 f8 c8 e1 b9 8d 69 7e 75 e7 b6 5d 33 47 3d 0f 96 ... (1280 B)
+  peer| [   0.067 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1120 B (expected 1120), signature 83 B, 0 B left over
+  peer| [   0.068 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.068 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 e0 32 50 ff 7d 53 02 b7 d8 17
+  peer| [   0.068 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.068 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| [115305] Nov 29 16:45:54 Not backgrounding
+  server| [115312] Nov 29 16:45:55 Child connection from 127.0.0.1:54172
+  server| [115312] Nov 29 16:45:55 Exit before auth from <127.0.0.1:54172>: Exited normally
+  server| [115305] Nov 29 16:45:58 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: pq_short (repetition 2)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_short
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (578 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.027 s]   C_INIT/Q_C sent: 1215 B (correct: 1216) · defect pq_short · b7 ae 5d 7b 11 f0 32 3a 81 a0 6c 14 74 7e 07 3f a2 57 e7 2a 2f 84 63 52 5a 65 09 6e 79 4a 54 18 29 2a 68 6b 3d a3 7c 44
+  peer| [   0.027 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1220 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.037 s)
+  server| [115354] Nov 29 16:45:58 Not backgrounding
+  server| [115361] Nov 29 16:45:58 Child connection from 127.0.0.1:54178
+  server| [115361] Nov 29 16:45:58 Exit before auth from <127.0.0.1:54178>: Bad buf_getptr
+  server| [115354] Nov 29 16:46:01 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: pq_long (repetition 2)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect pq_long
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (578 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.026 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect pq_long · 7f 14 a5 03 65 47 15 00 22 b9 7f 70 a6 77 31 10 98 a4 f2 c3 10 d8 31 d3 a6 c3 9d 36 a5 66 bd dc d4 a4 bb 65 ec 61 80 26
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| [115402] Nov 29 16:46:01 Not backgrounding
+  server| [115409] Nov 29 16:46:01 Child connection from 127.0.0.1:54194
+  server| [115409] Nov 29 16:46:01 Exit before auth from <127.0.0.1:54194>: Bad sntrup
+  server| [115402] Nov 29 16:46:04 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: trailing (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect trailing
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (578 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.026 s]   C_INIT/Q_C sent: 1217 B (correct: 1216) · defect trailing · 3e c9 07 17 ff f4 98 26 16 64 b5 2c 5e b8 cb 62 4f 7a 90 b1 c3 cc f0 17 79 be be 76 d4 7a 60 98 2c 17 aa 1c 6d 8d 75 00
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1222 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| [115468] Nov 29 16:46:04 Not backgrounding
+  server| [115475] Nov 29 16:46:04 Child connection from 127.0.0.1:40304
+  server| [115475] Nov 29 16:46:04 Exit before auth from <127.0.0.1:40304>: Bad sntrup
+  server| [115468] Nov 29 16:46:07 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: coef3329 (repetition 2)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef3329
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (578 B payload)
+  peer| [   0.023 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.027 s]   coefficient 0 of the ML-KEM key: 1517 -> 3329 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.027 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef3329 · 64 df 3b 73 bb 03 71 90 ff 22 7d 6b 9f 50 39 72 45 4c 0b 49 68 76 71 a4 28 40 f2 2c 81 ce 42 c9 52 52 7d ce e8 4d 82 69
+  peer| [   0.027 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.068 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 fc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 04 60 aa 61 af b1 e0 57 5b b1 88 a4 99 d8 88 1c f9 a8 ed 56 38 4d 03 c2 28 26 0f 79 16 db a4 94 f0 1f d6 87 30 52 fe 8e b7 fc f7 4f 29 14 26 83 5e cc 49 e1 e7 bc 36 83 b9 6d fb 0b d0 bb 65 30 56 28 6c e0 65 f5 be 43 74 17 74 f5 28 78 21 72 ed f7 fb 0b c9 fd 95 28 05 9c 27 11 5e 13 61 13 c7 ... (1280 B)
+  peer| [   0.068 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1120 B (expected 1120), signature 83 B, 0 B left over
+  peer| [   0.069 s]   signature ssh-ed25519 over our H (C_INIT as sent): does not verify
+  peer| [   0.069 s]   signature ssh-ed25519 over our H (C_INIT without the defect): does not verify
+  peer| [   0.069 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 c2 6c 73 e7 9a 49 64 d5 9f 89
+  peer| [   0.069 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.069 s] RESULT: SENDS_REPLY and NEWKEYS (the signature does not verify with our H (the server derived another secret))
+  server| [115516] Nov 29 16:46:07 Not backgrounding
+  server| [115523] Nov 29 16:46:07 Child connection from 127.0.0.1:40306
+  server| [115523] Nov 29 16:46:07 Exit before auth from <127.0.0.1:40306>: Exited normally
+  server| [115516] Nov 29 16:46:11 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: coef4095 (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect coef4095
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (578 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.027 s]   coefficient 0 of the ML-KEM key: 2190 -> 4095 (FIPS 203 §7.2 rejects it: checked here)
+  peer| [   0.027 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect coef4095 · 9e e8 0e a1 87 61 21 15 d5 77 c4 43 9b 7e c9 c5 fb 6b af 38 79 ea e7 c3 2b e5 26 f9 76 b1 df b6 64 56 8f 13 a3 bd 66 1c
+  peer| [   0.027 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.068 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 fc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 04 60 d0 31 53 1a 66 00 f4 3d 08 e5 20 c1 b8 ef 13 7e af 9a 97 85 3c 8b 94 4d 3d 70 2f 01 ea 9b 98 62 21 ad e9 a0 1e 32 92 33 06 9d ff f8 ab 50 01 da cf 0d eb e3 aa d4 97 70 19 ed 4b 03 7f bb 0d 91 19 89 d2 7a 75 53 ed 4b 70 41 96 7f 07 14 bb 32 2f 05 dd f7 d5 29 15 29 9b ce 17 d2 61 a4 18 ... (1280 B)
+  peer| [   0.068 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1120 B (expected 1120), signature 83 B, 0 B left over
+  peer| [   0.069 s]   signature ssh-ed25519 over our H (C_INIT as sent): does not verify
+  peer| [   0.069 s]   signature ssh-ed25519 over our H (C_INIT without the defect): does not verify
+  peer| [   0.069 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 7e b5 e6 84 b7 62 fe 00 72 7a
+  peer| [   0.069 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.069 s] RESULT: SENDS_REPLY and NEWKEYS (the signature does not verify with our H (the server derived another secret))
+  server| [115564] Nov 29 16:46:11 Not backgrounding
+  server| [115572] Nov 29 16:46:11 Child connection from 127.0.0.1:40310
+  server| [115572] Nov 29 16:46:11 Exit before auth from <127.0.0.1:40310>: Exited normally
+  server| [115564] Nov 29 16:46:14 Early exit: Terminated by signal
+----- [dropbear, server under test] mlkem768x25519-sha256, test client defect: cl_zero (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · mlkem768x25519-sha256 · defect cl_zero
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (578 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.026 s]   C_INIT/Q_C sent: 1216 B (correct: 1216) · defect cl_zero · 35 ba 78 1c 73 46 56 db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.026 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1221 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.040 s)
+  server| [115636] Nov 29 16:46:14 Not backgrounding
+  server| [115643] Nov 29 16:46:14 Child connection from 127.0.0.1:44462
+  server| [115643] Nov 29 16:46:14 Exit before auth from <127.0.0.1:44462>: Bad curve25519
+  server| [115636] Nov 29 16:46:17 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: normal (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect normal
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.023 s]   -> KEXINIT (579 B payload)
+  peer| [   0.023 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.035 s]   C_INIT/Q_C sent: 1190 B (correct: 1190) · defect normal · 4f a6 11 fd d6 f9 f1 02 66 ea 7c 87 d2 3f 75 a0 56 e2 17 a9 06 9b e3 ae 32 0a a0 63 83 3b b6 fa 13 08 e6 a8 a9 0f c4 5a
+  peer| [   0.035 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1195 B payload)
+  peer| [   0.069 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 04 cc 09 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 04 2f 7c 93 a5 5e f1 3f 3f ae 9e 6a 96 d5 71 8c 1c 0b af 5e 60 8d ff 40 9f 69 66 4b 2b 3f 21 d0 6c 6e 8b 14 35 55 70 71 ac 75 8e cd 45 67 96 36 72 fb 8a f9 f0 2c 7a 6e 84 ce 6b 2b bf 06 93 8a 51 d2 72 dc 34 f7 68 4d 9c cc 58 b0 60 a7 6f 43 6e 13 34 38 b8 45 a8 2b 3f 7e db 1c 47 78 23 dc 06 ... (1232 B)
+  peer| [   0.069 s]   REPLY: K_S 51 B, S_REPLY/Q_S 1071 B (expected 1071), signature 83 B, 0 B left over
+  peer| [   0.070 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.070 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 84 b9 c2 e9 35 f3 ae 96 ba 4b
+  peer| [   0.070 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.070 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| [115685] Nov 29 16:46:17 Not backgrounding
+  server| [115692] Nov 29 16:46:17 Child connection from 127.0.0.1:44476
+  server| [115692] Nov 29 16:46:17 Exit before auth from <127.0.0.1:44476>: Exited normally
+  server| [115685] Nov 29 16:46:20 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: pq_short (repetition 2)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect pq_short
+  peer| [   0.022 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.022 s]   -> KEXINIT (579 B payload)
+  peer| [   0.022 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.033 s]   C_INIT/Q_C sent: 1189 B (correct: 1190) · defect pq_short · df 91 6f 8b 0b 54 ac d4 e1 1b 09 ce eb e0 ca 2a 49 a3 f5 01 e3 b5 58 7c c0 df 36 de 84 04 50 e4 17 c8 f7 31 17 01 b9 32
+  peer| [   0.033 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1194 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.031 s)
+  server| [115735] Nov 29 16:46:20 Not backgrounding
+  server| [115742] Nov 29 16:46:20 Child connection from 127.0.0.1:44478
+  server| [115742] Nov 29 16:46:20 Exit before auth from <127.0.0.1:44478>: Bad buf_getptr
+  server| [115735] Nov 29 16:46:23 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: pq_long (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect pq_long
+  peer| [   0.020 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (579 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.032 s]   C_INIT/Q_C sent: 1191 B (correct: 1190) · defect pq_long · e7 e2 f4 1d 8b f0 00 00 67 20 1b 92 a6 1d 36 e0 ae 8a 8c 16 91 5c 00 30 52 0e 94 42 f4 11 51 e8 9c a2 d4 bb ef b0 f6 44
+  peer| [   0.032 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1196 B payload)
+  peer| [   0.063 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.032 s)
+  server| [115801] Nov 29 16:46:23 Not backgrounding
+  server| [115808] Nov 29 16:46:24 Child connection from 127.0.0.1:39560
+  server| [115808] Nov 29 16:46:24 Exit before auth from <127.0.0.1:39560>: Bad sntrup
+  server| [115801] Nov 29 16:46:27 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: trailing (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect trailing
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (579 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.032 s]   C_INIT/Q_C sent: 1191 B (correct: 1190) · defect trailing · 92 4e 94 f3 2f ed 04 b0 4d 91 55 7d 0e c2 29 f3 8b a7 2a dc 82 f6 3f 63 b3 9c 1f f9 c5 d1 7e b2 6b d5 1b 67 97 22 24 00
+  peer| [   0.032 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1196 B payload)
+  peer| [   0.062 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.031 s)
+  server| [115850] Nov 29 16:46:27 Not backgrounding
+  server| [115857] Nov 29 16:46:27 Child connection from 127.0.0.1:39576
+  server| [115857] Nov 29 16:46:27 Exit before auth from <127.0.0.1:39576>: Bad sntrup
+  server| [115850] Nov 29 16:46:30 Early exit: Terminated by signal
+----- [dropbear, server under test] sntrup761x25519-sha512, test client defect: cl_zero (repetition 2)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · sntrup761x25519-sha512 · defect cl_zero
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (579 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.032 s]   C_INIT/Q_C sent: 1190 B (correct: 1190) · defect cl_zero · 61 50 33 6c b4 b1 9a 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.032 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (1195 B payload)
+  peer| [   0.066 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.034 s)
+  server| [115898] Nov 29 16:46:30 Not backgrounding
+  server| [115905] Nov 29 16:46:30 Child connection from 127.0.0.1:39578
+  server| [115905] Nov 29 16:46:30 Exit before auth from <127.0.0.1:39578>: Bad curve25519
+  server| [115898] Nov 29 16:46:33 Early exit: Terminated by signal
+----- [dropbear, server under test] curve25519-sha256, test client defect: normal (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect normal
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (574 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.025 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect normal · 9d 10 5c dc a7 90 1c 97 cc 1a 1b 02 bc ad 5b c5 a4 2c a1 c4 23 47 31 12 b5 92 a4 0c 3d 5c 18 68
+  peer| [   0.025 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.066 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 bc 08 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 00 20 44 a3 f3 de f8 95 d5 67 19 36 93 dd 16 6c 06 c3 5e 06 c3 7c 67 03 c7 5c f5 35 cc 4f 0d a4 8d 08 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 96 98 6d 7b 2f 7d ac e2 4b 9e 97 d9 c3 63 02 4f f5 cf bf 4c e3 80 1e 35 1b cf bb f8 78 7e 51 84 97 90 a4 5f 5f 34 13 a9 ... (192 B)
+  peer| [   0.066 s]   REPLY: K_S 51 B, S_REPLY/Q_S 32 B (expected 32), signature 83 B, 0 B left over
+  peer| [   0.067 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.067 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 7c 93 55 47 c2 6c f5 09 78 06
+  peer| [   0.067 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.067 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| [115965] Nov 29 16:46:33 Not backgrounding
+  server| [115972] Nov 29 16:46:33 Child connection from 127.0.0.1:42554
+  server| [115972] Nov 29 16:46:33 Exit before auth from <127.0.0.1:42554>: Exited normally
+  server| [115965] Nov 29 16:46:36 Early exit: Terminated by signal
+----- [dropbear, server under test] curve25519-sha256, test client defect: cl_short (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_short
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (574 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.025 s]   C_INIT/Q_C sent: 31 B (correct: 32) · defect cl_short · 16 65 16 d7 aa 78 3e 18 d7 2e 17 e1 df 93 2e 38 b1 b0 73 8d ba 1e 5e fc ea e1 2b ac 85 c8 1b
+  peer| [   0.025 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (36 B payload)
+  peer| [   0.062 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| [116013] Nov 29 16:46:36 Not backgrounding
+  server| [116020] Nov 29 16:46:36 Child connection from 127.0.0.1:42558
+  server| [116020] Nov 29 16:46:36 Exit before auth from <127.0.0.1:42558>: Bad curve25519
+  server| [116013] Nov 29 16:46:40 Early exit: Terminated by signal
+----- [dropbear, server under test] curve25519-sha256, test client defect: cl_long (repetition 2)
+  peer| [   0.018 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_long
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (574 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.025 s]   C_INIT/Q_C sent: 33 B (correct: 32) · defect cl_long · 50 cb 86 e0 df 1c d6 47 cb 87 90 75 b8 73 28 01 27 c9 95 99 fe dd 35 2a f7 be 8d cc 7b 6b 36 73 00
+  peer| [   0.025 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.063 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.038 s)
+  server| [116061] Nov 29 16:46:40 Not backgrounding
+  server| [116069] Nov 29 16:46:40 Child connection from 127.0.0.1:42574
+  server| [116069] Nov 29 16:46:40 Exit before auth from <127.0.0.1:42574>: Bad curve25519
+  server| [116061] Nov 29 16:46:43 Early exit: Terminated by signal
+----- [dropbear, server under test] curve25519-sha256, test client defect: cl_zero (repetition 2)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · curve25519-sha256 · defect cl_zero
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (574 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.025 s]   C_INIT/Q_C sent: 32 B (correct: 32) · defect cl_zero · 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  peer| [   0.025 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (37 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.040 s)
+  server| [116110] Nov 29 16:46:43 Not backgrounding
+  server| [116117] Nov 29 16:46:43 Child connection from 127.0.0.1:57640
+  server| [116117] Nov 29 16:46:43 Exit before auth from <127.0.0.1:57640>: Bad curve25519
+  server| [116110] Nov 29 16:46:46 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: normal (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect normal
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (575 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect normal · fe 0c b7 72 97 0c 76 0c a1 e8 54 17 62 b3 6e d9 f7 86 71 87 e1 ff f9 e9 ef c3 98 a2 3f de 30 a8 4c 27 73 29 b4 04 f5 eb
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.069 s]   <- KEX_ECDH_REPLY/KEX_HYBRID_REPLY; raw packet: 00 00 00 dc 07 1f 00 00 00 33 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 20 e2 a8 03 2b 61 5f b0 51 20 52 88 14 d5 5a e8 38 81 83 3c 99 2c 76 1c 0f 5f cb 63 b2 f0 39 3e 54 00 00 00 41 04 c1 f9 82 9a 45 9f 6d ba 94 cd 5f 08 29 33 a6 7c 24 62 84 46 61 31 f5 67 5f 94 95 67 76 a0 56 bc 4f 77 6b 98 66 b1 b6 32 d9 44 c8 5d 5b 25 2a 72 02 60 a5 73 84 09 2c c0 7e 08 15 11 81 60 8f cd 00 00 00 53 00 00 00 0b 73 73 68 2d 65 64 32 35 35 31 39 00 00 00 40 48 fe 37 32 b0 40 31 ... (224 B)
+  peer| [   0.069 s]   REPLY: K_S 51 B, S_REPLY/Q_S 65 B (expected 65), signature 83 B, 0 B left over
+  peer| [   0.070 s]   signature ssh-ed25519 over our H (C_INIT as sent): VERIFIES
+  peer| [   0.070 s]   <- NEWKEYS; raw packet: 00 00 00 0c 0a 15 31 bf 35 5f 0e 95 0a b4 fe 48
+  peer| [   0.070 s]   -> NEWKEYS (1 B payload)
+  peer| [   0.070 s] RESULT: SENDS_REPLY and NEWKEYS (signature verified with H computed from C_INIT as sent)
+  server| [116177] Nov 29 16:46:46 Not backgrounding
+  server| [116184] Nov 29 16:46:46 Child connection from 127.0.0.1:57652
+  server| [116184] Nov 29 16:46:46 Exit before auth from <127.0.0.1:57652>: Exited normally
+  server| [116177] Nov 29 16:46:49 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: cl_short (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_short
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (575 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 64 B (correct: 65) · defect cl_short · 4a 11 9b b0 91 93 d8 9e 1d dd a5 f9 d5 9f f3 79 01 c8 d0 5d d0 28 9e dc 75 f5 38 c4 bf a6 ba 5b 69 66 60 d5 77 0f b0 f9
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (69 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.042 s)
+  server| [116225] Nov 29 16:46:49 Not backgrounding
+  server| [116232] Nov 29 16:46:49 Child connection from 127.0.0.1:57662
+  server| [116232] Nov 29 16:46:49 Exit before auth from <127.0.0.1:57662>: ECC error
+  server| [116225] Nov 29 16:46:52 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: cl_long (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_long
+  peer| [   0.020 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.020 s]   -> KEXINIT (575 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 66 B (correct: 65) · defect cl_long · 4d 89 af f8 c3 b5 3a 90 aa 65 e5 9e f3 c5 98 52 c2 6b 8f 5b 1e ae c4 77 68 f6 54 e8 87 fd 79 39 10 e7 f0 82 ff 4b 9b 00
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (71 B payload)
+  peer| [   0.064 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.042 s)
+  server| [116273] Nov 29 16:46:52 Not backgrounding
+  server| [116280] Nov 29 16:46:53 Child connection from 127.0.0.1:46330
+  server| [116280] Nov 29 16:46:53 Exit before auth from <127.0.0.1:46330>: ECC error
+  server| [116273] Nov 29 16:46:56 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: cl_offcurve (repetition 2)
+  peer| [   0.017 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_offcurve
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (575 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.023 s]   C_INIT/Q_C sent: 65 B (correct: 65) · defect cl_offcurve · 90 82 15 f3 88 d2 38 95 7a 54 1f e4 79 92 27 92 a2 ab 87 fe dc ef 2b c1 b0 e4 79 d4 13 40 94 ca 0e 3f 28 98 30 f2 42 d5
+  peer| [   0.023 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (70 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.042 s)
+  server| [116338] Nov 29 16:46:56 Not backgrounding
+  server| [116346] Nov 29 16:46:56 Child connection from 127.0.0.1:46332
+  server| [116346] Nov 29 16:46:56 Exit before auth from <127.0.0.1:46332>: ECC error
+  server| [116338] Nov 29 16:46:59 Early exit: Terminated by signal
+----- [dropbear, server under test] ecdh-sha2-nistp256, test client defect: cl_compressed (repetition 2)
+  peer| [   0.019 s] connected to 127.0.0.1:6601 · ecdh-sha2-nistp256 · defect cl_compressed
+  peer| [   0.021 s]   <- line: b'SSH-2.0-dropbear_2026.94\r\n'
+  peer| [   0.021 s]   -> KEXINIT (575 B payload)
+  peer| [   0.021 s]   server KEXINIT: kex=sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com | host keys=ssh-ed25519
+  peer| [   0.022 s]   C_INIT/Q_C sent: 33 B (correct: 65) · defect cl_compressed · 02 55 16 b6 53 89 65 d0 97 6e be a8 16 80 52 4f 57 18 c2 b9 e5 92 aa a7 88 50 4e 2f 2a ff 5c 93 13
+  peer| [   0.022 s]   -> KEX_ECDH_INIT/KEX_HYBRID_INIT (38 B payload)
+  peer| [   0.065 s] RESULT: CLOSES_WITHOUT_MESSAGE (FIN, after 0.043 s)
+  server| [116387] Nov 29 16:46:59 Not backgrounding
+  server| [116394] Nov 29 16:46:59 Child connection from 127.0.0.1:46342
+  server| [116394] Nov 29 16:46:59 Dropbear doesn't support ECC point compression
+  server| [116394] Nov 29 16:46:59 Exit before auth from <127.0.0.1:46342>: ECC error
+  server| [116387] Nov 29 16:47:02 Early exit: Terminated by signal
+# end 29-11-2026 17:47:02

@@ -1,0 +1,12 @@
+{
+  "name": "mldsa-signing-npm",
+  "private": true,
+  "description": "Wycheproof ML-DSA signing vectors against npm packages (pinned versions). Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@noble/post-quantum": "0.7.1",
+    "@theqrl/mldsa87": "2.2.0",
+    "noqtis": "0.2.2"
+  }
+}

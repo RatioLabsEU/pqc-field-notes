@@ -1,0 +1,77 @@
+# Date: 29-11-2026 17:50 UTC
+# Machine: Linux x86_64, INTEL(R) XEON(R) PLATINUM 8573C, 2 cores
+# Emulator: qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18), user mode (package qemu-user 1:8.2.2+ds-0ubuntu1.18)
+# Cross compiler: arm-linux-gnueabihf-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 (package gcc-arm-linux-gnueabihf 4:13.2.0-7ubuntu1, libc6-dev-armhf-cross 2.39-0ubuntu8cross1)
+# Native compiler (x86_64 reference run): gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Library: mldsa-native (pq-code-package/mldsa-native) commit 187df7a6adc857319752d7af197f54ac9c14c60a, 2026-11-18 03:33:07 +0000
+# Wycheproof: C2SP/wycheproof commit 65ca494727a52944c204441c860b039e6786b99b
+# Vectors: ML-KEM-512: mlkem_512_keygen_seed_test.json 100, mlkem_512_test.json 200, mlkem_512_encaps_test.json 261, mlkem_512_semi_expanded_decaps_test.json 9;ML-KEM-768: mlkem_768_keygen_seed_test.json 100, mlkem_768_test.json 201, mlkem_768_encaps_test.json 265, mlkem_768_semi_expanded_decaps_test.json 9;ML-KEM-1024: mlkem_1024_keygen_seed_test.json 100, mlkem_1024_test.json 202, mlkem_1024_encaps_test.json 269, mlkem_1024_semi_expanded_decaps_test.json 9;ML-DSA-44: mldsa_44_verify_test.json 180;ML-DSA-44: mldsa_44_sign_seed_test.json 86;ML-DSA-44: mldsa_44_sign_noseed_test.json 73;ML-DSA-65: mldsa_65_verify_test.json 210;ML-DSA-65: mldsa_65_sign_seed_test.json 105;ML-DSA-65: mldsa_65_sign_noseed_test.json 78;ML-DSA-87: mldsa_87_verify_test.json 241;ML-DSA-87: mldsa_87_sign_seed_test.json 96;ML-DSA-87: mldsa_87_sign_noseed_test.json 69;
+# Code: tests/arm32 (adapters; mlkem_full_harness.h for ML-KEM, mldsa_verify_harness.h for verification, sign_harness.h for signing)
+# Binaries linked with -static and run with qemu-arm -cpu <CPU>; the CPU of each variant is in its header.
+# Interface: mldsa/mldsa_native.h (verify), three single-level builds with the default prefix
+
+== variant neon: arm-linux-gnueabihf-gcc -O2 -march=armv7-a -mfpu=neon -mfloat-abi=hard -std=c99; run with qemu-arm -cpu cortex-a15
+   instructions with q registers (NEON) in the library objects: 400; symbols of native back ends (aarch64, avx2, neon, mve, rv32, riscv): 0
+   binary: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux)
+   run of ML-DSA-65 (2 valid signatures) under qemu -d in_asm, mldsa-native functions with the most blocks:
+      PQCP_MLDSA_NATIVE_MLDSA65_verify_internal                    53 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_poly_uniform_4x                    22 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_sig_unpack_hints                   15 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_poly_challenge                     14 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_polyvec_matrix_expand_eager        12 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_shake128_squeeze                    9 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_poly_uniform                        9 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_shake256_squeeze                    8 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_verify                              6 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_polyvecl_chknorm                    5 blocks executed (qemu -d in_asm)
+-- mldsa-native 187df7a6adc8 (neon)  ML-DSA-44 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       180       77       77        0      103         96           7         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 6,7,64,65,144,145,146
+SUMMARY mldsa-native 187df7a6adc8 (neon) ML-DSA-44 verification: 180 vectors run, 0 without interface, DISCREPANCIES=0
+-- mldsa-native 187df7a6adc8 (neon)  ML-DSA-65 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       210       79       79        0      131        124           7         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 6,7,69,70,157,158,159
+SUMMARY mldsa-native 187df7a6adc8 (neon) ML-DSA-65 verification: 210 vectors run, 0 without interface, DISCREPANCIES=0
+-- mldsa-native 187df7a6adc8 (neon)  ML-DSA-87 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       241       71       71        0      170        163           7         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 6,7,62,63,170,171,172
+SUMMARY mldsa-native 187df7a6adc8 (neon) ML-DSA-87 verification: 241 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-DSA-44 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-65 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-87 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+
+== variant no-neon: arm-linux-gnueabihf-gcc -O2 -march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard -std=c99; run with qemu-arm -cpu cortex-a15
+   instructions with q registers (NEON) in the library objects: 0; symbols of native back ends (aarch64, avx2, neon, mve, rv32, riscv): 0
+   binary: ELF 32-bit LSB executable, ARM, EABI5 version 1 (GNU/Linux)
+   run of ML-DSA-65 (2 valid signatures) under qemu -d in_asm, mldsa-native functions with the most blocks:
+      PQCP_MLDSA_NATIVE_MLDSA65_verify_internal                    54 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_poly_uniform_4x                    22 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_sig_unpack_hints                   15 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_poly_challenge                     14 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_polyvec_matrix_expand_eager        12 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_shake128_squeeze                    9 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_poly_uniform                        9 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_shake256_squeeze                    8 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_verify                              6 blocks executed (qemu -d in_asm)
+      PQCP_MLDSA_NATIVE_MLDSA65_polyvecl_chknorm                    5 blocks executed (qemu -d in_asm)
+-- mldsa-native 187df7a6adc8 (no-neon)  ML-DSA-44 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       180       77       77        0      103         96           7         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 6,7,64,65,144,145,146
+SUMMARY mldsa-native 187df7a6adc8 (no-neon) ML-DSA-44 verification: 180 vectors run, 0 without interface, DISCREPANCIES=0
+-- mldsa-native 187df7a6adc8 (no-neon)  ML-DSA-65 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       210       79       79        0      131        124           7         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 6,7,69,70,157,158,159
+SUMMARY mldsa-native 187df7a6adc8 (no-neon) ML-DSA-65 verification: 210 vectors run, 0 without interface, DISCREPANCIES=0
+-- mldsa-native 187df7a6adc8 (no-neon)  ML-DSA-87 (verification)
+   vectors    valid       ok     fail  invalid    rej.lib   rej.adapt  ACCEPTED no_interface
+       241       71       71        0      170        163           7         0            0
+  invalid vectors the adapter did not pass to the library, tcId: 6,7,62,63,170,171,172
+SUMMARY mldsa-native 187df7a6adc8 (no-neon) ML-DSA-87 verification: 241 vectors run, 0 without interface, DISCREPANCIES=0
+   negative control ML-DSA-44 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-65 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest
+   negative control ML-DSA-87 verification (2 inverted vectors): 2 discrepancies in CONTROL vectors (2 expected), 0 in the rest

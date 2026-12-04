@@ -8,6 +8,8 @@
 #   bitcoinpqc  interop_bitcoinpqc + acvp_bitcoinpqc (direct and emulated), and the same with the CONTROL build
 #   btx         interop_btx in the legacy and fips205 modes; acvp_btx in the legacy and fips205-core modes
 #   pqmagic     acvp_pqmagic (direct and emulated) and interop_pqmagic, 12 parameter sets
+#   bitcoinpqc-interop, pqmagic-interop   only the interoperability program of that library. For a re-test of later
+#               code: BITCOINPQC_COMMIT and PQMAGIC_COMMIT in the environment choose another commit (use a new WORK).
 # The full output of each test program goes to $WORK/slhdsa-interop/outputs; this script prints the summary lines and
 # the discrepancies grouped by reason.
 #
@@ -24,8 +26,8 @@ W="$WORK/slhdsa-interop"; S=$W/src; B=$W/build; X=$W/bin; T=$W/txt; O=$W/outputs
 OPENSSL_COMMIT=354f1cf64842dc03f30a97a3a4fd8a7b48e40807
 ACVP_COMMIT=975de31eb83d87039ec88934fdc47d8c312b892d
 SPX_COMMIT=ef36d20ff3588324ad69f844507b8217f008f35a
-BITCOINPQC_COMMIT=fc08c05214d878cd899ce2cfcae43ee71f50981a
-PQMAGIC_COMMIT=42f5b6e6fe7e4951ffc9437ecd77c9a5af93ff08
+BITCOINPQC_COMMIT="${BITCOINPQC_COMMIT:-fc08c05214d878cd899ce2cfcae43ee71f50981a}"
+PQMAGIC_COMMIT="${PQMAGIC_COMMIT:-42f5b6e6fe7e4951ffc9437ecd77c9a5af93ff08}"
 BTX_COMMIT=074dac167c26c1e091198f691ed5727817dba88a
 J=$(nproc)
 mkdir -p "$S" "$W/libs" "$B" "$X" "$T" "$O"
@@ -210,6 +212,12 @@ for A in "$@"; do
         echo "########## PQMagic: ACVP (12 parameter sets)"
         acvp acvp_pqmagic_direct "$X/acvp_pqmagic" "$SETS" direct
         acvp acvp_pqmagic_emulated "$X/acvp_pqmagic" "$SETS" emulated
+        echo "########## PQMagic: interoperability with OpenSSL (12 parameter sets)"
+        "$X/interop_pqmagic" 2>&1 | tee "$O/interop_pqmagic.out" | sed 's/^/   /' ;;
+    bitcoinpqc-interop)
+        echo "########## libbitcoinpqc: interoperability with OpenSSL"
+        "$X/interop_bitcoinpqc" 2>&1 | tee "$O/interop_bitcoinpqc.out" | sed 's/^/   /' ;;
+    pqmagic-interop)
         echo "########## PQMagic: interoperability with OpenSSL (12 parameter sets)"
         "$X/interop_pqmagic" 2>&1 | tee "$O/interop_pqmagic.out" | sed 's/^/   /' ;;
     *) echo "unknown: $A" ;;

@@ -1,0 +1,19 @@
+# Date: 29-11-2026 18:05 UTC
+# Emulator: qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+# Cross compiler: arm-linux-gnueabihf-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+M-profile CPUs in the list of qemu-arm -cpu help: cortex-m0 cortex-m3 cortex-m33 cortex-m4 cortex-m55 cortex-m7 
+qemu-arm -cpu cortex-a7 hello (ARMv7-A Linux program): "hello from 32-bit ARM "
+qemu-arm -cpu cortex-a15 hello (ARMv7-A Linux program): "hello from 32-bit ARM "
+qemu-arm -cpu max hello (ARMv7-A Linux program): "hello from 32-bit ARM "
+qemu-arm -cpu cortex-r5 hello (ARMv7-A Linux program): "timeout: the monitored command dumped core "
+qemu-arm -cpu cortex-m3 hello (ARMv7-A Linux program): "timeout: the monitored command dumped core "
+qemu-arm -cpu cortex-m4 hello (ARMv7-A Linux program): "timeout: the monitored command dumped core "
+qemu-arm -cpu cortex-m55 hello (ARMv7-A Linux program): "timeout: the monitored command dumped core "
+
+One MVE (Armv8.1-M) instruction assembled for each profile:
+   -march=armv8.1-m.main+mve: assembles
+   -march=armv7-a -mfpu=neon: /tmp/arm32/m_profile/mve.S:7: Error: selected processor does not support `vldrw.u32 q0,[r0]' in Thumb mode /tmp/arm32/m_profile/mve.S:8: Error: selected processor does not support `vstrw.32 q0,[r1]' i
+   -march=armv8-a -mfpu=neon-fp-armv8: /tmp/arm32/m_profile/mve.S:7: Error: selected processor does not support `vldrw.u32 q0,[r0]' in Thumb mode /tmp/arm32/m_profile/mve.S:8: Error: selected processor does not support `vstrw.32 q0,[r1]' i
+(A Linux program for the A profile does not start on an M-profile CPU; bare-metal M-profile code,
+ such as pqm4, needs full-system emulation, qemu-system-arm with a board, which is not this test.)
