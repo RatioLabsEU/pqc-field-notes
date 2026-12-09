@@ -14,6 +14,7 @@ Every result here comes with the code that produced it.
 |---|---|
 | Part 1 · [Does your post-quantum library follow the standard? We ran the public test vectors](https://ratiolabs.eu/research/pqc-field-notes-part-1/) (November 2026) | [`articles/part-1`](articles/part-1/) |
 | Part 2 · [Do TLS and SSH reject bad post-quantum keys?](https://ratiolabs.eu/research/pqc-field-notes-part-2/) (December 2026) | [`articles/part-2`](articles/part-2/) |
+| Part 3 · [What do the public post-quantum test vectors miss?](https://ratiolabs.eu/research/pqc-field-notes-part-3/) (December 2026) | [`articles/part-3`](articles/part-3/); the vectors are in [pqc-edge-vectors](https://github.com/RatioLabsEU/pqc-edge-vectors) |
 
 The notes and tests of every article are in [`advisories/`](advisories/) and [`tests/`](tests/), listed below. Each article has a page under [`articles/`](articles/) that says which ones are its own.
 
@@ -75,7 +76,8 @@ We do not ask anyone to take an AI-assisted result on trust. Every claim in this
 ## How we handle findings
 
 - We test only local builds of open-source code. We do not test other people's systems.
-- A finding is reported to the maintainers first, through the channel their security policy names.
+- A security finding is reported to the maintainers first, through the channel their security policy names.
+- Conformance or interoperability differences with no security impact may be published directly.
 - If a project's policy asks for public reports (for example, for issues that only affect unsupported versions), we follow it.
 - We publish what is needed to reproduce a result and nothing aimed at exploiting a deployed system.
 - When a defect was found by someone else, we say so and link to the original report.
