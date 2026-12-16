@@ -1,6 +1,8 @@
 # ML-DSA signing and SLH-DSA: no discrepancy with the public vectors
 
-Two implementations that we also tested are not in this note while earlier reports to their maintainers are in coordinated disclosure. They will be added when those dates pass.
+One implementation that we also tested is not in this note while an earlier report to its maintainers is in coordinated disclosure. It will be added when that date passes.
+
+**Update, 16 December 2026.** libgcrypt, held back until now for the same reason, is in the table on expanded private keys. Its signing results and tests are in [its own note](../2026-libgcrypt-mldsa-mlkem/).
 
 ## Summary
 
@@ -37,14 +39,14 @@ For each parameter set, Wycheproof includes two expanded private keys in which o
 | Behaviour | Implementations |
 |---|---|
 | Rejects the key | wolfSSL, OpenSSL, AWS-LC, SymCrypt, Botan, `@noble/post-quantum` 0.7.1, `noqtis`, `@theqrl/mldsa87`, `gmsm`, `cryptoxide`, `purecrypto`, RustCrypto `ml-dsa` (its import function, marked deprecated, panics), Zig 0.18.0-dev |
-| Signs with it | liboqs 0.16.0, leancrypto 1.9.1, CIRCL, Bouncy Castle Java 1.87 and C# 2.7.0 / 2.8.0-beta.349, OpenJDK 24 to 27, libcrux 0.0.12, Zig 0.16.0 and 0.17.1, `dilithium-py`, `pqcrypto` (PyPI), `macula-mldsa`, SwiftDilithium, `pqcrypto` (Dart) |
+| Signs with it | liboqs 0.16.0, leancrypto 1.9.1, libgcrypt 1.12.5, CIRCL, Bouncy Castle Java 1.87 and C# 2.7.0 / 2.8.0-beta.349, OpenJDK 24 to 27, libcrux 0.0.12, Zig 0.16.0 and 0.17.1, `dilithium-py`, `pqcrypto` (PyPI), `macula-mldsa`, SwiftDilithium, `pqcrypto` (Dart) |
 | No interface to import an expanded key | BoringSSL, Go `crypto/mldsa`, `tink-go`, `paragonie/pqcrypto_compat` |
 
 **FIPS 204 does not require this check.** Section 7.2 notes that malformed inputs can make skDecode return values outside the correct range, and concludes that "skDecode should only be run on inputs that come from trusted sources". That is a "should", addressed to the caller. Signing with such a key is therefore not a conformance failure.
 
 Several projects made this choice deliberately and say so. CIRCL, libcrux and mldsa-native (the ML-DSA code in liboqs 0.16.0) skip these vectors in their own Wycheproof tests and explain why.
 
-The two C libraries that sign with these keys, liboqs and leancrypto, produce the same signature byte for byte in both of their builds, and the signature verifies with OpenSSL.
+Two of the C libraries that sign with these keys, liboqs and leancrypto, produce the same signature byte for byte in both of their builds, and the signature verifies with OpenSSL.
 
 ## `gmsm`: SLH-DSA refuses the empty message
 

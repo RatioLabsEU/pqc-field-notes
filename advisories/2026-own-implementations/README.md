@@ -1,6 +1,8 @@
 # ML-KEM and ML-DSA outside the large C libraries: 30 implementations
 
-Two of the ten implementations with findings are still in coordinated disclosure and are not in this note. They will be added when their dates pass.
+One of the ten implementations with findings is still in coordinated disclosure and is not in this note; it will be added when its date passes.
+
+**Update, 16 December 2026.** libgcrypt, held back until now for the same reason, has [its own note](../2026-libgcrypt-mldsa-mlkem/).
 
 ## Summary
 

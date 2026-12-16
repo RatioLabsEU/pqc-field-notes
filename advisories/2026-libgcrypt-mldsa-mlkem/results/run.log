@@ -1,0 +1,411 @@
+Wycheproof c0cfeee06548
+Machine: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Vectors: 470 / 475 / 480 ML-KEM lines, 180 / 210 / 241 ML-DSA lines
+ML-DSA-44 vectors: 77 valid, 75 with an empty context, 3 of those with an empty message
+ML-DSA-65 vectors: 79 valid, 77 with an empty context, 3 of those with an empty message
+ML-DSA-87 vectors: 71 valid, 69 with an empty context, 3 of those with an empty message
+
+########## libgcrypt 1.11.3
+   sha256 2c6d562e894b2b06eefbc427d12d51ee9d3e50e90012ad6596b4cb3e421a95f2  libgcrypt-1.11.3.tar.bz2
+   Good signature from "Werner Koch (dist signing 2020)" [unknown]
+-- ML-KEM
+libgcrypt 1.11.3               ML-KEM-512  | seed: 20 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=128, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=6, valid fails=0
+libgcrypt 1.11.3               ML-KEM-768  | seed: 20 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=132, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=6, valid fails=0
+libgcrypt 1.11.3               ML-KEM-1024 | seed: 20 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=136, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=6, valid fails=0
+    300   INVALID ACCEPTED  [encaps]   Public key not reduced
+     36   INVALID ACCEPTED  [encaps]   ModulusOverflow
+     30   INVALID ACCEPTED  [encaps]   Public key is too short
+     30   INVALID ACCEPTED  [encaps]   Public key is too long
+      3   INVALID ACCEPTED  [expanded dk]   Decapsulation key with corrupted hash InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too short (3167 bytes instead of 3168) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too short (2399 bytes instead of 2400) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too short (1631 bytes instead of 1632) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too long (3169 bytes instead of 3168) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too long (2401 bytes instead of 2400) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too long (1633 bytes instead of 1632) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too short (767 bytes instead of 768) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too short (1567 bytes instead of 1568) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too short (1087 bytes instead of 1088) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too long (769 bytes instead of 768) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too long (1569 bytes instead of 1568) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too long (1089 bytes instead of 1088) IncorrectCiphertextLength
+-- ML-DSA: not in this version
+
+########## libgcrypt 1.12.2
+   sha256 7ce33c2492221a0436f96a8500215e9f3e3dcb5fd26a757cd415e7a843babd5e  libgcrypt-1.12.2.tar.bz2
+   Good signature from "Werner Koch (dist signing 2020)" [unknown]
+-- ML-KEM
+libgcrypt 1.12.2               ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=20, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=128, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=6, valid fails=0
+libgcrypt 1.12.2               ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=20, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=132, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=6, valid fails=0
+libgcrypt 1.12.2               ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=20, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=136, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=6, valid fails=0
+    300   INVALID ACCEPTED  [encaps]   Public key not reduced
+     36   INVALID ACCEPTED  [encaps]   ModulusOverflow
+     30   INVALID ACCEPTED  [seed]   Ciphertext too short
+     30   INVALID ACCEPTED  [seed]   Ciphertext too long
+     30   INVALID ACCEPTED  [encaps]   Public key is too short
+     30   INVALID ACCEPTED  [encaps]   Public key is too long
+      3   INVALID ACCEPTED  [expanded dk]   Decapsulation key with corrupted hash InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too short (3167 bytes instead of 3168) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too short (2399 bytes instead of 2400) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too short (1631 bytes instead of 1632) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too long (3169 bytes instead of 3168) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too long (2401 bytes instead of 2400) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Decapsulation key too long (1633 bytes instead of 1632) IncorrectDecapsulationKeyLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too short (767 bytes instead of 768) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too short (1567 bytes instead of 1568) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too short (1087 bytes instead of 1088) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too long (769 bytes instead of 768) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too long (1569 bytes instead of 1568) IncorrectCiphertextLength
+      1   INVALID ACCEPTED  [expanded dk]   Ciphertext too long (1089 bytes instead of 1088) IncorrectCiphertextLength
+-- reproducer (poc.c)
+   libgcrypt 1.12.2
+   
+   ML-DSA, context "ctx":          sign: success        verify: success
+   ML-DSA, no label:               sign: Invalid data     <- expected: success (empty context)
+   ML-DSA, empty label:            sign: Invalid data     <- expected: success (empty context)
+   ML-DSA, no-prefix + 00 00:      sign: success        verify: success
+     same signature, no label:                          verify: Invalid data   <- expected: success
+     same signature, empty label:                       verify: Invalid data   <- expected: success
+   
+   ML-KEM-768, untouched keys:                 success, secrets match
+   ML-KEM-768, encap, coefficient 4095 in ek:   success          <- expected: an error (modulus check)
+   ML-KEM-768, decap, H(ek) altered in dk:      success          <- expected: an error (hash check)
+-- ML-DSA verification, MODE=plain
+libgcrypt 1.12.2                   ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=75
+libgcrypt 1.12.2                   ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=77
+libgcrypt 1.12.2                   ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=69
+      3   valid rejected      z_max below the limit ValidSignature,BoundaryCondition
+      3   valid rejected      z_max above the limit ValidSignature,BoundaryCondition
+      3   valid rejected      valid signature with maximum (ω) hints BoundaryCondition
+      3   valid rejected      valid signature where one polynomial has zero hints BoundaryCondition
+      3   valid rejected      signing lowBits boundary in decompose special case (skip r0 adjustment) BoundaryCondition
+      3   valid rejected      signing lowBits boundary in decompose special case (r0 adjustment flipped) BoundaryCondition
+      3   valid rejected      signature that takes 9 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 8 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 7 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 6 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 5 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 4 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 31 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 3 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 29 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 27 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 26 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 25 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 24 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 23 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 22 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 21 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 20 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 2 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 19 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 18 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 17 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 16 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 15 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 14 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 13 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 12 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 11 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 10 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 1 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that calls use_hint(1, 0) ValidSignature,BoundaryCondition,ZeroPublicKey
+      3   valid rejected      sample_in_ball requires 1 SHAKE blocks ValidSignature,ManySteps
+      3   valid rejected      sampleNTT samples the value q-1 during matrix A expansion BoundaryCondition
+      3   valid rejected      sampleNTT samples the value 0 during matrix A expansion BoundaryCondition
+      3   valid rejected      sampleNTT encounters the value q (rejected) during matrix A expansion BoundaryCondition
+      3   valid rejected      rej_ntt_poly (sample_uniform) requires 783 SHAKE bytes ValidSignature,ManySteps
+      3   valid rejected      rej_ntt_poly (sample_uniform) requires 5 SHAKE blocks ValidSignature,ManySteps
+      3   valid rejected      r0_max below the limit ValidSignature,BoundaryCondition
+      3   valid rejected      r0_max above the limit ValidSignature,BoundaryCondition
+      3   valid rejected      public key with t1 component set to zero ValidSignature,ZeroPublicKey
+      3   valid rejected      private key with s2 vector out of range ValidSignature,InvalidPrivateKey
+      3   valid rejected      private key with s1 vector out of range ValidSignature,InvalidPrivateKey
+      3   valid rejected      power_2_round returns a remainder of 4096 ValidSignature,BoundaryCondition
+      3   valid rejected      power_2_round returns a remainder of -4095 ValidSignature,BoundaryCondition
+      3   valid rejected      low_bits called on the edge case ValidSignature,BoundaryCondition
+      3   valid rejected      high_bits called on the edge case ValidSignature,BoundaryCondition
+      3   valid rejected      h_ones below the limit ValidSignature,BoundaryCondition
+      3   valid rejected      h_ones above the limit ValidSignature,BoundaryCondition
+      3   valid rejected      empty provided context ValidSignature
+      3   valid rejected      decompose coefficient mod 2*gamma2 = gamma2+2 during verification BoundaryCondition
+      3   valid rejected      decompose coefficient mod 2*gamma2 = gamma2+1 during verification BoundaryCondition
+      3   valid rejected      decompose coefficient mod 2*gamma2 = gamma2 during verification BoundaryCondition
+      3   valid rejected      centered_mod output is 1 during verification BoundaryCondition
+      3   valid rejected      centered_mod output is 0 (coefficient is multiple of 2*gamma2) during verification BoundaryCondition
+      3   valid rejected      centered_mod output is -1 during verification BoundaryCondition
+      3   valid rejected      baseline ValidSignature
+      2   valid rejected      signature that takes 39 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      signature that takes 34 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      signature that takes 32 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      signature that takes 30 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      signature that takes 28 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      rej_bounded_poly (sample_uniform_eta) requires 2 SHAKE blocks ValidSignature,ManySteps
+      2   valid rejected      rej_bounded_poly (sample_uniform_eta) requires 149 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      valid signature wrongly rejected by a verifier that omits a reduction in the verification NTT path MissingReduction
+      1   valid rejected      signature that takes 44 iteration(s) ValidSignature,ManySteps
+      1   valid rejected      signature that takes 43 iteration(s) ValidSignature,ManySteps
+      1   valid rejected      signature that takes 37 iteration(s) ValidSignature,ManySteps
+      1   valid rejected      signature that takes 33 iteration(s) ValidSignature,ManySteps
+      1   valid rejected      sample_in_ball requires 91 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      sample_in_ball requires 76 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      sample_in_ball requires 61 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      rej_bounded_poly (sample_uniform_eta) requires 3 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      rej_bounded_poly (sample_uniform_eta) requires 277 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 30 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 2649 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 23 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 2093 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 16 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 1125 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 80 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 43101 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 280 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 23103 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 150 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 12330 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      ct0_max below the limit ValidSignature,BoundaryCondition
+      1   valid rejected      ct0_max above the limit ValidSignature,BoundaryCondition
+-- ML-DSA verification, MODE=no-prefix
+libgcrypt 1.12.2                   ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+libgcrypt 1.12.2                   ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+libgcrypt 1.12.2                   ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+-- ML-DSA signing, MODE=plain
+libgcrypt 1.12.2                 ML-DSA-44 seed      plain   vectors=78 (valid 74, invalid 4)  match=3  random=0  INVALID ACCEPTED=0  valid rejected=71  different signatures=0  pk differs=0/3  rejected by the adapter=0  no interface=8
+libgcrypt 1.12.2                 ML-DSA-44 expanded  plain   vectors=66 (valid 61, invalid 5)  match=2  random=0  INVALID ACCEPTED=0  valid rejected=59  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=7
+libgcrypt 1.12.2                 ML-DSA-65 seed      plain   vectors=88 (valid 84, invalid 4)  match=3  random=0  INVALID ACCEPTED=0  valid rejected=81  different signatures=0  pk differs=0/3  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.2                 ML-DSA-65 expanded  plain   vectors=68 (valid 63, invalid 5)  match=2  random=0  INVALID ACCEPTED=0  valid rejected=61  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+libgcrypt 1.12.2                 ML-DSA-87 seed      plain   vectors=79 (valid 75, invalid 4)  match=3  random=0  INVALID ACCEPTED=0  valid rejected=72  different signatures=0  pk differs=0/3  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.2                 ML-DSA-87 expanded  plain   vectors=59 (valid 54, invalid 5)  match=2  random=0  INVALID ACCEPTED=0  valid rejected=52  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+    387   valid rejected, reason: gcry_pk_sign: Invalid data
+      9   valid rejected, reason: gcry_pk_sign: Invalid object
+-- ML-DSA signing, MODE=no-prefix
+libgcrypt 1.12.2                 ML-DSA-44 seed      no-prefix vectors=78 (valid 74, invalid 4)  match=74  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/74  rejected by the adapter=0  no interface=8
+libgcrypt 1.12.2                 ML-DSA-44 expanded  no-prefix vectors=66 (valid 61, invalid 5)  match=61  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=7
+libgcrypt 1.12.2                 ML-DSA-65 seed      no-prefix vectors=88 (valid 84, invalid 4)  match=84  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/84  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.2                 ML-DSA-65 expanded  no-prefix vectors=68 (valid 63, invalid 5)  match=63  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+libgcrypt 1.12.2                 ML-DSA-87 seed      no-prefix vectors=79 (valid 75, invalid 4)  match=75  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/75  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.2                 ML-DSA-87 expanded  no-prefix vectors=59 (valid 54, invalid 5)  match=54  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+  INVALID ACCEPTED     [expanded] tcId=52 InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+  INVALID ACCEPTED     [expanded] tcId=53 InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+  INVALID ACCEPTED     [expanded] tcId=56 InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+  INVALID ACCEPTED     [expanded] tcId=57 InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+  INVALID ACCEPTED     [expanded] tcId=47 InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+  INVALID ACCEPTED     [expanded] tcId=48 InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+-- ML-DSA-44, signing and verifying an empty message (empty_message.c)
+   no-prefix, 00 00:   gcry_sexp_build: success   gcry_pk_sign: success   gcry_pk_verify: success
+   plain, empty value: gcry_sexp_build: success   gcry_pk_sign: Invalid object   gcry_pk_verify (signature made above): Invalid object
+
+########## libgcrypt 1.12.4
+   sha256 d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e  libgcrypt-1.12.4.tar.bz2
+   Good signature from "Werner Koch (dist signing 2020)" [unknown]
+-- ML-KEM
+libgcrypt 1.12.4               ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=108, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=2, valid fails=0
+libgcrypt 1.12.4               ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=112, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=2, valid fails=0
+libgcrypt 1.12.4               ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=116, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=2, valid fails=0
+    300   INVALID ACCEPTED  [encaps]   Public key not reduced
+     36   INVALID ACCEPTED  [encaps]   ModulusOverflow
+      3   INVALID ACCEPTED  [expanded dk]   Decapsulation key with corrupted hash InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   Decapsulation key with corrupted embedded encapsulation key InvalidDecapsulationKey
+-- reproducer (poc.c)
+   libgcrypt 1.12.4
+   
+   ML-DSA, context "ctx":          sign: success        verify: success
+   ML-DSA, no label:               sign: Invalid data     <- expected: success (empty context)
+   ML-DSA, empty label:            sign: Invalid data     <- expected: success (empty context)
+   ML-DSA, no-prefix + 00 00:      sign: success        verify: success
+     same signature, no label:                          verify: Invalid data   <- expected: success
+     same signature, empty label:                       verify: Invalid data   <- expected: success
+   
+   ML-KEM-768, untouched keys:                 success, secrets match
+   ML-KEM-768, encap, coefficient 4095 in ek:   success          <- expected: an error (modulus check)
+   ML-KEM-768, decap, H(ek) altered in dk:      success          <- expected: an error (hash check)
+-- ML-DSA verification, MODE=plain
+libgcrypt 1.12.4                   ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=75
+libgcrypt 1.12.4                   ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=77
+libgcrypt 1.12.4                   ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=69
+      3   valid rejected      z_max below the limit ValidSignature,BoundaryCondition
+      3   valid rejected      z_max above the limit ValidSignature,BoundaryCondition
+      3   valid rejected      valid signature with maximum (ω) hints BoundaryCondition
+      3   valid rejected      valid signature where one polynomial has zero hints BoundaryCondition
+      3   valid rejected      signing lowBits boundary in decompose special case (skip r0 adjustment) BoundaryCondition
+      3   valid rejected      signing lowBits boundary in decompose special case (r0 adjustment flipped) BoundaryCondition
+      3   valid rejected      signature that takes 9 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 8 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 7 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 6 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 5 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 4 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 31 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 3 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 29 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 27 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 26 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 25 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 24 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 23 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 22 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 21 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 20 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 2 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 19 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 18 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 17 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 16 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 15 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 14 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 13 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 12 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 11 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 10 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that takes 1 iteration(s) ValidSignature,ManySteps
+      3   valid rejected      signature that calls use_hint(1, 0) ValidSignature,BoundaryCondition,ZeroPublicKey
+      3   valid rejected      sample_in_ball requires 1 SHAKE blocks ValidSignature,ManySteps
+      3   valid rejected      sampleNTT samples the value q-1 during matrix A expansion BoundaryCondition
+      3   valid rejected      sampleNTT samples the value 0 during matrix A expansion BoundaryCondition
+      3   valid rejected      sampleNTT encounters the value q (rejected) during matrix A expansion BoundaryCondition
+      3   valid rejected      rej_ntt_poly (sample_uniform) requires 783 SHAKE bytes ValidSignature,ManySteps
+      3   valid rejected      rej_ntt_poly (sample_uniform) requires 5 SHAKE blocks ValidSignature,ManySteps
+      3   valid rejected      r0_max below the limit ValidSignature,BoundaryCondition
+      3   valid rejected      r0_max above the limit ValidSignature,BoundaryCondition
+      3   valid rejected      public key with t1 component set to zero ValidSignature,ZeroPublicKey
+      3   valid rejected      private key with s2 vector out of range ValidSignature,InvalidPrivateKey
+      3   valid rejected      private key with s1 vector out of range ValidSignature,InvalidPrivateKey
+      3   valid rejected      power_2_round returns a remainder of 4096 ValidSignature,BoundaryCondition
+      3   valid rejected      power_2_round returns a remainder of -4095 ValidSignature,BoundaryCondition
+      3   valid rejected      low_bits called on the edge case ValidSignature,BoundaryCondition
+      3   valid rejected      high_bits called on the edge case ValidSignature,BoundaryCondition
+      3   valid rejected      h_ones below the limit ValidSignature,BoundaryCondition
+      3   valid rejected      h_ones above the limit ValidSignature,BoundaryCondition
+      3   valid rejected      empty provided context ValidSignature
+      3   valid rejected      decompose coefficient mod 2*gamma2 = gamma2+2 during verification BoundaryCondition
+      3   valid rejected      decompose coefficient mod 2*gamma2 = gamma2+1 during verification BoundaryCondition
+      3   valid rejected      decompose coefficient mod 2*gamma2 = gamma2 during verification BoundaryCondition
+      3   valid rejected      centered_mod output is 1 during verification BoundaryCondition
+      3   valid rejected      centered_mod output is 0 (coefficient is multiple of 2*gamma2) during verification BoundaryCondition
+      3   valid rejected      centered_mod output is -1 during verification BoundaryCondition
+      3   valid rejected      baseline ValidSignature
+      2   valid rejected      signature that takes 39 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      signature that takes 34 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      signature that takes 32 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      signature that takes 30 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      signature that takes 28 iteration(s) ValidSignature,ManySteps
+      2   valid rejected      rej_bounded_poly (sample_uniform_eta) requires 2 SHAKE blocks ValidSignature,ManySteps
+      2   valid rejected      rej_bounded_poly (sample_uniform_eta) requires 149 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      valid signature wrongly rejected by a verifier that omits a reduction in the verification NTT path MissingReduction
+      1   valid rejected      signature that takes 44 iteration(s) ValidSignature,ManySteps
+      1   valid rejected      signature that takes 43 iteration(s) ValidSignature,ManySteps
+      1   valid rejected      signature that takes 37 iteration(s) ValidSignature,ManySteps
+      1   valid rejected      signature that takes 33 iteration(s) ValidSignature,ManySteps
+      1   valid rejected      sample_in_ball requires 91 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      sample_in_ball requires 76 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      sample_in_ball requires 61 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      rej_bounded_poly (sample_uniform_eta) requires 3 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      rej_bounded_poly (sample_uniform_eta) requires 277 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 30 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 2649 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 23 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 2093 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 16 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_s requires 1125 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 80 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 43101 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 280 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 23103 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 150 SHAKE blocks ValidSignature,ManySteps
+      1   valid rejected      expand_a requires 12330 SHAKE bytes ValidSignature,ManySteps
+      1   valid rejected      ct0_max below the limit ValidSignature,BoundaryCondition
+      1   valid rejected      ct0_max above the limit ValidSignature,BoundaryCondition
+-- ML-DSA verification, MODE=no-prefix
+libgcrypt 1.12.4                   ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+libgcrypt 1.12.4                   ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+libgcrypt 1.12.4                   ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+-- ML-DSA signing, MODE=plain
+libgcrypt 1.12.4                 ML-DSA-44 seed      plain   vectors=78 (valid 74, invalid 4)  match=3  random=0  INVALID ACCEPTED=0  valid rejected=71  different signatures=0  pk differs=0/3  rejected by the adapter=0  no interface=8
+libgcrypt 1.12.4                 ML-DSA-44 expanded  plain   vectors=66 (valid 61, invalid 5)  match=2  random=0  INVALID ACCEPTED=0  valid rejected=59  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=7
+libgcrypt 1.12.4                 ML-DSA-65 seed      plain   vectors=88 (valid 84, invalid 4)  match=3  random=0  INVALID ACCEPTED=0  valid rejected=81  different signatures=0  pk differs=0/3  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.4                 ML-DSA-65 expanded  plain   vectors=68 (valid 63, invalid 5)  match=2  random=0  INVALID ACCEPTED=0  valid rejected=61  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+libgcrypt 1.12.4                 ML-DSA-87 seed      plain   vectors=79 (valid 75, invalid 4)  match=3  random=0  INVALID ACCEPTED=0  valid rejected=72  different signatures=0  pk differs=0/3  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.4                 ML-DSA-87 expanded  plain   vectors=59 (valid 54, invalid 5)  match=2  random=0  INVALID ACCEPTED=0  valid rejected=52  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+    387   valid rejected, reason: gcry_pk_sign: Invalid data
+      9   valid rejected, reason: gcry_pk_sign: Invalid object
+-- ML-DSA signing, MODE=no-prefix
+libgcrypt 1.12.4                 ML-DSA-44 seed      no-prefix vectors=78 (valid 74, invalid 4)  match=74  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/74  rejected by the adapter=0  no interface=8
+libgcrypt 1.12.4                 ML-DSA-44 expanded  no-prefix vectors=66 (valid 61, invalid 5)  match=61  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=7
+libgcrypt 1.12.4                 ML-DSA-65 seed      no-prefix vectors=88 (valid 84, invalid 4)  match=84  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/84  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.4                 ML-DSA-65 expanded  no-prefix vectors=68 (valid 63, invalid 5)  match=63  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+libgcrypt 1.12.4                 ML-DSA-87 seed      no-prefix vectors=79 (valid 75, invalid 4)  match=75  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/75  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.4                 ML-DSA-87 expanded  no-prefix vectors=59 (valid 54, invalid 5)  match=54  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+  INVALID ACCEPTED     [expanded] tcId=52 InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+  INVALID ACCEPTED     [expanded] tcId=53 InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+  INVALID ACCEPTED     [expanded] tcId=56 InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+  INVALID ACCEPTED     [expanded] tcId=57 InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+  INVALID ACCEPTED     [expanded] tcId=47 InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+  INVALID ACCEPTED     [expanded] tcId=48 InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+-- ML-DSA-44, signing and verifying an empty message (empty_message.c)
+   no-prefix, 00 00:   gcry_sexp_build: success   gcry_pk_sign: success   gcry_pk_verify: success
+   plain, empty value: gcry_sexp_build: success   gcry_pk_sign: Invalid object   gcry_pk_verify (signature made above): Invalid object
+
+########## libgcrypt 1.12.5
+   sha256 e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd  libgcrypt-1.12.5.tar.bz2
+   Good signature from "Werner Koch (dist signing 2020)" [unknown]
+-- ML-KEM
+libgcrypt 1.12.5               ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+libgcrypt 1.12.5               ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+libgcrypt 1.12.5               ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+-- reproducer (poc.c)
+   libgcrypt 1.12.5
+   
+   ML-DSA, context "ctx":          sign: success        verify: success
+   ML-DSA, no label:               sign: success          <- expected: success (empty context)
+   ML-DSA, empty label:            sign: success          <- expected: success (empty context)
+   ML-DSA, no-prefix + 00 00:      sign: success        verify: success
+     same signature, no label:                          verify: success   <- expected: success
+     same signature, empty label:                       verify: success   <- expected: success
+   
+   ML-KEM-768, untouched keys:                 success, secrets match
+   ML-KEM-768, encap, coefficient 4095 in ek:   Invalid argument   <- expected: an error (modulus check)
+   ML-KEM-768, decap, H(ek) altered in dk:      Invalid argument   <- expected: an error (hash check)
+-- ML-DSA verification, MODE=plain
+libgcrypt 1.12.5                   ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=3
+libgcrypt 1.12.5                   ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=3
+libgcrypt 1.12.5                   ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=3
+      3   valid rejected      sampleNTT samples the value q-1 during matrix A expansion BoundaryCondition
+      3   valid rejected      sampleNTT samples the value 0 during matrix A expansion BoundaryCondition
+      3   valid rejected      sampleNTT encounters the value q (rejected) during matrix A expansion BoundaryCondition
+-- ML-DSA verification, MODE=no-prefix
+libgcrypt 1.12.5                   ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+libgcrypt 1.12.5                   ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+libgcrypt 1.12.5                   ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+-- ML-DSA signing, MODE=plain
+libgcrypt 1.12.5                 ML-DSA-44 seed      plain   vectors=78 (valid 74, invalid 4)  match=71  random=0  INVALID ACCEPTED=0  valid rejected=3  different signatures=0  pk differs=0/71  rejected by the adapter=0  no interface=8
+libgcrypt 1.12.5                 ML-DSA-44 expanded  plain   vectors=66 (valid 61, invalid 5)  match=61  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=7
+libgcrypt 1.12.5                 ML-DSA-65 seed      plain   vectors=88 (valid 84, invalid 4)  match=81  random=0  INVALID ACCEPTED=0  valid rejected=3  different signatures=0  pk differs=0/81  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.5                 ML-DSA-65 expanded  plain   vectors=68 (valid 63, invalid 5)  match=63  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+libgcrypt 1.12.5                 ML-DSA-87 seed      plain   vectors=79 (valid 75, invalid 4)  match=72  random=0  INVALID ACCEPTED=0  valid rejected=3  different signatures=0  pk differs=0/72  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.5                 ML-DSA-87 expanded  plain   vectors=59 (valid 54, invalid 5)  match=54  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+  INVALID ACCEPTED     [expanded] tcId=52 InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+  INVALID ACCEPTED     [expanded] tcId=53 InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+  INVALID ACCEPTED     [expanded] tcId=56 InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+  INVALID ACCEPTED     [expanded] tcId=57 InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+  INVALID ACCEPTED     [expanded] tcId=47 InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+  INVALID ACCEPTED     [expanded] tcId=48 InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+      9   valid rejected, reason: gcry_pk_sign: Invalid object
+-- ML-DSA signing, MODE=no-prefix
+libgcrypt 1.12.5                 ML-DSA-44 seed      no-prefix vectors=78 (valid 74, invalid 4)  match=74  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/74  rejected by the adapter=0  no interface=8
+libgcrypt 1.12.5                 ML-DSA-44 expanded  no-prefix vectors=66 (valid 61, invalid 5)  match=61  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=7
+libgcrypt 1.12.5                 ML-DSA-65 seed      no-prefix vectors=88 (valid 84, invalid 4)  match=84  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/84  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.5                 ML-DSA-65 expanded  no-prefix vectors=68 (valid 63, invalid 5)  match=63  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+libgcrypt 1.12.5                 ML-DSA-87 seed      no-prefix vectors=79 (valid 75, invalid 4)  match=75  random=0  INVALID ACCEPTED=0  valid rejected=0  different signatures=0  pk differs=0/75  rejected by the adapter=0  no interface=17
+libgcrypt 1.12.5                 ML-DSA-87 expanded  no-prefix vectors=59 (valid 54, invalid 5)  match=54  random=0  INVALID ACCEPTED=2  valid rejected=0  different signatures=0  pk differs=0/0  rejected by the adapter=0  no interface=10
+  INVALID ACCEPTED     [expanded] tcId=52 InvalidPrivateKey | private key with s1 vector out of range | signature of 2420 bytes
+  INVALID ACCEPTED     [expanded] tcId=53 InvalidPrivateKey | private key with s2 vector out of range | signature of 2420 bytes
+  INVALID ACCEPTED     [expanded] tcId=56 InvalidPrivateKey | private key with s1 vector out of range | signature of 3309 bytes
+  INVALID ACCEPTED     [expanded] tcId=57 InvalidPrivateKey | private key with s2 vector out of range | signature of 3309 bytes
+  INVALID ACCEPTED     [expanded] tcId=47 InvalidPrivateKey | private key with s1 vector out of range | signature of 4627 bytes
+  INVALID ACCEPTED     [expanded] tcId=48 InvalidPrivateKey | private key with s2 vector out of range | signature of 4627 bytes
+-- ML-DSA-44, signing and verifying an empty message (empty_message.c)
+   no-prefix, 00 00:   gcry_sexp_build: success   gcry_pk_sign: success   gcry_pk_verify: success
+   plain, empty value: gcry_sexp_build: success   gcry_pk_sign: Invalid object   gcry_pk_verify (signature made above): Invalid object

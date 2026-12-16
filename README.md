@@ -38,6 +38,7 @@ The notes and tests of every article are in [`advisories/`](advisories/) and [`t
 | 2026-12 | [HQC and Classic McEliece: AVX2 against reference](advisories/2026-hqc-mceliece-avx2-vs-reference/) | The optimized and reference variants agree on every vector and on altered ciphertexts and keys |
 | 2026-12 | [32-bit ARM: the same vectors under emulation](advisories/2026-arm32/) | wolfSSL, OpenSSL, liboqs and others, with their ARM assembly where they have it. Nothing specific to 32 bits |
 | 2026-12 | [Code reading for two patterns: test interfaces and input checks](advisories/2026-code-reading-two-patterns/) | Test-only deterministic interfaces reachable in production, and input checks that a secondary interface skips, across the major libraries |
+| 2026-12 | [libgcrypt before 1.12.5: ML-DSA with an empty context is refused, and ML-KEM keys are not checked](advisories/2026-libgcrypt-mldsa-mlkem/) | Fixed in 1.12.5. A zero-length ML-DSA message cannot be passed through the plain interface, a limit of its data format |
 
 ## Tests
 
@@ -66,6 +67,7 @@ The notes and tests of every article are in [`advisories/`](advisories/) and [`t
 | [`tests/hqc-mceliece`](tests/hqc-mceliece/) | Differential test of the reference and AVX2 variants of HQC and Classic McEliece in liboqs and PQClean |
 | [`tests/arm32`](tests/arm32/) | The Wycheproof vectors on 32-bit ARM builds, cross-compiled and run under emulation |
 | [`tests/code-reading`](tests/code-reading/) | The three runs that back the code-reading note: mlkem-native, Botan and NSS |
+| [`tests/libgcrypt`](tests/libgcrypt/) | Runs the Wycheproof ML-KEM vectors and ML-DSA verification and signing vectors against libgcrypt 1.11.3, 1.12.2, 1.12.4 and 1.12.5 |
 
 ## How this work is done
 
