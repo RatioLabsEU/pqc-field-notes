@@ -1,0 +1,158 @@
+Machine: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Wycheproof 65ca494727a5; pqc-edge-vectors b7069df87101, family E10
+
+########## Vectors with an input of the wrong length
+== Wycheproof
+mldsa_44   180 vectors; wrong length: context over 255 bytes 5, public key 4, signature 3
+           context over 255 bytes: tcId 5 140 141 142 143
+mldsa_65   210 vectors; wrong length: context over 255 bytes 5, public key 4, signature 3
+           context over 255 bytes: tcId 5 153 154 155 156
+mldsa_87   241 vectors; wrong length: context over 255 bytes 5, public key 4, signature 3
+           context over 255 bytes: tcId 5 166 167 168 169
+mlkem_512  470 vectors; wrong length: ciphertext 22, decapsulation key 2, encapsulation key 20, seed 20
+mlkem_768  475 vectors; wrong length: ciphertext 22, decapsulation key 2, encapsulation key 20, seed 20
+mlkem_1024 480 vectors; wrong length: ciphertext 22, decapsulation key 2, encapsulation key 20, seed 20
+== E10
+mldsa_44   18 vectors; wrong length: context over 255 bytes 2
+           context over 255 bytes: tcId 13 15
+mldsa_65   18 vectors; wrong length: context over 255 bytes 2
+           context over 255 bytes: tcId 13 15
+mldsa_87   18 vectors; wrong length: context over 255 bytes 2
+           context over 255 bytes: tcId 13 15
+
+########## ML-DSA contexts longer than 255 bytes
+== SymCrypt 286762b7730e
+SymCrypt                           ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+SymCrypt                           ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+SymCrypt                           ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+SymCrypt                           ML-DSA-44  vectors=18   INVALID ACCEPTED=0   valid rejected=0
+SymCrypt                           ML-DSA-65  vectors=18   INVALID ACCEPTED=0   valid rejected=0
+SymCrypt                           ML-DSA-87  vectors=18   INVALID ACCEPTED=0   valid rejected=0
+== liboqs 0.16.0 5a1a854b0dc9, build "dist"
+ML-DSA-44                  vectors=176 (valid 77, invalid 99, not applicable 4)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-44                  vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-65                  vectors=206 (valid 79, invalid 127, not applicable 4)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-65                  vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-87                  vectors=237 (valid 71, invalid 166, not applicable 4)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-87                  vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=0   valid rejected=0
+== liboqs 0.16.0 5a1a854b0dc9, build "generic"
+ML-DSA-44                  vectors=176 (valid 77, invalid 99, not applicable 4)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-44                  vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-65                  vectors=206 (valid 79, invalid 127, not applicable 4)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-65                  vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-87                  vectors=237 (valid 71, invalid 166, not applicable 4)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-87                  vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=0   valid rejected=0
+== PQClean 0586a824fc0d, ML-DSA clean
+PQCLEAN_MLDSA44_CLEAN      vectors=176 (valid 77, invalid 99, not applicable 4)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA44_CLEAN      vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA65_CLEAN      vectors=206 (valid 79, invalid 127, not applicable 4)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA65_CLEAN      vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA87_CLEAN      vectors=237 (valid 71, invalid 166, not applicable 4)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA87_CLEAN      vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=0   valid rejected=0
+== CONTROL: a copy of that PQClean code without its own check of the context length. The vectors that only
+   that check rejects must now be accepted; the program of ../major-libraries does not see it
+-- ML-DSA-44, program of adapter-lengths
+  INVALID ACCEPTED  tcId=5  context too long InvalidContext
+  INVALID ACCEPTED  tcId=140  invalid: 256-byte context signed with length byte 0x00 (len mod 256) InvalidContext
+PQCLEAN_MLDSA44_CLEAN      vectors=176 (valid 77, invalid 99, not applicable 4)   INVALID ACCEPTED=2   valid rejected=0
+  INVALID ACCEPTED  tcId=13  context of 257 bytes; the signature was made with its length byte wrapped to 1 InvalidContext
+  INVALID ACCEPTED  tcId=15  context of 512 bytes; the signature was made with its length byte wrapped to 0 InvalidContext
+PQCLEAN_MLDSA44_CLEAN      vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=2   valid rejected=0
+-- ML-DSA-44, program of major-libraries
+PQCLEAN_MLDSA44_CLEAN      vectors=171 (valid 77, invalid 94, not applicable 9)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA44_CLEAN      vectors=16 (valid 6, invalid 10, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+-- ML-DSA-65, program of adapter-lengths
+  INVALID ACCEPTED  tcId=5  context too long InvalidContext
+  INVALID ACCEPTED  tcId=153  invalid: 256-byte context signed with length byte 0x00 (len mod 256) InvalidContext
+PQCLEAN_MLDSA65_CLEAN      vectors=206 (valid 79, invalid 127, not applicable 4)   INVALID ACCEPTED=2   valid rejected=0
+  INVALID ACCEPTED  tcId=13  context of 257 bytes; the signature was made with its length byte wrapped to 1 InvalidContext
+  INVALID ACCEPTED  tcId=15  context of 512 bytes; the signature was made with its length byte wrapped to 0 InvalidContext
+PQCLEAN_MLDSA65_CLEAN      vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=2   valid rejected=0
+-- ML-DSA-65, program of major-libraries
+PQCLEAN_MLDSA65_CLEAN      vectors=201 (valid 79, invalid 122, not applicable 9)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA65_CLEAN      vectors=16 (valid 6, invalid 10, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+-- ML-DSA-87, program of adapter-lengths
+  INVALID ACCEPTED  tcId=5  context too long InvalidContext
+  INVALID ACCEPTED  tcId=166  invalid: 256-byte context signed with length byte 0x00 (len mod 256) InvalidContext
+PQCLEAN_MLDSA87_CLEAN      vectors=237 (valid 71, invalid 166, not applicable 4)   INVALID ACCEPTED=2   valid rejected=0
+  INVALID ACCEPTED  tcId=13  context of 257 bytes; the signature was made with its length byte wrapped to 1 InvalidContext
+  INVALID ACCEPTED  tcId=15  context of 512 bytes; the signature was made with its length byte wrapped to 0 InvalidContext
+PQCLEAN_MLDSA87_CLEAN      vectors=18 (valid 6, invalid 12, not applicable 0)   INVALID ACCEPTED=2   valid rejected=0
+-- ML-DSA-87, program of major-libraries
+PQCLEAN_MLDSA87_CLEAN      vectors=232 (valid 71, invalid 161, not applicable 9)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA87_CLEAN      vectors=16 (valid 6, invalid 10, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+
+########## AWS-LC through its EVP_PKEY interface
+== AWS-LC 784feabf5fe3, EVP_PKEY interface
+  the library refuses a public key of 1311 bytes
+  the library refuses a public key of 1313 bytes
+  the library refuses a public key of 1313 bytes
+  the library refuses a public key of 1311 bytes
+AWS-LC (EVP_PKEY)                  ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+  the library refuses a public key of 1951 bytes
+  the library refuses a public key of 1953 bytes
+  the library refuses a public key of 1953 bytes
+  the library refuses a public key of 1951 bytes
+AWS-LC (EVP_PKEY)                  ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+  the library refuses a public key of 2591 bytes
+  the library refuses a public key of 2593 bytes
+  the library refuses a public key of 2593 bytes
+  the library refuses a public key of 2591 bytes
+AWS-LC (EVP_PKEY)                  ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC (EVP_PKEY)                  ML-DSA-44  vectors=18   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC (EVP_PKEY)                  ML-DSA-65  vectors=18   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC (EVP_PKEY)                  ML-DSA-87  vectors=18   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC (EVP_PKEY)              ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC (EVP_PKEY)              ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC (EVP_PKEY)              ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+
+########## ML-KEM seeds that are not 64 bytes long
+== OpenSSL 354f1cf64842, BoringSSL 12cb59022ae9, wolfSSL f10bbcc7a15e, SymCrypt 286762b7730e,
+   AWS-LC 784feabf5fe3, bcprov-jdk18on-1.87.jar, go1.27.3, CIRCL v1.6.6-0.20261116231535-31be93db4772
+OpenSSL            ML-KEM-512  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 180, accepted 180
+OpenSSL            ML-KEM-768  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 181, accepted 181
+OpenSSL            ML-KEM-1024 seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 182, accepted 182
+BoringSSL          ML-KEM-512  not in the library
+BoringSSL          ML-KEM-768  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 181, accepted 181
+BoringSSL          ML-KEM-1024 seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 182, accepted 182
+wolfSSL            ML-KEM-512  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 180, accepted 180
+wolfSSL            ML-KEM-768  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 181, accepted 181
+wolfSSL            ML-KEM-1024 seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 182, accepted 182
+SymCrypt           ML-KEM-512  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 180, accepted 180
+SymCrypt           ML-KEM-768  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 181, accepted 181
+SymCrypt           ML-KEM-1024 seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 182, accepted 182
+AWS-LC (EVP_PKEY)  ML-KEM-512  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 180, accepted 180
+AWS-LC (EVP_PKEY)  ML-KEM-768  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 181, accepted 181
+AWS-LC (EVP_PKEY)  ML-KEM-1024 seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 182, accepted 182
+Bouncy Castle      ML-KEM-512  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 180, accepted 180
+Bouncy Castle      ML-KEM-768  seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 181, accepted 181
+Bouncy Castle      ML-KEM-1024 seeds of the wrong length: 20, refused 20, ACCEPTED=0 | of 64 bytes: 182, accepted 182
+Go crypto/mlkem ML-KEM-768     seeds of the wrong length: 20, refused 20 (0 with a panic), ACCEPTED=0 | of 64 bytes: 181, accepted 181
+Go crypto/mlkem ML-KEM-1024    seeds of the wrong length: 20, refused 20 (0 with a panic), ACCEPTED=0 | of 64 bytes: 182, accepted 182
+CIRCL ML-KEM-512               seeds of the wrong length: 20, refused 20 (20 with a panic), ACCEPTED=0 | of 64 bytes: 180, accepted 180
+CIRCL ML-KEM-768               seeds of the wrong length: 20, refused 20 (20 with a panic), ACCEPTED=0 | of 64 bytes: 181, accepted 181
+CIRCL ML-KEM-1024              seeds of the wrong length: 20, refused 20 (20 with a panic), ACCEPTED=0 | of 64 bytes: 182, accepted 182
+== CONTROL: the same seeds cut or padded with zeros to 64 bytes. All must be accepted
+OpenSSL            ML-KEM-512  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 180, accepted 180
+OpenSSL            ML-KEM-768  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 181, accepted 181
+OpenSSL            ML-KEM-1024 seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 182, accepted 182
+BoringSSL          ML-KEM-512  not in the library
+BoringSSL          ML-KEM-768  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 181, accepted 181
+BoringSSL          ML-KEM-1024 seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 182, accepted 182
+wolfSSL            ML-KEM-512  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 180, accepted 180
+wolfSSL            ML-KEM-768  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 181, accepted 181
+wolfSSL            ML-KEM-1024 seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 182, accepted 182
+SymCrypt           ML-KEM-512  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 180, accepted 180
+SymCrypt           ML-KEM-768  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 181, accepted 181
+SymCrypt           ML-KEM-1024 seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 182, accepted 182
+AWS-LC (EVP_PKEY)  ML-KEM-512  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 180, accepted 180
+AWS-LC (EVP_PKEY)  ML-KEM-768  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 181, accepted 181
+AWS-LC (EVP_PKEY)  ML-KEM-1024 seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 182, accepted 182
+Bouncy Castle      ML-KEM-512  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 180, accepted 180
+Bouncy Castle      ML-KEM-768  seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 181, accepted 181
+Bouncy Castle      ML-KEM-1024 seeds of the wrong length: 20, refused 0, ACCEPTED=20 | of 64 bytes: 182, accepted 182
+Go crypto/mlkem ML-KEM-768     seeds of the wrong length: 20, refused 0 (0 with a panic), ACCEPTED=20 | of 64 bytes: 181, accepted 181
+Go crypto/mlkem ML-KEM-1024    seeds of the wrong length: 20, refused 0 (0 with a panic), ACCEPTED=20 | of 64 bytes: 182, accepted 182
+CIRCL ML-KEM-512               seeds of the wrong length: 20, refused 0 (0 with a panic), ACCEPTED=20 | of 64 bytes: 180, accepted 180
+CIRCL ML-KEM-768               seeds of the wrong length: 20, refused 0 (0 with a panic), ACCEPTED=20 | of 64 bytes: 181, accepted 181
+CIRCL ML-KEM-1024              seeds of the wrong length: 20, refused 0 (0 with a panic), ACCEPTED=20 | of 64 bytes: 182, accepted 182
