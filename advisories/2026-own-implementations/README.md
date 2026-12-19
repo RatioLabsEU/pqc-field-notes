@@ -1,8 +1,10 @@
 # ML-KEM and ML-DSA outside the large C libraries: 30 implementations
 
-One of the ten implementations with findings is still in coordinated disclosure and is not in this note; it will be added when its date passes.
+One of the ten implementations with findings is not in this note: it is in coordinated disclosure.
 
 **Update, 16 December 2026.** libgcrypt, held back until now for the same reason, has [its own note](../2026-libgcrypt-mldsa-mlkem/).
+
+**Update, 19 December 2026.** `cipherlib` 0.10.0 (17 December 2026) checks the hash of the encapsulation key stored in the decapsulation key. Nettle merged the public key checks and a return value for its ML-KEM functions on 16 December 2026 (merge request 71). Both were read, in the changelog and in the merge request, and not run again. The results below are those of the versions in the tables.
 
 ## Summary
 

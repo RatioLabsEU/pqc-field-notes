@@ -1,5 +1,7 @@
 # SSH hybrid post-quantum key exchange (RFC 10042): conformance of ten implementations
 
+**Update, 19 December 2026.** Dropbear 2026.95 (9 December 2026) validates the ML-KEM key before encapsulating, and Erlang/OTP 29.2 (9 December 2026) has the fix described in point 2. Both were read in the releases and not run again. The results below are those of the versions in the table.
+
 ## Summary
 
 We tested the hybrid key exchange of RFC 10042 in ten SSH implementations, as client and as server, with a hand-written test peer that sends one defect at a time. These are conformance tests with defined cases, not fuzzing: each case has the response that the standard fixes.

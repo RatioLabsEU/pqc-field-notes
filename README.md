@@ -18,6 +18,10 @@ Every result here comes with the code that produced it.
 
 The notes and tests of every article are in [`advisories/`](advisories/) and [`tests/`](tests/), listed below. Each article has a page under [`articles/`](articles/) that says which ones are its own.
 
+## Results
+
+The [results table](RESULTS.md) gives the state of each result on 19 December 2026. The [project page](https://ratiolabs.eu/research/pqc-field-notes/) has the summary and Report 1, which covers November and December 2026.
+
 ## Notes
 
 | Date | Note | Summary |
@@ -32,7 +36,7 @@ The notes and tests of every article are in [`advisories/`](advisories/) and [`t
 | 2026-11 | [SLH-DSA: libbitcoinpqc and PQMagic do not interoperate with FIPS 205 implementations](advisories/2026-slhdsa-interoperability/) | Two libraries documented as SLH-DSA (FIPS 205) produced signatures that a conforming implementation rejected, and the other way round. Both fixed since (27 and 30 November 2026). Not a security weakness |
 | 2026-12 | [ML-KEM key exchange in TLS 1.3: hybrid and pure groups in eight implementations](advisories/2026-tls13-mlkem-key-exchange-conformance/) | Malformed key shares against RFC 10024 and the pure ML-KEM draft. All eight abort; the OpenSSL and BoringSSL clients send `internal_error` where `illegal_parameter` is required |
 | 2026-12 | [Hybrid ML-KEM in TLS 1.3: the releases that are actually installed](advisories/2026-tls13-hybrid-older-releases/) | The same cases against first releases and distribution versions. Go, GnuTLS, NSS and rustls behave as today; OpenSSL 3.5.0 and wolfSSL up to 5.9.0 had defects that are fixed upstream |
-| 2026-12 | [SSH hybrid post-quantum key exchange (RFC 10042): conformance of ten implementations](advisories/2026-ssh-hybrid-kex-conformance/) | The Dropbear server skips the mandatory encapsulation key check; no security effect found. Only wolfSSH always sends the disconnect message the RFC requires |
+| 2026-12 | [SSH hybrid post-quantum key exchange (RFC 10042): conformance of ten implementations](advisories/2026-ssh-hybrid-kex-conformance/) | The Dropbear server skipped the mandatory encapsulation key check, fixed in 2026.95; no security effect found. Only wolfSSH always sends the disconnect message the RFC requires |
 | 2026-12 | [ML-DSA signing and SLH-DSA: no discrepancy with the public vectors](advisories/2026-mldsa-signing-and-slhdsa/) | Wycheproof signing vectors and NIST ACVP SLH-DSA vectors. No discrepancy; a table of who checks an expanded private key on import |
 | 2026-12 | [ML-KEM: in wolfSSL 5.8.0 and 5.8.2 built with `--enable-intelasm`, the rejection secret does not depend on the key](advisories/2026-wolfssl-mlkem-rejection-secret/) | Fixed by wolfSSL in 5.8.4, a year before we looked, without an advisory. Not in a default build |
 | 2026-12 | [HQC and Classic McEliece: AVX2 against reference](advisories/2026-hqc-mceliece-avx2-vs-reference/) | The optimized and reference variants agree on every vector and on altered ciphertexts and keys |

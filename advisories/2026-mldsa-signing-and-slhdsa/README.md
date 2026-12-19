@@ -1,6 +1,6 @@
 # ML-DSA signing and SLH-DSA: no discrepancy with the public vectors
 
-One implementation that we also tested is not in this note while an earlier report to its maintainers is in coordinated disclosure. It will be added when that date passes.
+One implementation that we also tested is not in this note: an earlier report to its maintainers is in coordinated disclosure.
 
 **Update, 16 December 2026.** libgcrypt, held back until now for the same reason, is in the table on expanded private keys. Its signing results and tests are in [its own note](../2026-libgcrypt-mldsa-mlkem/).
 
