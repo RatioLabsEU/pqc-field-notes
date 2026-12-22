@@ -1,16 +1,18 @@
 # ML-KEM and ML-DSA outside the large C libraries: 30 implementations
 
-One of the ten implementations with findings is not in this note: it is in coordinated disclosure.
+Two of the ten implementations with findings were held back while they were in coordinated disclosure. The updates below add them.
 
 **Update, 16 December 2026.** libgcrypt, held back until now for the same reason, has [its own note](../2026-libgcrypt-mldsa-mlkem/).
 
 **Update, 19 December 2026.** `cipherlib` 0.10.0 (17 December 2026) checks the hash of the encapsulation key stored in the decapsulation key. Nettle merged the public key checks and a return value for its ML-KEM functions on 16 December 2026 (merge request 71). Both were read, in the changelog and in the merge request, and not run again. The results below are those of the versions in the tables.
 
+**Update, 22 December 2026.** `Waher.Security.PQC`, the other implementation held back, is section 6 below. Version 1.3.0 has the fix, and we ran the vectors against it.
+
 ## Summary
 
 Language runtimes and package registries now carry many independent implementations of ML-KEM (FIPS 203) and ML-DSA (FIPS 204). We ran the Wycheproof vectors (C2SP/wycheproof at `65ca494727a5`) against 30 of them through their public interfaces.
 
-Twenty gave the expected result for every vector. Ten did not. All the discrepancies are in current releases, or in code not yet released, and all are low severity: none discloses key material. Eight of the ten are described below.
+Twenty gave the expected result for every vector. Ten did not. All the discrepancies were in current releases, or in code not yet released, when we ran the vectors, and all are low severity: none discloses key material. Nine of the ten are described below; libgcrypt has its own note.
 
 ## Conformant
 
@@ -76,6 +78,12 @@ Everything else in `gmsm` is conformant, with assembly and with the pure Go buil
 
 ML-DSA rejects valid signatures whose context is 254 or 255 bytes long. This was reported on 27 October 2026 in [backbone-hq/pqcrypto-rust#1](https://github.com/backbone-hq/pqcrypto-rust/issues/1), before we ran our tests. We mention it only because it appears in our results; the finding is not ours.
 
+### 6. `Waher.Security.PQC` 1.2.0 (NuGet): the encapsulation key check covers one polynomial
+
+`ML_KEM.Encapsulate` checks that the coefficients of the encapsulation key are below q, as FIPS 203 section 7.2 asks, but only in the first 384 bytes, which hold the first of the k polynomials. A key with an out-of-range coefficient in a later polynomial is accepted: 4 / 8 / 12 of the invalid Wycheproof encapsulation keys for ML-KEM-512 / -768 / -1024, the `ModulusOverflow` vectors whose bad coefficient is outside the first block. Every other ML-KEM vector gives the expected result, and so does ML-DSA verification.
+
+Reported by private mail on 20 November 2026, as the project's security policy asks. The maintainer fixed it the same day ([commit `48924b5a`](https://github.com/PeterWaher/IoTGateway/commit/48924b5a2add6266247bce43bb07fde35d435e78)), and version 1.3.0, on NuGet since 18 December 2026, has the fix. We ran the same vectors against 1.3.0 on 22 December 2026: the 24 keys are rejected and no other result changes. Version 1.2.0, run next to it, still accepts them.
+
 ## What repeats
 
 1. The decapsulation key hash check is missing (four implementations here).
@@ -84,7 +92,7 @@ ML-DSA rejects valid signatures whose context is 254 or 255 bytes long. This was
 
 ## Reports
 
-- `gmsm` was told through public issues, and the Nettle maintainer by mail.
+- `gmsm` was told through public issues, and the Nettle maintainer and the maintainer of `Waher.Security.PQC` by mail.
 - Zig and libsodium do not accept reports produced with AI assistance. This work is AI-assisted, so we filed nothing with them, and this note is the record.
 - Keeper Security takes reports only through a bounty platform that requires an account and its own terms. For a low-severity finding we did not consider that proportionate.
 - `cipherlib` documents the gap in its own source; `quick-mlkem768` has no public repository or contact.

@@ -1,8 +1,10 @@
 # ML-DSA signing and SLH-DSA: no discrepancy with the public vectors
 
-One implementation that we also tested is not in this note: an earlier report to its maintainers is in coordinated disclosure.
+Two implementations that we also tested were held back while earlier reports to their maintainers were in coordinated disclosure. The updates below add them.
 
 **Update, 16 December 2026.** libgcrypt, held back until now for the same reason, is in the table on expanded private keys. Its signing results and tests are in [its own note](../2026-libgcrypt-mldsa-mlkem/).
+
+**Update, 22 December 2026.** `Waher.Security.PQC` (NuGet), the other implementation held back, is in the table on expanded private keys. Its signatures match the expected ones in versions 1.2.0 and 1.3.0, with the message and with an external `mu`; the results are in `tests/mldsa-signing/results/nuget-waher.log`.
 
 ## Summary
 
@@ -17,7 +19,7 @@ Where the implementations differ is in whether an expanded ML-DSA private key is
 | Part | Vectors | Implementations |
 |---|---|---|
 | ML-DSA signing, C and C++ | Wycheproof (C2SP/wycheproof at `65ca494727a5`), `mldsa_NN_sign_seed_test.json` and `mldsa_NN_sign_noseed_test.json`: 159 / 183 / 165 vectors for ML-DSA-44 / -65 / -87 | wolfSSL (development branch at `511ea63482eb`, three processor modes), OpenSSL `354f1cf64842`, BoringSSL `12cb59022ae9`, AWS-LC `784feabf5fe3`, SymCrypt `286762b7730e`, liboqs 0.16.0, Botan `3a5a820fa54e`, leancrypto 1.9.1 |
-| ML-DSA signing, other languages | The same | Go `crypto/mldsa` (Go 1.27.3), CIRCL `31be93db4772`, Bouncy Castle Java 1.87 and C# 2.7.0 / 2.8.0-beta.349, OpenJDK 24 to 27, RustCrypto `ml-dsa` 0.1.2, libcrux 0.0.12, Zig 0.16.0, 0.17.1 and 0.18.0-dev, `@noble/post-quantum` 0.7.1, `noqtis` 0.2.2, `@theqrl/mldsa87` 2.2.0, `dilithium-py` 1.5.1, `pqcrypto` 1.0.0 (PyPI), `tink-go` v2.9.0, `gmsm` v0.45.4, `cryptoxide` 0.6.7, `purecrypto` 0.10.6, `macula-mldsa` 0.3.0, SwiftDilithium 3.6.0, `paragonie/pqcrypto_compat` 0.3.4, `pqcrypto` 0.4.4 (Dart) |
+| ML-DSA signing, other languages | The same | Go `crypto/mldsa` (Go 1.27.3), CIRCL `31be93db4772`, Bouncy Castle Java 1.87 and C# 2.7.0 / 2.8.0-beta.349, OpenJDK 24 to 27, RustCrypto `ml-dsa` 0.1.2, libcrux 0.0.12, Zig 0.16.0, 0.17.1 and 0.18.0-dev, `@noble/post-quantum` 0.7.1, `noqtis` 0.2.2, `@theqrl/mldsa87` 2.2.0, `dilithium-py` 1.5.1, `pqcrypto` 1.0.0 (PyPI), `tink-go` v2.9.0, `gmsm` v0.45.4, `cryptoxide` 0.6.7, `purecrypto` 0.10.6, `macula-mldsa` 0.3.0, SwiftDilithium 3.6.0, `paragonie/pqcrypto_compat` 0.3.4, `pqcrypto` 0.4.4 (Dart), `Waher.Security.PQC` 1.2.0 and 1.3.0 |
 | SLH-DSA, C and C++ | NIST ACVP (usnistgov/ACVP-Server at `975de31eb83d`): 120 keyGen, 624 sigGen and 504 sigVer vectors over the 12 parameter sets; 15 edge cases of our own per parameter set | SPHINCS+ reference code (branch `bas/fips205` at `ef36d20ff358`), OpenSSL, BoringSSL, wolfSSL (three processor modes), liboqs 0.16.0, Botan, leancrypto 1.9.1, at the commits above |
 | SLH-DSA, other languages | The same NIST files (at `a7f283cdc87d`, where they are unchanged); 11 edge cases of our own per parameter set | Bouncy Castle Java 1.87 and C# 2.7.0, CIRCL v1.6.5, `gmsm` v0.45.4, `go-slh-dsa` v0.1.0 (Trail of Bits), RustCrypto `slh-dsa` 0.1.0 and 0.2.0-rc.5, `fips205` 0.5.0, `purecrypto` 0.10.6, `@noble/post-quantum` 0.7.1, `SLH-DSA` 0.2.5 and `pqcrypto` 1.0.0 (PyPI), `pqcrypto` 0.4.4 (Dart), SwiftSPHINCS 3.5.0 |
 
@@ -39,7 +41,7 @@ For each parameter set, Wycheproof includes two expanded private keys in which o
 | Behaviour | Implementations |
 |---|---|
 | Rejects the key | wolfSSL, OpenSSL, AWS-LC, SymCrypt, Botan, `@noble/post-quantum` 0.7.1, `noqtis`, `@theqrl/mldsa87`, `gmsm`, `cryptoxide`, `purecrypto`, RustCrypto `ml-dsa` (its import function, marked deprecated, panics), Zig 0.18.0-dev |
-| Signs with it | liboqs 0.16.0, leancrypto 1.9.1, libgcrypt 1.12.5, CIRCL, Bouncy Castle Java 1.87 and C# 2.7.0 / 2.8.0-beta.349, OpenJDK 24 to 27, libcrux 0.0.12, Zig 0.16.0 and 0.17.1, `dilithium-py`, `pqcrypto` (PyPI), `macula-mldsa`, SwiftDilithium, `pqcrypto` (Dart) |
+| Signs with it | liboqs 0.16.0, leancrypto 1.9.1, libgcrypt 1.12.5, CIRCL, Bouncy Castle Java 1.87 and C# 2.7.0 / 2.8.0-beta.349, OpenJDK 24 to 27, libcrux 0.0.12, Zig 0.16.0 and 0.17.1, `dilithium-py`, `pqcrypto` (PyPI), `macula-mldsa`, SwiftDilithium, `pqcrypto` (Dart), `Waher.Security.PQC` 1.2.0 and 1.3.0 |
 | No interface to import an expanded key | BoringSSL, Go `crypto/mldsa`, `tink-go`, `paragonie/pqcrypto_compat` |
 
 **FIPS 204 does not require this check.** Section 7.2 notes that malformed inputs can make skDecode return values outside the correct range, and concludes that "skDecode should only be run on inputs that come from trusted sources". That is a "should", addressed to the caller. Signing with such a key is therefore not a conformance failure.

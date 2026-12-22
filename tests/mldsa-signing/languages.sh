@@ -11,7 +11,8 @@
 #               ReleaseFast
 #   npm         @noble/post-quantum 0.7.1, @theqrl/mldsa87 2.2.0 and noqtis 0.2.2, from npm
 #   python      dilithium-py 1.5.1 and pqcrypto 1.0.0, from PyPI
-#   nuget       BouncyCastle.Cryptography from nuget.org, 2.7.0 or the versions in BC_VERSIONS
+#   nuget       BouncyCastle.Cryptography from nuget.org, 2.7.0 or the versions in BC_VERSIONS; Waher.Security.PQC,
+#               1.2.0 and 1.3.0 or the versions in WAHER_VERSIONS
 #   go-small    tink-go v2.9.0 and gmsm v0.45.4 (gmsm with its assembly and with -tags purego)
 #   rust-small  cryptoxide 0.6.7, purecrypto 0.10.6 and macula-mldsa 0.3.0, from crates.io
 #   swift       SwiftDilithium 3.6.0, with the Linux platform shim in swift/shim/
@@ -281,9 +282,10 @@ print(f"#### {d.name} {d.version} (wheel {w}, Python {sys.version.split()[0]}, f
 }
 
 # ---------------------------------------------------------------------------------------------------------------------
-# NuGet: BouncyCastle.Cryptography (versions in BC_VERSIONS), built for net10.0.
+# NuGet: BouncyCastle.Cryptography (versions in BC_VERSIONS) and Waher.Security.PQC (versions in WAHER_VERSIONS; default
+# 1.2.0 and 1.3.0), built for net10.0.
 lang_nuget() {
-    local VER D J f
+    local VER D J M f
     l_start || return 1
     export NUGET_PACKAGES="$LW/nuget" DOTNET_CLI_HOME="$LW/dotnet-home" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
     echo "#### dotnet $(dotnet --version), runtime $(dotnet --list-runtimes | grep -o 'NETCore.App 10[^ ]*' | head -1)"
@@ -297,6 +299,20 @@ lang_nuget() {
             dotnet "$D/bin/SignNuget.dll" "$LV/sign_$J.txt" "$J" >"$LO/nuget-bc-$VER-$J.out" 2>"$LO/nuget-bc-$VER-$J.err"
             [ "$J" = 44 ] && sed 's/^/   /' "$LO/nuget-bc-$VER-$J.err" | head -3
             l_classify "$LO/nuget-bc-$VER-$J.out" "$J" "bc $VER ML-DSA-$J (msg)"
+        done
+    done
+    for VER in ${WAHER_VERSIONS:-1.2.0 1.3.0}; do
+        D="$LSRC/nuget-waher-$VER"; rm -rf "$D"; mkdir -p "$D" && cp "$HERE/nuget/Program.cs" "$HERE/nuget/SignNuget.csproj" "$D/"
+        ( cd "$D" && dotnet build -c Release -nologo -v q -p:WaherVersion="$VER" -o "$D/bin" ) >"$LO/nuget-build-waher-$VER.log" 2>&1 \
+            || { echo "## DOES NOT BUILD with Waher.Security.PQC $VER"; grep -E 'error' "$LO/nuget-build-waher-$VER.log" | sort -u | head -20; continue; }
+        for f in "$NUGET_PACKAGES"/waher.security.pqc/"$VER"/*.nupkg.sha512; do echo "   nuget.org waher.security.pqc/$VER sha512(base64)=$(cat "$f")"; done
+        for M in msg mu; do
+            echo "## waher, mode $M"
+            for J in 44 65 87; do
+                dotnet "$D/bin/SignNuget.dll" "$LV/sign_$J.txt" "$J" waher "$M" >"$LO/nuget-waher-$VER-$M-$J.out" 2>"$LO/nuget-waher-$VER-$M-$J.err"
+                [ "$J" = 44 ] && [ "$M" = msg ] && sed 's/^/   /' "$LO/nuget-waher-$VER-$M-$J.err" | head -3
+                l_classify "$LO/nuget-waher-$VER-$M-$J.out" "$J" "waher $VER ML-DSA-$J ($M)"
+            done
         done
     done
 }

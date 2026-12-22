@@ -1,12 +1,24 @@
-// Wycheproof ML-KEM vectors against KyberNET (NuGet package with its own implementation), through its public interface.
-// Usage:  dotnet run -c Release -- <directory with mlkem_*.txt>
+// Wycheproof ML-KEM and ML-DSA vectors against NuGet packages with their own implementation, through their public
+// interface.
+// Usage:  dotnet run -c Release -- <waher|kybernet> <directory with mlkem_*.txt and mldsa_*.txt>
 //
 // Vector format (hex, fields separated by "|"), produced by mlkem_to_text.py:
 //   D|tcId|result|seed d||z|ek|c|K|comment     generate the key from the seed and decapsulate c
 //   E|tcId|result|m|ek|c|K|comment             encapsulate with ek and the randomness m
 //   X|tcId|result|dk|c|K||comment              decapsulate with the expanded decapsulation key
+// and, for ML-DSA verification, produced by wycheproof_to_text.py:
+//   tcId|result|public key|message|context|signature|comment
 //
-// Return conventions, read in the package's source code:
+// Return conventions, read in each package's source code:
+//   Waher.Security.PQC (IoTGateway, Security/Waher.Security.PQC/ML_KEM.cs and ML_DSA.cs):
+//     ML_KEM.KeyGen_FromSeed(d||z, false) -> ML_KEM_Keys (EncapsulationKey, DecapsulationKey).
+//     Encapsulate(ek) -> ML_KEM_Encapsulation (SharedSecret, CipherText) with internal randomness: it shows whether the
+//       key is accepted. Encapsulate_Internal(ek, m) is Algorithm 17 of FIPS 203 without the key checks (which are in
+//       Encapsulate); it is used only for the valid vectors, to compare c and K with the vector's randomness.
+//     Decapsulate(dk, c) -> K (checks the length and the hash H(ek) and calls Decapsulate_Internal).
+//     All of them throw ArgumentException when they reject.
+//     ML_DSA.Verify(pk, message, signature, context) -> bool (true = valid signature); it returns false if the key or
+//     the signature cannot be decoded or the context is longer than 255 bytes.
 //   KyberNET (github.com/MirceaMelinte/KyberNET): ML-KEM only.
 //     There is no key generation from a seed, but KyberKeyGenerator.Generate(parameters, IRandomProvider) and
 //     KyberEncapsulationKey.Encapsulate(IRandomProvider) take their randomness from a public interface: they are given a
@@ -27,6 +39,7 @@ using System.Reflection;
 using KyberNET;
 using KyberNET.Constants;
 using KyberNET.Keys;
+using Waher.Security.PQC;
 
 // Randomness provider that delivers, in order, the blocks it is given (public IRandomProvider interface of KyberNET).
 sealed class FixedRandom : IRandomProvider
@@ -67,18 +80,44 @@ static class P
 
     static void Main(string[] a)
     {
-        if (a.Length < 1) { Console.WriteLine("Usage: dotnet run -c Release -- <vector directory>"); Environment.Exit(2); }
-        string dir = a[0];
-        foreach (var p in new[] { 512, 768, 1024 }) TestKem(new KyberNet(p), dir, p);
+        if (a.Length < 2 || (a[0] != "waher" && a[0] != "kybernet")) { Console.WriteLine("Usage: dotnet run -c Release -- <waher|kybernet> <vector directory>"); Environment.Exit(2); }
+        string pkg = a[0], dir = a[1];
+        foreach (var p in new[] { 512, 768, 1024 })
+        {
+            if (pkg == "waher") TestKem(new WaherKem(p), dir, p);
+            else TestKem(new KyberNet(p), dir, p);
+        }
+        if (pkg == "waher")
+            foreach (var p in new[] { 44, 65, 87 }) TestDsa(p, dir);
     }
 
     abstract class Adapter
     {
         public abstract string Name { get; }
         public abstract Res Seed(byte[] seed, byte[] c);
-        public abstract Res Encaps(byte[] ek, byte[] m);
+        public abstract Res Encaps(byte[] ek, byte[] m, bool compare);
         public abstract Res DecapsDk(byte[] dk, byte[] c);
         public int OtherSet;       // times FromBytes returned another parameter set
+    }
+
+    sealed class WaherKem : Adapter
+    {
+        readonly ML_KEM kem;
+        public WaherKem(int p) { kem = p == 512 ? ML_KEM.ML_KEM_512 : p == 768 ? ML_KEM.ML_KEM_768 : ML_KEM.ML_KEM_1024; }
+        public override string Name => "Waher.Security.PQC " + Version(typeof(ML_KEM).Assembly);
+        public override Res Seed(byte[] seed, byte[] c)
+        {
+            var k = kem.KeyGen_FromSeed(seed, false);
+            return new Res(true, Ek: k.EncapsulationKey, K: kem.Decapsulate(k.DecapsulationKey, c));
+        }
+        public override Res Encaps(byte[] ek, byte[] m, bool compare)
+        {
+            kem.Encapsulate(ek);                                // normal interface: if it throws, the key was rejected
+            if (!compare) return new Res(true);
+            var r = kem.Encapsulate_Internal(ek, m);            // the same computation with the vector's randomness
+            return new Res(true, C: r.CipherText, K: r.SharedSecret);
+        }
+        public override Res DecapsDk(byte[] dk, byte[] c) => new Res(true, K: kem.Decapsulate(dk, c));
     }
 
     sealed class KyberNet : Adapter
@@ -96,7 +135,7 @@ static class P
             if (!Mine(ct.Parameter)) return new Res(false, Err: "c of another set");
             return new Res(true, Ek: kp.EncapsulationKey.FullBytes, K: kp.DecapsulationKey.Decapsulate(ct));
         }
-        public override Res Encaps(byte[] ek, byte[] m)
+        public override Res Encaps(byte[] ek, byte[] m, bool compare)
         {
             var key = KyberEncapsulationKey.FromBytes(ek);
             if (!Mine(key.Parameter)) return new Res(false, Err: "ek of another set");
@@ -130,7 +169,7 @@ static class P
             }
             else if (t == 1)
             {
-                r = Call(() => ad.Encaps(H(x[4]), H(x[3])));
+                r = Call(() => ad.Encaps(H(x[4]), H(x[3]), valid));
                 good = r.Ok && Same(r.C, H(x[5])) && Same(r.K, H(x[6]));
             }
             else
@@ -148,5 +187,24 @@ static class P
             s += $" | {T[t]}: {n[t]} vectors, INVALID ACCEPTED={acc[t]}, valid fails={fail[t]}" + (none[t] > 0 ? $" (no interface {none[t]})" : "");
         if (ad.OtherSet > 0) s += $" | (FromBytes returned another parameter set {ad.OtherSet} times; counted as rejections)";
         Console.WriteLine(s);
+    }
+
+    static void TestDsa(int p, string dir)
+    {
+        var dsa = p == 44 ? ML_DSA.ML_DSA_44 : p == 65 ? ML_DSA.ML_DSA_65 : ML_DSA.ML_DSA_87;
+        int total = 0, acc = 0, rej = 0;
+        foreach (var line in File.ReadLines(Path.Combine(dir, $"mldsa_{p}.txt")))
+        {
+            var x = line.Split('|');
+            if (x.Length < 7) continue;
+            bool valid = x[1] == "valid", ok;
+            string err = null;
+            try { ok = dsa.Verify(H(x[2]), H(x[3]), H(x[5]), H(x[4])); }   // (key, message, signature, context); empty context = byte[0]
+            catch (Exception e) when (e is not NullReferenceException) { ok = false; err = e.GetType().Name; }
+            total++;
+            if (valid && !ok) { rej++; Console.WriteLine($"  valid rejected    tcId={x[0]} ({(err == null ? "false" : "error " + err)})  {x[6]}"); }
+            if (!valid && ok) { acc++; Console.WriteLine($"  INVALID ACCEPTED  tcId={x[0]}  {x[6]}"); }
+        }
+        Console.WriteLine($"{"Waher.Security.PQC " + Version(typeof(ML_DSA).Assembly),-34} ML-DSA-{p}  vectors={total}   INVALID ACCEPTED={acc}   valid rejected={rej}");
     }
 }

@@ -32,7 +32,7 @@ Summary line of the C harness: `match` (deterministic signature equal to the exp
 | `zig` | Zig standard library | 0.17.1, 0.16.0, development build (0.18.0-dev.1260+833623422 in our run) | `ReleaseSafe`, `ReleaseFast` | no external `mu` |
 | `npm` | `@noble/post-quantum`, `noqtis`, `@theqrl/mldsa87` | 0.7.1, 0.2.2, 2.2.0 | message and `mu` | `@theqrl/mldsa87`: ML-DSA-87 only, no external `mu` |
 | `python` | `dilithium-py`, `pqcrypto` (PyPI) | 1.5.1, 1.0.0 | message and `mu` (`pqcrypto`: message only) | `pqcrypto`: no seed import, signs only with its own randomness |
-| `nuget` | BouncyCastle.Cryptography | 2.7.0 (our run also 2.8.0-beta.349, with `BC_VERSIONS`) | | no external `mu` |
+| `nuget` | BouncyCastle.Cryptography; `Waher.Security.PQC` | 2.7.0 (our run also 2.8.0-beta.349, with `BC_VERSIONS`); 1.2.0 and 1.3.0 (`WAHER_VERSIONS`) | `Waher.Security.PQC`: message and `mu` | BouncyCastle.Cryptography: no external `mu` |
 | `go-small` | `tink-go`; `gmsm` | v2.9.0; v0.45.4 | `gmsm` with its assembly and with `-tags purego` | `tink-go`: seed import only, no context, no external `mu`, own randomness only |
 | `rust-small` | `cryptoxide`, `purecrypto`, `macula-mldsa` | 0.6.7, 0.10.6, 0.3.0 | `macula-mldsa` public and internal interface | `macula-mldsa` public interface: own randomness only |
 | `swift` | SwiftDilithium | 3.6.0 | | expanded key only, no external `mu`, no fixed randomness; Linux platform shim as in [`../small-packages`](../small-packages/) |
@@ -76,7 +76,8 @@ No valid vector gives a signature different from the expected one, and every sig
 | `results/go.log` | `./run.sh go` |
 | `results/java-rust-jdk.log` | `./run.sh java rust jdk` |
 | `results/zig.log` | `./run.sh zig` |
-| `results/npm-python-nuget.log` | `BC_VERSIONS="2.7.0 2.8.0-beta.349" ./run.sh npm python nuget` |
+| `results/npm-python-nuget.log` | `BC_VERSIONS="2.7.0 2.8.0-beta.349" ./run.sh npm python nuget`, from before `Waher.Security.PQC` was added to `nuget` |
+| `results/nuget-waher.log` | `./run.sh nuget`, on 22 December 2026 |
 | `results/go-rust-small.log` | `./run.sh go-small rust-small` |
 | `results/dart-swift-php.log` | `./run.sh dart swift php` |
 

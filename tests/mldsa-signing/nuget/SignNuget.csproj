@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Wycheproof ML-DSA signing vectors against BouncyCastle.Cryptography.
-       Version pinned with [x] so that the log says exactly what was tested; it can be changed with -p:BCVersion=...
+  <!-- Wycheproof ML-DSA signing vectors against BouncyCastle.Cryptography and Waher.Security.PQC.
+       Versions pinned with [x] so that the log says exactly what was tested; they can be changed with
+       -p:BCVersion=... or -p:WaherVersion=...
        Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -8,8 +9,10 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <BCVersion Condition="'$(BCVersion)' == ''">2.7.0</BCVersion>
+    <WaherVersion Condition="'$(WaherVersion)' == ''">1.3.0</WaherVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="BouncyCastle.Cryptography" Version="[$(BCVersion)]" />
+    <PackageReference Include="Waher.Security.PQC" Version="[$(WaherVersion)]" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,25 @@
+$ ./run.sh nuget
+#### Wycheproof 65ca494727a5, x86_64, 10 cores
+#### dotnet 10.0.405, runtime NETCore.App 10.0.16
+   nuget.org 1.0.3 kybernet sha512(base64)=FmvJ6EehE4hBZVr7f77Sojt0QWNupo5rCSi5BoAjJs7GnWKLBIlVZeiDT8ON0qEEwjbnRTlqw7PxL4cU5K49Kw==
+KyberNET 1.0.3                 ML-KEM-512  | seed: 180 vectors, INVALID ACCEPTED=0, valid fails=30 (no interface 20) | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+KyberNET 1.0.3                 ML-KEM-768  | seed: 181 vectors, INVALID ACCEPTED=0, valid fails=30 (no interface 20) | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+KyberNET 1.0.3                 ML-KEM-1024 | seed: 182 vectors, INVALID ACCEPTED=0, valid fails=30 (no interface 20) | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+     30   valid fails       [seed]  (error RandomBitGenerationException)  Rho leads to matrix containing zeroes
+     30   valid fails       [seed]  (error RandomBitGenerationException)  Rho leads to frequent rejection on matrix expansion
+     30   valid fails       [seed]  (error RandomBitGenerationException)  Rho leads to a matrix with unusually large entries
+   nuget.org 1.2.0 waher.security.pqc sha512(base64)=41iFLqYWT31r+i4qDqTcTA5GXwcPd7ByG20sjXsNqOXuRt+ZU9x9zrEQJ52gllvkgqBKWW8g+aj4Q5pyrc6yww==
+Waher.Security.PQC 1.2.0       ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=4, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+Waher.Security.PQC 1.2.0       ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=8, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+Waher.Security.PQC 1.2.0       ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=12, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+Waher.Security.PQC 1.2.0           ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+Waher.Security.PQC 1.2.0           ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+Waher.Security.PQC 1.2.0           ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0
+     24   INVALID ACCEPTED  [encaps]   ModulusOverflow
+   nuget.org 1.3.0 waher.security.pqc sha512(base64)=9C3j1K6h4B34eLabik44lIX2miRtsFLbDv2jmnKTbGVtUJoMEAv8o3iyz1yE6XNNJOxFKnV83naiXtMLAkjrYA==
+Waher.Security.PQC 1.3.0       ML-KEM-512  | seed: 200 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 261 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+Waher.Security.PQC 1.3.0       ML-KEM-768  | seed: 201 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 265 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+Waher.Security.PQC 1.3.0       ML-KEM-1024 | seed: 202 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 269 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 9 vectors, INVALID ACCEPTED=0, valid fails=0
+Waher.Security.PQC 1.3.0           ML-DSA-44  vectors=180   INVALID ACCEPTED=0   valid rejected=0
+Waher.Security.PQC 1.3.0           ML-DSA-65  vectors=210   INVALID ACCEPTED=0   valid rejected=0
+Waher.Security.PQC 1.3.0           ML-DSA-87  vectors=241   INVALID ACCEPTED=0   valid rejected=0

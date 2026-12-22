@@ -2,7 +2,7 @@
 # Run the Wycheproof ML-KEM and ML-DSA vectors against small packages with their own implementation:
 #
 #   dart    pub.dev: pqcrypto 0.4.4 (ML-KEM, ML-DSA) and cipherlib 0.7.2 (ML-KEM), pure Dart
-#   nuget   nuget.org: KyberNET 1.0.3 (ML-KEM), C#
+#   nuget   nuget.org: KyberNET 1.0.3 (ML-KEM) and Waher.Security.PQC 1.2.0 and 1.3.0 (ML-KEM, ML-DSA), C#
 #   npm     registry.npmjs.org: @theqrl/mldsa87 2.2.0, noqtis 0.2.2 and @umbra-privacy/quick-mlkem768 0.1.1
 #   swift   SwiftKyber 3.5.0 and SwiftDilithium 3.6.0 (github.com/leif-ibsen), with a Linux platform patch
 #   php     Packagist: paragonie/pqcrypto_compat 0.3.4, pure PHP
@@ -79,16 +79,26 @@ dart_() {
     done
 }
 
-# NuGet: KyberNET from nuget.org (version pinned in nuget/WycheproofNuget.csproj), built for net10.0.
+# NuGet: KyberNET and Waher.Security.PQC from nuget.org, built for net10.0. KyberNET at the version pinned in
+# nuget/WycheproofNuget.csproj. Waher.Security.PQC at each version in WAHER_VERSIONS (default: 1.2.0, the release our
+# report was about, and 1.3.0, the release with the fix); one build per version.
 nuget_() {
-    local f
+    local f ver first=1
     echo "#### dotnet $(dotnet --version), runtime $(dotnet --list-runtimes | grep -o 'NETCore.App 10[^ ]*' | head -1)"
-    ( cd "$SRC/nuget" && dotnet build -c Release -nologo -v q ) >"$O/nuget-build.log" 2>&1 \
-        || { echo "## DOES NOT BUILD"; grep -E 'error' "$O/nuget-build.log" | sort -u | head -20; return 1; }
-    # provenance: nuget.org, with the sha512 of the .nupkg that NuGet stores
-    for f in "$NUGET_PACKAGES"/kybernet/*/*.nupkg.sha512; do echo "   nuget.org $(basename "$(dirname "$f")") kybernet sha512(base64)=$(cat "$f")"; done
-    ( cd "$SRC/nuget" && dotnet run -c Release --no-build -- "$V" ) >"$O/nuget-kybernet.out" 2>&1
-    summary "$O/nuget-kybernet.out"
+    for ver in ${WAHER_VERSIONS:-1.2.0 1.3.0}; do
+        ( cd "$SRC/nuget" && dotnet build -c Release -nologo -v q -p:WaherVersion="$ver" -o "$W/nuget-bin-$ver" ) >"$O/nuget-build-$ver.log" 2>&1 \
+            || { echo "## DOES NOT BUILD with Waher.Security.PQC $ver"; grep -E 'error' "$O/nuget-build-$ver.log" | sort -u | head -20; return 1; }
+        if [ "$first" = 1 ]; then
+            first=0
+            # provenance: nuget.org, with the sha512 of the .nupkg that NuGet stores
+            for f in "$NUGET_PACKAGES"/kybernet/*/*.nupkg.sha512; do echo "   nuget.org $(basename "$(dirname "$f")") kybernet sha512(base64)=$(cat "$f")"; done
+            dotnet "$W/nuget-bin-$ver/WycheproofNuget.dll" kybernet "$V" >"$O/nuget-kybernet.out" 2>&1
+            summary "$O/nuget-kybernet.out"
+        fi
+        echo "   nuget.org $ver waher.security.pqc sha512(base64)=$(cat "$NUGET_PACKAGES"/waher.security.pqc/"$ver"/*.nupkg.sha512)"
+        dotnet "$W/nuget-bin-$ver/WycheproofNuget.dll" waher "$V" >"$O/nuget-waher-$ver.out" 2>&1
+        summary "$O/nuget-waher-$ver.out"
+    done
 }
 
 # npm: packages from registry.npmjs.org at the versions pinned in npm/package.json; npm install without install scripts

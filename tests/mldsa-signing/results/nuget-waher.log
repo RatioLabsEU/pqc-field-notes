@@ -1,0 +1,75 @@
+$ ./run.sh nuget
+#### 22-12-2026 13:37 UTC, x86_64, 10 cores, CPU: avx2 
+#### Wycheproof 65ca494727a5 (2026-11-11); dilithium-py 1.5.1 as reference
+ML-DSA-44: 25 seed groups with derived expanded key (pk checked)
+   ML-DSA-44: 159 vectors (86 with seed, 73 with expanded key); sha256 of the JSON files: 1c769a333a714e78
+ML-DSA-65: 39 seed groups with derived expanded key (pk checked)
+   ML-DSA-65: 183 vectors (105 with seed, 78 with expanded key); sha256 of the JSON files: d03c02fb73d98b31
+ML-DSA-87: 39 seed groups with derived expanded key (pk checked)
+   ML-DSA-87: 165 vectors (96 with seed, 69 with expanded key); sha256 of the JSON files: a664669785310b38
+#### dotnet 10.0.405, runtime NETCore.App 10.0.16
+   nuget.org bouncycastle.cryptography/2.7.0 sha512(base64)=Lys+dJthpD8quONaAkRV9ke8DgET0CwBW91NeJjMVHZGvRRNO8DkdReYFfCBOCcvMpzJeC3DuLrpRuntYnq9Iw==
+## bc, mode msg
+   BouncyCastle.Cryptography 2.7.0+4007498b13
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      4   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+      1   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+bc 2.7.0 ML-DSA-44 (msg)                 vectors=159 tested=144 pass=142 (identical signature 135, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=15   no result=0   [via: expanded 63, seed 74]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+bc 2.7.0 ML-DSA-65 (msg)                 vectors=183 tested=156 pass=154 (identical signature 147, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 65, seed 84]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ManySteps,ValidSignature,Internal]
+     10   no interface (Bouncy Castle C# does not sign with external μ)  [valid: BoundaryCondition,ValidSignature,Internal]
+      7   no interface (Bouncy Castle C# does not sign with external μ)  [valid: ValidSignature,Internal]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+bc 2.7.0 ML-DSA-87 (msg)                 vectors=165 tested=138 pass=136 (identical signature 129, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=27   no result=0   [via: expanded 56, seed 75]
+   nuget.org waher.security.pqc/1.2.0 sha512(base64)=41iFLqYWT31r+i4qDqTcTA5GXwcPd7ByG20sjXsNqOXuRt+ZU9x9zrEQJ52gllvkgqBKWW8g+aj4Q5pyrc6yww==
+## waher, mode msg
+   Waher.Security.PQC 1.2.0+71ba83118cb243f75e4d2498b5d4aa7459d1f49a
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.2.0 ML-DSA-44 (msg)              vectors=159 tested=159 pass=157 (identical signature 150, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 63, expanded+mu 7, seed 74, seed+mu 8]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.2.0 ML-DSA-65 (msg)              vectors=183 tested=183 pass=181 (identical signature 174, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 65, expanded+mu 10, seed 84, seed+mu 17]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.2.0 ML-DSA-87 (msg)              vectors=165 tested=165 pass=163 (identical signature 156, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 56, expanded+mu 10, seed 75, seed+mu 17]
+## waher, mode mu
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.2.0 ML-DSA-44 (mu)               vectors=159 tested=159 pass=157 (identical signature 150, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 70, seed+mu 82]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.2.0 ML-DSA-65 (mu)               vectors=183 tested=183 pass=181 (identical signature 174, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 75, seed+mu 101]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.2.0 ML-DSA-87 (mu)               vectors=165 tested=165 pass=163 (identical signature 156, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 66, seed+mu 92]
+   nuget.org waher.security.pqc/1.3.0 sha512(base64)=9C3j1K6h4B34eLabik44lIX2miRtsFLbDv2jmnKTbGVtUJoMEAv8o3iyz1yE6XNNJOxFKnV83naiXtMLAkjrYA==
+## waher, mode msg
+   Waher.Security.PQC 1.3.0+e2debf410d2d5c06b4ba55429db7a3570787120d
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.3.0 ML-DSA-44 (msg)              vectors=159 tested=159 pass=157 (identical signature 150, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 63, expanded+mu 7, seed 74, seed+mu 8]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.3.0 ML-DSA-65 (msg)              vectors=183 tested=183 pass=181 (identical signature 174, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 65, expanded+mu 10, seed 84, seed+mu 17]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.3.0 ML-DSA-87 (msg)              vectors=165 tested=165 pass=163 (identical signature 156, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded 56, expanded+mu 10, seed 75, seed+mu 17]
+## waher, mode mu
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 2420 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.3.0 ML-DSA-44 (mu)               vectors=159 tested=159 pass=157 (identical signature 150, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 70, seed+mu 82]
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 3309 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.3.0 ML-DSA-65 (mu)               vectors=183 tested=183 pass=181 (identical signature 174, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 75, seed+mu 101]
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s2 vector out of range
+      1   INVALID ACCEPTED (signature of 4627 bytes)    [InvalidPrivateKey] private key with s1 vector out of range
+waher 1.3.0 ML-DSA-87 (mu)               vectors=165 tested=165 pass=163 (identical signature 156, verified only 0, correct rejection 7)   INVALID ACCEPTED=2   valid rejected=0   valid DIFFERENT=0   signature does not verify=0   no interface=0   no result=0   [via: expanded+mu 66, seed+mu 92]
