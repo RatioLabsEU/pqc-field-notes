@@ -43,6 +43,7 @@ The [results table](RESULTS.md) gives the state of each result on 19 December 20
 | 2026-12 | [32-bit ARM: the same vectors under emulation](advisories/2026-arm32/) | wolfSSL, OpenSSL, liboqs and others, with their ARM assembly where they have it. Nothing specific to 32 bits |
 | 2026-12 | [Code reading for two patterns: test interfaces and input checks](advisories/2026-code-reading-two-patterns/) | Test-only deterministic interfaces reachable in production, and input checks that a secondary interface skips, across the major libraries |
 | 2026-12 | [libgcrypt before 1.12.5: ML-DSA with an empty context is refused, and ML-KEM keys are not checked](advisories/2026-libgcrypt-mldsa-mlkem/) | Fixed in 1.12.5. A zero-length ML-DSA message cannot be passed through the plain interface, a limit of its data format |
+| 2026-12 | [ML-DSA authentication in TLS 1.3: seven implementations](advisories/2026-tls13-mldsa-authentication/) | All seven reject altered ML-DSA signatures. wolfSSL 5.9.4 accepted a signature scheme of another ML-DSA level than the key; reported by us, fixed in 5.9.6 |
 
 ## Tests
 
@@ -65,6 +66,7 @@ The [results table](RESULTS.md) gives the state of each result on 19 December 20
 | [`tests/slhdsa-interoperability`](tests/slhdsa-interoperability/) | Signs and verifies across libbitcoinpqc, btx, PQMagic and OpenSSL, and runs the NIST ACVP SLH-DSA vectors |
 | [`tests/tls13-mlkem-key-exchange`](tests/tls13-mlkem-key-exchange/) | A hand-written TLS 1.3 peer and tlsfuzzer send malformed hybrid and pure ML-KEM key shares to eight implementations, as server and as client |
 | [`tests/tls13-hybrid-older-releases`](tests/tls13-hybrid-older-releases/) | The same cases against older releases and the versions that distributions ship |
+| [`tests/tls13-mldsa-authentication`](tests/tls13-mldsa-authentication/) | A hand-written TLS 1.3 peer sends one defect at a time in the CertificateVerify or the certificate to seven implementations, as server and as client |
 | [`tests/ssh-hybrid-kex`](tests/ssh-hybrid-kex/) | A hand-written SSH peer sends one defect at a time in the hybrid key exchange to ten implementations, as server and as client |
 | [`tests/mldsa-signing`](tests/mldsa-signing/) | Runs the Wycheproof ML-DSA signing vectors against C and C++ libraries and implementations in other languages |
 | [`tests/slh-dsa`](tests/slh-dsa/) | Runs the NIST ACVP SLH-DSA vectors, and edge cases of our own, against the same kind of set |

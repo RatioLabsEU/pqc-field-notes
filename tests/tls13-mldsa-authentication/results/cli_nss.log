@@ -1,0 +1,688 @@
+# 23-12-2026 06:06:23 CET · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · network interfaces: lo 
+# NSS master 06c1c667b3efa8a6c7c4cf84c771a5fde2176236 2026-12-19 01:08:26 +0000 (3.136); NSPR 4.41
+# tls13_mldsa_peer.py sha256 53552e8af80ee9fc...; python 3.12.3; cryptography==51.0.1 dilithium-py==1.5.1 
+# client side: the client under test receives the certificate and the CertificateVerify of tls13_mldsa_peer.py
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.186 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.186 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.203 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.103 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.103 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.111 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.210 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.210 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.227 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer server| [   0.244 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1120474 sendto(5, "\x17\x03\x03\x00\x13\x77\x65\x08\x2d\x49\x23\xcd\xc0\x7a\xac\x61\xd3\xcf\x64\x4b\x59\x62\xe0\x0d", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.200 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.200 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.222 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer server| [   0.241 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1120595 sendto(5, "\x17\x03\x03\x00\x13\xde\x4b\x8b\x99\xf1\x6d\xea\xa4\x9e\x7e\xd2\xc9\x18\x5e\x6b\x1b\xc3\xb1\x7f", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.330 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.330 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.370 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer server| [   0.385 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1120724 sendto(5, "\x17\x03\x03\x00\x13\x5f\xfa\x4b\x67\xcf\xb5\x14\x7e\xd8\x0f\x44\xa7\x35\xca\x32\x6d\x57\x2b\xb8", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.286 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.286 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.315 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer server| [   0.335 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1120832 sendto(5, "\x17\x03\x03\x00\x13\x14\x47\xf8\xa1\x46\x7d\x69\x18\xb1\x5d\x55\xe8\x2f\xbe\x3c\x06\xe4\x48\xd2", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.331 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.331 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.357 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer server| [   0.395 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1120930 sendto(5, "\x17\x03\x03\x00\x13\x5f\x0a\xdc\x09\xd2\x37\x23\x99\x03\xd1\xbd\xb5\x31\xaf\x24\xa3\x20\x57\xf3", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.180 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.180 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.195 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer server| [   0.210 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1120992 sendto(5, "\x17\x03\x03\x00\x13\x14\x41\x73\x8f\x6a\x94\x3b\x72\x17\xb1\xf7\xbf\x10\x91\x74\x39\xdd\x96\xb7", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.175 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.175 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.190 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.205 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1121122 sendto(5, "\x17\x03\x03\x00\x13\xcd\xfb\xd9\xb2\xf4\x3d\x74\x35\x43\xa3\xd2\x6a\x25\xd5\xc5\x5a\x32\x11\x84", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.183 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.183 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.190 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.202 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1121228 sendto(5, "\x17\x03\x03\x00\x13\xac\x71\x6f\x43\x2e\x63\x6c\xc7\x67\xe0\x3b\x61\xf6\x5a\xf6\x74\x7b\x24\x1e", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.173 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.173 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.241 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.253 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1121282 sendto(5, "\x17\x03\x03\x00\x13\x14\x59\x5a\x3c\x06\xf8\x07\x06\x60\x20\x77\xd8\xa1\xbc\x98\xe2\xb9\xd0\x2d", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.172 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.172 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.278 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.292 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1121314 sendto(5, "\x17\x03\x03\x00\x13\xdc\xa4\x4e\xa8\x93\x3b\x88\xc2\x73\x89\x9a\x3e\x23\xd2\x90\xc5\x3b\xf5\x57", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.185 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.185 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.193 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.195 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_spki mldsa44 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1121362 sendto(5, "\x17\x03\x03\x00\x13\xa8\x53\xc6\x40\x0f\x98\x48\x45\x05\xb5\x96\x84\x84\xac\x3c\x89\x9a\xaa\xd3", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_EXTRACT_PUBLIC_KEY_FAILURE: SSL was unable to extract the public key from the peer's certificate.
+----- [client nss] tls13_mldsa_peer server: cert leaf44_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.196 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.196 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.208 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.209 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_spki mldsa44 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1121418 sendto(5, "\x17\x03\x03\x00\x13\xd9\x1b\x9b\x18\x28\x82\xbb\xb8\xc4\x0b\xb9\x21\x83\x26\xb3\x4b\x43\x6a\x9a", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_EXTRACT_PUBLIC_KEY_FAILURE: SSL was unable to extract the public key from the peer's certificate.
+----- [client nss] tls13_mldsa_peer server: cert leaf44_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.152 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.152 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.163 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.231 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_sig mldsa44 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1121490 sendto(5, "\x17\x03\x03\x00\x13\x89\xd9\xe7\x1f\xb9\x85\x34\xf2\xcd\xfe\x77\x90\x8d\x66\x40\xf5\x4c\x27\x9b", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.191 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.191 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.199 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.257 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_sig mldsa44 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1121571 sendto(5, "\x17\x03\x03\x00\x13\xcb\x0c\x26\x49\xf9\x4b\x61\x42\xab\x31\x87\x55\xad\x6f\xf1\x73\x96\x57\xfc", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf44_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.216 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.216 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.228 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.254 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2e = level 2, certificate_unknown
+  tls13_mldsa_peer server| RESULT [1] leaf44_ku mldsa44 normal: the client ABORTED with alert: level 2, certificate_unknown (02 2e; key c_hs (client handshake))
+  client strace| 1121616 sendto(5, "\x17\x03\x03\x00\x13\x02\x17\x36\xe5\x1e\x74\xbd\x4b\x60\x39\x35\x86\x1c\x48\xc7\x52\xbb\x0f\x3a", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_INADEQUATE_KEY_USAGE: Certificate key usage inadequate for attempted operation.
+----- [client nss] tls13_mldsa_peer server: cert leaf44_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.185 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.185 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.204 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.227 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2e = level 2, certificate_unknown
+  tls13_mldsa_peer server| RESULT [1] leaf44_ku mldsa44 normal: the client ABORTED with alert: level 2, certificate_unknown (02 2e; key c_hs (client handshake))
+  client strace| 1121684 sendto(5, "\x17\x03\x03\x00\x13\x28\x73\xdd\xc8\x7f\x43\x2e\x5e\x38\x73\x58\x61\xbf\x11\x16\xff\x9c\x93\xc3", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_INADEQUATE_KEY_USAGE: Certificate key usage inadequate for attempted operation.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.199 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.199 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.206 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.120 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.120 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.135 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.237 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.237 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.267 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer server| [   0.282 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1123596 sendto(5, "\x17\x03\x03\x00\x13\x60\xe5\xe8\x15\x40\x6a\x4a\xea\x05\x34\x75\xa2\x1f\x70\x5b\x2b\x59\xbb\x13", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.245 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.245 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.265 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer server| [   0.312 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1123670 sendto(5, "\x17\x03\x03\x00\x13\xd0\x7a\x67\x19\x86\x6d\x61\xe6\x6e\x68\xd1\x2e\x0d\x9a\xb4\xa3\x90\xe7\xfb", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.137 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.137 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.153 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer server| [   0.157 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1123756 sendto(5, "\x17\x03\x03\x00\x13\xcd\x96\xfb\xa4\x8c\x61\x1c\xad\xc9\x9e\x41\xc5\xb3\xf1\xa1\xae\x98\xb8\x61", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.275 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.275 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.288 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer server| [   0.303 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1123801 sendto(5, "\x17\x03\x03\x00\x13\xc6\x91\x25\xd0\x0a\x5b\x77\x74\x9c\xfb\xaf\xb5\xa0\xe9\x7d\x80\x3d\xbc\x06", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.232 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.232 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.248 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer server| [   0.261 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1123864 sendto(5, "\x17\x03\x03\x00\x13\x21\xc0\x4d\xa9\xa7\xa4\x33\x6c\x49\xbc\x1d\xc8\x57\x6e\xc2\x90\x3a\xef\xe5", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.322 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.322 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.344 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer server| [   0.386 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1123926 sendto(5, "\x17\x03\x03\x00\x13\x40\x3a\x8a\x42\xb3\x48\x22\x93\x07\xde\x38\x05\x20\x06\xd7\xd7\x0e\x5a\x20", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.234 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.234 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.252 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.271 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1123997 sendto(5, "\x17\x03\x03\x00\x13\xdf\xe0\x2d\xf3\x68\xf9\x4e\xdc\xdc\x01\x3a\x53\x31\xdd\x69\xe7\xcf\x7d\xdf", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.236 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.236 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.266 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.286 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1124110 sendto(5, "\x17\x03\x03\x00\x13\xe0\x79\xfd\xc0\xc8\x2d\x85\x96\xcb\xc7\xd5\x2d\x08\xcb\xfa\x6d\xc3\x9a\xc9", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.258 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.258 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.470 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.486 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1124185 sendto(5, "\x17\x03\x03\x00\x13\xd8\xd9\xa0\xfb\xd5\x2d\x42\x26\x07\x04\xc3\xc9\x87\x04\xd4\x59\xa6\x64\x06", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.137 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.137 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.525 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.543 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1124269 sendto(5, "\x17\x03\x03\x00\x13\x90\x66\x0b\xa6\xa0\xc0\xa7\x82\xd6\xbb\x34\xa8\x89\x95\x98\x25\x20\xdd\xe7", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.288 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.288 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.304 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.305 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_spki mldsa65 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1124384 sendto(5, "\x17\x03\x03\x00\x13\x9f\x3a\xf9\x66\x57\x46\x17\xe2\x52\x65\xe3\x9b\x75\xd3\xc1\xf9\xdc\x08\x27", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_EXTRACT_PUBLIC_KEY_FAILURE: SSL was unable to extract the public key from the peer's certificate.
+----- [client nss] tls13_mldsa_peer server: cert leaf65_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.162 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.162 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.177 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.179 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_spki mldsa65 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1124452 sendto(5, "\x17\x03\x03\x00\x13\xbe\x14\xd9\xa5\xe5\x72\xbd\xf7\x74\x51\x65\xae\x0a\x53\x88\xda\x3a\x4f\xea", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_EXTRACT_PUBLIC_KEY_FAILURE: SSL was unable to extract the public key from the peer's certificate.
+----- [client nss] tls13_mldsa_peer server: cert leaf65_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.251 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.251 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.270 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.465 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_sig mldsa65 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1124529 sendto(5, "\x17\x03\x03\x00\x13\xde\xe1\x67\xc7\x94\x2d\x42\xa7\x7f\x00\xee\x95\x1f\x8d\x9d\x71\x70\xee\x12", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.230 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.230 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.259 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.416 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_sig mldsa65 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1124627 sendto(5, "\x17\x03\x03\x00\x13\x5a\x25\x04\x6f\x86\x94\xcc\x86\xd3\xd7\x53\x8f\xdf\xaa\xc6\x4a\x4d\xc6\xe4", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf65_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.159 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.159 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.174 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.208 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2e = level 2, certificate_unknown
+  tls13_mldsa_peer server| RESULT [1] leaf65_ku mldsa65 normal: the client ABORTED with alert: level 2, certificate_unknown (02 2e; key c_hs (client handshake))
+  client strace| 1124738 sendto(5, "\x17\x03\x03\x00\x13\x2a\xc7\x35\xc5\x3c\x1e\x7e\xc5\xc9\xbf\xcf\xd6\xd2\x11\x4e\x39\x29\xed\x0c", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_INADEQUATE_KEY_USAGE: Certificate key usage inadequate for attempted operation.
+----- [client nss] tls13_mldsa_peer server: cert leaf65_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.254 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.254 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.277 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.341 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2e = level 2, certificate_unknown
+  tls13_mldsa_peer server| RESULT [1] leaf65_ku mldsa65 normal: the client ABORTED with alert: level 2, certificate_unknown (02 2e; key c_hs (client handshake))
+  client strace| 1124999 sendto(5, "\x17\x03\x03\x00\x13\xae\x81\x8e\x43\x84\x11\x50\xf4\x80\x05\x0b\x72\xe0\x86\xc5\xd7\x69\x5c\x9e", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_INADEQUATE_KEY_USAGE: Certificate key usage inadequate for attempted operation.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.184 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.184 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.193 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.173 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.173 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.188 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.165 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.165 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.175 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer server| [   0.187 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126076 sendto(5, "\x17\x03\x03\x00\x13\xb9\x57\x4e\x0b\x0f\x3a\x58\x7e\xaa\xe8\xb9\xea\x83\xc7\x00\xe4\xc8\x69\x25", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.148 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.148 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.161 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer server| [   0.173 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126152 sendto(5, "\x17\x03\x03\x00\x13\x18\x50\xbe\xf2\xf6\x76\x7e\xf7\x07\x71\xb6\x98\x9a\xfb\xc3\x2f\x66\x4b\xe6", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.159 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.159 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.168 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer server| [   0.181 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126213 sendto(5, "\x17\x03\x03\x00\x13\xac\x27\xde\xcd\xe5\xbe\x49\x3d\x41\xbb\x5a\xfe\x5e\xaf\x21\x80\x74\xc2\xec", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.186 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.186 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.199 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer server| [   0.216 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126269 sendto(5, "\x17\x03\x03\x00\x13\xd2\x8d\x9e\x11\x16\x15\xdb\xdc\xf7\xb2\xf8\xa5\x5f\x93\x69\xcb\xaf\xef\x88", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.188 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.188 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.201 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer server| [   0.214 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126334 sendto(5, "\x17\x03\x03\x00\x13\xfd\x06\xa4\x1b\x59\x88\x4e\x1e\x35\x14\xc9\x05\x16\xa2\x65\xb9\xf2\x3e\x35", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.214 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.214 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.230 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer server| [   0.246 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126405 sendto(5, "\x17\x03\x03\x00\x13\xf0\x99\x7e\x32\x39\x34\x8e\xb8\xd7\x9e\x6d\xb8\xa3\xa7\x4c\xb7\x48\x0e\x09", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.144 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.144 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.159 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.167 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126514 sendto(5, "\x17\x03\x03\x00\x13\x08\x8a\xa0\xf0\xef\x49\x80\xf9\xed\xa8\x87\x0f\x56\x02\xca\xc4\x59\x3d\x9b", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.179 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.179 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.196 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.214 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126579 sendto(5, "\x17\x03\x03\x00\x13\xbb\xad\x1a\xf5\x61\xaf\x97\x87\xd5\x7d\x13\x06\x6f\xa8\x54\x25\xa6\xa1\xf8", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.199 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.199 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.684 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.709 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126641 sendto(5, "\x17\x03\x03\x00\x13\xef\x1e\xe8\xf6\xf2\x0f\xa5\xd4\xdc\xb6\xa6\xeb\xcf\x04\x77\xec\x6a\x0a\xd5", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.228 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.228 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.404 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.424 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1126769 sendto(5, "\x17\x03\x03\x00\x13\xb2\x7e\x47\x91\x3a\xab\xed\xa1\x65\x3b\xd9\x64\x5d\xb5\xef\x75\x78\xcc\xe4", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.142 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.142 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.162 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.164 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_spki mldsa87 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1126843 sendto(5, "\x17\x03\x03\x00\x13\x22\x45\xa6\xa0\x52\x01\x7b\x18\xac\x7a\xb0\x39\x6d\x0a\xef\x27\x11\x77\x20", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_EXTRACT_PUBLIC_KEY_FAILURE: SSL was unable to extract the public key from the peer's certificate.
+----- [client nss] tls13_mldsa_peer server: cert leaf87_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.244 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.244 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.264 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.268 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_spki mldsa87 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1126936 sendto(5, "\x17\x03\x03\x00\x13\xe6\xf0\xc6\x83\xde\xec\x65\x4c\x86\x69\x09\x85\x70\xc2\xee\x0f\x24\x83\x43", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_EXTRACT_PUBLIC_KEY_FAILURE: SSL was unable to extract the public key from the peer's certificate.
+----- [client nss] tls13_mldsa_peer server: cert leaf87_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.132 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.132 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.149 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.233 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_sig mldsa87 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1127009 sendto(5, "\x17\x03\x03\x00\x13\xd6\xb4\xd1\x46\x24\x48\x25\x7f\xa2\xdb\xac\x87\x29\x68\xc1\xae\xb2\x64\xc4", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.159 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.159 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.171 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.243 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_sig mldsa87 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key c_hs (client handshake))
+  client strace| 1127114 sendto(5, "\x17\x03\x03\x00\x13\xa5\x52\xcf\x74\x8a\x5b\xa4\x51\x85\xa6\xfc\x21\xb6\xd3\xa7\x22\x6b\xd8\xe1", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_BAD_SIGNATURE: Peer's certificate has an invalid signature.
+----- [client nss] tls13_mldsa_peer server: cert leaf87_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.173 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.173 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.188 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.224 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2e = level 2, certificate_unknown
+  tls13_mldsa_peer server| RESULT [1] leaf87_ku mldsa87 normal: the client ABORTED with alert: level 2, certificate_unknown (02 2e; key c_hs (client handshake))
+  client strace| 1127372 sendto(5, "\x17\x03\x03\x00\x13\x10\x5f\xb8\x2e\x7a\x1b\x39\x27\x62\xdf\x5d\xcd\x1b\xc9\xb6\x31\x55\xd8\xc7", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_INADEQUATE_KEY_USAGE: Certificate key usage inadequate for attempted operation.
+----- [client nss] tls13_mldsa_peer server: cert leaf87_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.198 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.198 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.205 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.230 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2e = level 2, certificate_unknown
+  tls13_mldsa_peer server| RESULT [1] leaf87_ku mldsa87 normal: the client ABORTED with alert: level 2, certificate_unknown (02 2e; key c_hs (client handshake))
+  client strace| 1127631 sendto(5, "\x17\x03\x03\x00\x13\x63\x19\x31\x99\xc0\x4b\x10\x77\xb6\x19\xfd\x4e\xb7\xb3\x03\x31\xf9\x48\x28", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_INADEQUATE_KEY_USAGE: Certificate key usage inadequate for attempted operation.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme mldsa65, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.198 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.198 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.206 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.217 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1127660 sendto(5, "\x17\x03\x03\x00\x13\xaa\x9b\xcf\x75\x75\x7f\x68\x8a\x45\x01\x8a\x3a\xa8\x0c\x41\x9b\x5c\x88\xfa", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme mldsa65, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.197 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.197 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.204 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.214 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1127688 sendto(5, "\x17\x03\x03\x00\x13\xb0\x1a\x93\x71\x0f\xcf\x99\x65\xea\x91\x77\xe8\x22\x2f\xdb\xa9\x52\x3e\x46", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme mldsa44, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.097 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.097 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.105 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.115 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1127715 sendto(5, "\x17\x03\x03\x00\x13\x26\x46\x0d\xe2\xac\xee\x14\xfc\x79\xfd\x18\xc8\x01\xfa\xe5\x04\xdd\x17\xb0", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme mldsa44, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.102 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.102 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.111 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.120 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1127741 sendto(5, "\x17\x03\x03\x00\x13\xf3\x6c\x3d\xb1\x25\xdb\x1a\xf3\x49\xd5\x20\x65\x13\x96\x0d\xf2\xd5\x4a\xd4", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme mldsa65, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.093 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.093 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.100 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.110 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1127768 sendto(5, "\x17\x03\x03\x00\x13\x03\xe3\x4e\xe7\x12\xff\xf6\x24\x40\xb4\xf3\xb2\x05\x49\x01\x5e\x01\xc9\x9e", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leaf87, scheme mldsa65, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.300 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.300 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.325 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.347 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1127796 sendto(5, "\x17\x03\x03\x00\x13\x82\x01\x28\xd1\x24\x4c\x9b\x60\x9a\x93\x51\xb6\x6b\x21\xee\xad\xc9\xa2\x9b", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme mldsa87, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.171 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.171 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.188 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.201 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1127825 sendto(5, "\x17\x03\x03\x00\x13\xd9\xa0\xd0\xf4\x36\x99\x63\xa1\x99\x75\x7d\xe2\x51\x86\x69\x48\xb3\x68\x0a", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme mldsa87, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.199 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.200 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.214 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.224 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1127853 sendto(5, "\x17\x03\x03\x00\x13\x47\x21\xc8\xfc\xa4\x28\xf3\x43\x79\x30\x0a\x41\x7c\x40\x01\x90\x06\xbf\xc9", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs limited (repetition 1)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.187 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.187 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.197 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs limited (repetition 2)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.177 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.177 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.190 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs limited (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.199 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.199 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): NOT offered by the client
+  tls13_mldsa_peer server| [   0.207 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.218 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1129616 sendto(5, "\x17\x03\x03\x00\x13\xce\xe2\xfb\xcd\xbf\x4f\xee\x64\xc4\x77\x39\x51\x58\x32\xeb\xf7\x53\xdf\xa0", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs limited (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.114 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.114 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): NOT offered by the client
+  tls13_mldsa_peer server| [   0.129 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.141 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1129642 sendto(5, "\x17\x03\x03\x00\x13\xfa\x8e\xb4\x20\xf8\xa3\x25\x3e\x7f\x47\x72\x8a\x57\xee\xf8\x8c\x58\x13\x67", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.103 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.103 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.110 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.101 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.101 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.107 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.093 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.093 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.098 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer server| [   0.108 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1129743 sendto(5, "\x17\x03\x03\x00\x13\xbe\x46\xd4\x1f\x25\xd1\x5a\xa7\xab\x65\x24\xed\xf7\x77\x17\x8c\x00\x6d\xff", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_DER: security library: improperly formatted DER-encoded message.
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.112 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.112 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.118 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.127 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1129769 sendto(5, "\x17\x03\x03\x00\x13\x68\x75\x61\x32\xa0\xa5\x15\x6b\x61\x20\x74\xcb\xf7\x6f\x4a\xde\xa7\x91\xf0", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_DER: security library: improperly formatted DER-encoded message.
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.110 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.110 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.116 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer server| [   0.126 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1129796 sendto(5, "\x17\x03\x03\x00\x13\x44\xfc\xe9\xf5\x0f\x7e\xf4\x77\xd1\xd0\x66\x26\xef\x64\x7a\x5d\xb5\x47\x70", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_DER: security library: improperly formatted DER-encoded message.
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.112 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.112 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.118 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.128 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1129822 sendto(5, "\x17\x03\x03\x00\x13\x47\x96\xea\xf2\xb2\xa1\x46\x22\x39\x56\x34\x8b\x70\x94\xa5\x59\x0a\x3a\x80", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_DER: security library: improperly formatted DER-encoded message.
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.105 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.105 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.111 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 87 B
+  tls13_mldsa_peer server| [   0.121 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1129849 sendto(5, "\x17\x03\x03\x00\x13\x24\x89\xa3\x68\xcb\xcf\xe8\xc3\xe1\xfc\xb2\x44\xba\x81\xcb\x34\x79\x4f\xda", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_DER: security library: improperly formatted DER-encoded message.
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.111 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.111 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.118 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 86 B
+  tls13_mldsa_peer server| [   0.128 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1129875 sendto(5, "\x17\x03\x03\x00\x13\xad\x45\xb0\x6a\xea\x15\x9b\x47\xa3\x5c\xec\xb5\xa3\xc8\x32\xb0\x04\x28\x15", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SEC_ERROR_BAD_DER: security library: improperly formatted DER-encoded message.
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.097 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.097 s]    scheme we will use in the CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED by the client
+  tls13_mldsa_peer server| [   0.104 s]    CertificateVerify: ECDSA P-256 with sha384, 71 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.114 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp384r1_sha384 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1129902 sendto(5, "\x17\x03\x03\x00\x13\xb4\x4a\x1b\x53\x21\xc0\x44\xce\x8b\xbb\xa2\xde\x26\x9e\x90\xff\x11\xd2\xa3", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.102 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.102 s]    scheme we will use in the CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED by the client
+  tls13_mldsa_peer server| [   0.108 s]    CertificateVerify: ECDSA P-256 with sha384, 71 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.118 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp384r1_sha384 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1129928 sendto(5, "\x17\x03\x03\x00\x13\x4d\xda\x82\xa2\x26\x4b\x17\x5b\xc3\xbd\x04\x4e\x26\x56\x1d\xd7\x5c\xef\x44", 24, 0, NULL, 0) = 24
+  client| tstclnt: write to SSL socket failed: SSL_ERROR_INCORRECT_SIGNATURE_ALGORITHM: Incorrect signature algorithm specified in a digitally-signed element.
+----- [client nss] tls13_mldsa_peer server: cert leafec_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.107 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.107 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.113 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer server| RESULT [1] leafec_null_sig ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leafec_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 124)
+  tls13_mldsa_peer server| [   0.170 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.170 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.182 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| RESULT [1] leafec_null_sig ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- [client nss] tls13_mldsa_peer server: cert leafec_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.202 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.202 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.220 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.248 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2e = level 2, certificate_unknown
+  tls13_mldsa_peer server| RESULT [1] leafec_ku ecdsa_secp256r1_sha256 normal: the client ABORTED with alert: level 2, certificate_unknown (02 2e; key c_hs (client handshake))
+  client strace| 1132101 sendto(5, "\x17\x03\x03\x00\x13\x18\x86\x40\x61\xcf\x9b\x05\xb7\x16\x90\xb9\xcf\xb6\x17\x85\xb6\xd0\x25\x4a", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_INADEQUATE_KEY_USAGE: Certificate key usage inadequate for attempted operation.
+----- [client nss] tls13_mldsa_peer server: cert leafec_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 254)
+  tls13_mldsa_peer server| [   0.152 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.152 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.161 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.185 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2e = level 2, certificate_unknown
+  tls13_mldsa_peer server| RESULT [1] leafec_ku ecdsa_secp256r1_sha256 normal: the client ABORTED with alert: level 2, certificate_unknown (02 2e; key c_hs (client handshake))
+  client strace| 1132129 sendto(5, "\x17\x03\x03\x00\x13\x60\x94\x6e\x5c\x79\xb9\x42\x42\xf7\x9f\x5f\xe0\xbc\x8f\x1d\xdb\x90\x3d\xe2", 24, 0, NULL, 0) = 24
+  client| tstclnt: authentication of server cert failed: SEC_ERROR_INADEQUATE_KEY_USAGE: Certificate key usage inadequate for attempted operation.

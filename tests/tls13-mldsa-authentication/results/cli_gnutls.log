@@ -1,0 +1,908 @@
+# 23-12-2026 05:55:55 CET · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · network interfaces: lo 
+# GnuTLS 3.8.14 (tarball, sha256 7e2d258071f5db96...); leancrypto v1.9.1; nettle 3.10.2; configure --with-leancrypto --without-p11-kit --with-included-libtasn1 --with-included-unistring --disable-doc --disable-tests --disable-cxx --disable-guile --without-tpm --without-tpm2 --without-zstd --without-brotli --disable-nls
+# tls13_mldsa_peer.py sha256 53552e8af80ee9fc...; python 3.12.3; cryptography==51.0.1 dilithium-py==1.5.1 
+# client side: the client under test receives the certificate and the CertificateVerify of tls13_mldsa_peer.py
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.320 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.320 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.352 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.402 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1013569 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x02\x82\xdb\x12\x32\x74\x7c\x41\x25\xd2\xd3\x16\x1d\xc5\x8a\x05\x4c\xd0\xaf", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.184 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.184 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.230 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.290 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1013751 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xbe\xf6\x21\x86\xbc\x0f\xb6\x3b\x41\x34\xeb\x56\x86\xed\xb5\x33\x2c\x89\xf4", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.150 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.150 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.190 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer server| [   0.192 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1013940 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x9f\x16\xe6\xa1\x39\xc1\x5b\x55\x55\x29\xeb\xff\x3c\x92\xaf\xf4\xe0\x63\xdc", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.107 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.107 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.122 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer server| [   0.167 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1014094 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xe5\xc5\xfc\x95\x75\xd9\xb9\x1b\x5b\x47\x40\x91\xa4\x2b\x86\x07\x97\x58\x56", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.223 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.224 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.266 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer server| [   0.272 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1014325 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x53\xb4\xbd\x58\x07\x55\xe5\xf1\x8f\x8e\x84\x0d\x54\xbc\x5f\xe0\x21\xfd\x9e", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.135 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.135 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.172 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer server| [   0.183 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1014483 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xad\xba\xb5\x8e\x40\xe4\x7e\xeb\x68\xa9\x9d\xf8\x10\x29\xd0\x8c\xc5\x2d\x8c", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.218 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.218 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.278 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer server| [   0.282 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1014639 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x85\xe0\x77\xa9\xb7\x90\xef\x72\x9f\x3a\xd5\x71\x44\x3a\x94\xec\x6a\x2d\xf6", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.359 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.359 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.390 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer server| [   0.401 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1014811 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x2b\x8d\x63\xd3\x24\x32\xc9\x30\x6f\x16\x81\x7b\xd2\xa1\x73\x95\x38\x9a\x19", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.253 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.253 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.295 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.339 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1014932 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xd5\x04\xde\x93\x8b\x13\x43\x30\x7a\x0d\x43\x69\xf4\x97\x6a\x81\x4a\xe6\x35", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.216 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.216 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.245 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.289 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1015130 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xba\x43\x85\xde\x35\xff\x2a\x76\x9d\x48\xd8\x41\xa5\x07\x2d\x52\xe0\x47\xe6", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.230 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.230 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.423 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.438 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1015294 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xf4\x02\xe5\xc3\x6b\x93\xdb\xf9\x0c\xa6\x00\x89\x0b\x07\x22\x2e\xd8\x55\x85", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.232 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.232 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.446 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.454 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1015440 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x0e\x6e\x83\xe9\xa0\xf8\x19\x0f\xcf\x16\x77\x1c\x2b\xa7\x54\x36\x6c\x4a\x36", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.131 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.131 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.170 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.235 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_spki mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1015652 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x31\xbd\x96\xa1\xe2\xc8\x59\x72\x68\xa8\x50\x4b\xdf\xf0\x5c\x63\xa1\xbe\xbc", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.274 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.274 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.327 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.343 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_spki mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1015902 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xde\xc2\x76\xad\xc6\x6d\x39\xb0\xe0\x06\x9b\xdc\x7d\x26\x3b\x97\xf4\xb0\x33", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.256 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.256 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.285 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.347 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_sig mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1016122 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x1c\x57\xc7\xdd\x87\x63\x80\x43\x38\xdd\x8f\x40\x2f\x2c\xc0\xb6\xe2\x37\x12", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.125 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.125 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.173 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.222 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_sig mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1016328 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x08\xf5\xdf\xee\x5a\x28\x94\x35\xaf\x6c\x24\x58\x32\x13\xdd\xcd\xe5\xc7\xa3", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.269 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.269 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.337 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.351 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 50 = level 2, internal_error
+  tls13_mldsa_peer server| RESULT [1] leaf44_ku mldsa44 normal: the client ABORTED with alert: level 2, internal_error (02 50; key c_hs (client handshake))
+  client strace| 1016458 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x8b\xaa\xb7\x72\x24\x48\x59\x00\x2d\xb1\x9f\x09\x6b\x39\x4b\xf6\x6f\xa1\xe1", iov_len=24}], msg_iovlen=1, msg
+  client| |<1>| Peer's certificate does not allow digital signatures. Key usage violation detected.
+  client| *** Fatal error: Key usage violation in certificate has been detected.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.245 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.245 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.306 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.322 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 50 = level 2, internal_error
+  tls13_mldsa_peer server| RESULT [1] leaf44_ku mldsa44 normal: the client ABORTED with alert: level 2, internal_error (02 50; key c_hs (client handshake))
+  client strace| 1016573 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x94\x7f\x20\x0d\xaf\x22\xc4\xaa\x7f\x8d\xe6\x4e\x4a\x75\xfc\x94\x07\xf8\x28", iov_len=24}], msg_iovlen=1, msg
+  client| |<1>| Peer's certificate does not allow digital signatures. Key usage violation detected.
+  client| *** Fatal error: Key usage violation in certificate has been detected.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.197 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.197 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.235 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.284 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1016747 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x64\x1c\xc2\xcf\x12\x25\x92\xa3\xd5\x3f\x14\x92\x53\xbb\x65\x94\xe0\x38\x35", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.286 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.286 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.310 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.357 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1017008 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xac\x3a\xb9\x46\x4a\x4a\x73\x08\xd1\x41\xe3\x42\xb3\xae\xbc\x1b\xca\x8b\xcc", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.299 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.299 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.324 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer server| [   0.367 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1017150 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xaf\xf3\x6f\x86\x42\xa6\x3b\xe8\x21\x3c\xd8\x06\x2d\x3a\x7a\x53\xb4\x0e\x12", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.156 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.156 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.202 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer server| [   0.208 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1017415 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x29\xf4\xac\xc1\x56\xba\xe9\x3a\xd0\x3a\xbd\x6b\x70\xcc\x35\xda\x73\x2c\x06", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.244 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.244 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.309 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer server| [   0.353 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1017734 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x09\x0a\x25\x85\x57\xa8\x08\x69\x16\x10\x4e\x15\xc1\xd9\x67\x28\xa3\xf1\xac", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.101 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.101 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.136 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer server| [   0.190 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1017906 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xbe\x12\x4f\x99\xa9\x3a\x30\x65\xc6\x8d\x44\x02\x6d\x01\x94\x58\x00\x2c\x60", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.209 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.209 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.264 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer server| [   0.315 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1018189 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xd8\xa4\x9d\xe5\xb7\xd8\x29\xaf\x21\x3a\x9c\xd4\x39\x66\x6c\x66\xd4\x35\xe4", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.166 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.166 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.183 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer server| [   0.225 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1018414 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xd7\x68\x3e\x4d\x0d\x57\x8c\x57\xfc\xd5\x84\x1f\x14\xd0\xb9\x90\x88\xbd\xf1", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.167 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.167 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.190 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.238 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1018643 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xc0\x06\x68\x97\x7f\x31\x3d\xc4\x05\x8f\x7b\xbe\xf2\x6f\x24\x46\x04\xb0\x94", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.175 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.175 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.197 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.200 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1018843 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x32\x90\x5f\x43\x78\xa5\x4a\x78\xa1\xd5\x7c\x6f\xa8\x86\x3f\x34\x03\x75\x46", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.218 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.218 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.488 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.493 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1018966 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x3c\x6e\x3c\x22\x83\xcd\x24\x2d\x67\x20\x13\x70\xa3\x08\x84\x6d\x07\x7a\xbe", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.163 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.163 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.469 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.474 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1019133 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xd8\xc0\x0e\x7f\xd2\x07\x28\xdf\xe1\x0a\x61\x39\x24\xb7\xe0\xd3\xe3\x88\xac", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.153 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.154 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.183 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.255 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_spki mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1019243 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xe3\x93\x5f\xb8\xbe\x8e\xd3\xbf\xa0\xde\xcd\x8c\x89\xbd\x49\xb7\xcf\x4a\x1a", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.175 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.175 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.200 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.280 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_spki mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1019332 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xd8\xc9\x9a\x7a\x23\x58\x68\x92\xf6\x15\xe0\xa8\x4b\x2f\xee\x46\xf1\x60\xf8", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.167 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.167 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.189 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.258 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_sig mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1019457 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x1e\x2a\x98\x4e\x2d\x05\x7f\x88\x07\xc7\x85\xc7\x65\xe6\xc7\xb0\x70\x23\x7f", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.170 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.170 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.196 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.264 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_sig mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1019580 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x1d\x21\x88\xb4\x91\x8f\xd5\x9c\xd3\x8b\x38\xb0\x5b\x0b\x1f\x73\x93\x35\x9f", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.154 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.154 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.204 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.207 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 50 = level 2, internal_error
+  tls13_mldsa_peer server| RESULT [1] leaf65_ku mldsa65 normal: the client ABORTED with alert: level 2, internal_error (02 50; key c_hs (client handshake))
+  client strace| 1019686 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xe8\x3e\x04\x67\x30\xf0\x3d\x8b\x85\x46\xa5\x36\xcc\x97\xf1\xbc\xb2\x7e\xc9", iov_len=24}], msg_iovlen=1, msg
+  client| |<1>| Peer's certificate does not allow digital signatures. Key usage violation detected.
+  client| *** Fatal error: Key usage violation in certificate has been detected.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.126 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.126 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.149 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.165 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 50 = level 2, internal_error
+  tls13_mldsa_peer server| RESULT [1] leaf65_ku mldsa65 normal: the client ABORTED with alert: level 2, internal_error (02 50; key c_hs (client handshake))
+  client strace| 1019863 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xf7\x3a\xd4\xd1\xc3\x96\x47\x59\xf1\x61\xbf\xbb\x3d\xeb\x0c\xc2\xac\x49\xae", iov_len=24}], msg_iovlen=1, msg
+  client| |<1>| Peer's certificate does not allow digital signatures. Key usage violation detected.
+  client| *** Fatal error: Key usage violation in certificate has been detected.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.247 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.247 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.289 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.350 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1019966 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xd6\x1c\x58\xb8\x2f\x4c\xb5\x12\xa9\x54\xdb\xe2\x67\x24\x88\x0d\x4f\xb5\x58", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.163 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.163 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.179 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.259 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1020103 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x16\xbd\x16\xb5\x86\x52\x63\x63\xfa\x67\x87\xe0\x9e\x05\x6c\xef\x74\x0d\xd7", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.158 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.158 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.180 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer server| [   0.182 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1020219 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xe0\xa0\xf0\xf3\x6a\x88\x0c\xef\x05\x12\xaa\x46\xdd\x7a\x36\xf2\x70\x3d\x69", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.218 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.218 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.238 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer server| [   0.241 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1020282 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x86\x48\x93\xec\xd1\xf9\x16\x46\x7f\x71\x10\x2b\x09\x01\xf2\x0d\xff\x04\x40", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.185 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.185 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.205 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer server| [   0.215 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1020363 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xbc\x81\xc7\x56\x2b\x02\xc2\x35\x55\x42\xed\x5d\x90\x98\xf9\x38\xd1\x6f\xdc", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.165 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.165 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.182 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer server| [   0.187 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1020493 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xd4\x83\x72\xfc\x16\xfc\x7d\x6f\x55\x48\x6c\x1e\x30\x8d\x74\xab\xb8\xd0\xe6", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.160 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.160 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.184 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer server| [   0.206 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1020623 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x90\x78\x4e\x35\xa7\xd0\x16\x87\xec\x5f\x80\x04\x22\xf7\xf3\x39\x92\x15\xdb", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.085 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.085 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.100 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer server| [   0.104 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1020765 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x5a\x62\x73\xeb\x14\xb0\xa6\xd6\x45\x97\x20\x89\xf7\xae\x13\xe3\xd1\xa7\x86", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.093 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.093 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.110 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.113 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1020856 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x67\x60\x97\xd0\xfa\x36\x5f\xd8\x87\x58\x67\xfe\x56\xd2\x47\xb2\x9b\xbc\x31", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.204 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.204 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.228 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.231 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1020962 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xec\xa4\x2d\x71\x96\x77\xf2\x65\xd5\x11\x1c\xed\xf7\x30\xad\x1c\x4e\x3d\xb6", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.196 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.196 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.357 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.361 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1021001 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xa9\xa3\x00\x9a\x77\x0d\xf0\xae\x67\xa2\x56\xa4\xcf\x2d\x74\xd9\xfe\x76\xdc", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.116 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.116 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.328 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.333 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1021039 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x04\xf8\x9d\x73\xea\x1d\xbd\x1e\xdf\xd8\x20\x36\xc2\xb8\xe4\xf0\xd0\xa9\xb7", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.267 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.267 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.290 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.381 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_spki mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1021076 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x12\xc3\xdc\x57\xe9\x1b\x90\x41\xcc\xc8\x26\x05\xae\x53\x78\x6f\xa3\xa5\x80", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.179 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.179 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.198 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.240 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_spki mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1021137 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x51\xc0\x01\xcb\xc1\xe4\x92\x4e\x80\xbf\x21\x17\x1c\x7e\xce\x71\xe2\x6e\x90", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.094 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.094 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.105 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.164 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_sig mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1021216 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xe9\xc0\x1f\x71\x32\xc6\x8e\xa8\x8e\x8f\xec\x64\x1f\x27\xb7\x41\x43\x6c\x5f", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.109 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.109 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.128 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.185 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_sig mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1021305 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x5b\xcd\x32\x2e\x40\xda\x6c\x4a\x59\x3d\x9e\x1f\xd9\xa8\x28\x1b\x5b\x32\x09", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.110 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.110 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.123 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.125 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 50 = level 2, internal_error
+  tls13_mldsa_peer server| RESULT [1] leaf87_ku mldsa87 normal: the client ABORTED with alert: level 2, internal_error (02 50; key c_hs (client handshake))
+  client strace| 1021405 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x16\xe9\x6f\x01\xca\x7c\x4c\x43\xa0\x30\x13\xa7\xcf\x47\x66\xf5\x91\x09\x36", iov_len=24}], msg_iovlen=1, msg
+  client| |<1>| Peer's certificate does not allow digital signatures. Key usage violation detected.
+  client| *** Fatal error: Key usage violation in certificate has been detected.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.204 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.204 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.228 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.232 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 50 = level 2, internal_error
+  tls13_mldsa_peer server| RESULT [1] leaf87_ku mldsa87 normal: the client ABORTED with alert: level 2, internal_error (02 50; key c_hs (client handshake))
+  client strace| 1021479 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xa1\x5a\x39\x2d\x01\xdc\xb6\xc0\xf8\x65\x42\x1f\x95\xbd\xf0\x2e\x70\xee\xbf", iov_len=24}], msg_iovlen=1, msg
+  client| |<1>| Peer's certificate does not allow digital signatures. Key usage violation detected.
+  client| *** Fatal error: Key usage violation in certificate has been detected.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme mldsa65, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.147 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.147 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.160 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.162 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1021546 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xf6\xb2\x20\xa2\xf5\x72\x44\x10\xf6\x2e\x92\xe0\x82\xc7\xcf\x47\xe6\xb6\xf2", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme mldsa65, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.077 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.077 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.087 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.090 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1021592 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xad\x6e\x3c\xd9\x39\x6c\x98\x3b\x4b\x91\xbf\xfb\x9d\x4a\x43\x90\x3e\x5c\x04", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme mldsa44, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.157 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.157 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.167 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.170 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1021658 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xc7\x3a\xea\x41\x88\xeb\xf4\xcc\xab\xbc\xee\x27\xd0\x27\xff\xde\x34\x0f\x56", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme mldsa44, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.102 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.102 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.116 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.119 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1021719 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x30\x3b\xfb\x68\xec\x2c\xd2\x6e\xae\x42\x9b\x27\x56\xcd\x0b\x82\x1e\x4a\x76", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme mldsa65, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.154 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.154 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.169 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.172 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1021821 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x9e\xf3\xb1\x46\x40\x85\x00\x9f\xf5\xd6\x7b\x8c\xb3\x11\x1d\x5c\x64\xf7\x73", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf87, scheme mldsa65, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.095 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.095 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.114 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.117 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1021856 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xec\x95\xac\xb9\xfa\x1f\x56\x4f\xef\xfd\x4e\x2d\x78\xd5\xac\x7a\x55\x90\x63", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme mldsa87, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.094 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.094 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.111 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.114 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1021886 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xfa\xc4\x77\x7d\x2f\x46\xfd\x09\x41\x4c\xb3\xa8\xeb\x93\x31\xff\x00\x58\xaa", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme mldsa87, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.089 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.089 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.116 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.151 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1021915 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x91\x11\xc5\x31\x9c\xbb\x51\x52\x09\x13\xd2\xaa\xe7\xf0\x9f\x19\x03\xe9\x21", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs limited (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.206 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.206 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.229 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.314 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1021949 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x10\x96\x80\x12\x6d\x29\x8a\xc0\x92\xe4\x30\x69\xdb\x73\x3f\xff\xbd\xd3\xf8", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs limited (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.152 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.152 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.162 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.226 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1021980 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xa4\x93\xb1\x94\x39\x98\x62\x56\xf7\x7a\x94\x3e\x08\x91\xfa\x84\xf8\x48\x84", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs limited (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.086 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.086 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): NOT offered by the client
+  tls13_mldsa_peer server| [   0.096 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.099 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1022010 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x03\x1f\xc0\x60\x84\xe0\x0b\x8e\x7e\x5e\x1e\xd2\x9f\x39\x93\x69\x1b\x94\x8f", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs limited (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.124 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.124 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): NOT offered by the client
+  tls13_mldsa_peer server| [   0.138 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.140 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1022039 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x66\x6c\xde\x0c\x5d\x8d\xf4\x17\x66\xa0\xe4\x11\x6a\xf2\x35\x8f\xf9\x35\x05", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: An illegal parameter has been received.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.100 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.100 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.119 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.164 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1022069 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x6d\xcb\x11\xf8\x11\x7e\xf9\x68\x84\x5b\x4e\x01\x8d\x39\x65\x0a\x91\xb4\x95", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.075 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.075 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.083 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer server| [   0.140 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1022098 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xfb\x0f\x71\x14\x43\xcc\x6c\x32\xc3\x44\x6b\xc3\x19\x72\xac\x4d\xb7\x33\xa1", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.123 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.123 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.133 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 69 B
+  tls13_mldsa_peer server| [   0.136 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1022128 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xfd\xce\xe4\x17\x3d\x80\x05\x4f\xd0\x94\x84\x37\xc9\xce\xd0\xb1\x46\x4e\x8b", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.128 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.128 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.136 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer server| [   0.139 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1022157 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x39\xe1\x4a\x55\xda\x15\x5d\x72\xcc\x7c\xb1\xb7\xde\x75\x66\x2e\x24\x47\x47", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.106 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.106 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.116 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.118 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1022187 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xbc\x32\x43\x8e\x81\x7a\xf0\x49\x4d\xde\xe2\xb0\x81\x66\x76\x9c\x36\x86\xa1", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.110 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.110 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.123 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer server| [   0.126 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1022216 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x6a\x16\x67\xa2\x07\xe0\x56\xce\x00\xb5\x26\x11\x86\x9b\xb9\x06\x35\xbf\xb0", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.136 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.136 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.142 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 86 B
+  tls13_mldsa_peer server| [   0.144 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1022246 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x38\x8e\xf0\x6d\xc3\xf7\xe9\xf6\x9b\xb9\xb3\x27\xc0\x68\xed\xaa\x23\xb5\x72", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.059 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.059 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.065 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 87 B
+  tls13_mldsa_peer server| [   0.068 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 1022273 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\xb3\x48\x24\x47\x0c\x72\x81\x46\x48\x2b\x2e\x02\x08\xa4\x56\xce\xdb\x48\x73", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: Public key signature verification has failed.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.147 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.147 s]    scheme we will use in the CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED by the client
+  tls13_mldsa_peer server| [   0.156 s]    CertificateVerify: ECDSA P-256 with sha384, 71 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.158 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp384r1_sha384 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1022305 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x35\x7b\xe2\x3a\x9d\x19\xc2\xeb\xa5\xd5\x79\x5e\x48\xbc\xf1\x67\x9a\x5f\xee", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.118 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.118 s]    scheme we will use in the CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED by the client
+  tls13_mldsa_peer server| [   0.128 s]    CertificateVerify: ECDSA P-256 with sha384, 72 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 72 B
+  tls13_mldsa_peer server| [   0.131 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp384r1_sha384 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 1022375 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x98\x43\x14\xe7\xea\x57\x34\xaa\x53\x0c\xbb\xa2\xe0\x20\x8d\x8e\x71\xe4\xd8", iov_len=24}], msg_iovlen=1, msg
+  client| *** Fatal error: The signature is incompatible with the public key.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.130 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.130 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.146 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.207 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leafec_null_sig ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1022437 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x70\xcd\x13\xb8\x4e\x0c\x90\xd7\x8d\x61\x1a\x9a\x87\x98\x13\x1b\x12\x2d\x26", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leafec_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.107 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.107 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.118 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer server| [   0.164 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leafec_null_sig ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 1022513 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x79\x28\x86\xc6\x2e\xac\xae\x7e\x3c\x34\xe7\x79\xcb\xe1\x67\xfc\x36\xbf\x46", iov_len=24}], msg_iovlen=1, msg
+  client| - Got a certificate list of 1 certificates.
+  client| - Certificate[0] info:
+  client| - Status: The certificate is trusted. 
+  client| - Handshake was completed
+  client| - Simple Client Mode:
+  client| - Peer has closed the GnuTLS connection
+----- [client gnutls] tls13_mldsa_peer server: cert leafec_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.142 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.142 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.153 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer server| [   0.157 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 50 = level 2, internal_error
+  tls13_mldsa_peer server| RESULT [1] leafec_ku ecdsa_secp256r1_sha256 normal: the client ABORTED with alert: level 2, internal_error (02 50; key c_hs (client handshake))
+  client strace| 1022587 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x49\x2e\x80\x96\xfe\x28\xfe\x25\x85\x86\x28\xb6\x32\xa1\x30\x81\x7b\x05\x7a", iov_len=24}], msg_iovlen=1, msg
+  client| |<1>| Peer's certificate does not allow digital signatures. Key usage violation detected.
+  client| *** Fatal error: Key usage violation in certificate has been detected.
+  client| Processed 4 CA certificate(s).
+----- [client gnutls] tls13_mldsa_peer server: cert leafec_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.083 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pkcs1_sha256,rsa_pss_pss_sha256,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pkcs1_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha384,ecdsa_secp384r1_sha384,ed448,rsa_pkcs1_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha
+  tls13_mldsa_peer server| [   0.083 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.101 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer server| [   0.107 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 50 = level 2, internal_error
+  tls13_mldsa_peer server| RESULT [1] leafec_ku ecdsa_secp256r1_sha256 normal: the client ABORTED with alert: level 2, internal_error (02 50; key c_hs (client handshake))
+  client strace| 1022663 sendmsg(3, {msg_name=NULL, msg_namelen=0, msg_iov=[{iov_base="\x17\x03\x03\x00\x13\x77\x70\x6f\x44\x1d\x06\x45\x0e\x41\x02\xb2\x44\xd5\xd6\xb4\x47\x2a\x4a\x9d", iov_len=24}], msg_iovlen=1, msg
+  client| |<1>| Peer's certificate does not allow digital signatures. Key usage violation detected.
+  client| *** Fatal error: Key usage violation in certificate has been detected.
+  client| Processed 4 CA certificate(s).

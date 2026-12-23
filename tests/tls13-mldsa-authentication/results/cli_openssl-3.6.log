@@ -1,0 +1,1124 @@
+# 23-12-2026 05:51:55 CET · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · network interfaces: lo 
+# OpenSSL openssl-3.6.5 c8bd5a57108599ac650bbae77fcabe3109dab2e8 2026-09-29 13:57:30 +0000; OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)
+# tls13_mldsa_peer.py sha256 53552e8af80ee9fc...; python 3.12.3; cryptography==51.0.1 dilithium-py==1.5.1 
+# client side: the client under test receives the certificate and the CertificateVerify of tls13_mldsa_peer.py
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.242 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.242 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.265 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.274 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 952939 write(3, "\x17\x03\x03\x00\x13\x92\x87\xae\x48\x48\xd0\xca\x65\xfd\xb5\x51\x4c\x8e\x2e\x9f\xbf\x02\x76\xd5", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6699 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.089 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.089 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.117 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.124 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 953118 write(3, "\x17\x03\x03\x00\x13\x0c\x05\x48\xf2\x6b\x83\xfb\x7e\x07\xe1\x99\x00\xf8\x18\xa6\x8a\xa1\xcc\x2b", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6699 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.171 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.171 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.197 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer server| [   0.239 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 953333 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6698 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4037CA3A4B720000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.206 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.206 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.222 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer server| [   0.226 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 953571 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6698 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40A7BFCF567C0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.148 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.148 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.184 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer server| [   0.200 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 953714 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6700 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40F73CEC35720000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.059 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.059 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.079 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer server| [   0.090 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 953951 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6700 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40D7FF34CC750000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.141 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.141 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.172 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer server| [   0.177 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 954207 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6715 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40B713A2967A0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.162 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.162 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.195 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer server| [   0.204 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 954511 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6715 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40E7D7667E7F0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.142 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.142 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.171 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.202 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 954748 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6699 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4027AEF8AB740000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.144 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.144 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.161 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.178 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 954904 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6699 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4087A27F18730000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.075 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.075 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.242 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.253 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 955063 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6699 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4017B8F13A7E0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.146 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.146 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.289 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.298 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 955362 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6699 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40A7DEF10C7F0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.125 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.125 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.144 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.147 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_spki mldsa44 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key plaintext)
+  client strace| 955849 write(3, "\x15\x03\x03\x00\x02\x02\x2a", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 6701 bytes and written 212 bytes
+  client| Verification error: EE certificate key too weak
+  client| Verify return code: 66 (EE certificate key too weak)
+  client| 4077FDE19C710000:error:03000072:digital envelope routines:X509_PUBKEY_get0:decode error:crypto/x509/x_pubkey.c:466:
+  client| 4077FDE19C710000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.105 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.105 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.132 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.135 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_spki mldsa44 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key plaintext)
+  client strace| 956235 write(3, "\x15\x03\x03\x00\x02\x02\x2a", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 6701 bytes and written 212 bytes
+  client| Verification error: EE certificate key too weak
+  client| Verify return code: 66 (EE certificate key too weak)
+  client| 40575BE67F7E0000:error:03000072:digital envelope routines:X509_PUBKEY_get0:decode error:crypto/x509/x_pubkey.c:466:
+  client| 40575BE67F7E0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.088 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.088 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.106 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.129 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_sig mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 956731 write(3, "\x17\x03\x03\x00\x13\x78\xf3\x29\x1b\xf5\x1c\x1e\xc4\x02\x72\xf5\x32\x00\x41\x80\x60\xb7\x1b\x35", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6703 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.135 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.135 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.199 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.221 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_sig mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 957413 write(3, "\x17\x03\x03\x00\x13\xf5\xf2\x97\x7a\xdc\x28\x46\x1a\xc2\x31\xb2\xf5\x59\x49\x59\xe9\xc2\x80\x7d", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa44
+  client| SSL handshake has read 6703 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.138 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.138 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.177 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.180 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2b = level 2, unsupported_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf44_ku mldsa44 normal: the client ABORTED with alert: level 2, unsupported_certificate (02 2b; key plaintext)
+  client strace| 957975 write(3, "\x15\x03\x03\x00\x02\x02\x2b", 7) = 7
+  client| no peer certificate available
+  client| No client certificate CA names sent
+  client| SSL handshake has read 6699 bytes and written 212 bytes
+  client| Verification error: unsuitable certificate purpose
+  client| Verify return code: 26 (unsuitable certificate purpose)
+  client| 40274391F5710000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.219 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.219 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.259 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.268 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2b = level 2, unsupported_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf44_ku mldsa44 normal: the client ABORTED with alert: level 2, unsupported_certificate (02 2b; key plaintext)
+  client strace| 958491 write(3, "\x15\x03\x03\x00\x02\x02\x2b", 7) = 7
+  client| no peer certificate available
+  client| No client certificate CA names sent
+  client| SSL handshake has read 6699 bytes and written 212 bytes
+  client| Verification error: unsuitable certificate purpose
+  client| Verify return code: 26 (unsuitable certificate purpose)
+  client| 40A7DE71A7700000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.213 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.213 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.261 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.281 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 958923 write(3, "\x17\x03\x03\x00\x13\xec\x73\xad\x70\xb8\x89\x4b\xba\x87\x58\x61\x41\x1d\xac\x8d\x5c\xe7\x23\xfd", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9117 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.196 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.196 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.214 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.225 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 959192 write(3, "\x17\x03\x03\x00\x13\xc7\x0b\x43\x84\x7e\xa2\x76\xca\xae\x01\x8d\x98\x62\xca\xa0\xdf\x82\x2d\x18", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9117 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.127 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.127 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.160 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer server| [   0.164 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 959555 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9116 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40E729D903770000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.152 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.152 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.176 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer server| [   0.200 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 959946 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9116 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4057026BB5790000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.105 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.105 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.126 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer server| [   0.136 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 960331 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9118 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40E7E330E7770000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.120 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.120 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.144 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer server| [   0.159 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 960676 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9118 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40B7E592EB7A0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.091 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.091 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.115 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer server| [   0.120 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 961162 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9133 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40A77746007A0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.124 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.124 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.155 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer server| [   0.162 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 961602 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9133 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40E72A8E67780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.285 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.285 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.306 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.320 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 962146 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40D73C26E2740000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.163 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.163 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.206 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.210 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 962620 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 400774D4E27C0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.105 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.105 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.289 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.297 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 963034 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40771F5E3C790000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.202 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.202 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.551 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.557 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 963465 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4057F64E2E780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.224 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.224 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.273 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.275 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_spki mldsa65 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key plaintext)
+  client strace| 964006 write(3, "\x15\x03\x03\x00\x02\x02\x2a", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 9119 bytes and written 212 bytes
+  client| Verification error: EE certificate key too weak
+  client| Verify return code: 66 (EE certificate key too weak)
+  client| 40D7F6567C7F0000:error:03000072:digital envelope routines:X509_PUBKEY_get0:decode error:crypto/x509/x_pubkey.c:466:
+  client| 40D7F6567C7F0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.193 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.193 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.232 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.234 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_spki mldsa65 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key plaintext)
+  client strace| 964259 write(3, "\x15\x03\x03\x00\x02\x02\x2a", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 9119 bytes and written 212 bytes
+  client| Verification error: EE certificate key too weak
+  client| Verify return code: 66 (EE certificate key too weak)
+  client| 4087050141770000:error:03000072:digital envelope routines:X509_PUBKEY_get0:decode error:crypto/x509/x_pubkey.c:466:
+  client| 4087050141770000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.192 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.192 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.244 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.285 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_sig mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 964587 write(3, "\x17\x03\x03\x00\x13\x42\x3d\x62\xa7\x77\x47\x3c\xab\xc7\x2e\xab\x35\xc6\x7c\x6f\x37\x4b\x17\x99", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9121 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.210 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.210 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.327 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.350 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_sig mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 965051 write(3, "\x17\x03\x03\x00\x13\xfa\xe3\x30\xd3\x2d\xf4\xb4\x79\x8a\x84\xbe\x5d\xdf\xb6\xd6\xaa\xfd\x28\xee", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9121 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.248 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.248 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.294 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.307 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2b = level 2, unsupported_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf65_ku mldsa65 normal: the client ABORTED with alert: level 2, unsupported_certificate (02 2b; key plaintext)
+  client strace| 965716 write(3, "\x15\x03\x03\x00\x02\x02\x2b", 7) = 7
+  client| no peer certificate available
+  client| No client certificate CA names sent
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification error: unsuitable certificate purpose
+  client| Verify return code: 26 (unsuitable certificate purpose)
+  client| 4057BDB340710000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.167 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.167 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.204 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.207 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2b = level 2, unsupported_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf65_ku mldsa65 normal: the client ABORTED with alert: level 2, unsupported_certificate (02 2b; key plaintext)
+  client strace| 966304 write(3, "\x15\x03\x03\x00\x02\x02\x2b", 7) = 7
+  client| no peer certificate available
+  client| No client certificate CA names sent
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification error: unsuitable certificate purpose
+  client| Verify return code: 26 (unsuitable certificate purpose)
+  client| 4057537AF87F0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.223 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.223 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.295 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.318 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 967057 write(3, "\x17\x03\x03\x00\x13\xdf\xca\xe4\x65\xe5\x2a\x45\x11\x42\xbd\x55\x1b\x73\x45\x4d\x32\xb8\x23\xb8", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12393 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.281 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.281 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.344 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.355 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 968189 write(3, "\x17\x03\x03\x00\x13\x04\xa2\xae\x6b\x20\x37\x18\x91\x89\x4a\x05\xfa\x65\xd5\xaf\x13\x2a\x38\x1d", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12393 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.281 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.281 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.342 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer server| [   0.380 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 968786 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12392 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40B72ADAD9730000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.376 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.376 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.463 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer server| [   0.478 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 969707 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12392 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40E7CD6956720000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.256 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.256 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.344 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer server| [   0.369 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 970445 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12394 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4017FCCD4C7B0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.288 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.288 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.405 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer server| [   0.434 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 971227 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12394 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4007E526437B0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.210 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.210 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.249 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer server| [   0.255 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 972167 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12409 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40C771E71B7A0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.360 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.360 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.422 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer server| [   0.435 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 972874 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12409 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40077CFB57780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.135 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.135 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.203 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.238 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 973712 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12393 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4037803C1C7C0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.263 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.263 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.343 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.412 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 975220 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12393 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4087D81977720000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.125 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.125 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.828 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.834 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 975785 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12393 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4027D525767F0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.380 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.380 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   1.101 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   1.118 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 976638 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12393 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40D7E05454770000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.256 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.256 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.369 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.379 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_spki mldsa87 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key plaintext)
+  client strace| 977512 write(3, "\x15\x03\x03\x00\x02\x02\x2a", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 12395 bytes and written 212 bytes
+  client| Verification error: EE certificate key too weak
+  client| Verify return code: 66 (EE certificate key too weak)
+  client| 40C7AA47FA780000:error:03000072:digital envelope routines:X509_PUBKEY_get0:decode error:crypto/x509/x_pubkey.c:466:
+  client| 40C7AA47FA780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.221 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.221 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.276 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.288 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_spki mldsa87 normal: the client ABORTED with alert: level 2, bad_certificate (02 2a; key plaintext)
+  client strace| 977951 write(3, "\x15\x03\x03\x00\x02\x02\x2a", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 12395 bytes and written 212 bytes
+  client| Verification error: EE certificate key too weak
+  client| Verify return code: 66 (EE certificate key too weak)
+  client| 40E7A076DD720000:error:03000072:digital envelope routines:X509_PUBKEY_get0:decode error:crypto/x509/x_pubkey.c:466:
+  client| 40E7A076DD720000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.149 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.149 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.246 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.255 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_sig mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 978358 write(3, "\x17\x03\x03\x00\x13\x2d\x14\x8e\x41\x72\x0f\xae\xf2\x24\x04\x65\x3e\x6e\x94\x61\xfe\xde\x1b\x75", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12397 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.307 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.307 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.334 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.399 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_sig mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 978681 write(3, "\x17\x03\x03\x00\x13\xcb\x79\xa5\xfb\xf3\x13\xde\x8f\xda\x1e\x0e\x5e\x69\x18\x32\xe3\xeb\xfd\x66", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa87
+  client| SSL handshake has read 12397 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.199 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.199 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.266 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.277 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2b = level 2, unsupported_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf87_ku mldsa87 normal: the client ABORTED with alert: level 2, unsupported_certificate (02 2b; key plaintext)
+  client strace| 979015 write(3, "\x15\x03\x03\x00\x02\x02\x2b", 7) = 7
+  client| no peer certificate available
+  client| No client certificate CA names sent
+  client| SSL handshake has read 12393 bytes and written 212 bytes
+  client| Verification error: unsuitable certificate purpose
+  client| Verify return code: 26 (unsuitable certificate purpose)
+  client| 40D7D67AE07E0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.301 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.301 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.408 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.411 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2b = level 2, unsupported_certificate
+  tls13_mldsa_peer server| RESULT [1] leaf87_ku mldsa87 normal: the client ABORTED with alert: level 2, unsupported_certificate (02 2b; key plaintext)
+  client strace| 980115 write(3, "\x15\x03\x03\x00\x02\x02\x2b", 7) = 7
+  client| no peer certificate available
+  client| No client certificate CA names sent
+  client| SSL handshake has read 12393 bytes and written 212 bytes
+  client| Verification error: unsuitable certificate purpose
+  client| Verify return code: 26 (unsuitable certificate purpose)
+  client| 40A7793076780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme mldsa65, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.134 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.134 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.168 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.176 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 980746 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 6699 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4007A3878C780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme mldsa65, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.190 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.190 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.301 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.313 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 980974 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 6699 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4047511241770000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme mldsa44, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.297 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.297 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.418 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.433 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 981290 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40E7D1312A760000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme mldsa44, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.399 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.399 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.585 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.608 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 983030 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4077E75071760000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme mldsa65, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.347 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.347 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.486 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.535 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 983609 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 12393 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4017498B1C700000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf87, scheme mldsa65, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.361 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.361 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.455 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.474 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 984136 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 12393 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40B7E94E1B7F0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme mldsa87, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.754 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.754 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.862 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.870 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 984590 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40178F6D96720000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme mldsa87, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.278 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.278 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.373 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.388 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 985165 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 9117 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40E7D58C9B740000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs limited (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.205 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.205 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.269 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.285 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 985478 write(3, "\x17\x03\x03\x00\x13\x97\x39\x61\xa2\x14\x00\x5a\x05\x07\x35\x52\xb0\x9d\xa6\x50\x49\xb3\xc8\x7b", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9117 bytes and written 261 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs limited (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.352 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.352 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.459 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.511 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 985649 write(3, "\x17\x03\x03\x00\x13\xf5\xbd\x74\xa3\x64\x4a\x2f\xec\x9d\xa6\x40\xee\xc2\xe7\x3a\x91\x0d\x40\x8c", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: mldsa65
+  client| SSL handshake has read 9117 bytes and written 261 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs limited (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.131 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.131 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): NOT offered by the client
+  tls13_mldsa_peer server| [   0.168 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.176 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 28 = level 2, handshake_failure
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: the client ABORTED with alert: level 2, handshake_failure (02 28; key plaintext)
+  client strace| 985803 write(3, "\x15\x03\x03\x00\x02\x02\x28", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 6699 bytes and written 204 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40F713ECCF730000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs limited (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.210 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.210 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): NOT offered by the client
+  tls13_mldsa_peer server| [   0.245 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.278 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 28 = level 2, handshake_failure
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: the client ABORTED with alert: level 2, handshake_failure (02 28; key plaintext)
+  client strace| 985977 write(3, "\x15\x03\x03\x00\x02\x02\x28", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 6699 bytes and written 204 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4017FAE14D790000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.295 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.295 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.363 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.412 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 986226 write(3, "\x17\x03\x03\x00\x13\x72\xc9\x30\x40\x25\xec\xe1\x85\x34\x7a\x82\x71\xb5\xd6\x5e\x2a\x68\xc9\x00", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 750 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.255 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.255 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.294 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.300 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 986453 write(3, "\x17\x03\x03\x00\x13\xfb\x82\x0a\x67\xbc\xfb\xbf\x8f\xa0\x12\xf3\xdd\x09\xa1\xa9\xde\x62\xda\x18", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 750 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.227 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.227 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.288 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer server| [   0.311 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 986659 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 749 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40F7A1445D7F0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.311 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.311 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.354 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 69 B
+  tls13_mldsa_peer server| [   0.367 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 987218 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 748 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4087E6C1C97C0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.284 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.284 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.330 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 73 B
+  tls13_mldsa_peer server| [   0.339 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 987453 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 752 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40773D353A7A0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.229 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.229 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.306 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.324 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 987805 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 750 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40075CF352750000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.149 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.149 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.179 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 87 B
+  tls13_mldsa_peer server| [   0.189 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 988274 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 766 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 4037999DB5770000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.203 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.203 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.236 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 87 B
+  tls13_mldsa_peer server| [   0.248 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key plaintext)
+  client strace| 988547 write(3, "\x15\x03\x03\x00\x02\x02\x33", 7) = 7
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 766 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40979156727E0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.177 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.177 s]    scheme we will use in the CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED by the client
+  tls13_mldsa_peer server| [   0.214 s]    CertificateVerify: ECDSA P-256 with sha384, 71 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.229 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp384r1_sha384 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 988789 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 750 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 40A753FB397C0000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.220 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.220 s]    scheme we will use in the CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED by the client
+  tls13_mldsa_peer server| [   0.270 s]    CertificateVerify: ECDSA P-256 with sha384, 70 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 70 B
+  tls13_mldsa_peer server| [   0.289 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp384r1_sha384 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key plaintext)
+  client strace| 988967 write(3, "\x15\x03\x03\x00\x02\x02\x2f", 7) = 7
+  client| No client certificate CA names sent
+  client| SSL handshake has read 749 bytes and written 212 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+  client| 409799FD8D780000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.221 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.221 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.287 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.297 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leafec_null_sig ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 989176 write(3, "\x17\x03\x03\x00\x13\x9d\x03\x5c\xb0\x35\x4c\x7e\x1a\x36\x4a\x39\x16\x68\x85\x40\xf6\x93\x40\x69", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 755 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.173 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.173 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.209 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer server| [   0.222 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_ap): 01 00 = level 1, close_notify
+  tls13_mldsa_peer server| RESULT [1] leafec_null_sig ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client strace| 989561 write(3, "\x17\x03\x03\x00\x13\x9a\x17\x78\x7f\xa2\xd1\x7c\xd2\x22\xda\x7a\xa0\x9f\xe0\x3c\xc9\x55\xb7\x65", 24) = 24
+  client| No client certificate CA names sent
+  client| Peer signature type: ecdsa_secp256r1_sha256
+  client| SSL handshake has read 754 bytes and written 269 bytes
+  client| Verification: OK
+  client| Verified peername: localhost
+  client| Verify return code: 0 (ok)
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.073 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.073 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.115 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer server| [   0.125 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2b = level 2, unsupported_certificate
+  tls13_mldsa_peer server| RESULT [1] leafec_ku ecdsa_secp256r1_sha256 normal: the client ABORTED with alert: level 2, unsupported_certificate (02 2b; key plaintext)
+  client strace| 989804 write(3, "\x15\x03\x03\x00\x02\x02\x2b", 7) = 7
+  client| no peer certificate available
+  client| No client certificate CA names sent
+  client| SSL handshake has read 749 bytes and written 212 bytes
+  client| Verification error: unsuitable certificate purpose
+  client| Verify return code: 26 (unsuitable certificate purpose)
+  client| 4017D4E761720000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:
+----- [client openssl-3.6] tls13_mldsa_peer server: cert leafec_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.218 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.218 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.263 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer server| [   0.297 s] <- PLAINTEXT ALERT: record 15 03 03 00 02 02 2b = level 2, unsupported_certificate
+  tls13_mldsa_peer server| RESULT [1] leafec_ku ecdsa_secp256r1_sha256 normal: the client ABORTED with alert: level 2, unsupported_certificate (02 2b; key plaintext)
+  client strace| 990056 write(3, "\x15\x03\x03\x00\x02\x02\x2b", 7) = 7
+  client| no peer certificate available
+  client| No client certificate CA names sent
+  client| SSL handshake has read 751 bytes and written 212 bytes
+  client| Verification error: unsuitable certificate purpose
+  client| Verify return code: 26 (unsuitable certificate purpose)
+  client| 40E75CCF2C700000:error:0A000197:SSL routines:SSL_shutdown:shutdown while in init:ssl/ssl_lib.c:2804:

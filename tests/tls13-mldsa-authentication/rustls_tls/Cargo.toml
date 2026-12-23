@@ -1,0 +1,14 @@
+# Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0.
+[package]
+name = "rustls_tls"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# rustls with its default provider (aws-lc-rs). Same pinned version as ../tls13-mlkem-key-exchange/pure (the latest
+# release on 25 November 2026).
+[dependencies]
+rustls = "=0.23.46"
+
+[profile.release]
+debug = false

@@ -1,0 +1,134 @@
+# 23-12-2026 06:13:25 CET · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · network interfaces: lo 
+# tls13_mldsa_peer.py sha256 53552e8af80ee9fc...; python 3.12.3; cryptography==51.0.1 dilithium-py==1.5.1 
+----- smoke leaf44 normal
+  client| [   0.027 s]    (smoke) server CertificateVerify: VERIFIES (mldsa44)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.241 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  server| [   0.248 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  server| RESULT [1] leaf44 mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf44 sig_short
+  client| [   0.025 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa44)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.228 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  server| [   0.235 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  server| RESULT [1] leaf44 mldsa44 sig_short: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf44 sig_long
+  client| [   0.028 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa44)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.137 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  server| [   0.146 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  server| RESULT [1] leaf44 mldsa44 sig_long: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf44 sig_long16
+  client| [   0.030 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa44)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.254 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  server| [   0.262 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  server| RESULT [1] leaf44 mldsa44 sig_long16: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf44 ctx
+  client| [   0.033 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa44)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.221 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  server| [   0.232 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  server| RESULT [1] leaf44 mldsa44 ctx: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf44 hash
+  client| [   0.060 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa44)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.242 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  server| [   0.287 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  server| RESULT [1] leaf44 mldsa44 hash: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf65 normal
+  client| [   0.030 s]    (smoke) server CertificateVerify: VERIFIES (mldsa65)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.236 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  server| [   0.248 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf65 sig_short
+  client| [   0.024 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa65)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.218 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  server| [   0.227 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  server| RESULT [1] leaf65 mldsa65 sig_short: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf65 sig_long
+  client| [   0.029 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa65)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.244 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  server| [   0.254 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  server| RESULT [1] leaf65 mldsa65 sig_long: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf65 sig_long16
+  client| [   0.019 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa65)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.124 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  server| [   0.130 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  server| RESULT [1] leaf65 mldsa65 sig_long16: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf65 ctx
+  client| [   0.019 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa65)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.122 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  server| [   0.129 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  server| RESULT [1] leaf65 mldsa65 ctx: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf65 hash
+  client| [   0.099 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa65)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.119 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  server| [   0.205 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  server| RESULT [1] leaf65 mldsa65 hash: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf87 normal
+  client| [   0.024 s]    (smoke) server CertificateVerify: VERIFIES (mldsa87)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.130 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  server| [   0.138 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  server| RESULT [1] leaf87 mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf87 sig_short
+  client| [   0.024 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa87)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.191 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  server| [   0.200 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  server| RESULT [1] leaf87 mldsa87 sig_short: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf87 sig_long
+  client| [   0.025 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa87)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.139 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  server| [   0.148 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  server| RESULT [1] leaf87 mldsa87 sig_long: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf87 sig_long16
+  client| [   0.019 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa87)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.195 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  server| [   0.202 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  server| RESULT [1] leaf87 mldsa87 sig_long16: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf87 ctx
+  client| [   0.027 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa87)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.142 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  server| [   0.152 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  server| RESULT [1] leaf87 mldsa87 ctx: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leaf87 hash
+  client| [   0.090 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (mldsa87)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.179 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  server| [   0.255 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  server| RESULT [1] leaf87 mldsa87 hash: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leafec normal
+  client| [   0.032 s]    (smoke) server CertificateVerify: VERIFIES (ecdsa_secp256r1_sha256)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.237 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  server| [   0.247 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  server| RESULT [1] leafec ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leafec sig_short
+  client| [   0.028 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (ecdsa_secp256r1_sha256)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.162 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  server| [   0.170 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_short: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leafec sig_long
+  client| [   0.025 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (ecdsa_secp256r1_sha256)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.244 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  server| [   0.252 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+----- smoke leafec sig_long16
+  client| [   0.040 s]    (smoke) server CertificateVerify: DOES NOT VERIFY (ecdsa_secp256r1_sha256)
+  client| RESULT leaf65 mldsa65 normal: NO CertificateRequest (no client certificate sent); handshake complete, data: True; seen: application data b'hello from tls13_mldsa_peer (test server', alert close_notify
+  server| [   0.252 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  server| [   0.264 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 86 B
+  server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long16: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'

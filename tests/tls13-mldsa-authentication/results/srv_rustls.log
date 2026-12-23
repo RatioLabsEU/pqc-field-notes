@@ -1,0 +1,724 @@
+# 23-12-2026 05:58:56 CET · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · network interfaces: lo 
+# rustls with aws-lc-rs: aws-lc-rs v1.20.0;aws-lc-rs v1.20.0 (*);rustls v0.23.46;rustls-webpki v0.103.17; rustc 1.100.1 (20ddd0171 2026-11-25)
+# tls13_mldsa_peer.py sha256 53552e8af80ee9fc...; python 3.12.3; cryptography==51.0.1 dilithium-py==1.5.1 
+# server side: the server under test requires a client certificate; it receives the certificate and the CertificateVerify of tls13_mldsa_peer.py
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.276 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.277 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.287 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.293 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1051611 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x55\x6a\x57\x82\x9a\x9b\xb0\xab\xfe\x6c\xb0\x0c\xff\x21\xda\x78\xb6\x2c\xb5", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.115 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.115 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.117 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.129 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1051801 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x9b\x27\x67\x14\xc6\x41\xe2\x63\x89\xbd\x17\x1b\x9b\xe6\x71\x20\x93\x97\xf1", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.121 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.122 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.123 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer client| [   0.125 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052007 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x2d\x21\xa2\x84\x3a\x26\x69\x11\xa7\xda\x6f\x4b\x08\xe9\xa6\x50\x51\x6f\xf0", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.141 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.141 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.143 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer client| [   0.146 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052238 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x61\xa3\xb2\xcb\x60\xc5\x54\xe0\x16\x4c\x5f\x24\x81\x05\xb3\x74\xe6\x73\xf9", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.210 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.211 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.213 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer client| [   0.223 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052435 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x09\xf2\x1f\x34\x14\x53\x09\x28\x09\xe9\x75\xcb\x87\xd2\x44\x70\xe8\x6b\xf6", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.296 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.299 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.302 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer client| [   0.317 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052634 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x19\x2c\x3a\x60\x6e\xd4\x7c\xb6\xa7\xd8\x4a\x0c\xce\x37\xd0\xe8\x0b\xe4\x09", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.231 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.232 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.234 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer client| [   0.236 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052803 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xf7\xfc\x95\xec\x92\x21\x67\x5f\x1a\x8c\x42\x64\xcd\xb3\x9a\x1f\x1b\xb2\x5e", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.171 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.172 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.174 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer client| [   0.175 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052925 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xd7\xcc\x89\xcc\x74\x76\x8c\xf0\x20\xd4\xdb\x2a\x16\x9a\xc7\xc6\x6e\x29\x69", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect ctx, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.149 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.150 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.152 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.155 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1053052 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x72\x3d\x3c\x80\x46\x4b\x68\x02\x42\xeb\x2b\x34\xf8\x54\xa4\xab\x5b\xb7\x47", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect ctx, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.120 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.121 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.122 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.124 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1053182 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x0f\x91\xcf\x4c\x68\x20\x76\x4b\x2e\x01\x20\x95\xd1\x0d\x99\xfa\xd3\x4e\x5d", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect hash, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.157 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.158 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.274 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.281 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1053292 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xd6\x2b\xf2\xc9\xc4\xfe\xfb\xf6\x7c\x82\x06\x28\x37\x43\x79\x3e\x3f\x40\x14", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect hash, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.156 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.158 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.330 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.333 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1053426 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x94\xdc\x46\xe0\xf5\xc8\x15\xf3\x76\xfa\x09\x77\x60\x03\x64\x66\x66\x7a\x23", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf44_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.079 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.080 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.081 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.083 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44_null_spki mldsa44 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1053558 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xff\xdb\x87\x60\x3c\x46\x03\x19\xe5\xdf\xed\x8e\x67\xc3\x64\x69\x4f\x89\x35", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17, 5, 0] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf44_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.230 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.231 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.232 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.241 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44_null_spki mldsa44 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1054118 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x69\x4f\xd3\xd9\xd6\xe0\x3f\x73\x5b\xa7\x9f\x44\xa4\xbf\xfe\x2d\x1b\x3c\x65", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17, 5, 0] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf44_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.165 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.165 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.167 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.168 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44_null_sig mldsa44 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1054406 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x04\xbc\xe7\xb0\x81\xd5\x1a\x10\xd5\x95\xac\xea\xd6\xa4\x08\x64\x14\x62\xd2", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17, 5, 0], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce
+----- [server rustls] tls13_mldsa_peer client: cert leaf44_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.195 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.195 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.197 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.198 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44_null_sig mldsa44 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1054679 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x32\x2f\xe2\xeb\x5e\xe8\x5d\x5e\x4c\xfb\x41\x1e\x75\xb7\x78\x19\x07\xd8\xc2", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17, 5, 0], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce
+----- [server rustls] tls13_mldsa_peer client: cert leaf44_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.164 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.165 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.170 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.172 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44_ku mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1054774 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x26\xb4\xf7\xb8\x28\xda\x3d\x37\x01\xe3\x95\xf6\xcd\x1e\x16\x3a\xc3\xd4\x1b", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf44_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.086 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.087 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.088 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.091 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44_ku mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1054883 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x85\x32\xeb\x02\x3b\xb8\xbe\xcb\x9b\xf2\x92\xfa\x64\xb7\x78\x96\x48\xda\x84", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.107 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.107 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.109 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.113 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1054988 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x3c\x87\x12\x9e\xf1\xcb\x6b\xd9\x7e\x63\xb0\x30\xfd\x7b\x95\x90\x06\xa9\xab", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.105 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.105 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.107 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.115 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1055090 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xb9\x3f\x1e\x08\x18\xee\x3f\x36\xba\x84\x79\x13\x7d\x64\x87\x0a\x0b\x50\xff", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.114 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.115 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.118 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer client| [   0.120 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055201 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x09\xe6\x6a\x28\x1a\xcb\x78\x37\x77\x01\xcf\x3b\xf2\x57\x05\x3c\x6c\xb3\xde", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.120 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.121 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.123 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer client| [   0.125 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055303 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x97\x12\xb7\xe9\x56\x01\x60\x98\x03\x9d\x18\x8f\x83\x13\x8a\xf3\x73\x91\x1e", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.123 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.123 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.125 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer client| [   0.130 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055411 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xfe\x02\x85\x57\x30\x1d\x03\xe9\x37\x14\x35\x02\x56\xff\xf7\x87\xa3\x5f\x59", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.103 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.103 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.105 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer client| [   0.108 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055514 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xb1\x7c\x1f\xf4\xc0\x86\xf5\x77\xf2\x02\x37\xc3\x24\xaf\xec\x5b\x48\x8e\x58", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.126 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.126 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.128 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer client| [   0.130 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055612 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x5a\x7b\x4a\xe5\xd5\x24\x83\xd5\x2c\xea\x72\x37\x53\xee\xc3\xd3\xd2\x61\x33", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.141 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.142 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.143 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer client| [   0.146 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055740 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x6c\x5c\x92\xf3\x81\x43\xad\x70\xf1\xf3\xab\x85\xc9\x0b\xf3\xfe\x20\x85\x4b", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect ctx, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.193 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.193 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.206 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.208 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055966 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xde\x9c\x2b\x5b\x17\x45\x70\x8d\x9f\xa7\xca\x33\x36\xaa\x21\x61\x74\xfe\x28", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect ctx, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.337 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.337 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.339 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.341 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1056501 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xcc\xdf\x81\x25\x5e\x60\xc5\xaf\xf9\x49\x1b\x6b\x39\xaf\x7d\x96\x20\xd8\xea", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect hash, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.250 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.250 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.732 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.734 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1057128 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x16\x47\xe2\x56\x21\xa2\x1e\xf4\xe5\x12\x3d\x07\xa5\x06\x31\x6b\xc3\x7e\xca", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect hash, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.160 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.160 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.286 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.290 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1057641 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x3f\xe6\xf3\x3f\xe4\x1a\x07\x11\xd8\x64\x12\x43\x0d\xe5\xb9\xc5\x6b\x3e\xab", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf65_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.093 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.093 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.096 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.098 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65_null_spki mldsa65 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1057887 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xc3\x3c\x1f\x2b\x33\x19\xb0\xac\xa8\x73\xaf\xa8\x2b\xe2\x7b\xc8\x73\x51\xf7", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18, 5, 0] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf65_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.151 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.152 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.155 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.173 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65_null_spki mldsa65 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1058113 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x70\xdc\x91\xeb\x57\xc0\x99\x87\xfb\x9b\x2d\xb1\xfc\x4b\xbd\xfc\x68\x6d\xf8", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18, 5, 0] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf65_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.124 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.124 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.126 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.128 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65_null_sig mldsa65 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1058334 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x0b\x55\x10\x7b\x10\x60\x76\x39\x30\xcf\xab\xd5\x3d\x62\x67\x96\xc8\x69\x41", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18, 5, 0], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce
+----- [server rustls] tls13_mldsa_peer client: cert leaf65_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.186 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.187 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.190 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.199 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65_null_sig mldsa65 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1058605 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xe9\x18\xba\xdc\x19\x4b\x90\x52\xeb\xbb\x3c\x02\x85\xe8\xca\xcb\xdb\xb6\x53", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18, 5, 0], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce
+----- [server rustls] tls13_mldsa_peer client: cert leaf65_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.149 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.150 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.152 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.160 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65_ku mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1058797 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x25\x69\x39\xcf\x2e\x28\xc5\x08\x26\x6b\xef\x6e\x64\x24\xdb\xe6\xb8\x9c\x6f", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf65_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.129 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.129 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.131 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.140 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65_ku mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1058886 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xf5\xd7\x5c\x00\xeb\x4f\xe8\x4c\xc0\x54\x35\x81\xf7\x2d\x2c\x18\x59\x2b\xe5", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.140 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.140 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.142 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.146 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1058981 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xd2\xb0\x0f\xb0\x36\x83\x0e\xe0\x57\xb8\xd3\xb3\x09\x86\xbe\xf8\x2b\xea\xe4", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.172 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.172 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.175 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.178 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1059170 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xd2\x15\xe4\x84\x6d\xbf\x83\xe5\x07\x89\xba\xaa\x82\x96\x87\xd2\xdb\x3a\x0c", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.258 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.258 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.260 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer client| [   0.263 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1059605 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xb4\x97\x97\xea\x2b\xe6\x72\xea\xfd\xf8\x9c\x15\xe7\x44\x1e\xfc\x67\x5b\x1f", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.193 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.193 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.196 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer client| [   0.199 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1059790 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x53\xec\x55\x7e\x60\x42\x08\xec\x39\x71\x68\x2c\xee\x95\xf4\x3f\x9f\xec\xc1", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.190 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.191 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.193 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer client| [   0.196 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1059895 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xe5\xdd\x70\x8b\xf9\x8f\x8c\x43\x26\x36\x16\x34\x4a\x65\x9b\x2e\x9e\x97\xc2", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.185 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.186 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.188 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer client| [   0.193 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1060007 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xdb\x00\x10\x82\x98\x80\x6a\x6f\xe9\x82\x80\xe0\xce\x6e\x78\x16\xce\x07\x78", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.147 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.148 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.150 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer client| [   0.153 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1060231 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xa9\x51\xb1\xca\xa3\xec\x8d\x09\x42\x67\x0c\x30\xb0\x7f\x72\x28\x42\xd9\x53", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.084 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.085 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.087 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer client| [   0.090 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1060386 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x98\xb2\x4e\xe7\x3e\xaa\x5a\xec\xc1\xd0\xdf\x38\x6f\xa6\xe1\xd3\x15\x0b\xb9", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect ctx, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.142 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.143 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.148 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.152 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1060948 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x89\x5e\x6b\x20\x96\x25\xf7\x57\x8a\x51\x57\x35\xbc\x6e\xa4\xe1\x09\xc0\x76", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect ctx, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.216 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.218 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.225 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.237 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1061447 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x33\x86\x09\xb9\xbd\x47\x46\x23\x27\x76\x43\x1e\x13\xef\x81\x8f\x16\x96\xa1", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect hash, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.077 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.078 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.200 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.202 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1061785 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x01\xfc\xea\x15\x73\x02\xa2\xbd\xcd\x71\xa3\xc5\xc3\x0a\xef\x76\xdb\xf0\xf0", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect hash, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.089 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.090 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.291 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.293 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1062027 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xd4\x34\x03\xca\x0c\x1e\x60\x53\x55\xdf\xb9\x1c\x78\x08\x4b\xfe\x43\x9d\x2a", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leaf87_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.192 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.194 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.199 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.227 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87_null_spki mldsa87 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1062623 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xf0\xac\x0c\x03\x56\xde\x37\x9a\x61\x26\xff\x80\x65\xed\x4c\xd4\xee\x4c\x75", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19, 5, 0] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf87_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.096 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.097 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.099 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.102 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87_null_spki mldsa87 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1063253 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x6e\x42\x39\x23\x42\x65\x8a\x24\x98\xfb\x93\xcb\x53\x33\x34\xb8\xc2\x3a\xd3", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19, 5, 0] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf87_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.126 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.127 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.130 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.139 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87_null_sig mldsa87 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1064655 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x9b\x41\x85\x70\xe9\xed\xd4\xf5\xdb\xf7\xd5\x71\x74\xc8\xa2\x31\x4c\xe8\x9e", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19, 5, 0], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce
+----- [server rustls] tls13_mldsa_peer client: cert leaf87_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.189 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.190 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.192 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.194 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87_null_sig mldsa87 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1066003 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x8b\xd5\x85\xca\x47\xc4\x5a\x96\x2a\x26\xec\xcd\x30\xc2\xe6\x38\x71\x10\xa3", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19, 5, 0], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce
+----- [server rustls] tls13_mldsa_peer client: cert leaf87_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.154 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.155 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.157 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.167 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87_ku mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1067073 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x30\xe4\x15\x66\xea\x6a\x4f\x61\x1d\x0a\x81\x65\x84\x22\x39\x59\x5f\xd2\x78", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf87_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.230 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.231 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.233 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.266 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87_ku mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1067913 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x83\xf4\xac\x4b\xdc\xf0\x21\x45\xe5\xdb\x90\x45\xec\xcc\x78\xf2\x3e\x99\x2c", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme mldsa65, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.355 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.355 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.356 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.358 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa65 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1068610 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x79\x40\x37\xee\xab\xbd\xad\xba\x57\x80\x62\x20\x22\x9b\x0d\x93\x8c\xa0\xd7", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme mldsa65, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.298 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.298 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.312 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.321 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa65 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1069028 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xb5\x2d\x21\x1d\x7c\x03\xd2\xaa\x8a\x0a\xe5\x5d\xd8\x4f\xaa\x51\xd3\x6b\x7c", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme mldsa44, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.204 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.205 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.207 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.209 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa44 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1069563 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x1b\x73\xeb\xbc\xe6\x8c\xd6\x21\xe1\xbd\x9d\x62\xdb\x67\x6a\x78\xb7\xd9\x81", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme mldsa44, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.214 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.215 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.217 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.225 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa44 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1070091 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x68\xe2\x61\x8d\xc7\x81\x52\x23\xe3\xf1\x18\x01\xc4\x00\xaf\x26\xf2\xcc\xcf", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 17], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme mldsa65, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.172 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.172 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.175 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.181 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa65 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1070508 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x1c\xa2\xee\x6d\xff\x41\x11\xe3\xf2\x68\xdf\xc6\xf7\x31\xed\x32\xb7\xe9\x16", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf87, scheme mldsa65, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.361 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.361 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.373 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.385 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa65 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1070923 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x14\x10\xad\x48\xc9\xdf\x12\xa9\x5f\x1c\x71\xae\xbd\x8c\x51\x44\x37\x12\x70", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme mldsa87, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.154 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.154 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.156 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.158 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa87 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1071147 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x7a\xf7\xe6\x2c\x32\x2c\xda\xdd\x27\x10\xd2\x05\xba\xdc\x67\x6d\xc1\x5f\xec", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme mldsa87, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.192 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.192 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.195 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.212 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa87 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1071455 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x62\x1c\x89\x61\x99\x91\xf5\x4a\x97\x3d\x41\x65\x08\x51\xa7\x78\x94\xb2\x1f", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 19], public_key_algorithm_id: [6, 9, 96, 134, 72, 1, 101, 3, 4, 3, 18] }
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect normal, server sigalgs limited (repetition 1)
+  tls13_mldsa_peer client| [   0.175 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp256r1_sha256,mldsa65; signature_algorithms_cert = absent
+  tls13_mldsa_peer client| [   0.176 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.181 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.183 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1071695 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x57\xb5\xe8\x15\xfe\xc0\x7b\xb9\xf8\xe6\x7e\xc2\xfb\x68\x50\x43\x23\x96\xcd", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP256_SHA256, ML_DSA_65]
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect normal, server sigalgs limited (repetition 2)
+  tls13_mldsa_peer client| [   0.204 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp256r1_sha256,mldsa65; signature_algorithms_cert = absent
+  tls13_mldsa_peer client| [   0.205 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.207 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.210 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1071948 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x35\x62\x46\x4f\x93\xc7\x27\xbb\x78\x8f\x69\x91\x45\x01\xe7\x9f\xd3\x71\xc6", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP256_SHA256, ML_DSA_65]
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect normal, server sigalgs limited (repetition 1)
+  tls13_mldsa_peer client| [   0.135 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp256r1_sha256,mldsa65; signature_algorithms_cert = absent
+  tls13_mldsa_peer client| [   0.136 s]    scheme of our CertificateVerify: mldsa44 (0x0904): NOT offered in the CertificateRequest
+  tls13_mldsa_peer client| [   0.137 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.140 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1072211 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x8b\x34\xce\x21\xe8\x77\x38\xde\xc2\xcc\x6a\xf3\x6f\xba\xa5\xc6\x53\xe1\x4f", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP256_SHA256, ML_DSA_65]
+  server| handshake: error: peer misbehaved: SignedHandshakeWithUnadvertisedSigScheme
+----- [server rustls] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect normal, server sigalgs limited (repetition 2)
+  tls13_mldsa_peer client| [   0.189 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp256r1_sha256,mldsa65; signature_algorithms_cert = absent
+  tls13_mldsa_peer client| [   0.190 s]    scheme of our CertificateVerify: mldsa44 (0x0904): NOT offered in the CertificateRequest
+  tls13_mldsa_peer client| [   0.195 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.200 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1073022 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x55\xce\xda\xea\x15\x54\xe1\xb5\xf9\x4f\x0a\xf5\x2b\xde\xac\x47\xd2\x4f\xb6", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP256_SHA256, ML_DSA_65]
+  server| handshake: error: peer misbehaved: SignedHandshakeWithUnadvertisedSigScheme
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.134 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.134 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.137 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.140 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1073781 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x04\xe7\x15\x6b\x24\x84\xb8\x2e\x80\x55\xed\x88\x22\xa9\xfa\xd3\x65\x74\x11", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.206 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.207 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.208 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer client| [   0.222 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1074384 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xa4\x95\x1b\x92\x54\x29\x1d\x78\xbc\x88\xb0\xc2\x65\x73\xca\x29\xf7\xc5\x30", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.353 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.353 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.354 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.356 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1074823 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xf8\xeb\x03\x60\x5d\xe5\xe0\x7e\xab\xf0\xb7\x11\x5b\x7a\x78\x78\x12\xaa\xed", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.115 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.115 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.116 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.118 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1075416 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x56\xed\x2b\xed\xff\xad\xe0\xa9\xb3\x63\x2a\x4e\x7f\x55\x65\xd4\x76\x56\xe8", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.134 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.135 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.137 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.138 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1076090 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x6f\x87\xa6\xe5\x76\xba\xa8\x49\xf1\x26\xcd\xa6\xad\xb4\x55\x83\xcc\x08\xbd", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.118 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.118 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.121 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.123 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1077046 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xad\x4b\x5e\xaf\x9d\x6b\x39\x9a\xf8\x94\x5d\x76\x00\xae\xd6\x26\xb8\x3b\x71", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.146 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.146 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.147 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 86 B
+  tls13_mldsa_peer client| [   0.148 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1077559 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x67\xa6\x35\x8e\x6c\xad\xe0\x14\x4d\x92\x28\x00\x94\x5f\xfd\x04\x5a\x7d\x72", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.122 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.122 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.123 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 88 B
+  tls13_mldsa_peer client| [   0.125 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1078064 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x38\x35\xb4\x8e\x9c\x28\x94\x6e\x2d\x44\xbc\xd1\x43\x01\x3b\x5d\x60\xaf\xd9", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: BadSignature
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.278 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.279 s]    scheme of our CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.280 s]    CertificateVerify: ECDSA P-256 with sha384, 70 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.282 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp384r1_sha384 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1078584 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x84\x30\xd0\x65\xce\x07\xe7\x48\x7d\x8a\x75\xb7\xf9\xf9\x69\x91\x5a\xa4\x51", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 8, 42, 134, 72, 206, 61, 4, 3, 3], public_key_algorithm_id: [6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 134, 72, 206
+----- [server rustls] tls13_mldsa_peer client: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.307 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.319 s]    scheme of our CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.320 s]    CertificateVerify: ECDSA P-256 with sha384, 72 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 72 B
+  tls13_mldsa_peer client| [   0.353 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp384r1_sha384 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1079076 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x74\x72\xf0\x85\x17\xa9\x34\x41\x58\xa3\x6e\x1a\xb0\xf6\xd9\xee\xc2\x1d\xdc", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmForPublicKeyContext { signature_algorithm_id: [6, 8, 42, 134, 72, 206, 61, 4, 3, 3], public_key_algorithm_id: [6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 134, 72, 206
+----- [server rustls] tls13_mldsa_peer client: cert leafec_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.418 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.419 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.431 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.432 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec_null_sig ecdsa_secp256r1_sha256 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1079587 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x96\x5e\xe2\x64\x62\x5e\xd7\x3d\x5e\xeb\x72\xb5\xd7\x01\x34\x2b\xbc\x67\x6f", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 42, 134, 72, 206, 61, 4, 3, 2, 5, 0], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d0
+----- [server rustls] tls13_mldsa_peer client: cert leafec_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.224 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.228 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.230 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.232 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec_null_sig ecdsa_secp256r1_sha256 normal: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1080228 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xfc\x05\xa7\x09\x2f\x0b\xf1\xa0\xe6\x2b\x39\x04\x3d\x55\xec\xe1\xfd\x5a\xb3", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake: error: invalid peer certificate: UnsupportedSignatureAlgorithmContext { signature_algorithm_id: [6, 8, 42, 134, 72, 206, 61, 4, 3, 2, 5, 0], supported_algorithms: [0x06082a8648ce3d040302, 0x06082a8648ce3d040303, 0x06082a8648ce3d0
+----- [server rustls] tls13_mldsa_peer client: cert leafec_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.202 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.203 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.204 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.206 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec_ku ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1080702 writev(4, [{iov_base="\x17\x03\x03\x00\x13\x3e\xd4\x66\x3b\xa6\x99\x56\x48\xf6\x40\x86\x52\x10\x41\x5b\xc4\x69\x34\xf9", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1
+----- [server rustls] tls13_mldsa_peer client: cert leafec_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.259 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ecdsa_secp521r1_sha512,ed25519,rsa_pss_rsae_sha512,rsa_pss_rsae_sha384,rsa_pss_rsae_sha256,rsa_pkcs1_sha512,rsa_pkcs1_sha384,rsa_pkcs1_sha256,mldsa44,mldsa65,mldsa87; signature_alg
+  tls13_mldsa_peer client| [   0.260 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.268 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.270 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec_ku ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1081242 writev(4, [{iov_base="\x17\x03\x03\x00\x13\xb9\x3e\x1f\x8a\x30\x1c\x74\x93\x0f\xf9\x93\x71\xe6\x87\xad\x0f\xa0\x7f\xad", iov_len=24}], 1) = 24
+  server| rustls server: signature schemes accepted from the client [ECDSA_NISTP384_SHA384, ECDSA_NISTP256_SHA256, ECDSA_NISTP521_SHA512, ED25519, RSA_PSS_SHA512, RSA_PSS_SHA384, RSA_PSS_SHA256, RSA_PKCS1_SHA512, RSA_PKCS1_SHA384, RSA_PKCS1_SHA256, M
+  server| handshake complete; client certificates: 1

@@ -1,0 +1,830 @@
+# 23-12-2026 05:51:55 CET · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · network interfaces: lo 
+# BoringSSL main 887a56d68bdec6e6b5c7e50d8039aa0a6b958a68 2026-12-22 10:09:53 -0800
+# tls13_mldsa_peer.py sha256 53552e8af80ee9fc...; python 3.12.3; cryptography==51.0.1 dilithium-py==1.5.1 
+# client side: the client under test receives the certificate and the CertificateVerify of tls13_mldsa_peer.py
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.316 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.316 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.359 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: mldsa44
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.135 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.135 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.163 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: mldsa44
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.161 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.161 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.183 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer server| [   0.188 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 953449 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x3c\xca\x82\x7e\x6f\xcc\x37\x27\x2e\xa0\x4c\x62\x15\xbf\x3a\x92\x32\x4c\x2d", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 98839613106912:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 98839613106912:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.090 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.090 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.115 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer server| [   0.120 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 953666 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xce\xb7\x22\xef\xbf\xde\x67\x21\xb0\x72\x6f\x6c\x1c\x43\xdc\x26\x7a\xa0\xf1", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 101450380126944:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 101450380126944:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.114 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.114 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.133 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer server| [   0.138 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 953902 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xb7\x33\x11\x17\x81\x49\x85\xcd\xf5\x9a\xd6\x3b\x66\x4c\xdf\x20\x22\x62\x57", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 104509431053024:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 104509431053024:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.062 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.062 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.091 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer server| [   0.094 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 954109 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x28\xca\xd3\xac\xec\x4d\x63\x75\xe7\x62\xf6\xbb\x81\x58\x2e\x53\xb1\x01\xbf", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 104824267811552:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 104824267811552:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.112 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.112 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.151 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer server| [   0.153 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 954396 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xaf\xe0\x0d\xfd\x9f\xf3\x80\x59\x8e\xda\xb5\x43\x3c\x5d\x9b\xd9\x24\x5c\xc4", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 94203065318112:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 94203065318112:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.108 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.108 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.129 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer server| [   0.134 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 954625 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xb1\x35\x42\xdb\x58\x62\x50\x88\x5e\x2f\x0b\xcd\xe8\x58\xde\x80\xc8\xaa\x9e", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 105518353390304:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 105518353390304:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.106 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.106 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.142 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.156 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 954772 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x90\xc9\xf8\xba\xca\x58\x65\xfc\xfa\x1b\x70\x66\x0b\x5f\x5e\xee\x87\x3d\x05", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 98418765568736:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 98418765568736:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.198 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.198 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.220 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.226 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 954942 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x97\x4f\xfd\xb6\xe2\xed\xde\x4f\x15\x21\xb7\x46\xe9\x89\x01\xa3\xb7\x4f\xd9", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 108881864506080:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 108881864506080:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.119 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.119 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.248 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.250 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 955088 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xb5\xcf\x5d\xea\xcf\x83\xd8\xf2\x37\x8b\xf9\x32\xe4\xca\x6b\x5d\x36\x40\xb9", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 108657296706272:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 108657296706272:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.157 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.157 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.316 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.317 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 955433 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x3a\x80\x0e\x40\x40\xc8\x5b\xfb\x7a\x4d\xad\x31\x8e\x01\xb9\xba\x44\xb9\x6c", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 97136740678368:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 97136740678368:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.137 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.137 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.161 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.164 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_spki mldsa44 normal: the client ABORTED with alert: level 2, decode_error (02 32; key c_hs (client handshake))
+  client strace| 956061 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xd1\x3d\x6e\xfb\x42\xb4\x82\xc1\x1e\xdf\xb3\x39\x77\x6a\xd6\x48\xf0\x41\xba", 30) = 30
+  client| Error while connecting: DECODE_ERROR
+  client| 110764846598880:error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:257:
+  client| 110764846598880:error:10000089:SSL routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:226:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.114 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.114 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.148 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.149 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_spki mldsa44 normal: the client ABORTED with alert: level 2, decode_error (02 32; key c_hs (client handshake))
+  client strace| 956525 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x77\x74\x86\xf4\x80\x98\xc4\xc9\x29\x28\x0f\x64\x1a\xf9\x56\x7c\x93\x58\x5d", 30) = 30
+  client| Error while connecting: DECODE_ERROR
+  client| 96852882672352:error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:257:
+  client| 96852882672352:error:10000089:SSL routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:226:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.088 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.088 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.112 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.115 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_sig mldsa44 normal: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 957132 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xcc\xdf\x47\x67\x5c\xb7\xa2\x19\x9d\x27\xa3\x55\x22\x3d\xe4\x69\x98\x96\xf6", 30) = 30
+  client| Error while connecting: INVALID_PARAMETER
+  client| 106791169845984:error:0b000088:X.509 certificate routines:OPENSSL_internal:INVALID_PARAMETER:/tmp/tls13-pure/src/boringssl/crypto/x509/algorithm.cc:153:
+  client| 106791169845984:error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:/tmp/tls13-pure/src/boringssl/ssl/handshake.cc:319:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.131 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.131 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.184 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.192 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf44_null_sig mldsa44 normal: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 957807 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xae\xf1\x5c\x72\x8e\xaa\x44\x21\xc9\xb8\xa5\xb4\x79\x0d\xf7\x2a\xa9\x55\x7b", 30) = 30
+  client| Error while connecting: INVALID_PARAMETER
+  client| 95311618108128:error:0b000088:X.509 certificate routines:OPENSSL_internal:INVALID_PARAMETER:/tmp/tls13-pure/src/boringssl/crypto/x509/algorithm.cc:153:
+  client| 95311618108128:error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:/tmp/tls13-pure/src/boringssl/ssl/handshake.cc:319:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.289 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.289 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.367 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.373 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44_ku mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 958431 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x92\xa5\x2d\x09\xca\xe3\x6d\x54\x6e\xa1\xbe\x1a\x8d\xaa\x38\xfc\x31\x0b\xa8", 30) = 30
+  client| Error while connecting: KEY_USAGE_BIT_INCORRECT
+  client| 106845296990944:error:1000012e:SSL routines:OPENSSL_internal:KEY_USAGE_BIT_INCORRECT:/tmp/tls13-pure/src/boringssl/ssl/ssl_cert.cc:414:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.174 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.174 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.203 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.204 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44_ku mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 958822 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x9c\xf3\xc1\xbc\x04\x7c\x7b\x05\x14\xb5\x1c\xee\x41\x38\xed\x75\x91\xeb\x66", 30) = 30
+  client| Error while connecting: KEY_USAGE_BIT_INCORRECT
+  client| 104140139600608:error:1000012e:SSL routines:OPENSSL_internal:KEY_USAGE_BIT_INCORRECT:/tmp/tls13-pure/src/boringssl/ssl/ssl_cert.cc:414:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.155 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.155 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.173 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: mldsa65
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.154 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.154 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.174 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: mldsa65
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.081 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.081 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.118 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer server| [   0.128 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 959654 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x6b\xc0\x7b\xe9\x51\x4e\x04\xf3\x4b\xc9\xf5\xa2\x72\x91\x56\x07\x12\x14\xb9", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 102471079103200:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 102471079103200:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.140 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.140 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.160 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer server| [   0.164 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 960052 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x66\xbc\xb7\x6a\x25\x23\xca\xbf\xd6\x10\xe0\xbd\x6c\xbe\x1f\x0b\xbe\x2f\x9c", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 104507908811488:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 104507908811488:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.156 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.156 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.178 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer server| [   0.180 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 960442 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x45\xb2\xc8\x44\x82\x46\xe6\x1a\xa6\x65\xb0\xb6\xae\xbd\xdd\x01\xbc\x90\x42", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 105769470528224:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 105769470528224:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.101 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.101 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.123 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer server| [   0.126 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 960812 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x61\xe5\x9e\xcd\xb9\x3e\x4b\xce\x8d\xa0\xe2\x22\x9e\x9e\xd9\xae\x88\x34\xc8", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 94242005732064:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 94242005732064:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.114 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.114 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.161 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer server| [   0.163 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 961301 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x1e\x7f\x81\xd9\x75\xef\xe6\x2a\xb0\x0e\xfe\xdc\xd9\xce\x18\x49\x8d\xc0\xc8", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 108501074160352:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 108501074160352:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.109 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.109 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.124 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer server| [   0.127 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 961797 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x1a\x4b\xd2\xa1\xe7\xeb\xb9\xe9\x75\xb3\xae\xf2\x09\x86\x2b\x43\x10\xb4\x10", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 111112202906336:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 111112202906336:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.127 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.127 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.148 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.155 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 962266 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x31\x39\x69\xfa\x8d\xb9\xa1\x53\xf9\x6b\x51\xf0\x6e\xe9\xfc\x40\xaa\xc4\xf6", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 98297988999904:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 98297988999904:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.094 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.094 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.137 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.153 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 962685 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xa1\xe4\x8c\x42\xd4\xe3\x1f\x8f\x45\x03\x62\xb4\xac\xc2\x5b\x0e\x02\x30\xe6", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 98727082150624:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 98727082150624:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.175 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.175 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.486 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.497 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 963142 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xca\xf7\x3c\x9d\xc2\xf7\xc3\x02\xbd\xf6\x6c\xb3\xbc\x2f\x93\xb3\xba\x99\x1e", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 105324003089120:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 105324003089120:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.114 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.114 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.390 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.392 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 963690 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xca\xd9\x44\x4a\x22\xf7\xcb\x09\x63\x8a\x38\x44\x19\x9e\x03\xa1\x76\xf6\x80", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 95452009474784:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 95452009474784:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.125 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.125 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.149 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.152 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_spki mldsa65 normal: the client ABORTED with alert: level 2, decode_error (02 32; key c_hs (client handshake))
+  client strace| 964183 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x35\x8e\xbd\xec\x4f\x45\x21\xf0\x10\xb6\xf9\xbb\xf0\x0a\x34\x2c\xfa\x07\x73", 30) = 30
+  client| Error while connecting: DECODE_ERROR
+  client| 98570165746400:error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:257:
+  client| 98570165746400:error:10000089:SSL routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:226:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.263 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.263 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.304 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.317 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_spki mldsa65 normal: the client ABORTED with alert: level 2, decode_error (02 32; key c_hs (client handshake))
+  client strace| 964576 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x4e\x67\x40\x5f\x8f\xb1\x9e\xbc\x1a\xc0\xdd\x83\x71\xfc\x81\x42\xc7\xd2\xf2", 30) = 30
+  client| Error while connecting: DECODE_ERROR
+  client| 101689785948896:error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:257:
+  client| 101689785948896:error:10000089:SSL routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:226:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.130 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.131 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.154 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.158 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_sig mldsa65 normal: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 964914 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x22\xce\xa0\x77\x28\x14\x30\x66\x77\x95\xc1\xcf\x0d\xd7\x1e\x03\xea\xef\x6c", 30) = 30
+  client| Error while connecting: INVALID_PARAMETER
+  client| 96015123876576:error:0b000088:X.509 certificate routines:OPENSSL_internal:INVALID_PARAMETER:/tmp/tls13-pure/src/boringssl/crypto/x509/algorithm.cc:153:
+  client| 96015123876576:error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:/tmp/tls13-pure/src/boringssl/ssl/handshake.cc:319:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.244 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.244 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.284 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.294 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf65_null_sig mldsa65 normal: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 965419 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x20\xae\xad\xf5\x5b\xb2\xe3\x0f\x30\xdb\x2e\x48\xc5\x11\x1a\xf9\xfb\xd4\x60", 30) = 30
+  client| Error while connecting: INVALID_PARAMETER
+  client| 102786584619744:error:0b000088:X.509 certificate routines:OPENSSL_internal:INVALID_PARAMETER:/tmp/tls13-pure/src/boringssl/crypto/x509/algorithm.cc:153:
+  client| 102786584619744:error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:/tmp/tls13-pure/src/boringssl/ssl/handshake.cc:319:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.236 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.236 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.287 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.308 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65_ku mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 966101 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x92\xcc\x10\x28\xbf\xa3\x4c\xb5\xb5\xb3\x11\xdd\x8a\xe0\xad\xa6\xf3\x94\xaa", 30) = 30
+  client| Error while connecting: KEY_USAGE_BIT_INCORRECT
+  client| 97395052137184:error:1000012e:SSL routines:OPENSSL_internal:KEY_USAGE_BIT_INCORRECT:/tmp/tls13-pure/src/boringssl/ssl/ssl_cert.cc:414:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.156 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.156 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.246 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.250 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65_ku mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 966779 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x9e\x43\x9c\xee\x6e\xcf\xa3\x7a\x1b\xa4\xa9\x84\x77\xf9\xba\x45\x49\x5d\x0a", 30) = 30
+  client| Error while connecting: KEY_USAGE_BIT_INCORRECT
+  client| 109575201430240:error:1000012e:SSL routines:OPENSSL_internal:KEY_USAGE_BIT_INCORRECT:/tmp/tls13-pure/src/boringssl/ssl/ssl_cert.cc:414:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.201 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.201 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.319 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: mldsa87
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.285 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.285 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.363 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: mldsa87
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.226 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.226 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.316 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer server| [   0.342 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 969213 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x6d\x94\x04\x1b\x52\x58\xf9\xad\x30\x8e\xd6\x8b\xc0\x76\x31\x99\xa4\x6e\x37", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 98753431411424:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 98753431411424:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.306 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.306 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.376 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer server| [   0.402 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 969805 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x57\x3b\x2d\xc7\x8d\xd4\x7f\x44\xc2\x14\x0f\x19\x76\xbc\xb1\x84\xc9\x57\x26", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 108438630238944:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 108438630238944:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.201 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.202 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.261 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer server| [   0.272 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 970688 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xae\x34\x8a\x98\x86\xd0\xd0\xd5\x0c\xc4\x7d\x8b\xce\x07\x6e\x13\xd7\xd8\xaf", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 96237036063456:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 96237036063456:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.286 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.286 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.381 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer server| [   0.406 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 971330 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xd0\x2a\x20\x39\x66\xa9\x8c\x1e\x55\xfa\x9d\x1f\x81\x45\x28\x94\x3e\xce\x1d", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 101745173822176:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 101745173822176:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.206 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.206 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.287 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer server| [   0.301 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 972139 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x79\xb4\xa6\x0b\xa9\xa6\xe7\xa0\x27\xa6\x51\x4f\xc4\x22\x97\x1e\x28\x17\x72", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 111165504088800:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 111165504088800:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.197 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.197 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.250 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer server| [   0.265 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 972884 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x9a\x2d\xce\x11\xb6\x90\x99\xe5\xf5\x01\x1a\x73\xa4\xb2\xe9\xad\x13\x2b\xf4", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 107068159851232:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 107068159851232:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect ctx, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.080 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.080 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.107 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.117 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 973439 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xa0\x34\xdd\xda\x2b\xbc\xf5\x3f\xea\x1f\xbd\xf5\x6f\xa9\xd9\xee\x25\x26\x87", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 96481290664672:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 96481290664672:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect ctx, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.076 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.076 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.102 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, server CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.115 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 ctx: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 974679 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x07\x7c\xd7\x40\xbf\x58\x98\x78\x65\x7f\x4e\x23\x6f\x80\x45\x47\xff\xb9\x77", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 105964784024288:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 105964784024288:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect hash, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.174 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.174 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   1.164 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   1.173 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 975565 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x07\xaa\x31\x2c\x88\x2d\x11\x92\x24\xe3\x02\x46\x7b\xf8\x5f\x97\x1f\x14\x62", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 106141673310944:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 106141673310944:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme of the key, defect hash, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.205 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.205 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.739 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.743 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa87 hash: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 976364 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x8f\x99\xbe\x20\x85\x41\x35\xfa\xfb\xbc\x58\x26\xc2\xdd\x6f\x10\x2f\xf9\xda", 30) = 30
+  client| Error while connecting: INVALID_SIGNATURE
+  client| 109513010154208:error:06000083:public key routines:OPENSSL_internal:INVALID_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:441:
+  client| 109513010154208:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.178 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.178 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.222 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.242 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_spki mldsa87 normal: the client ABORTED with alert: level 2, decode_error (02 32; key c_hs (client handshake))
+  client strace| 977096 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xce\xd3\x84\x5b\x2c\x09\x72\xcf\x92\xd9\x44\xb4\x6b\x75\x83\x1b\x1f\xb3\xc6", 30) = 30
+  client| Error while connecting: DECODE_ERROR
+  client| 109466963245792:error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:257:
+  client| 109466963245792:error:10000089:SSL routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:226:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87_null_spki, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.280 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.280 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.374 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.375 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_spki mldsa87 normal: the client ABORTED with alert: level 2, decode_error (02 32; key c_hs (client handshake))
+  client strace| 977483 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x34\x44\x43\x76\x6a\xec\x82\xc4\xab\xb6\x6f\x6f\xd7\x4b\x13\xb2\x71\x61\x08", 30) = 30
+  client| Error while connecting: DECODE_ERROR
+  client| 106117783018208:error:06000066:public key routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/crypto/evp/p_mldsa.cc:257:
+  client| 106117783018208:error:10000089:SSL routines:OPENSSL_internal:DECODE_ERROR:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:226:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.215 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.215 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.244 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.256 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_sig mldsa87 normal: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 977836 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x53\xbe\x02\x36\xbf\x5c\x97\xe8\xfa\x0e\xd3\x68\x8a\x25\x93\xbc\xf4\x4c\xe7", 30) = 30
+  client| Error while connecting: INVALID_PARAMETER
+  client| 107254664301280:error:0b000088:X.509 certificate routines:OPENSSL_internal:INVALID_PARAMETER:/tmp/tls13-pure/src/boringssl/crypto/x509/algorithm.cc:153:
+  client| 107254664301280:error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:/tmp/tls13-pure/src/boringssl/ssl/handshake.cc:319:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.294 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.295 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.354 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.362 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leaf87_null_sig mldsa87 normal: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 978383 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x1c\x69\xcb\x6b\xf1\x59\xc8\x18\x27\xaa\x05\x6d\xb8\x41\x6d\x92\xbf\xfc\x7f", 30) = 30
+  client| Error while connecting: INVALID_PARAMETER
+  client| 94322197756640:error:0b000088:X.509 certificate routines:OPENSSL_internal:INVALID_PARAMETER:/tmp/tls13-pure/src/boringssl/crypto/x509/algorithm.cc:153:
+  client| 94322197756640:error:1000007d:SSL routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED:/tmp/tls13-pure/src/boringssl/ssl/handshake.cc:319:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.189 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.189 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.231 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.242 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87_ku mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 978957 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x78\x0e\x85\x63\xd4\x45\x17\x73\xa1\x0e\x36\x89\xa6\x50\x33\xa2\x2a\x30\xf7", 30) = 30
+  client| Error while connecting: KEY_USAGE_BIT_INCORRECT
+  client| 106835979713248:error:1000012e:SSL routines:OPENSSL_internal:KEY_USAGE_BIT_INCORRECT:/tmp/tls13-pure/src/boringssl/ssl/ssl_cert.cc:414:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.200 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.200 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.276 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.277 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87_ku mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 980001 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x75\x75\xcb\x98\x41\x1b\xb0\x43\x9f\x5b\xa6\x48\xe8\x4d\x60\xd0\xf6\xfc\x63", 30) = 30
+  client| Error while connecting: KEY_USAGE_BIT_INCORRECT
+  client| 104374028118752:error:1000012e:SSL routines:OPENSSL_internal:KEY_USAGE_BIT_INCORRECT:/tmp/tls13-pure/src/boringssl/ssl/ssl_cert.cc:414:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme mldsa65, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.298 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.298 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.320 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.332 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 980713 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x93\xef\x4c\x09\x78\x83\xeb\x5d\x14\xa4\xb9\x5e\x4a\x4a\x41\x4a\x28\x5a\xc8", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 106505670372064:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme mldsa65, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.187 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.187 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.240 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.250 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 980951 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x67\xa7\x89\xe8\x58\xc8\xb2\x7f\x52\x49\xe7\x02\x43\x9a\x9a\x0f\x9e\xcd\xe9", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 100417982114528:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme mldsa44, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.191 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.191 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.232 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.235 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 981278 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x07\x6a\xf6\x9b\x6a\x97\x15\x42\xed\x45\xbe\x61\xe9\x29\xd5\x35\xb8\x4a\x9d", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 109316083976928:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme mldsa44, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.219 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.219 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): OFFERED by the client
+  tls13_mldsa_peer server| [   0.338 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.359 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 982720 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xbb\xdb\x86\x52\x15\x8c\x1e\x52\x61\xf6\xd3\x6f\xf4\x97\x5d\x73\xea\x9a\x0d", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 110458003282656:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme mldsa65, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.251 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.251 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.433 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.463 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 983560 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x83\xc1\xdc\x75\x7d\x75\x96\x37\x84\x30\xa4\x84\xd8\xb3\xe9\xe5\x13\x83\xf2", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 111269695187680:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf87, scheme mldsa65, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.398 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.398 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.495 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer server| [   0.512 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf87 mldsa65 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 984025 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x83\x36\x51\x36\x13\x8e\x32\xe6\xd7\x29\xee\x1a\x50\xea\xde\xd7\xbe\xe4\xe7", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 107116593507040:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme mldsa87, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.282 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.282 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.435 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.440 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 984629 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x3d\xc5\xd5\x2e\x14\x11\x60\xfd\x60\xa7\x1a\xa7\x10\x72\xd7\x34\xf8\x60\xb4", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 105878857620192:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme mldsa87, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.280 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.281 s]    scheme we will use in the CertificateVerify: mldsa87 (0x0906): OFFERED by the client
+  tls13_mldsa_peer server| [   0.385 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer server| [   0.398 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa87 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 985194 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xb9\xf3\xd9\x13\xff\x0d\xa5\x1b\xa7\x56\x4b\x3a\x32\x5e\xae\x84\x2d\xae\x10", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 102341569260256:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs limited (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.172 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.172 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.245 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: mldsa65
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leaf65, scheme of the key, defect normal, client sigalgs limited (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.188 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.188 s]    scheme we will use in the CertificateVerify: mldsa65 (0x0905): OFFERED by the client
+  tls13_mldsa_peer server| [   0.266 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer server| RESULT [1] leaf65 mldsa65 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: mldsa65
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs limited (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.206 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.206 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): NOT offered by the client
+  tls13_mldsa_peer server| [   0.265 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.269 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 985773 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xc6\x95\x52\x23\x11\xd8\x0d\x34\xc8\xc4\x43\xd9\xb4\xa3\x2d\x8e\x04\x41\xcb", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 101127052270176:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leaf44, scheme of the key, defect normal, client sigalgs limited (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.168 s]    ClientHello: signature_algorithms = mldsa65,ecdsa_secp256r1_sha256
+  tls13_mldsa_peer server| [   0.168 s]    scheme we will use in the CertificateVerify: mldsa44 (0x0904): NOT offered by the client
+  tls13_mldsa_peer server| [   0.209 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer server| [   0.220 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leaf44 mldsa44 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 985989 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x0c\xfb\x41\xee\x7f\xec\x69\x55\xde\x24\xf5\x86\xb2\x0e\x6b\x95\x52\x41\x1f", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 96038125525600:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.267 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.267 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.410 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: ecdsa_secp256r1_sha256
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.112 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.112 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.139 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: ecdsa_secp256r1_sha256
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_short, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.091 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.091 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.142 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.151 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 986580 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x56\x77\xe6\x7a\xc4\x70\x14\xce\x30\x1c\xbb\x8d\x66\xd6\x8e\xc1\x90\x2a\xe4", 30) = 30
+  client| Error while connecting: BAD_SIGNATURE
+  client| 107428931488480:error:1a000064:ECDSA routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/ecdsa/ecdsa_asn1.cc:252:
+  client| 107428931488480:error:1a000064:ECDSA routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/ecdsa/ecdsa_asn1.cc:264:
+  client| 107428931488480:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_short, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.247 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.247 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.314 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 69 B
+  tls13_mldsa_peer server| [   0.329 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_short: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 987003 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x01\x5c\x6c\x7e\xc6\x54\xf2\x11\x49\xba\xf6\xab\x55\x57\x2b\xd1\x20\x17\x56", 30) = 30
+  client| Error while connecting: BAD_SIGNATURE
+  client| 103446262962912:error:1a000064:ECDSA routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/ecdsa/ecdsa_asn1.cc:252:
+  client| 103446262962912:error:1a000064:ECDSA routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/ecdsa/ecdsa_asn1.cc:264:
+  client| 103446262962912:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.162 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.162 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.219 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer server| [   0.230 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 987294 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xd0\xbf\x1b\x98\xb7\xfa\xc9\x9a\x01\xb4\xae\xdd\x7f\x28\x73\x69\x77\xff\x5f", 30) = 30
+  client| Error while connecting: BAD_SIGNATURE
+  client| 110592841399008:error:1a000064:ECDSA routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/ecdsa/ecdsa_asn1.cc:264:
+  client| 110592841399008:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.289 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.289 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.337 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer server| [   0.345 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 987694 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xc3\x91\xe5\x9a\x0a\xe7\xc6\x79\x74\xf4\xae\x88\xeb\xff\xf3\x01\x67\x53\x7c", 30) = 30
+  client| Error while connecting: BAD_SIGNATURE
+  client| 100620910283488:error:1a000064:ECDSA routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/ecdsa/ecdsa_asn1.cc:264:
+  client| 100620910283488:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long16, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.121 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.121 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.156 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 87 B
+  tls13_mldsa_peer server| [   0.163 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 988108 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x90\xda\xcc\x88\xcb\x19\x1e\x34\x36\x1a\xf2\xa3\xac\xa4\x6a\xc5\x5e\xe1\x78", 30) = 30
+  client| Error while connecting: BAD_SIGNATURE
+  client| 100885349350112:error:1a000064:ECDSA routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/ecdsa/ecdsa_asn1.cc:264:
+  client| 100885349350112:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme of the key, defect sig_long16, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.196 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.197 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.236 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 88 B
+  tls13_mldsa_peer server| [   0.241 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp256r1_sha256 sig_long16: the client ABORTED with alert: level 2, decrypt_error (02 33; key c_hs (client handshake))
+  client strace| 988406 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x81\x00\x43\x85\x14\xe1\x9a\xf6\x1d\x1f\x2a\xc6\x14\x5e\xac\xe2\x18\x84\xd5", 30) = 30
+  client| Error while connecting: BAD_SIGNATURE
+  client| 102128078535392:error:1a000064:ECDSA routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/crypto/ecdsa/ecdsa_asn1.cc:264:
+  client| 102128078535392:error:10000072:SSL routines:OPENSSL_internal:BAD_SIGNATURE:/tmp/tls13-pure/src/boringssl/ssl/tls13_both.cc:401:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.177 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.177 s]    scheme we will use in the CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED by the client
+  tls13_mldsa_peer server| [   0.203 s]    CertificateVerify: ECDSA P-256 with sha384, 71 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.208 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp384r1_sha384 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 988729 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xae\x28\xa5\xb8\x5c\xf3\xdd\x1c\xc2\xae\x46\xe1\xde\xca\x39\x89\x4d\x74\x4c", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 104473653529312:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.125 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.125 s]    scheme we will use in the CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED by the client
+  tls13_mldsa_peer server| [   0.151 s]    CertificateVerify: ECDSA P-256 with sha384, 71 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.153 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec ecdsa_secp384r1_sha384 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 988936 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x5f\xa8\x66\x0c\x77\x50\x56\xeb\x28\xeb\x76\x10\x1a\x8d\xf5\x74\x86\xa9\xad", 30) = 30
+  client| Error while connecting: WRONG_SIGNATURE_TYPE
+  client| 102123180735200:error:100000f5:SSL routines:OPENSSL_internal:WRONG_SIGNATURE_TYPE:/tmp/tls13-pure/src/boringssl/ssl/extensions.cc:361:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.191 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.191 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.209 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| RESULT [1] leafec_null_sig ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: ecdsa_secp256r1_sha256
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leafec_null_sig, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 0)
+  tls13_mldsa_peer server| [   0.089 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.089 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.136 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| RESULT [1] leafec_null_sig ecdsa_secp256r1_sha256 normal: HANDSHAKE COMPLETE: the client ACCEPTED the certificate and the CertificateVerify (Finished verified); received from the client: b'GET / HTTP/1.0\r\n\r\n'
+  client|   Signature algorithm: ecdsa_secp256r1_sha256
+  client|   Encrypted ClientHello: no
+----- [client boringssl] tls13_mldsa_peer server: cert leafec_ku, scheme of the key, defect normal, client sigalgs all (repetition 1)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.054 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.054 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.076 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer server| [   0.078 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec_ku ecdsa_secp256r1_sha256 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 989603 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\xab\xcd\x74\x11\x4b\x1b\x69\x6c\xf0\x40\xa7\xcf\xa1\x02\x33\xa2\x92\x01\x8c", 30) = 30
+  client| Error while connecting: KEY_USAGE_BIT_INCORRECT
+  client| 105744807643872:error:1000012e:SSL routines:OPENSSL_internal:KEY_USAGE_BIT_INCORRECT:/tmp/tls13-pure/src/boringssl/ssl/ssl_cert.cc:414:
+----- [client boringssl] tls13_mldsa_peer server: cert leafec_ku, scheme of the key, defect normal, client sigalgs all (repetition 2)
+  (the client exited with 1)
+  tls13_mldsa_peer server| [   0.124 s]    ClientHello: signature_algorithms = mldsa44,mldsa65,mldsa87,ecdsa_secp256r1_sha256,ecdsa_secp384r1_sha384,rsa_pss_rsae_sha256
+  tls13_mldsa_peer server| [   0.124 s]    scheme we will use in the CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED by the client
+  tls13_mldsa_peer server| [   0.165 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer server| [   0.172 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key c_hs (client handshake)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer server| RESULT [1] leafec_ku ecdsa_secp256r1_sha256 normal: the client ABORTED with alert: level 2, illegal_parameter (02 2f; key c_hs (client handshake))
+  client strace| 989806 write(3, "\x14\x03\x03\x00\x01\x01\x17\x03\x03\x00\x13\x64\x1c\xa0\x72\xa9\x78\x1a\xcb\x6f\x05\x9a\xc0\x0d\x61\x6e\x30\x42\x0b\x1f", 30) = 30
+  client| Error while connecting: KEY_USAGE_BIT_INCORRECT
+  client| 105792691768032:error:1000012e:SSL routines:OPENSSL_internal:KEY_USAGE_BIT_INCORRECT:/tmp/tls13-pure/src/boringssl/ssl/ssl_cert.cc:414:

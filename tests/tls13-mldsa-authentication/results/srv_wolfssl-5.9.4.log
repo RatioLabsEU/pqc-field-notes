@@ -1,0 +1,624 @@
+# 23-12-2026 06:02:09 CET · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · network interfaces: lo 
+# wolfSSL v5.9.4-stable 3c5eead44904df64e6a5a1f4ebdce377d35a849a 2026-09-25 15:14:07 -0500 (5.9.4); configure --enable-tls13 --enable-mldsa --enable-ecc --enable-curve25519 --enable-ed25519 --disable-shared --enable-static
+# tls13_mldsa_peer.py sha256 53552e8af80ee9fc...; python 3.12.3; cryptography==51.0.1 dilithium-py==1.5.1 
+# server side: the server under test requires a client certificate; it receives the certificate and the CertificateVerify of tls13_mldsa_peer.py
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.026 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.029 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.030 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.074 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1101673 sendto(4, "\x17\x03\x03\x00\x13\x12\xb5\xc9\xd7\x03\x83\x4d\xdb\x92\xb8\xf9\x3c\xea\x98\x51\x09\xa9\xf1\xdf", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.051 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.057 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.059 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.101 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1101698 sendto(4, "\x17\x03\x03\x00\x13\x77\xd5\x99\x20\xf2\xf7\x98\x17\x23\x44\x88\xbf\xd8\x98\x66\xc8\x42\x32\xd9", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.052 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.054 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.056 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer client| [   0.099 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1101833 sendto(4, "\x17\x03\x03\x00\x13\x8c\xb0\x0f\x24\xf8\xf7\xc7\xc9\xf4\x19\x28\xa9\x4b\x14\x70\xd6\x39\xf2\x8a", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.025 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.027 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.028 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer client| [   0.070 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1101889 sendto(4, "\x17\x03\x03\x00\x13\xe5\x17\x96\x10\x1e\x0e\x7c\xf8\xf0\x5a\x58\xab\x55\xe3\xc1\xa9\x7a\xc9\x75", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.034 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.037 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.039 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer client| [   0.082 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1102051 sendto(4, "\x17\x03\x03\x00\x13\xc5\xed\xb5\x7c\x1e\xdc\xaa\xba\xc2\x4c\x98\xbd\xb6\x89\xc0\x45\x91\xd0\xa5", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.045 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.048 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.049 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer client| [   0.092 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1102232 sendto(4, "\x17\x03\x03\x00\x13\x6c\x5c\x35\xa7\x98\xa9\x36\xa7\x08\xa5\xcf\xbe\xc8\xe6\x71\xdb\x4d\x2b\x3f", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.023 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.025 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.026 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer client| [   0.072 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1102344 sendto(4, "\x17\x03\x03\x00\x13\x89\x7b\x63\x8c\xad\x8e\x9d\xca\xa7\xfd\x9a\x4d\xe2\x15\xc9\x64\xe3\xe8\xb0", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.021 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.023 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.025 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer client| [   0.068 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1102419 sendto(4, "\x17\x03\x03\x00\x13\x70\x8d\xc4\xd5\x79\x18\x3f\xc3\x47\x7b\x34\x52\x3d\x55\xca\x42\xdc\x8a\x76", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect ctx, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.019 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.021 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.022 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.069 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1102448 sendto(4, "\x17\x03\x03\x00\x13\x79\x66\xf5\x3c\x17\x0e\x43\xc8\xce\xaa\xee\x94\x1f\x78\x1e\x80\x20\xa6\xfb", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect ctx, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.017 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.020 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.021 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.063 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1102674 sendto(4, "\x17\x03\x03\x00\x13\x63\x46\x55\x03\xf1\x98\x94\x75\xe8\xbd\x08\x80\xf1\xda\x98\x9a\xf3\x78\x40", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect hash, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.027 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.031 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.081 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.083 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1102833 sendto(4, "\x17\x03\x03\x00\x13\x58\xc2\x85\xc4\xb5\x17\x48\xa9\x31\x34\x65\xa4\xe4\x5c\x6c\x0d\x48\x99\x4b", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect hash, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.016 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.018 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.155 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.161 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1102975 sendto(4, "\x17\x03\x03\x00\x13\x10\x62\xe2\xfc\x08\x45\x62\x7c\x8b\x42\xd0\xdf\xcc\xea\x8c\x70\x9f\x2d\x5c", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.023 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.026 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.027 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.071 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44_null_spki mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1103219 sendto(4, "\x17\x03\x03\x00\x13\xad\xe8\x0e\xb7\x5b\x44\x06\x1c\x57\xdb\x96\x9e\x11\x5a\xdb\x6c\x87\xde\x5c", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.019 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.022 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.023 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.066 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44_null_spki mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1103292 sendto(4, "\x17\x03\x03\x00\x13\x39\x81\x90\xc0\x44\x5a\xca\x65\x38\x3c\x74\xad\xda\x6e\x9e\xc5\x64\x81\xad", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.019 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.021 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.022 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| RESULT leaf44_null_sig mldsa44 normal: no alert: the server closed: RST (connection reset); seen: nothing
+  server| SSL_accept error -140, ASN parsing error, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.023 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.026 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.027 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| RESULT leaf44_null_sig mldsa44 normal: no alert: the server closed: RST (connection reset); seen: nothing
+  server| SSL_accept error -140, ASN parsing error, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.020 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.023 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.024 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.064 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer client| RESULT leaf44_ku mldsa44 normal: the server ABORTED with alert: level 2, bad_certificate (02 2a; key s_ap (server application)); seen: alert bad_certificate
+  server strace| 1103868 sendto(4, "\x17\x03\x03\x00\x13\xab\x78\xcf\x16\xa9\xc7\xa7\x86\x72\x93\xe5\x63\xe0\x67\x41\x0c\xa8\xef\xb1", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -383, Key Use digitalSignature not set Error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.027 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.029 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.031 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.071 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer client| RESULT leaf44_ku mldsa44 normal: the server ABORTED with alert: level 2, bad_certificate (02 2a; key s_ap (server application)); seen: alert bad_certificate
+  server strace| 1104115 sendto(4, "\x17\x03\x03\x00\x13\x7f\x85\x98\xf3\x36\xb9\x4c\x6c\xdc\xe2\xe8\xce\xde\x57\x4f\x59\xa4\x8b\xcb", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -383, Key Use digitalSignature not set Error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.022 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.025 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.026 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.071 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1104286 sendto(4, "\x17\x03\x03\x00\x13\xc0\xb4\x1b\x38\x6e\xad\xd1\x19\x41\x1b\xd3\xca\xd1\x9f\xf7\x6c\x19\x5e\x78", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.019 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.023 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.024 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.069 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1104315 sendto(4, "\x17\x03\x03\x00\x13\xb1\x85\xc6\x09\x69\x1d\x4a\xba\x8a\xaf\x8a\x61\xa7\x26\xde\x00\xa4\x2a\x12", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.016 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.017 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.018 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer client| [   0.059 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104430 sendto(4, "\x17\x03\x03\x00\x13\x0c\x7b\x0c\x05\x6c\x12\x5d\x4a\x45\x11\x1c\xf8\x09\x23\x2b\x81\xe3\x03\x30", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.023 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.025 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.026 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer client| [   0.067 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104457 sendto(4, "\x17\x03\x03\x00\x13\xf9\x18\xa7\x5c\x40\x43\xd5\x1d\xd1\x4a\x73\xc6\x07\x69\x44\x62\xfe\x14\x10", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.032 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.035 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.036 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer client| [   0.080 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104484 sendto(4, "\x17\x03\x03\x00\x13\x28\x2c\x2d\x5f\xd8\xbb\x1c\x28\x54\x62\x2f\x18\xd9\x3f\x92\xde\x24\xf8\x80", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.023 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.026 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.027 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer client| [   0.068 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104513 sendto(4, "\x17\x03\x03\x00\x13\xb5\xdd\x45\x20\x24\x7d\xe4\xd1\x2e\xdc\xaf\x79\x75\x9b\x22\x75\xd6\x0c\x42", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.026 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.029 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.030 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer client| [   0.077 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104594 sendto(4, "\x17\x03\x03\x00\x13\x2c\x39\x35\x38\x43\xab\x76\x99\x7d\x30\xf2\xe0\x74\x07\xe9\xd3\x0d\x50\x61", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.026 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.030 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.032 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer client| [   0.074 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104649 sendto(4, "\x17\x03\x03\x00\x13\x5c\xd0\x97\xa9\x11\x2b\x29\x89\xb9\x8c\x80\xc4\x40\x44\x02\x20\x3d\x27\x57", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect ctx, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.082 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.084 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.086 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.129 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104675 sendto(4, "\x17\x03\x03\x00\x13\xaa\x7f\xd2\xa3\x64\xa1\x20\x95\xd2\x5c\x14\xa3\xbc\xe6\x0e\xfd\x32\xaf\x74", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect ctx, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.049 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.058 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.060 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.100 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104702 sendto(4, "\x17\x03\x03\x00\x13\x10\xd2\x5c\x15\x7b\x01\xd0\x1e\x47\x77\xd7\xd2\x87\xe1\x5b\xe3\xa5\x53\x3b", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect hash, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.072 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.076 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.363 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.366 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104729 sendto(4, "\x17\x03\x03\x00\x13\xa4\x40\x11\xde\x24\x1f\x4c\xfe\x24\xba\x90\x8f\xaf\x39\x68\x11\x9a\xca\x68", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect hash, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.051 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.058 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.238 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.240 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1104758 sendto(4, "\x17\x03\x03\x00\x13\x47\xaa\xa7\x01\xe0\xf1\xa8\x99\x68\x43\xfe\xa1\xc4\x08\xcb\x65\x00\x45\x5e", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.077 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.087 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.088 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.143 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65_null_spki mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1104785 sendto(4, "\x17\x03\x03\x00\x13\x8e\xa2\x0b\x46\x6e\x7d\x08\xcc\x57\x96\x79\x5c\xcf\x67\xff\x92\xfd\xe4\x2c", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.060 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.063 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.065 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.110 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65_null_spki mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1104811 sendto(4, "\x17\x03\x03\x00\x13\x6e\x62\x93\x3d\xae\xfb\x03\xa5\x5e\xc1\xbb\xa0\x34\xb9\xbd\xed\xc1\x72\xb5", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.074 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.076 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.078 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| RESULT leaf65_null_sig mldsa65 normal: no alert: the server closed: RST (connection reset); seen: nothing
+  server| SSL_accept error -140, ASN parsing error, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.099 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.108 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.114 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| RESULT leaf65_null_sig mldsa65 normal: no alert: the server closed: RST (connection reset); seen: nothing
+  server| SSL_accept error -140, ASN parsing error, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.062 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.065 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.073 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.108 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer client| RESULT leaf65_ku mldsa65 normal: the server ABORTED with alert: level 2, bad_certificate (02 2a; key s_ap (server application)); seen: alert bad_certificate
+  server strace| 1104909 sendto(4, "\x17\x03\x03\x00\x13\xb6\xcb\x98\x8b\xe9\x8b\x14\x19\xd8\x7e\x5e\x8f\xe7\x62\x53\x79\x17\x55\x40", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -383, Key Use digitalSignature not set Error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.056 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.057 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.060 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.102 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer client| RESULT leaf65_ku mldsa65 normal: the server ABORTED with alert: level 2, bad_certificate (02 2a; key s_ap (server application)); seen: alert bad_certificate
+  server strace| 1104933 sendto(4, "\x17\x03\x03\x00\x13\xba\x30\x48\x4b\xd0\x25\x91\x82\x91\x8e\x3f\xdc\xd2\xcb\x5f\x14\x29\x26\xbd", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -383, Key Use digitalSignature not set Error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.060 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.068 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.069 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.115 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1104961 sendto(4, "\x17\x03\x03\x00\x13\xb0\xb6\x04\x22\x75\x90\xbf\x50\x44\x51\xed\x72\xcf\x66\x3d\xb7\x14\xe5\x3f", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.082 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.091 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.093 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.139 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1104988 sendto(4, "\x17\x03\x03\x00\x13\xd7\x36\x1d\x90\xce\x24\xe9\x87\x48\x4e\xc1\xde\x71\x97\xd6\x55\xcc\x4a\x68", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.049 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.052 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.054 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer client| [   0.105 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105014 sendto(4, "\x17\x03\x03\x00\x13\xf9\x24\xf6\x9a\xb7\x5d\xab\x94\xc8\xa6\x69\x73\xc5\xd9\x10\x0c\x64\x6b\x84", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.051 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.058 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.061 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer client| [   0.101 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105039 sendto(4, "\x17\x03\x03\x00\x13\x22\x43\x80\xeb\x85\xad\x82\x1c\x6f\x1f\xde\x31\x79\x6a\x96\xa3\x69\xf3\x76", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.050 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.051 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.054 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer client| [   0.094 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105070 sendto(4, "\x17\x03\x03\x00\x13\xd3\x8a\xd6\x0e\x99\x78\xa2\x29\x85\x35\xd8\xad\xd2\xab\xfa\x5c\x70\xca\x43", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.033 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.036 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.040 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer client| [   0.081 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105096 sendto(4, "\x17\x03\x03\x00\x13\xda\x3b\xe1\x89\x8e\x3c\xe2\x2c\x31\x27\x74\xf6\x6e\x66\x10\xb1\x83\x85\xa8", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.026 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.030 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.032 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer client| [   0.073 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105124 sendto(4, "\x17\x03\x03\x00\x13\x40\xe4\x87\x35\xa2\x2c\x3e\x9f\x9a\xdc\x36\x8e\x09\x86\x76\x08\x8e\x1c\x89", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.027 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.031 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.033 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer client| [   0.074 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105150 sendto(4, "\x17\x03\x03\x00\x13\x6f\x91\x03\x14\xec\x64\x11\xb1\x6c\x85\x5b\xa0\x20\xbc\xe4\xef\x8f\xcd\xed", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -132, Buffer error, output too small or input too big
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect ctx, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.038 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.041 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.044 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.086 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105177 sendto(4, "\x17\x03\x03\x00\x13\x53\x41\x1e\x30\x84\xe6\x80\xbd\x3b\xc1\x44\xc1\xd3\xd4\x21\x1e\xea\xdc\xda", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect ctx, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.030 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.032 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.034 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.079 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105203 sendto(4, "\x17\x03\x03\x00\x13\x29\x3c\x19\x08\xc9\x4a\x5a\x8d\xc0\x1b\x50\xd7\xa0\x65\x68\x65\x2d\xfe\xbe", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect hash, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.039 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.042 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.304 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.307 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105229 sendto(4, "\x17\x03\x03\x00\x13\x67\x35\xf2\x53\x58\x9b\x6d\x5c\x75\x1c\xfa\xd3\x4e\xdd\x8a\x62\x55\xfd\x8e", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect hash, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.023 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.028 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.153 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.156 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105257 sendto(4, "\x17\x03\x03\x00\x13\x67\x64\xe5\x6a\xfd\xa5\xf1\xd9\x84\x9a\x9f\x14\xf7\x56\x91\x76\x02\xfd\x41", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -229, Signature verify error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.026 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.029 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.031 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.075 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87_null_spki mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105301 sendto(4, "\x17\x03\x03\x00\x13\xcb\x35\x3e\x4e\x1d\x05\x3a\x1d\x57\xf9\x0c\xf4\xd7\x9b\xbe\x68\xf5\x90\x73", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.041 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.051 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.056 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.098 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87_null_spki mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105337 sendto(4, "\x17\x03\x03\x00\x13\xb7\xad\xe3\x31\xbf\x40\x0b\x9f\xb0\x35\x6f\xd3\xa4\x15\xd1\xd2\x60\xf3\x6d", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.042 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.044 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.046 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| RESULT leaf87_null_sig mldsa87 normal: no alert: the server closed: RST (connection reset); seen: nothing
+  server| SSL_accept error -140, ASN parsing error, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.022 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.024 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.025 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| RESULT leaf87_null_sig mldsa87 normal: no alert: the server closed: RST (connection reset); seen: nothing
+  server| SSL_accept error -140, ASN parsing error, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.038 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.041 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.043 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.087 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer client| RESULT leaf87_ku mldsa87 normal: the server ABORTED with alert: level 2, bad_certificate (02 2a; key s_ap (server application)); seen: alert bad_certificate
+  server strace| 1105416 sendto(4, "\x17\x03\x03\x00\x13\xfd\x07\x9e\x7e\xc0\x54\xaa\xe3\x49\x6b\x69\x47\xa3\xbd\xad\xee\xe0\xd1\x45", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -383, Key Use digitalSignature not set Error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.022 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.025 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.027 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.068 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer client| RESULT leaf87_ku mldsa87 normal: the server ABORTED with alert: level 2, bad_certificate (02 2a; key s_ap (server application)); seen: alert bad_certificate
+  server strace| 1105460 sendto(4, "\x17\x03\x03\x00\x13\x84\x2f\xff\xd2\x3d\xb3\x43\x1c\xe8\xeb\x8f\x0f\x57\x18\x60\x83\x35\x18\xb9", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -383, Key Use digitalSignature not set Error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme mldsa65, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.024 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.027 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.028 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.072 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105488 sendto(4, "\x17\x03\x03\x00\x13\x35\xa2\xdf\xbc\xcc\x68\x7b\x9f\x46\xcc\x57\xdc\xc0\x6b\x7a\xae\xd3\xfa\x22", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf44, scheme mldsa65, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.030 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.032 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.034 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.075 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105584 sendto(4, "\x17\x03\x03\x00\x13\xda\x15\xbb\x7f\x47\x62\x56\xa1\x2e\x35\xd2\x59\x58\x04\x23\x4c\x27\xad\xe5", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme mldsa44, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.025 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.028 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.029 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.072 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105611 sendto(4, "\x17\x03\x03\x00\x13\x61\x03\x2f\x7e\x8b\x9f\x02\x03\xf9\xc8\xc8\x14\x84\xf1\x03\x99\x68\x8c\xeb", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme mldsa44, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.021 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.023 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.025 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.066 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105639 sendto(4, "\x17\x03\x03\x00\x13\xea\x97\x9d\xfe\x00\x53\x21\xce\xb2\x9b\xa1\x8a\xbe\xc9\x58\xe3\xe4\x65\x77", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme mldsa65, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.028 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.031 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.033 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.076 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105666 sendto(4, "\x17\x03\x03\x00\x13\xc8\xa9\x5e\xd6\xcd\x1b\xd3\x00\x65\xb5\x55\xd0\x6f\x3f\x0f\x92\xbf\x61\xd4", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf87, scheme mldsa65, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.024 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.027 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.029 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.072 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105692 sendto(4, "\x17\x03\x03\x00\x13\xca\xca\xbe\xca\x48\x27\xb1\x59\xd6\x69\xfb\x6c\x89\xbe\xeb\xe3\x30\xd4\xac", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme mldsa87, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.030 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.031 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.033 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.077 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105719 sendto(4, "\x17\x03\x03\x00\x13\x03\x01\x9a\xd0\x1c\xc3\x95\x3e\xe1\x27\x70\xeb\xe4\xe2\xc1\x39\x7b\x27\xca", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leaf65, scheme mldsa87, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.024 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.027 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.029 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.070 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105745 sendto(4, "\x17\x03\x03\x00\x13\xb4\x1b\xc0\xb2\xf8\x1e\xc9\x64\x7b\xcb\xce\x5a\x6a\x01\x13\x23\x1e\xed\x1a", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.020 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.023 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.023 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.067 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105772 sendto(4, "\x17\x03\x03\x00\x13\xb6\xfe\x66\x78\x0e\x6f\x2d\x17\x5e\x45\xfb\x93\x2d\x5d\x54\xf7\xf8\x8e\xf6", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.022 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.024 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.025 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.072 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105798 sendto(4, "\x17\x03\x03\x00\x13\xa9\x4f\x1d\x35\x23\x81\x9d\x46\xb8\x22\x9f\xba\x83\x41\xeb\x32\xe5\x94\x8e", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.016 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.017 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.018 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.062 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105824 sendto(4, "\x17\x03\x03\x00\x13\xd8\xe0\x69\xc1\xb5\x12\x74\xf3\x59\x6a\x1c\x2b\x35\xbe\x93\x2f\x90\x64\x51", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -171, ECC ASN1 bad key data, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.015 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.016 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.017 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.059 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105851 sendto(4, "\x17\x03\x03\x00\x13\x08\x22\xa5\xd1\x95\x41\x1a\xf9\x3d\x5f\xe1\xe9\x31\x8b\xe5\xe7\xae\x31\xe4", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -171, ECC ASN1 bad key data, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.026 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.029 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.030 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer client| [   0.072 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105877 sendto(4, "\x17\x03\x03\x00\x13\x16\x64\x63\x65\xe9\xa1\x5f\x4d\xcc\x5f\xde\x69\x85\x74\xbb\x74\xd7\x90\xba", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -171, ECC ASN1 bad key data, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.024 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.026 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.026 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 73 B
+  tls13_mldsa_peer client| [   0.070 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105903 sendto(4, "\x17\x03\x03\x00\x13\xe0\xc5\x60\x00\x33\x21\x3d\xed\x2e\xf3\xa2\xe7\x8b\xd0\x09\x26\x0b\x39\x36", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -171, ECC ASN1 bad key data, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.016 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.017 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.018 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 87 B
+  tls13_mldsa_peer client| [   0.062 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105932 sendto(4, "\x17\x03\x03\x00\x13\xa0\x8b\x95\x33\x2e\xbc\x5a\x77\x38\xc9\xf3\xde\x80\x22\x9a\x8d\x6a\x92\x6f", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -171, ECC ASN1 bad key data, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.025 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.026 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.027 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 87 B
+  tls13_mldsa_peer client| [   0.069 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1105959 sendto(4, "\x17\x03\x03\x00\x13\x4b\x04\xc3\x27\x66\xb8\x1c\xb2\xa4\x25\xdb\xca\x44\x5d\xf1\x75\x7c\x37\x46", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -171, ECC ASN1 bad key data, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.021 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.024 s]    scheme of our CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.024 s]    CertificateVerify: ECDSA P-256 with sha384, 72 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 72 B
+  tls13_mldsa_peer client| [   0.069 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp384r1_sha384 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1105997 sendto(4, "\x17\x03\x03\x00\x13\x8b\xf7\xfb\xfb\xe9\xb6\x1b\xb3\xab\x8e\xa4\x27\x85\x4d\x82\xc7\x91\xb7\x95", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.017 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.019 s]    scheme of our CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.020 s]    CertificateVerify: ECDSA P-256 with sha384, 70 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.065 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp384r1_sha384 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.1 200 OK\r\nContent-Type: text/html', alert close_notify
+  server strace| 1106037 sendto(4, "\x17\x03\x03\x00\x13\x50\x93\x5e\x60\x29\x87\xe3\x8c\xf4\x5a\x33\xd8\x72\x71\x14\x64\xd3\x30\x97", 24, 0, NULL, 0) = 24
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.033 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.035 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.036 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| RESULT leafec_null_sig ecdsa_secp256r1_sha256 normal: no alert: the server closed: RST (connection reset); seen: nothing
+  server| SSL_accept error -140, ASN parsing error, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.027 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.030 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.030 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer client| RESULT leafec_null_sig ecdsa_secp256r1_sha256 normal: no alert: the server closed: RST (connection reset); seen: nothing
+  server| SSL_accept error -140, ASN parsing error, invalid input
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.037 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.040 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.041 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.083 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer client| RESULT leafec_ku ecdsa_secp256r1_sha256 normal: the server ABORTED with alert: level 2, bad_certificate (02 2a; key s_ap (server application)); seen: alert bad_certificate
+  server strace| 1106151 sendto(4, "\x17\x03\x03\x00\x13\x7c\x32\xc7\x5f\xef\x35\x7e\xfb\x84\x0e\xac\xb2\xa6\xed\x00\x30\x51\x57\x7a", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -383, Key Use digitalSignature not set Error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed
+----- [server wolfssl-5.9.4] tls13_mldsa_peer client: cert leafec_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.016 s]    CertificateRequest: context empty; signature_algorithms = ecdsa_secp521r1_sha512,ecdsa_secp384r1_sha384,ecdsa_secp256r1_sha256,ed25519,mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha512,rsa_pss_pss_sha512,rsa_pss_rsae_sha384,rsa_pss_pss_sha384,rsa_pss_rsae_sha256,rsa_pss_pss_sha256,rsa_pkcs
+  tls13_mldsa_peer client| [   0.018 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.019 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer client| [   0.062 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2a = level 2, bad_certificate
+  tls13_mldsa_peer client| RESULT leafec_ku ecdsa_secp256r1_sha256 normal: the server ABORTED with alert: level 2, bad_certificate (02 2a; key s_ap (server application)); seen: alert bad_certificate
+  server strace| 1106177 sendto(4, "\x17\x03\x03\x00\x13\x0d\xd8\x99\x0c\xb3\xa9\x66\x62\x62\xf0\x6c\x41\xed\xaa\x56\xfc\x07\x41\x61", 24, 0, NULL, 0) = 24
+  server| SSL_accept error -383, Key Use digitalSignature not set Error
+  server| wolfSSL error, examples/server/server.c L 208: SSL_accept failed

@@ -1,0 +1,688 @@
+# 23-12-2026 05:58:50 CET · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · network interfaces: lo 
+# Go go1.27.4 linux/amd64, crypto/tls of the standard library
+# tls13_mldsa_peer.py sha256 53552e8af80ee9fc...; python 3.12.3; cryptography==51.0.1 dilithium-py==1.5.1 
+# server side: the server under test requires a client certificate; it receives the certificate and the CertificateVerify of tls13_mldsa_peer.py
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.113 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.114 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.115 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.141 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1050785 write(7, "\x17\x03\x03\x00\x13\xdd\x2d\xe7\x95\x6b\x35\xce\x79\xf9\x64\x03\xff\x3e\xc6\x81\xac\x02\xd6\xe4", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6277 (require client certificate: true)
+  server| 2026/12/23 05:58:52 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.043 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.044 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.046 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.090 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1050978 write(7, "\x17\x03\x03\x00\x13\x53\x2b\xb0\x91\xe3\x85\xac\xda\x47\x57\x07\x97\xbb\x06\xb7\x4c\xfa\x78\x18", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6278 (require client certificate: true)
+  server| 2026/12/23 05:58:53 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.082 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.082 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.086 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer client| [   0.168 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1051216 write(7, "\x17\x03\x03\x00\x13\xfa\xb1\xce\x20\x59\xa7\xfa\xcb\xab\x18\x4e\x4d\x74\xe4\xe8\xf9\x44\xae\x46", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6279 (require client certificate: true)
+  server| 2026/12/23 05:58:55 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.115 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.124 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.128 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_short; scheme mldsa44 (0x0904); signature vector of 2419 B
+  tls13_mldsa_peer client| [   0.163 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1051435 write(7, "\x17\x03\x03\x00\x13\x6a\x5a\x22\x47\xb5\x8f\x3d\xfa\x14\x0f\x22\xc7\x2c\x41\xd7\xf4\xf9\x4a\xa8", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6280 (require client certificate: true)
+  server| 2026/12/23 05:58:57 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.083 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.083 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.085 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer client| [   0.126 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1051629 write(7, "\x17\x03\x03\x00\x13\xd6\x62\x17\x81\xca\x18\x2e\x38\x0d\xe1\xed\xeb\xe6\x60\x09\xc3\x97\x52\x53", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6281 (require client certificate: true)
+  server| 2026/12/23 05:58:59 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.066 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.067 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.068 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long; scheme mldsa44 (0x0904); signature vector of 2421 B
+  tls13_mldsa_peer client| [   0.117 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1051807 write(7, "\x17\x03\x03\x00\x13\x5e\xb8\x8b\x5d\xe3\xe6\xa4\xf9\x72\xad\x1a\x5e\x3f\xfb\x8e\xa9\xed\x70\x0f", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6282 (require client certificate: true)
+  server| 2026/12/23 05:59:00 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.143 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.144 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.146 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer client| [   0.196 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052066 write(7, "\x17\x03\x03\x00\x13\x1e\xa2\x7b\xa1\x83\x67\x3d\xc9\x86\x50\xfe\x1c\x02\x20\x62\x1e\x09\x46\xd0", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6283 (require client certificate: true)
+  server| 2026/12/23 05:59:02 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.071 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.072 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.074 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect sig_long16; scheme mldsa44 (0x0904); signature vector of 2436 B
+  tls13_mldsa_peer client| [   0.125 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052389 write(7, "\x17\x03\x03\x00\x13\x16\xd7\x7d\xd9\x8c\x1f\xda\x48\xbf\xef\x1a\x38\xac\x94\xa6\x21\xc4\x27\x7c", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6284 (require client certificate: true)
+  server| 2026/12/23 05:59:04 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect ctx, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.069 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.069 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.071 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.113 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052535 write(7, "\x17\x03\x03\x00\x13\x62\x85\xec\xd7\x20\xed\x6a\x6f\x47\x7c\x56\x06\x8f\xb9\x68\x48\xe9\x4e\xf4", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6285 (require client certificate: true)
+  server| 2026/12/23 05:59:05 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect ctx, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.046 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.046 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.048 s]    CertificateVerify: ML-DSA-44 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.090 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052697 write(7, "\x17\x03\x03\x00\x13\x64\x91\x07\x90\x38\xf4\xb3\x76\x1f\xbc\xdf\x4b\xd3\xd6\x17\x32\x52\x2a\xc8", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6286 (require client certificate: true)
+  server| 2026/12/23 05:59:07 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect hash, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.082 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.083 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.256 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.261 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052838 write(7, "\x17\x03\x03\x00\x13\xd6\x77\xcf\x25\xc2\x35\xda\x8e\xfb\x10\x0a\x65\x56\x65\x0b\x79\xfb\x3c\x95", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6287 (require client certificate: true)
+  server| 2026/12/23 05:59:08 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme of the key, defect hash, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.067 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.068 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.182 s]    CertificateVerify: HashML-DSA-44 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.192 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf44 mldsa44 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1052970 write(7, "\x17\x03\x03\x00\x13\xef\x39\x48\x3d\xcf\xce\x9a\xdc\x63\x7d\x51\xed\x14\xb5\x1b\xd3\x5d\x4e\x35", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6288 (require client certificate: true)
+  server| 2026/12/23 05:59:10 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf44_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.052 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.053 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.055 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.095 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer client| RESULT leaf44_null_spki mldsa44 normal: the server ABORTED with alert: level 2, decode_error (02 32; key s_ap (server application)); seen: alert decode_error
+  server strace| 1053102 write(7, "\x17\x03\x03\x00\x13\x4c\x01\x8a\xb6\xf5\xbc\xd3\xb8\x30\xa6\x06\x79\x8b\x5a\x5f\xa0\xe5\xf0\x53", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6289 (require client certificate: true)
+  server| 2026/12/23 05:59:11 handshake: tls: failed to parse client certificate: x509: ML-DSA key encoded with illegal parameters
+----- [server go] tls13_mldsa_peer client: cert leaf44_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.043 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.044 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.046 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.093 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer client| RESULT leaf44_null_spki mldsa44 normal: the server ABORTED with alert: level 2, decode_error (02 32; key s_ap (server application)); seen: alert decode_error
+  server strace| 1053215 write(7, "\x17\x03\x03\x00\x13\xa9\x27\x65\xba\x7d\xc4\x25\xdd\x86\xf8\x5c\xd9\xb3\x08\xcc\x18\x90\x64\xff", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6290 (require client certificate: true)
+  server| 2026/12/23 05:59:12 handshake: tls: failed to parse client certificate: x509: ML-DSA key encoded with illegal parameters
+----- [server go] tls13_mldsa_peer client: cert leaf44_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.034 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.034 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.036 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.081 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 30 = level 2, unknown_ca
+  tls13_mldsa_peer client| RESULT leaf44_null_sig mldsa44 normal: the server ABORTED with alert: level 2, unknown_ca (02 30; key s_ap (server application)); seen: alert unknown_ca
+  server strace| 1053351 write(7, "\x17\x03\x03\x00\x13\xdf\x34\xfc\xae\xf9\x9c\x74\x48\x23\xee\x02\x00\xfa\xce\xff\xee\x51\x0a\x8f", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6291 (require client certificate: true)
+  server| 2026/12/23 05:59:13 handshake: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of "x509: cannot verify signature: algorithm unimplemented" while trying to verify candidate authority certifi
+----- [server go] tls13_mldsa_peer client: cert leaf44_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.040 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.041 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.042 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.089 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 30 = level 2, unknown_ca
+  tls13_mldsa_peer client| RESULT leaf44_null_sig mldsa44 normal: the server ABORTED with alert: level 2, unknown_ca (02 30; key s_ap (server application)); seen: alert unknown_ca
+  server strace| 1053466 write(7, "\x17\x03\x03\x00\x13\xb5\xfa\x42\x2d\x31\x04\x39\x3d\x7a\x6a\x21\xf0\x29\x98\x80\xba\x8a\xcf\x90", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6292 (require client certificate: true)
+  server| 2026/12/23 05:59:14 handshake: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of "x509: cannot verify signature: algorithm unimplemented" while trying to verify candidate authority certifi
+----- [server go] tls13_mldsa_peer client: cert leaf44_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.050 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.051 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.053 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.107 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44_ku mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1053666 write(7, "\x17\x03\x03\x00\x13\xf0\x0f\xb4\xb6\x8e\x56\x6f\x7e\x9e\x57\x92\x88\x1e\x70\xf5\x2e\x8d\x46\x10", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6293 (require client certificate: true)
+  server| 2026/12/23 05:59:15 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf44_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.060 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.061 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.062 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.105 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf44_ku mldsa44 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1054176 write(7, "\x17\x03\x03\x00\x13\x28\xf6\x17\x98\x14\x71\x89\xec\xe0\x1e\x9b\x08\xfa\x52\x03\xd7\x1f\x7f\x82", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6294 (require client certificate: true)
+  server| 2026/12/23 05:59:16 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.070 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.070 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.073 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.116 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1054488 write(7, "\x17\x03\x03\x00\x13\xcd\x53\x3e\x4c\x56\x0e\x9a\x00\x74\x89\xef\x1a\x26\x70\x89\x4e\xbf\x2a\x2e", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6295 (require client certificate: true)
+  server| 2026/12/23 05:59:18 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.071 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.071 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.073 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.120 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1054708 write(7, "\x17\x03\x03\x00\x13\x7c\x63\x7d\xec\xbf\x39\xf3\xff\x77\xbc\x6b\xfb\x9e\x84\x8c\x02\xde\xb6\xdd", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6296 (require client certificate: true)
+  server| 2026/12/23 05:59:19 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.034 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.035 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.038 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer client| [   0.077 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1054799 write(7, "\x17\x03\x03\x00\x13\x3a\xff\xaa\x1a\xee\x8e\x05\x7c\xe3\x1d\xaa\x08\xb2\xbd\x0b\xaa\x59\x05\x42", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6297 (require client certificate: true)
+  server| 2026/12/23 05:59:20 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.042 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.043 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.044 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_short; scheme mldsa65 (0x0905); signature vector of 3308 B
+  tls13_mldsa_peer client| [   0.103 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1054916 write(7, "\x17\x03\x03\x00\x13\x8c\x5d\x1d\x66\x30\x6c\xdc\xf6\x9e\x8a\x5f\xb0\x0a\xe9\xaf\x27\x86\x6c\xde", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6298 (require client certificate: true)
+  server| 2026/12/23 05:59:21 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.052 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.052 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.055 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer client| [   0.113 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055028 write(7, "\x17\x03\x03\x00\x13\xf3\xe6\xa7\x7a\xf8\x59\x06\x9b\x40\x8c\xcb\xb9\x9d\xf1\xee\xd2\x85\x61\x0f", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6299 (require client certificate: true)
+  server| 2026/12/23 05:59:22 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.039 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.040 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.041 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long; scheme mldsa65 (0x0905); signature vector of 3310 B
+  tls13_mldsa_peer client| [   0.089 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055125 write(7, "\x17\x03\x03\x00\x13\x3e\xa9\xf0\xfa\xcc\xa6\x72\x85\xb2\xd7\x1c\xfb\x9b\x93\xd7\xc7\x81\x68\x46", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6300 (require client certificate: true)
+  server| 2026/12/23 05:59:24 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.034 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.035 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.036 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer client| [   0.083 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055228 write(7, "\x17\x03\x03\x00\x13\x58\x5c\x80\x3f\x26\x79\x74\x74\x5a\x90\xf5\x86\x3d\x8d\xeb\x1b\x7a\xd6\x4e", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6301 (require client certificate: true)
+  server| 2026/12/23 05:59:25 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.035 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.036 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.039 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect sig_long16; scheme mldsa65 (0x0905); signature vector of 3325 B
+  tls13_mldsa_peer client| [   0.082 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055331 write(7, "\x17\x03\x03\x00\x13\xa0\x87\x00\x8c\x2f\x25\x47\xed\x86\x89\x1d\xe7\x87\x80\x60\x3a\x6f\xf6\x5d", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6302 (require client certificate: true)
+  server| 2026/12/23 05:59:25 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect ctx, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.059 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.060 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.062 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.113 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055436 write(7, "\x17\x03\x03\x00\x13\xae\x4d\x6e\x1d\xd1\xd4\x5a\x26\x10\x71\xca\x28\x91\x11\x45\xdf\x06\xc3\x3d", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6303 (require client certificate: true)
+  server| 2026/12/23 05:59:27 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect ctx, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.046 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.046 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.050 s]    CertificateVerify: ML-DSA-65 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.091 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055566 write(7, "\x17\x03\x03\x00\x13\x5b\xb8\xf7\x72\xa7\xd8\x28\xa2\x9c\x79\xab\x25\xfe\x26\xc6\xdd\xde\xf0\x7a", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6304 (require client certificate: true)
+  server| 2026/12/23 05:59:28 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect hash, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.064 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.065 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.452 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.455 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055678 write(7, "\x17\x03\x03\x00\x13\xa5\x68\xe4\xb1\xe5\x59\x93\xdc\x18\x47\x8a\x2b\xab\xc3\x51\xf8\xed\x91\x65", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6305 (require client certificate: true)
+  server| 2026/12/23 05:59:29 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme of the key, defect hash, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.071 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.072 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.906 s]    CertificateVerify: HashML-DSA-65 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.910 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf65 mldsa65 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1055897 write(7, "\x17\x03\x03\x00\x13\x55\x06\xbb\x74\x61\xc1\xee\x2e\x28\xd9\x06\x78\x41\xd0\xd1\x63\xd2\x44\x2c", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6306 (require client certificate: true)
+  server| 2026/12/23 05:59:31 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf65_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.053 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.056 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.064 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.103 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer client| RESULT leaf65_null_spki mldsa65 normal: the server ABORTED with alert: level 2, decode_error (02 32; key s_ap (server application)); seen: alert decode_error
+  server strace| 1056616 write(7, "\x17\x03\x03\x00\x13\xf9\x81\x98\xc2\xf7\x3a\xc9\x43\xb9\xf0\xba\xfd\x26\x98\xa4\x7a\x55\x16\xf0", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6307 (require client certificate: true)
+  server| 2026/12/23 05:59:32 handshake: tls: failed to parse client certificate: x509: ML-DSA key encoded with illegal parameters
+----- [server go] tls13_mldsa_peer client: cert leaf65_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.061 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.063 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.070 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.113 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer client| RESULT leaf65_null_spki mldsa65 normal: the server ABORTED with alert: level 2, decode_error (02 32; key s_ap (server application)); seen: alert decode_error
+  server strace| 1057067 write(7, "\x17\x03\x03\x00\x13\x2a\x4b\x5f\x17\xca\xe9\xfe\x55\xb6\xb7\xdd\xbc\xdd\x4e\x31\x34\xbc\xed\x34", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6308 (require client certificate: true)
+  server| 2026/12/23 05:59:34 handshake: tls: failed to parse client certificate: x509: ML-DSA key encoded with illegal parameters
+----- [server go] tls13_mldsa_peer client: cert leaf65_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.078 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.078 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.080 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.123 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 30 = level 2, unknown_ca
+  tls13_mldsa_peer client| RESULT leaf65_null_sig mldsa65 normal: the server ABORTED with alert: level 2, unknown_ca (02 30; key s_ap (server application)); seen: alert unknown_ca
+  server strace| 1057477 write(7, "\x17\x03\x03\x00\x13\x47\xaa\x15\x05\xa1\xd3\xa4\x05\x25\xb9\x65\xbc\xf4\x27\x64\x25\x98\x94\x9d", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6309 (require client certificate: true)
+  server| 2026/12/23 05:59:35 handshake: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of "x509: cannot verify signature: algorithm unimplemented" while trying to verify candidate authority certifi
+----- [server go] tls13_mldsa_peer client: cert leaf65_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.074 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.075 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.079 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.117 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 30 = level 2, unknown_ca
+  tls13_mldsa_peer client| RESULT leaf65_null_sig mldsa65 normal: the server ABORTED with alert: level 2, unknown_ca (02 30; key s_ap (server application)); seen: alert unknown_ca
+  server strace| 1057743 write(7, "\x17\x03\x03\x00\x13\x05\x4b\x95\x08\xe8\x50\x20\x9d\xa5\x9a\x9c\x31\x7a\x10\x75\x65\xf3\x37\xe6", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6310 (require client certificate: true)
+  server| 2026/12/23 05:59:37 handshake: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of "x509: cannot verify signature: algorithm unimplemented" while trying to verify candidate authority certifi
+----- [server go] tls13_mldsa_peer client: cert leaf65_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.058 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.059 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.065 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.121 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65_ku mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1058000 write(7, "\x17\x03\x03\x00\x13\x77\xd6\x3b\x38\xe2\xf1\xde\x08\xa6\xe0\x60\xca\x7a\x03\xda\x41\x61\x06\x43", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6311 (require client certificate: true)
+  server| 2026/12/23 05:59:38 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf65_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.033 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.034 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.036 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.085 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf65_ku mldsa65 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1058242 write(7, "\x17\x03\x03\x00\x13\xf7\x9e\x8a\x45\xe8\x02\xd3\xd6\x69\x68\x59\x07\xff\x4e\xa7\x4f\x06\xeb\x33", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6312 (require client certificate: true)
+  server| 2026/12/23 05:59:39 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.063 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.064 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.071 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.136 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1058564 write(7, "\x17\x03\x03\x00\x13\x1c\x59\x7a\xc8\xfc\x57\xc1\xdc\x31\xa3\x60\x5e\xa0\xe9\x47\x9e\x93\x25\xeb", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6313 (require client certificate: true)
+  server| 2026/12/23 05:59:40 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.030 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.030 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.032 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.075 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1058749 write(7, "\x17\x03\x03\x00\x13\x50\x4d\xa2\xe8\x67\x1b\x5d\xaf\x18\xd3\xae\xcc\x53\xd3\xa5\x90\x2e\x6e\xf7", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6314 (require client certificate: true)
+  server| 2026/12/23 05:59:41 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.078 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.081 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.085 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer client| [   0.122 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1058848 write(7, "\x17\x03\x03\x00\x13\xc8\x42\x39\xe0\xb2\x0a\xa3\x56\x87\x36\x47\xee\xf7\xb0\x23\xed\xcf\xeb\x40", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6315 (require client certificate: true)
+  server| 2026/12/23 05:59:42 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.087 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.088 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.090 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_short; scheme mldsa87 (0x0906); signature vector of 4626 B
+  tls13_mldsa_peer client| [   0.104 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1058946 write(7, "\x17\x03\x03\x00\x13\x01\xa1\x2f\x56\xdc\x84\xfc\x0f\xbb\x0f\xc6\x4d\x92\x31\x23\x03\xee\x1e\xfa", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6316 (require client certificate: true)
+  server| 2026/12/23 05:59:43 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.108 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.109 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.112 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer client| [   0.132 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1059186 write(7, "\x17\x03\x03\x00\x13\x46\x5a\xee\x3c\x68\xbe\x9d\xa2\xb8\x53\x54\xa5\x2a\x25\x1e\x03\xf8\x22\x59", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6317 (require client certificate: true)
+  server| 2026/12/23 05:59:45 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.106 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.107 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.114 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long; scheme mldsa87 (0x0906); signature vector of 4628 B
+  tls13_mldsa_peer client| [   0.165 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1059676 write(7, "\x17\x03\x03\x00\x13\x42\x3d\xca\x45\x73\x8b\x2e\xfd\x4c\x90\x03\xfe\xf7\x96\xd3\x8b\x7e\xb4\x5b", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6318 (require client certificate: true)
+  server| 2026/12/23 05:59:47 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.052 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.053 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.055 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer client| [   0.097 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1059835 write(7, "\x17\x03\x03\x00\x13\x04\x87\xf0\x50\x1d\x69\x83\x5e\xa5\x77\x7c\xc4\xf4\xfd\xd6\xe9\xa9\x85\x64", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6319 (require client certificate: true)
+  server| 2026/12/23 05:59:48 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.052 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.052 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.054 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect sig_long16; scheme mldsa87 (0x0906); signature vector of 4643 B
+  tls13_mldsa_peer client| [   0.097 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1059931 write(7, "\x17\x03\x03\x00\x13\x7f\x02\xbf\xe1\x79\xaa\x92\x13\x03\xbf\x97\x80\x2a\xd5\xac\x76\xae\xda\x15", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6320 (require client certificate: true)
+  server| 2026/12/23 05:59:49 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature length
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect ctx, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.032 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.033 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.035 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.076 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1060034 write(7, "\x17\x03\x03\x00\x13\xe6\xa6\x1a\x0f\xf5\x87\x4e\xec\xe7\x22\x06\x3f\xdd\x97\x63\x18\x91\x57\x18", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6321 (require client certificate: true)
+  server| 2026/12/23 05:59:50 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect ctx, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.037 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.038 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.041 s]    CertificateVerify: ML-DSA-87 with ctx=b'TLS 1.3, client CertificateVerify' (33 B): pyca checks that it verifies with that ctx and NOT with the empty ctx; defect ctx; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.082 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 ctx: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1060290 write(7, "\x17\x03\x03\x00\x13\xcd\x52\xac\xd1\x60\xf7\xff\x32\xfe\x34\x47\x95\x2f\x29\xbf\xda\x49\x1a\xf2", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6322 (require client certificate: true)
+  server| 2026/12/23 05:59:51 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect hash, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.085 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.085 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.422 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.434 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1060472 write(7, "\x17\x03\x03\x00\x13\x7a\xdd\x3d\x32\xe8\x66\x70\xea\xe1\x41\x80\x30\x51\xd4\x87\x03\x77\xa1\x01", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6323 (require client certificate: true)
+  server| 2026/12/23 05:59:53 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme of the key, defect hash, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.059 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.061 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.427 s]    CertificateVerify: HashML-DSA-87 with SHA-512 (dilithium-py; verifies as HashML-DSA, NOT as pure ML-DSA: pyca); defect hash; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.434 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leaf87 mldsa87 hash: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1061150 write(7, "\x17\x03\x03\x00\x13\xfe\xaa\xf8\xc1\xa9\x3b\xc5\xc0\x56\x25\xda\x5a\x5f\x60\x53\x7f\xfa\x21\xcb", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6324 (require client certificate: true)
+  server| 2026/12/23 05:59:54 handshake: tls: invalid signature by the client certificate: ML-DSA verification failure: mldsa: invalid signature
+----- [server go] tls13_mldsa_peer client: cert leaf87_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.025 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.026 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.029 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.069 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer client| RESULT leaf87_null_spki mldsa87 normal: the server ABORTED with alert: level 2, decode_error (02 32; key s_ap (server application)); seen: alert decode_error
+  server strace| 1061735 write(7, "\x17\x03\x03\x00\x13\xe5\x82\x1b\x66\xde\x4a\x41\x18\xeb\x89\x3c\x40\x48\x7c\x1b\x9a\xbf\xe5\x53", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6325 (require client certificate: true)
+  server| 2026/12/23 05:59:55 handshake: tls: failed to parse client certificate: x509: ML-DSA key encoded with illegal parameters
+----- [server go] tls13_mldsa_peer client: cert leaf87_null_spki, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.033 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.033 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.036 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.075 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 32 = level 2, decode_error
+  tls13_mldsa_peer client| RESULT leaf87_null_spki mldsa87 normal: the server ABORTED with alert: level 2, decode_error (02 32; key s_ap (server application)); seen: alert decode_error
+  server strace| 1061882 write(7, "\x17\x03\x03\x00\x13\xb2\xdc\x7c\xa5\x24\x61\x2c\x6e\x6b\x6f\xf9\xf3\xe7\xd4\xec\xd7\x84\x92\x49", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6326 (require client certificate: true)
+  server| 2026/12/23 05:59:56 handshake: tls: failed to parse client certificate: x509: ML-DSA key encoded with illegal parameters
+----- [server go] tls13_mldsa_peer client: cert leaf87_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.031 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.032 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.034 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.078 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 30 = level 2, unknown_ca
+  tls13_mldsa_peer client| RESULT leaf87_null_sig mldsa87 normal: the server ABORTED with alert: level 2, unknown_ca (02 30; key s_ap (server application)); seen: alert unknown_ca
+  server strace| 1062280 write(7, "\x17\x03\x03\x00\x13\x9a\x03\x0f\x9f\x6a\xcd\x5b\xad\xb6\x7f\xbb\x59\xb8\xff\x0d\xce\x59\x85\x61", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6327 (require client certificate: true)
+  server| 2026/12/23 05:59:57 handshake: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of "x509: cannot verify signature: algorithm unimplemented" while trying to verify candidate authority certifi
+----- [server go] tls13_mldsa_peer client: cert leaf87_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.033 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.034 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.036 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.078 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 30 = level 2, unknown_ca
+  tls13_mldsa_peer client| RESULT leaf87_null_sig mldsa87 normal: the server ABORTED with alert: level 2, unknown_ca (02 30; key s_ap (server application)); seen: alert unknown_ca
+  server strace| 1062708 write(7, "\x17\x03\x03\x00\x13\xd8\x4e\x16\x9c\xb2\xda\x31\xbd\x68\x9d\x03\x5b\x70\xb2\xff\x3e\x22\x86\x62", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6328 (require client certificate: true)
+  server| 2026/12/23 05:59:58 handshake: tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of "x509: cannot verify signature: algorithm unimplemented" while trying to verify candidate authority certifi
+----- [server go] tls13_mldsa_peer client: cert leaf87_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.076 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.077 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.081 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.144 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87_ku mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1063669 write(7, "\x17\x03\x03\x00\x13\x54\x9b\x10\x3a\x0f\xbb\x9f\x5e\xa3\xba\x01\x0a\xdf\x65\xdb\x78\x78\xaa\x25", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6329 (require client certificate: true)
+  server| 2026/12/23 05:59:59 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf87_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.083 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.089 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.096 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.140 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leaf87_ku mldsa87 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1065107 write(7, "\x17\x03\x03\x00\x13\xfd\x37\xe4\xac\xb6\xe2\xcf\xcc\xed\x66\x98\x86\x7d\x0f\xf1\xd2\x20\x7a\x87", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6330 (require client certificate: true)
+  server| 2026/12/23 06:00:00 handshake complete; client certificate CN=localhost (ML-DSA)
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme mldsa65, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.069 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.069 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.070 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.114 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf44 mldsa65 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1066434 write(7, "\x17\x03\x03\x00\x13\x27\x84\x0d\xa7\xd6\x42\x80\x17\x5e\xbd\x54\xa8\xda\x6d\xc8\x82\x9f\xd3\xbe", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6331 (require client certificate: true)
+  server| 2026/12/23 06:00:01 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leaf44, scheme mldsa65, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.060 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.061 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.063 s]    CertificateVerify: pure ML-DSA-44, empty ctx, 2420 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 2420 B
+  tls13_mldsa_peer client| [   0.106 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf44 mldsa65 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1067425 write(7, "\x17\x03\x03\x00\x13\xbc\x88\xd2\xef\x0f\x67\xb1\xec\xa0\x5c\xed\xb7\x76\x23\x93\x38\xfe\xde\x64", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6332 (require client certificate: true)
+  server| 2026/12/23 06:00:03 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme mldsa44, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.115 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.115 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.122 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.165 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf65 mldsa44 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1068082 write(7, "\x17\x03\x03\x00\x13\x17\xaa\x3e\x92\x8b\x28\x91\xe9\x45\xb1\x5c\x9f\xa8\x0b\x15\x2a\xd9\x7c\x6e", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6333 (require client certificate: true)
+  server| 2026/12/23 06:00:04 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme mldsa44, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.153 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.154 s]    scheme of our CertificateVerify: mldsa44 (0x0904): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.156 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa44 (0x0904); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.203 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf65 mldsa44 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1068801 write(7, "\x17\x03\x03\x00\x13\x4f\x99\xe5\x8f\x2f\x42\x56\x3c\xfa\x8f\xe1\xef\x05\x72\x9c\xe9\x2a\x90\x93", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6334 (require client certificate: true)
+  server| 2026/12/23 06:00:06 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme mldsa65, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.140 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.140 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.142 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.191 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf87 mldsa65 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1069402 write(7, "\x17\x03\x03\x00\x13\x28\x4d\xc9\xf1\xda\x7d\x5f\x35\x34\xb2\x39\x9e\xde\x54\x89\x84\x59\x9a\x52", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6335 (require client certificate: true)
+  server| 2026/12/23 06:00:08 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leaf87, scheme mldsa65, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.051 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.052 s]    scheme of our CertificateVerify: mldsa65 (0x0905): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.055 s]    CertificateVerify: pure ML-DSA-87, empty ctx, 4627 B (pyca: verifies); defect normal; scheme mldsa65 (0x0905); signature vector of 4627 B
+  tls13_mldsa_peer client| [   0.095 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf87 mldsa65 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1069992 write(7, "\x17\x03\x03\x00\x13\xd6\x97\x15\x27\x69\x7c\xa8\x25\x7b\x5b\xd8\x3c\x77\x6e\x97\x47\x14\x74\x77", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6336 (require client certificate: true)
+  server| 2026/12/23 06:00:09 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme mldsa87, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.107 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.109 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.120 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.153 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf65 mldsa87 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1070350 write(7, "\x17\x03\x03\x00\x13\x41\x18\x68\x72\xf2\x4a\xc6\x15\xed\xd2\xae\xca\x3c\x0d\x68\x94\x1a\x93\xa7", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6337 (require client certificate: true)
+  server| 2026/12/23 06:00:12 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leaf65, scheme mldsa87, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.103 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.108 s]    scheme of our CertificateVerify: mldsa87 (0x0906): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.110 s]    CertificateVerify: pure ML-DSA-65, empty ctx, 3309 B (pyca: verifies); defect normal; scheme mldsa87 (0x0906); signature vector of 3309 B
+  tls13_mldsa_peer client| [   0.113 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leaf65 mldsa87 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1070779 write(7, "\x17\x03\x03\x00\x13\x95\xae\x39\x8d\x75\x39\x10\x3f\x9e\x52\xd5\x22\xde\x7d\x5b\x81\xbe\xb7\x99", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6338 (require client certificate: true)
+  server| 2026/12/23 06:00:14 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.074 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.075 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.075 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.125 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1070990 write(7, "\x17\x03\x03\x00\x13\x30\x96\x66\x94\x4e\xef\xcf\xfa\x87\x36\xb9\x56\x67\xea\x9a\xf9\x56\x68\x60", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6339 (require client certificate: true)
+  server| 2026/12/23 06:00:16 handshake complete; client certificate CN=localhost (ECDSA)
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.087 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.088 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.089 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.164 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1071284 write(7, "\x17\x03\x03\x00\x13\xf6\xc9\x03\xb5\xc2\xe7\x82\xed\xd4\x3b\x30\xeb\x5b\x8e\x56\xe9\x46\xe2\x61", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6340 (require client certificate: true)
+  server| 2026/12/23 06:00:17 handshake complete; client certificate CN=localhost (ECDSA)
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_short, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.062 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.065 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.072 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.114 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1071593 write(7, "\x17\x03\x03\x00\x13\x56\xfb\xbc\x78\x84\x99\x3a\xf6\xbb\xd6\x0f\xb9\xc5\x60\x31\x02\xfd\xc6\xbd", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6341 (require client certificate: true)
+  server| 2026/12/23 06:00:19 handshake: tls: invalid signature by the client certificate: ECDSA verification failure
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_short, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.065 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.065 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.066 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect sig_short; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.133 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_short: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1071873 write(7, "\x17\x03\x03\x00\x13\x61\xa7\x2e\x91\xa5\x13\xa2\xa5\xf2\x5b\x98\x81\xc6\x67\xcc\x3d\x7d\xdd\xce", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6342 (require client certificate: true)
+  server| 2026/12/23 06:00:20 handshake: tls: invalid signature by the client certificate: ECDSA verification failure
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.038 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.038 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.039 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer client| [   0.089 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1072152 write(7, "\x17\x03\x03\x00\x13\x48\x9f\xfb\x8c\x31\xdd\x94\x48\x4b\xfe\xe6\x6f\xc6\xcc\x35\x2a\x03\x1d\x01", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6343 (require client certificate: true)
+  server| 2026/12/23 06:00:21 handshake: tls: invalid signature by the client certificate: ECDSA verification failure
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.083 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.084 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.085 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.138 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1072778 write(7, "\x17\x03\x03\x00\x13\x7d\xfd\x57\x11\xc6\x49\x68\xe4\x61\xfd\x06\x32\x4c\xbe\x50\x03\x77\x19\xc7", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6344 (require client certificate: true)
+  server| 2026/12/23 06:00:23 handshake: tls: invalid signature by the client certificate: ECDSA verification failure
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long16, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.045 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.048 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.048 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 86 B
+  tls13_mldsa_peer client| [   0.088 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1073641 write(7, "\x17\x03\x03\x00\x13\xe7\xd7\x42\x8a\x90\x6f\x2f\x5d\x72\x94\xbb\xd8\x30\x0d\x6e\x8a\x03\x6e\xa8", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6345 (require client certificate: true)
+  server| 2026/12/23 06:00:24 handshake: tls: invalid signature by the client certificate: ECDSA verification failure
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme of the key, defect sig_long16, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.076 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.077 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.085 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect sig_long16; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 88 B
+  tls13_mldsa_peer client| [   0.143 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 33 = level 2, decrypt_error
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp256r1_sha256 sig_long16: the server ABORTED with alert: level 2, decrypt_error (02 33; key s_ap (server application)); seen: alert decrypt_error
+  server strace| 1074142 write(7, "\x17\x03\x03\x00\x13\x7f\xa1\xd8\xca\x3a\xe1\xd0\x91\x53\x11\x1f\xe4\x9f\xeb\x22\xe4\x89\xed\x48", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6346 (require client certificate: true)
+  server| 2026/12/23 06:00:25 handshake: tls: invalid signature by the client certificate: ECDSA verification failure
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.038 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.038 s]    scheme of our CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.039 s]    CertificateVerify: ECDSA P-256 with sha384, 71 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.086 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp384r1_sha384 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1074707 write(7, "\x17\x03\x03\x00\x13\x5c\x0c\xdf\xc3\xad\x80\xbf\x42\x4b\xbf\x20\x44\x60\x59\x06\x8d\x01\x1b\xfc", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6347 (require client certificate: true)
+  server| 2026/12/23 06:00:26 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leafec, scheme ecdsa_secp384r1_sha384, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.046 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.046 s]    scheme of our CertificateVerify: ecdsa_secp384r1_sha384 (0x0503): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.050 s]    CertificateVerify: ECDSA P-256 with sha384, 71 B; defect normal; scheme ecdsa_secp384r1_sha384 (0x0503); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.089 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 02 2f = level 2, illegal_parameter
+  tls13_mldsa_peer client| RESULT leafec ecdsa_secp384r1_sha384 normal: the server ABORTED with alert: level 2, illegal_parameter (02 2f; key s_ap (server application)); seen: alert illegal_parameter
+  server strace| 1075115 write(7, "\x17\x03\x03\x00\x13\x06\xfe\xec\x2b\xee\x4e\xf8\x28\xf0\xe3\x89\xc6\x33\x2c\xb6\x62\x13\x20\x1e", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6348 (require client certificate: true)
+  server| 2026/12/23 06:00:28 handshake: tls: client certificate used with invalid signature algorithm
+----- [server go] tls13_mldsa_peer client: cert leafec_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.047 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.047 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.048 s]    CertificateVerify: ECDSA P-256 with sha256, 72 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 72 B
+  tls13_mldsa_peer client| [   0.092 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec_null_sig ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1075813 write(7, "\x17\x03\x03\x00\x13\xac\x9d\xd8\xf6\x27\x7f\xb3\x48\x8e\x1b\x8d\xae\x52\x4b\x5b\x7d\xc7\x77\x1f", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6349 (require client certificate: true)
+  server| 2026/12/23 06:00:29 handshake complete; client certificate CN=localhost (ECDSA)
+----- [server go] tls13_mldsa_peer client: cert leafec_null_sig, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.036 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.037 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.038 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.088 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec_null_sig ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1076429 write(7, "\x17\x03\x03\x00\x13\x89\xad\xbf\x90\x18\x7c\x69\xf1\x72\x61\xd1\x98\x05\x11\xd8\x63\x2b\x5a\xdc", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6350 (require client certificate: true)
+  server| 2026/12/23 06:00:30 handshake complete; client certificate CN=localhost (ECDSA)
+----- [server go] tls13_mldsa_peer client: cert leafec_ku, scheme of the key, defect normal, server sigalgs all (repetition 1)
+  tls13_mldsa_peer client| [   0.123 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.137 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.138 s]    CertificateVerify: ECDSA P-256 with sha256, 71 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 71 B
+  tls13_mldsa_peer client| [   0.147 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec_ku ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1077140 write(7, "\x17\x03\x03\x00\x13\xa2\x45\x1d\x2f\x2d\xb0\xcc\xca\x26\xd4\x74\x27\xe2\xd9\xa5\xf2\x8d\x27\x48", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6351 (require client certificate: true)
+  server| 2026/12/23 06:00:31 handshake complete; client certificate CN=localhost (ECDSA)
+----- [server go] tls13_mldsa_peer client: cert leafec_ku, scheme of the key, defect normal, server sigalgs all (repetition 2)
+  tls13_mldsa_peer client| [   0.068 s]    CertificateRequest: context empty; signature_algorithms = mldsa44,mldsa65,mldsa87,rsa_pss_rsae_sha256,ecdsa_secp256r1_sha256,ed25519,rsa_pss_rsae_sha384,rsa_pss_rsae_sha512,ecdsa_secp384r1_sha384,ecdsa_secp521r1_sha512; signature_algorithms_cert = rsa_pss_rsae_sha256,ecdsa_secp256r1_
+  tls13_mldsa_peer client| [   0.069 s]    scheme of our CertificateVerify: ecdsa_secp256r1_sha256 (0x0403): OFFERED in the CertificateRequest
+  tls13_mldsa_peer client| [   0.069 s]    CertificateVerify: ECDSA P-256 with sha256, 70 B; defect normal; scheme ecdsa_secp256r1_sha256 (0x0403); signature vector of 70 B
+  tls13_mldsa_peer client| [   0.111 s] <- ENCRYPTED ALERT (record 17 03 03 00 13, decrypted with key s_ap (server application)): 01 00 = level 1, close_notify
+  tls13_mldsa_peer client| RESULT leafec_ku ecdsa_secp256r1_sha256 normal: the server ACCEPTED the client certificate and CertificateVerify (it answered with application data); seen: application data b'HTTP/1.0 200 OK\r\nContent-Type: text/plai', alert close_notify
+  server strace| 1077807 write(7, "\x17\x03\x03\x00\x13\x2a\xb8\x38\x0f\x28\x46\xe4\xa3\xd3\x8a\xfe\xc6\x52\x29\xb4\xa9\x38\xba\x01", 24) = 24
+  server| READY go_tls server on 127.0.0.1:6352 (require client certificate: true)
+  server| 2026/12/23 06:00:32 handshake complete; client certificate CN=localhost (ECDSA)
